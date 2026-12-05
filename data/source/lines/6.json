@@ -1,0 +1,260 @@
+{
+ "id": "6",
+ "short_name": "6",
+ "name": "Escolas Velhas Oliveirinha – Aveiro",
+ "mode": "bus",
+ "pdf": {
+  "file": "aveirobus_media_11.pdf",
+  "title": "ESCOLAS VELHAS OLIVEIRINHA | AVEIRO",
+  "validity_text": "1.ª edição de fevereiro de 2026. Em vigor a partir de 1 de junho de 2025. Este horário anula e substitui os anteriormente publicados.",
+  "edition": "1.ª edição de fevereiro de 2026",
+  "valid_from": "2025-06-01",
+  "format": "image"
+ },
+ "ocr_corrections": [
+  {
+   "printed": "R. Conselheiro Amaldo Vidal A",
+   "official": "R. Conselheiro Arnaldo Vidal A",
+   "how": "fuzzy 0.95",
+   "where": "stop diagram",
+   "kind": "OCR misread, corrected against the image"
+  },
+  {
+   "printed": "J. de Freguesia de Santa Joana",
+   "official": "Junta de Freguesia de Santa Joana",
+   "how": "fuzzy 0.91",
+   "where": "stop diagram",
+   "kind": "printed differently from the official list"
+  },
+  {
+   "printed": "Av. Dr. L. Peixinho - Capitania B",
+   "official": "Av. Dr. Lourenço Peixinho - Capitania B",
+   "how": "normalised",
+   "where": "stop diagram",
+   "kind": "printed differently from the official list"
+  },
+  {
+   "printed": "Av. Dr. L. Peixinho - Capitania A",
+   "official": "Av. Dr. Lourenço Peixinho - Capitania A",
+   "how": "normalised",
+   "where": "stop diagram",
+   "kind": "printed differently from the official list"
+  },
+  {
+   "printed": "R. Conselheiro Amaldo Vidal B",
+   "official": "R. Conselheiro Arnaldo Vidal B",
+   "how": "fuzzy 0.95",
+   "where": "stop diagram",
+   "kind": "OCR misread, corrected against the image"
+  }
+ ],
+ "report_notes": [
+  "Read from an image-only PDF. Every time was read by two independent methods (OCR of each row, and a nearest-neighbour reader trained on this page's own digits) and then compared cell by cell with the image.",
+  "Towards Escolas Velhas Oliveirinha A, three weekday trips have a dash at Granja - Bica and take 2 minutes from Escolas Velhas Oliveirinha B to Cruzeiro da Feira (the trips through Granja take 7). They cannot run the Granja loop in 2 minutes, so the loop stops (R. Melões 1, R. Melões / Fonte, R. Melões / Granja de Cima, R. Picoto / Carrajoa, R. Picoto, Picoto / Urbanização) are left out of those trips. This is a deduction from the printed times, not something the PDF states.",
+  "Weekday table towards Escolas Velhas Oliveirinha A, 2nd column: 08:52 at Escolas Solposto B and 09:05 at Escolas Velhas Oliveirinha B (13 minutes; other trips take 8 or 9). Kept exactly as printed."
+ ],
+ "directions": [
+  {
+   "direction_id": 0,
+   "headsign": "Escolas de Santiago",
+   "stops": [
+    {"name": "Escolas Velhas Oliveirinha B", "zone": "Z2"},
+    {"name": "R. Melões 1", "zone": "Z2"},
+    {"name": "R. Melões / Fonte", "zone": "Z2"},
+    {"name": "R. Melões / Granja de Cima", "zone": "Z2"},
+    {"name": "Granja - Bica", "zone": "Z2"},
+    {"name": "R. Picoto / Carrajoa", "zone": "Z2"},
+    {"name": "R. Picoto", "zone": "Z2"},
+    {"name": "Picoto / Urbanização", "zone": "Z2"},
+    {"name": "Cruzeiro da Feira", "zone": "Z2"},
+    {"name": "Largo da Feira A", "zone": "Z2"},
+    {"name": "Escolas Velhas Oliveirinha A", "zone": "Z2"},
+    {"name": "R. Conselheiro Arnaldo Vidal A", "zone": "Z2"},
+    {"name": "Rego da Venda A", "zone": "Z2"},
+    {"name": "R. Maritona 1 A", "zone": "Z2"},
+    {"name": "R. Maritona 2 A", "zone": "Z2"},
+    {"name": "R. do Marco A", "zone": "Z2"},
+    {"name": "R. Anselmo Neto A", "zone": "Z2"},
+    {"name": "Campinhos Misericórdia A", "zone": "Z2"},
+    {"name": "R. dos Campinhos Sul A", "zone": "Z2"},
+    {"name": "R. dos Campinhos Norte A", "zone": "Z2"},
+    {"name": "Escolas Solposto A", "zone": "Z1"},
+    {"name": "R. Solposto A", "zone": "Z1"},
+    {"name": "R. Solposto / Igreja A", "zone": "Z1"},
+    {"name": "Junta de Freguesia de Santa Joana", "zone": "Z1"},
+    {"name": "Santa Joana", "zone": "Z1"},
+    {"name": "R. D. João Evangelista Lima Vidal A", "zone": "Z1"},
+    {"name": "Patela A", "zone": "Z1"},
+    {"name": "Capela de São Geraldo A", "zone": "Z1"},
+    {"name": "Guarda Fiscal / ISCIA A", "zone": "Z1"},
+    {"name": "Pontão Nó Central B", "zone": "Z1"},
+    {"name": "Av. Adelino Amaro da Costa B", "zone": "Z1"},
+    {"name": "Forca - Túnel B", "zone": "Z1"},
+    {"name": "Estação de Aveiro", "zone": "Z1"},
+    {"name": "R. Luís G. Carvalho", "zone": "Z1"},
+    {"name": "Av. Dr. Lourenço Peixinho - CTT B", "zone": "Z1"},
+    {"name": "Av. Dr. Lourenço Peixinho - Oita B", "zone": "Z1"},
+    {"name": "Av. Dr. Lourenço Peixinho - Capitania B", "zone": "Z1"},
+    {"name": "Caçadores 10 - Misericórdia", "zone": "Z1"},
+    {"name": "Av. Santa Joana B", "zone": "Z1"},
+    {"name": "Conservatório B", "zone": "Z1"},
+    {"name": "Hospital / Universidade A", "zone": "Z1"},
+    {"name": "Av. da Universidade A", "zone": "Z1"},
+    {"name": "ISCAUA A", "zone": "Z1"},
+    {"name": "R. Nova de Santiago A", "zone": "Z1"},
+    {"name": "Escolas de Santiago", "zone": "Z1"}
+   ],
+   "tables": [
+    {
+     "day_type": "DIAS ÚTEIS",
+     "service": "WD",
+     "columns": 10,
+     "rows": [
+      ["Escolas Velhas Oliveirinha B", "06:15 07:41 09:05 - - 12:51 14:06 - 17:45 19:15"],
+      ["Granja - Bica", "06:18 07:44 09:08 - - 12:54 14:09 - 17:48 19:20"],
+      ["Cruzeiro da Feira", "06:22 07:48 09:12 10:25 11:35 12:58 14:13 15:30 17:52 19:24"],
+      ["Escolas Velhas Oliveirinha A", "06:24 07:50 09:14 10:27 11:37 13:00 14:15 15:32 17:54 19:26"],
+      ["Escolas Solposto A", "06:32 07:58 09:22 10:34 11:44 13:08 14:23 15:39 18:02 19:34"],
+      ["Junta de Freguesia de Santa Joana", "06:34 08:00 09:24 10:36 11:46 13:10 14:25 15:41 18:04 19:36"],
+      ["Av. Adelino Amaro da Costa B", "06:41 08:07 09:31 10:43 11:53 13:17 14:32 15:48 18:11 19:43"],
+      ["Estação de Aveiro", "06:43 08:09 09:33 10:45 11:55 13:19 14:34 15:50 18:13 19:45"],
+      ["R. Luís G. Carvalho", "06:44 08:10 09:34 10:46 11:56 13:20 14:35 15:51 18:14 19:46"],
+      ["Av. Dr. Lourenço Peixinho - CTT B", "06:45 08:11 09:35 10:47 11:57 13:21 14:36 15:52 18:15 19:47"],
+      ["Av. Dr. Lourenço Peixinho - Capitania B", "06:48 08:14 09:38 10:50 12:00 13:24 14:39 15:55 18:18 19:50"],
+      ["Caçadores 10 - Misericórdia", "06:49 08:15 09:39 10:51 12:01 13:25 14:40 15:56 18:19 19:51"],
+      ["Hospital / Universidade A", "06:53 08:19 09:43 10:55 12:05 13:29 14:44 16:00 18:23 19:55"],
+      ["ISCAUA A", "06:55 08:21 09:45 10:57 12:07 13:31 14:46 16:02 18:25 19:57"],
+      ["Escolas de Santiago", "06:57 08:23 09:47 10:59 12:09 13:33 14:48 16:04 18:27 19:59"]
+     ]
+    },
+    {
+     "day_type": "FIM-DE-SEMANA E FERIADOS",
+     "service": "WE",
+     "columns": 4,
+     "rows": [
+      ["Escolas Velhas Oliveirinha B", "08:20 09:40 14:05 16:30"],
+      ["Granja - Bica", "08:23 09:43 14:08 16:33"],
+      ["Cruzeiro da Feira", "08:27 09:47 14:12 16:37"],
+      ["Escolas Velhas Oliveirinha A", "08:28 09:48 14:13 16:38"],
+      ["Escolas Solposto A", "08:35 09:55 14:20 16:45"],
+      ["Junta de Freguesia de Santa Joana", "08:37 09:57 14:22 16:47"],
+      ["Av. Adelino Amaro da Costa B", "08:44 10:04 14:29 16:54"],
+      ["Estação de Aveiro", "08:46 10:06 14:31 16:56"],
+      ["R. Luís G. Carvalho", "08:47 10:07 14:32 16:57"],
+      ["Av. Dr. Lourenço Peixinho - CTT B", "08:48 10:08 14:33 16:58"],
+      ["Av. Dr. Lourenço Peixinho - Capitania B", "08:51 10:11 14:36 17:01"],
+      ["Caçadores 10 - Misericórdia", "08:52 10:12 14:37 17:02"],
+      ["Hospital / Universidade A", "08:56 10:16 14:41 17:06"],
+      ["ISCAUA A", "08:58 10:18 14:43 17:08"],
+      ["Escolas de Santiago", "08:59 10:19 14:44 17:09"]
+     ]
+    }
+   ]
+  },
+  {
+   "direction_id": 1,
+   "headsign": "Escolas Velhas Oliveirinha A",
+   "stops": [
+    {"name": "R. de Ovar - Urbanização Santiago", "zone": "Z1"},
+    {"name": "Mercado de Santiago", "zone": "Z1"},
+    {"name": "R. Nova de Santiago A", "zone": "Z1"},
+    {"name": "ISCAUA B", "zone": "Z1"},
+    {"name": "Av. da Universidade B", "zone": "Z1"},
+    {"name": "Hospital / Universidade B", "zone": "Z1"},
+    {"name": "Conservatório A", "zone": "Z1"},
+    {"name": "Av. Santa Joana A", "zone": "Z1"},
+    {"name": "Caçadores 10 - Sé", "zone": "Z1"},
+    {"name": "Forum", "zone": "Z1"},
+    {"name": "Av. Dr. Lourenço Peixinho - Capitania A", "zone": "Z1"},
+    {"name": "Av. Dr. Lourenço Peixinho - Oita A", "zone": "Z1"},
+    {"name": "Av. Dr. Lourenço Peixinho - CTT A", "zone": "Z1"},
+    {"name": "Estação de Aveiro - Arlindo Vincente", "zone": "Z1"},
+    {"name": "Forca - Túnel A", "zone": "Z1"},
+    {"name": "Av. Adelino Amaro da Costa A", "zone": "Z1"},
+    {"name": "Pontão Nó Central A", "zone": "Z1"},
+    {"name": "Guarda Fiscal / ISCIA B", "zone": "Z1"},
+    {"name": "Capela de São Geraldo B", "zone": "Z1"},
+    {"name": "Patela B", "zone": "Z1"},
+    {"name": "R. D. João Evangelista Lima Vidal B", "zone": "Z1"},
+    {"name": "R. de São Brás", "zone": "Z1"},
+    {"name": "Capela de S. Brás", "zone": "Z1"},
+    {"name": "Escolas Solposto B", "zone": "Z1"},
+    {"name": "R. dos Campinhos Norte B", "zone": "Z2"},
+    {"name": "R. dos Campinhos Sul B", "zone": "Z2"},
+    {"name": "Campinhos Misericórdia B", "zone": "Z2"},
+    {"name": "R. Anselmo Neto B", "zone": "Z2"},
+    {"name": "R. do Marco B", "zone": "Z2"},
+    {"name": "R. Maritona 2 B", "zone": "Z2"},
+    {"name": "R. Maritona 1 B", "zone": "Z2"},
+    {"name": "Rego da Venda B", "zone": "Z2"},
+    {"name": "R. Conselheiro Arnaldo Vidal B", "zone": "Z2"},
+    {"name": "Escolas Velhas Oliveirinha B", "zone": "Z2"},
+    {"name": "R. Melões 1", "zone": "Z2"},
+    {"name": "R. Melões / Fonte", "zone": "Z2"},
+    {"name": "R. Melões / Granja de Cima", "zone": "Z2"},
+    {"name": "Granja - Bica", "zone": "Z2"},
+    {"name": "R. Picoto / Carrajoa", "zone": "Z2"},
+    {"name": "R. Picoto", "zone": "Z2"},
+    {"name": "Picoto / Urbanização", "zone": "Z2"},
+    {"name": "Cruzeiro da Feira", "zone": "Z2"},
+    {"name": "Largo da Feira A", "zone": "Z2"},
+    {"name": "Escolas Velhas Oliveirinha A", "zone": "Z2"}
+   ],
+   "tables": [
+    {
+     "day_type": "DIAS ÚTEIS",
+     "service": "WD",
+     "columns": 10,
+     "rows": [
+      ["R. de Ovar - Urbanização Santiago", "07:10 08:30 09:50 11:00 12:20 13:35 14:50 17:10 18:35 20:00"],
+      ["ISCAUA B", "07:12 08:32 09:52 11:02 12:22 13:37 14:52 17:12 18:37 20:02"],
+      ["Hospital / Universidade B", "07:14 08:34 09:54 11:04 12:24 13:39 14:54 17:14 18:39 20:04"],
+      ["Caçadores 10 - Sé", "07:17 08:37 09:57 11:08 12:28 13:43 14:58 17:18 18:43 20:08"],
+      ["Av. Dr. Lourenço Peixinho - Capitania A", "07:18 08:38 09:58 11:09 12:29 13:44 14:59 17:20 18:47 20:09"],
+      ["Av. Dr. Lourenço Peixinho - CTT A", "07:21 08:41 10:01 11:12 12:32 13:47 15:02 17:23 18:51 20:12"],
+      ["Estação de Aveiro - Arlindo Vincente", "07:23 08:43 10:03 11:14 12:34 13:49 15:04 17:25 18:55 20:14"],
+      ["Av. Adelino Amaro da Costa A", "07:24 08:44 10:04 11:15 12:35 13:50 15:05 17:28 18:58 20:15"],
+      ["Escolas Solposto B", "07:32 08:52 10:12 11:23 12:43 13:58 15:13 17:36 19:06 20:23"],
+      ["Escolas Velhas Oliveirinha B", "07:41 09:05 10:20 11:31 12:51 14:06 15:21 17:45 19:15 20:31"],
+      ["Granja - Bica", "07:44 09:08 - - 12:54 14:09 - 17:48 19:20 20:34"],
+      ["Cruzeiro da Feira", "07:48 09:12 10:22 11:33 12:58 14:13 15:23 17:52 19:24 20:38"],
+      ["Escolas Velhas Oliveirinha A", "07:50 09:14 - - 13:00 14:15 - 17:54 19:26 20:40"]
+     ]
+    },
+    {
+     "day_type": "FIM-DE-SEMANA E FERIADOS",
+     "service": "WE",
+     "columns": 4,
+     "rows": [
+      ["R. de Ovar - Urbanização Santiago", "09:10 13:35 16:00 18:45"],
+      ["ISCAUA B", "09:12 13:37 16:02 18:47"],
+      ["Hospital / Universidade B", "09:14 13:39 16:04 18:49"],
+      ["Caçadores 10 - Sé", "09:17 13:42 16:07 18:52"],
+      ["Av. Dr. Lourenço Peixinho - Capitania A", "09:18 13:43 16:08 18:53"],
+      ["Av. Dr. Lourenço Peixinho - CTT A", "09:22 13:47 16:12 18:57"],
+      ["Estação de Aveiro - Arlindo Vincente", "09:23 13:48 16:13 18:58"],
+      ["Av. Adelino Amaro da Costa A", "09:24 13:49 16:14 18:59"],
+      ["Escolas Solposto B", "09:32 13:57 16:22 19:07"],
+      ["Escolas Velhas Oliveirinha B", "09:40 14:05 16:30 19:15"],
+      ["Granja - Bica", "09:43 14:08 16:33 19:18"],
+      ["Cruzeiro da Feira", "09:47 14:12 16:37 19:22"],
+      ["Escolas Velhas Oliveirinha A", "09:48 14:13 16:38 19:23"]
+     ]
+    }
+   ],
+   "not_served": [
+    {
+     "when_trip_lacks": "Granja - Bica",
+     "stops": [
+      "R. Melões 1",
+      "R. Melões / Fonte",
+      "R. Melões / Granja de Cima",
+      "R. Picoto / Carrajoa",
+      "R. Picoto",
+      "Picoto / Urbanização"
+     ]
+    }
+   ]
+  }
+ ]
+}

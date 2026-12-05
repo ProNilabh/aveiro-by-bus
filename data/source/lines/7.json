@@ -1,0 +1,291 @@
+{
+ "id": "7",
+ "short_name": "7",
+ "name": "Colégio D. José I – Aveiro (via Quinta do Torto)",
+ "mode": "bus",
+ "pdf": {
+  "file": "aveirobus_media_12.pdf",
+  "title": "COLÉGIO D. JOSÉ I | AVEIRO (VIA QUINTA DO TORTO)",
+  "validity_text": "1ª edição de junho de 2025. Em vigor a partir de 1 de junho de 2025. Este horário anula e substitui os anteriormente publicados.",
+  "edition": "1ª edição de junho de 2025",
+  "valid_from": "2025-06-01",
+  "format": "image"
+ },
+ "ocr_corrections": [
+  {
+   "printed": "Esgueira - Caramona",
+   "official": "Esgueira - Carramona",
+   "how": "fuzzy 0.97",
+   "where": "stop diagram",
+   "kind": "OCR misread, corrected against the image"
+  },
+  {
+   "printed": "Av. 25 de Abril - Esc. Mário Sacramento B",
+   "official": "Av. 25 de Abril - Escola Mário Sacramento B",
+   "how": "normalised",
+   "where": "stop diagram",
+   "kind": "printed differently from the official list"
+  },
+  {
+   "printed": "Av. Dr. Mário Sacramento - C. Saúde B",
+   "official": "Av. Dr. Mário Sacramento - Centro Saúde B",
+   "how": "normalised",
+   "where": "stop diagram",
+   "kind": "printed differently from the official list"
+  },
+  {
+   "printed": "R. Fominhos 2 B",
+   "official": "R. Forninhos 2 B",
+   "how": "fuzzy 0.91",
+   "where": "stop diagram",
+   "kind": "OCR misread, corrected against the image"
+  },
+  {
+   "printed": "R. Fominhos 1 B",
+   "official": "R. Forninhos 1 B",
+   "how": "fuzzy 0.91",
+   "where": "stop diagram",
+   "kind": "OCR misread, corrected against the image"
+  },
+  {
+   "printed": "R. Fominhos 1 A",
+   "official": "R. Forninhos 1 A",
+   "how": "fuzzy 0.91",
+   "where": "stop diagram",
+   "kind": "OCR misread, corrected against the image"
+  },
+  {
+   "printed": "R. Fominhos 2 A",
+   "official": "R. Forninhos 2 A",
+   "how": "fuzzy 0.91",
+   "where": "stop diagram",
+   "kind": "OCR misread, corrected against the image"
+  },
+  {
+   "printed": "Av. Dr. Mário Sacramento - C. Saúde A",
+   "official": "Av. Dr. Mário Sacramento - Centro Saúde A",
+   "how": "normalised",
+   "where": "stop diagram",
+   "kind": "printed differently from the official list"
+  },
+  {
+   "printed": "Av. 25 de Abril - Esc. Mário Sacramento A",
+   "official": "Av. 25 de Abril - Escola Mário Sacramento A",
+   "how": "normalised",
+   "where": "stop diagram",
+   "kind": "printed differently from the official list"
+  },
+  {
+   "printed": "Caçadores 10 -Sé",
+   "official": "Caçadores 10 - Sé",
+   "how": "normalised",
+   "where": "stop diagram",
+   "kind": "printed differently from the official list"
+  },
+  {
+   "printed": "Esgueira - Pelounnho",
+   "official": "Esgueira - Pelourinho",
+   "how": "fuzzy 0.92",
+   "where": "stop diagram",
+   "kind": "OCR misread, corrected against the image"
+  },
+  {
+   "printed": "Colégio D. José",
+   "official": "Colégio D. José I",
+   "how": "fuzzy 0.94",
+   "where": "timetable row",
+   "kind": "OCR misread, corrected against the image"
+  }
+ ],
+ "report_notes": ["Read from an image-only PDF. Every time was read by two independent methods (OCR of each row, and a nearest-neighbour reader trained on this page's own digits) and then compared cell by cell with the image.", "Direction 0, weekday block: the last column of the PDF grid has only dashes (no trips) and is not transcribed."],
+ "directions": [
+  {
+   "direction_id": 0,
+   "headsign": "Colégio D. José I",
+   "stops": [
+    {"name": "Fonte de Esgueira", "zone": "Z1"},
+    {"name": "Esgueira - Carramona", "zone": "Z1"},
+    {"name": "Esgueira - Luciano de Castro A", "zone": "Z1"},
+    {"name": "Escola Jaime Magalhães Lima A", "zone": "Z1"},
+    {"name": "Viaduto de Esgueira A", "zone": "Z1"},
+    {"name": "R. Luís G. Carvalho", "zone": "Z1"},
+    {"name": "Av. Dr. Lourenço Peixinho - CTT B", "zone": "Z1"},
+    {"name": "Av. Dr. Lourenço Peixinho - Oita B", "zone": "Z1"},
+    {"name": "Av. Dr. Lourenço Peixinho - Capitania B", "zone": "Z1"},
+    {"name": "Caçadores 10 - Misericórdia", "zone": "Z1"},
+    {"name": "Av. 25 de Abril - Escola José Estevão B", "zone": "Z1"},
+    {"name": "Av. 25 de Abril - Escola Mário Sacramento B", "zone": "Z1"},
+    {"name": "Av. da Oita B", "zone": "Z1"},
+    {"name": "Av. Dr. Mário Sacramento - Centro Saúde B", "zone": "Z1"},
+    {"name": "R. Dr. Mário Sacramento B", "zone": "Z1"},
+    {"name": "Glicínias B", "zone": "Z1"},
+    {"name": "R. do Brejo B", "zone": "Z1"},
+    {"name": "EB23 S. Bernardo B", "zone": "Z1"},
+    {"name": "Santa Eufémia B", "zone": "Z1"},
+    {"name": "Escola Areias de Vilar B", "zone": "Z1"},
+    {"name": "Areais B", "zone": "Z1"},
+    {"name": "R. Padre Américo B", "zone": "Z1"},
+    {"name": "Patela B", "zone": "Z1"},
+    {"name": "R. Forninhos 2 B", "zone": "Z1"},
+    {"name": "R. Forninhos 1 B", "zone": "Z1"},
+    {"name": "R. das Quintas B", "zone": "Z1"},
+    {"name": "Escolas Solposto A", "zone": "Z1"},
+    {"name": "R. da Qtª do Torto / R. Azenha da Moita B", "zone": "Z1"},
+    {"name": "Qtª do Torto / Chão do Além B", "zone": "Z1"},
+    {"name": "Qtª do Torto Nascente B", "zone": "Z1"},
+    {"name": "Qtª das Rosas B", "zone": "Z1"},
+    {"name": "Capela de S. Romão B", "zone": "Z1"},
+    {"name": "R. da Azenha 3 B", "zone": "Z1"},
+    {"name": "Colégio D. José I", "zone": "Z1"}
+   ],
+   "tables": [
+    {
+     "day_type": "DIAS ÚTEIS",
+     "service": "WD",
+     "columns": 8,
+     "rows": [
+      ["Fonte de Esgueira", "07:05 10:00 11:50 13:20 16:00 17:25 18:25 20:00"],
+      ["Escola Jaime Magalhães Lima A", "07:08 10:03 11:53 13:23 16:03 17:28 18:28 20:03"],
+      ["R. Luís G. Carvalho", "07:10 10:05 11:55 13:25 16:05 17:30 18:30 20:05"],
+      ["Av. Dr. Lourenço Peixinho - CTT B", "07:11 10:06 11:56 13:26 16:06 17:31 18:31 20:06"],
+      ["Av. Dr. Lourenço Peixinho - Capitania B", "07:14 10:09 11:59 13:29 16:09 17:34 18:34 20:09"],
+      ["Caçadores 10 - Misericórdia", "07:15 10:10 12:00 13:30 16:10 17:35 18:35 20:10"],
+      ["Av. 25 de Abril - Escola José Estevão B", "07:16 10:11 12:01 13:31 16:11 17:36 18:36 20:11"],
+      ["Av. 25 de Abril - Escola Mário Sacramento B", "07:17 10:12 12:02 13:32 16:12 17:37 18:37 20:12"],
+      ["Av. Dr. Mário Sacramento - Centro Saúde B", "07:19 10:14 12:04 13:34 16:14 17:39 18:39 20:14"],
+      ["R. Dr. Mário Sacramento B", "07:20 10:15 12:05 13:35 16:15 17:40 18:40 20:15"],
+      ["Glicínias B", "07:22 10:17 12:07 13:37 16:17 17:42 18:42 20:17"],
+      ["EB23 S. Bernardo B", "07:26 10:21 12:11 13:41 16:21 17:46 18:46 20:21"],
+      ["Escolas Solposto A", "07:36 10:31 12:21 13:51 16:31 17:56 18:56 20:31"],
+      ["Qtª do Torto Nascente B", "07:39 10:34 12:24 13:54 16:34 17:59 18:59 20:34"],
+      ["Colégio D. José I", "07:45 10:40 12:30 14:00 16:40 18:05 19:05 20:40"]
+     ],
+     "column_marks": {
+      "0": "5",
+      "2": "5",
+      "3": "5",
+      "5": "5",
+      "6": "5"
+     }
+    },
+    {
+     "day_type": "FIM-DE-SEMANA E FERIADOS",
+     "service": "WE",
+     "columns": 4,
+     "rows": [
+      ["Fonte de Esgueira", "09:30 12:30 16:00 18:30"],
+      ["Escola Jaime Magalhães Lima A", "09:33 12:33 16:03 18:33"],
+      ["R. Luís G. Carvalho", "09:35 12:35 16:05 18:35"],
+      ["Av. Dr. Lourenço Peixinho - CTT B", "09:36 12:36 16:06 18:36"],
+      ["Av. Dr. Lourenço Peixinho - Capitania B", "09:39 12:39 16:09 18:39"],
+      ["Caçadores 10 - Misericórdia", "09:40 12:40 16:10 18:40"],
+      ["Av. 25 de Abril - Escola José Estevão B", "09:41 12:41 16:11 18:41"],
+      ["Av. 25 de Abril - Escola Mário Sacramento B", "09:42 12:42 16:12 18:42"],
+      ["Av. Dr. Mário Sacramento - Centro Saúde B", "09:44 12:44 16:14 18:44"],
+      ["R. Dr. Mário Sacramento B", "09:45 12:45 16:15 18:45"],
+      ["Glicínias B", "09:47 12:47 16:17 18:47"],
+      ["EB23 S. Bernardo B", "09:51 12:51 16:21 18:51"],
+      ["Escolas Solposto A", "10:01 13:01 16:31 19:01"],
+      ["Qtª do Torto Nascente B", "10:04 13:04 16:34 19:04"],
+      ["Colégio D. José I", "10:10 13:10 16:40 19:10"]
+     ]
+    }
+   ]
+  },
+  {
+   "direction_id": 1,
+   "headsign": "Fonte de Esgueira",
+   "stops": [
+    {"name": "Colégio D. José I", "zone": "Z1"},
+    {"name": "R. da Azenha / R. de S. João", "zone": "Z1"},
+    {"name": "R. da Azenha 3 A", "zone": "Z1"},
+    {"name": "Capela de S. Romão A", "zone": "Z1"},
+    {"name": "Qtª das Rosas A", "zone": "Z1"},
+    {"name": "Qtª do Torto Nascente A", "zone": "Z1"},
+    {"name": "Qtª do Torto / Chão do Além A", "zone": "Z1"},
+    {"name": "R. da Qtª do Torto / R. Azenha da Moita A", "zone": "Z1"},
+    {"name": "Escolas Solposto B", "zone": "Z1"},
+    {"name": "R. das Quintas A", "zone": "Z1"},
+    {"name": "R. Forninhos 1 A", "zone": "Z1"},
+    {"name": "R. Forninhos 2 A", "zone": "Z1"},
+    {"name": "Patela A", "zone": "Z1"},
+    {"name": "R. Padre Américo A", "zone": "Z1"},
+    {"name": "Areais A", "zone": "Z1"},
+    {"name": "Escola Areias de Vilar A", "zone": "Z1"},
+    {"name": "Santa Eufémia A", "zone": "Z1"},
+    {"name": "EB23 S. Bernardo A", "zone": "Z1"},
+    {"name": "R. do Brejo A", "zone": "Z1"},
+    {"name": "Glicínias A", "zone": "Z1"},
+    {"name": "R. Dr. Mário Sacramento A", "zone": "Z1"},
+    {"name": "Av. Dr. Mário Sacramento - Centro Saúde A", "zone": "Z1"},
+    {"name": "Av. da Oita A", "zone": "Z1"},
+    {"name": "Av. 25 de Abril - Escola Mário Sacramento A", "zone": "Z1"},
+    {"name": "Av. 25 de Abril - Escola José Estevão A", "zone": "Z1"},
+    {"name": "Caçadores 10 - Sé", "zone": "Z1"},
+    {"name": "Forum", "zone": "Z1"},
+    {"name": "Av. Dr. Lourenço Peixinho - Capitania A", "zone": "Z1"},
+    {"name": "Av. Dr. Lourenço Peixinho - Oita A", "zone": "Z1"},
+    {"name": "Av. Dr. Lourenço Peixinho - CTT A", "zone": "Z1"},
+    {"name": "Estação de Aveiro", "zone": "Z1"},
+    {"name": "R. de Viseu", "zone": "Z1"},
+    {"name": "Viaduto de Esgueira B", "zone": "Z1"},
+    {"name": "Escola Jaime Magalhães Lima B", "zone": "Z1"},
+    {"name": "Esgueira - Luciano de Castro B", "zone": "Z1"},
+    {"name": "Esgueira - Pelourinho", "zone": "Z1"},
+    {"name": "Fonte de Esgueira", "zone": "Z1"}
+   ],
+   "tables": [
+    {
+     "day_type": "DIAS ÚTEIS",
+     "service": "WD",
+     "columns": 9,
+     "rows": [
+      ["Colégio D. José I", "07:55 08:25 08:55 10:45 12:30 14:00 17:25 19:05 20:45"],
+      ["Qtª do Torto Nascente A", "08:00 08:30 09:00 10:50 12:35 14:05 17:30 19:10 20:50"],
+      ["Escolas Solposto B", "08:03 08:33 09:03 10:53 12:38 14:08 17:33 19:13 20:53"],
+      ["EB23 S. Bernardo A", "08:13 08:43 09:13 11:03 12:48 14:18 17:43 19:23 21:03"],
+      ["Glicínias A", "08:17 08:47 09:17 11:07 12:52 14:22 17:47 19:27 21:07"],
+      ["R. Dr. Mário Sacramento A", "08:19 08:49 09:19 11:09 12:54 14:24 17:49 19:29 21:09"],
+      ["Av. Dr. Mário Sacramento - Centro Saúde A", "08:20 08:50 09:20 11:10 12:55 14:25 17:50 19:30 21:10"],
+      ["Av. 25 de Abril - Escola Mário Sacramento A", "08:22 08:52 09:22 11:12 12:57 14:27 17:52 19:32 21:12"],
+      ["Av. 25 de Abril - Escola José Estevão A", "08:23 08:53 09:23 11:13 12:58 14:28 17:53 19:33 21:13"],
+      ["Caçadores 10 - Sé", "08:24 08:54 09:24 11:14 12:59 14:29 17:54 19:34 21:14"],
+      ["Av. Dr. Lourenço Peixinho - Capitania A", "08:25 08:55 09:25 11:15 13:00 14:30 17:55 19:35 21:15"],
+      ["Av. Dr. Lourenço Peixinho - CTT A", "08:28 08:58 09:28 11:18 13:03 14:33 17:58 19:38 21:18"],
+      ["Estação de Aveiro", "08:29 08:59 09:29 11:19 13:04 14:34 17:59 19:39 21:19"],
+      ["Escola Jaime Magalhães Lima B", "08:32 09:02 09:32 11:22 13:07 14:37 18:02 19:42 21:22"],
+      ["Fonte de Esgueira", "08:35 09:05 09:35 11:25 13:10 14:40 18:05 19:45 21:25"]
+     ]
+    },
+    {
+     "day_type": "FIM-DE-SEMANA E FERIADOS",
+     "service": "WE",
+     "columns": 4,
+     "rows": [
+      ["Colégio D. José I", "08:40 11:10 13:10 17:40"],
+      ["Qtª do Torto Nascente A", "08:45 11:15 13:15 17:45"],
+      ["Escolas Solposto B", "08:48 11:18 13:18 17:48"],
+      ["EB23 S. Bernardo A", "08:58 11:28 13:28 17:58"],
+      ["Glicínias A", "09:02 11:32 13:32 18:02"],
+      ["R. Dr. Mário Sacramento A", "09:04 11:34 13:34 18:04"],
+      ["Av. Dr. Mário Sacramento - Centro Saúde A", "09:05 11:35 13:35 18:05"],
+      ["Av. 25 de Abril - Escola Mário Sacramento A", "09:07 11:37 13:37 18:07"],
+      ["Av. 25 de Abril - Escola José Estevão A", "09:08 11:38 13:38 18:08"],
+      ["Caçadores 10 - Sé", "09:09 11:39 13:39 18:09"],
+      ["Av. Dr. Lourenço Peixinho - Capitania A", "09:10 11:40 13:40 18:10"],
+      ["Av. Dr. Lourenço Peixinho - CTT A", "09:13 11:43 13:43 18:13"],
+      ["Estação de Aveiro", "09:14 11:44 13:44 18:14"],
+      ["Escola Jaime Magalhães Lima B", "09:17 11:47 13:47 18:17"],
+      ["Fonte de Esgueira", "09:20 11:50 13:50 18:20"]
+     ]
+    }
+   ]
+  }
+ ],
+ "info": [
+  {
+   "pt": "● Estes horários têm ligação com os serviços efetuados pela linha 5.",
+   "en": "● These departures connect with line 5 services."
+  }
+ ]
+}

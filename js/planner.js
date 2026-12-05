@@ -1,0 +1,231 @@
+// Trip planner: direct trips and trips with one change, on the scheduled timetables.
+import { S, tripsOn, transferNeighbours, stopsNear, distM, walkMin, walkDist } from './store.js';
+
+export const ACCESS_RADIUS_M = 800;        // straight line, around a place or your location
+export const ACCESS_RADIUS_STOP_M = 350;   // straight line, other stops around a chosen stop
+export const FAR_LIMIT_M = 3000;           // further than this from every stop: no plan
+export const WALK_ONLY_MAX_M = 2500;       // straight line; offer "walk all the way" below this
+export const TIGHT_MIN = 5;                // a change with less spare time than this is "tight"
+const MAX_DIRECT = 5, MAX_TRANSFER = 4, CONNECT_WINDOW = 120;
+
+// Stops you can walk to from a chosen point. point = {kind:'stop', gid} or {kind:'place'|'geo', lat, lon}
+export function accessFor(point) {
+  const out = new Map();
+  if (point.kind === 'stop') {
+    const g = S.net.groups[point.gid];
+    if (!g) return out;
+    for (const id of g.stops) out.set(id, { walk: 0, m: 0 });
+    if (g.lat !== undefined) {
+      for (const n of stopsNear(g.lat, g.lon, ACCESS_RADIUS_STOP_M)) {
+        if (out.has(n.id)) continue;
+        // measure from the nearest stop of the group
+        let m = Infinity;
+        for (const id of g.stops) { const s = S.net.stops[id], o = S.net.stops[n.id]; if (s.lat !== undefined) m = Math.min(m, distM(s.lat, s.lon, o.lat, o.lon)); }
+        out.set(n.id, { walk: Math.max(1, walkMin(m)), m });
+      }
+    }
+    return out;
+  }
+  let near = stopsNear(point.lat, point.lon, ACCESS_RADIUS_M);
+  if (near.length < 4) near = stopsNear(point.lat, point.lon, FAR_LIMIT_M).slice(0, 4);
+  for (const n of near) out.set(n.id, { walk: n.walk, m: n.m });
+  return out;
+}
+
+export function pointLatLon(point) {
+  if (point.kind === 'stop') { const g = S.net.groups[point.gid]; return g && g.lat !== undefined ? [g.lat, g.lon] : null; }
+  return point.lat !== undefined ? [point.lat, point.lon] : null;
+}
+
+function lowerBound(arr, t) {
+  let lo = 0, hi = arr.length;
+  while (lo < hi) { const mid = (lo + hi) >> 1; if (arr[mid].t < t) lo = mid + 1; else hi = mid; }
+  return lo;
+}
+
+export function plan(from, to, dateStr, startMin) {
+  const acc = accessFor(from), egr = accessFor(to);
+  const res = { direct: [], transfer: [], walk: null, noAccess: acc.size === 0, noEgress: egr.size === 0 };
+
+  const a = pointLatLon(from), b = pointLatLon(to);
+  let walkOnlyMin = Infinity;
+  if (a && b) {
+    const m = distM(a[0], a[1], b[0], b[1]);
+    if (m <= WALK_ONLY_MAX_M) {
+      walkOnlyMin = walkMin(m);
+      res.walk = { kind: 'walk', dep: startMin, arr: startMin + walkOnlyMin, dur: walkOnlyMin, m: Math.round(walkDist(m)) };
+    }
+  }
+  if (!acc.size || !egr.size) return res;
+
+  const inst = tripsOn(dateStr);
+  // egress table per running trip: best place to get off after each index
+  const eg = new Array(inst.length);
+  const deps = new Map();
+  for (let x = 0; x < inst.length; x++) {
+    const it = inst[x], st = it.dir.stops, tm = it.t;
+    const e = new Array(st.length).fill(null);
+    let cur = null;
+    for (let j = st.length - 1; j >= 0; j--) {
+      e[j] = cur;
+      if (tm[j] === null) continue;
+      const w = egr.get(st[j]);
+      if (w) { const arr = tm[j] + w.walk; if (!cur || arr <= cur.arr) cur = { arr, j, walk: w.walk, m: w.m }; }
+    }
+    eg[x] = e;
+    for (let i = 0; i < st.length - 1; i++) {
+      if (tm[i] === null) continue;
+      // a stop where nothing later is served on this trip is not a departure
+      let later = false;
+      for (let k = i + 1; k < st.length; k++) if (tm[k] !== null) { later = true; break; }
+      if (!later) continue;
+      let list = deps.get(st[i]);
+      if (!list) deps.set(st[i], (list = []));
+      list.push({ t: tm[i], x, i });
+    }
+  }
+  for (const list of deps.values()) list.sort((p, q) => p.t - q.t);
+
+  const directs = [], transfers = [];
+  for (let x = 0; x < inst.length; x++) {
+    const it = inst[x], st = it.dir.stops, tm = it.t;
+    let bestD = null, bestT = null;
+    for (let i = 0; i < st.length - 1; i++) {
+      if (tm[i] === null) continue;
+      const w = acc.get(st[i]);
+      if (!w) continue;
+      const leave = tm[i] - w.walk;
+      if (leave < startMin) continue;
+      // direct
+      const e = eg[x][i];
+      if (e && st[e.j] !== st[i]) {
+        const c = { x, i, j: e.j, dep: leave, arr: e.arr, w1: w, w2: e };
+        // the same bus can be caught at several stops: take the one with the least walking, then the latest start
+        if (!bestD || c.w1.walk < bestD.w1.walk || (c.w1.walk === bestD.w1.walk && (c.dep > bestD.dep || (c.dep === bestD.dep && c.arr < bestD.arr)))) bestD = c;
+      }
+      // one change
+      for (let j = i + 1; j < st.length; j++) {
+        if (tm[j] === null) continue;
+        for (const nb of transferNeighbours(st[j])) {
+          const list = deps.get(nb.id);
+          if (!list) continue;
+          const ready = tm[j] + nb.walk;
+          for (let p = lowerBound(list, ready); p < list.length && list[p].t <= ready + CONNECT_WINDOW; p++) {
+            const d2 = list[p];
+            if (d2.x === x) continue;
+            const y = inst[d2.x];
+            if (y.line === it.line && y.dir === it.dir && y.t[i] !== null && y.t[i] >= tm[i]) continue;   // just the next bus of the same line
+            const e2 = eg[d2.x][d2.i];
+            if (!e2) continue;
+            const c = { x, i, j, nb, y: d2.x, m: d2.i, n: e2.j, dep: leave, arr: e2.arr, w1: w, w2: e2, t2: d2.t, margin: d2.t - ready };
+            if (betterTransfer(c, bestT)) bestT = c;
+          }
+        }
+      }
+    }
+    if (bestD) directs.push(bestD);
+    if (bestT) transfers.push(bestT);
+  }
+
+  // drop options that another option beats on both departure and arrival
+  const dominated = (c, others) => others.some((o) => o !== c && o.dep >= c.dep && o.arr <= c.arr && (o.dep > c.dep || o.arr < c.arr || sameRide(o, c)));
+  let D = directs.filter((c) => c.arr - c.dep < walkOnlyMin);
+  D = uniq(D).filter((c, _, all) => !dominated(c, all));
+  D.sort((p, q) => p.dep - q.dep || p.arr - q.arr);
+  let T = transfers.filter((c) => c.arr - c.dep < walkOnlyMin);
+  T = uniq(T).filter((c, _, all) => !dominated(c, all) && !D.some((o) => o.dep >= c.dep && o.arr <= c.arr));
+  // With three or more direct trips on offer, a change is only worth showing if it leaves in the same stretch of time.
+  if (D.length >= 3) { const horizon = D[Math.min(MAX_DIRECT, D.length) - 1].dep + 30; T = T.filter((c) => c.dep <= horizon); }
+  T.sort((p, q) => p.arr - q.arr || q.dep - p.dep);
+
+  res.moreDirect = D.length > MAX_DIRECT;
+  res.direct = D.slice(0, MAX_DIRECT).map((c) => buildDirect(c, inst, from, to));
+  res.transfer = T.slice(0, MAX_TRANSFER).map((c) => buildTransfer(c, inst, deps, eg));
+  res.transfer.sort((p, q) => p.dep - q.dep || p.arr - q.arr);
+  return res;
+}
+
+function sameRide(o, c) { return o.x === c.x && o.y === c.y && o.i === c.i && o.j === c.j; }
+function uniq(list) {
+  const seen = new Set();
+  return list.filter((c) => { const k = [c.x, c.i, c.j, c.y, c.m, c.n].join('|'); if (seen.has(k)) return false; seen.add(k); return true; });
+}
+
+function betterTransfer(c, b) {
+  if (!b) return true;
+  if (c.arr !== b.arr) return c.arr < b.arr;
+  if (c.w1.walk !== b.w1.walk) return c.w1.walk < b.w1.walk;      // same first bus: board where the walk is shortest
+  if (c.dep !== b.dep) return c.dep > b.dep;
+  if ((c.nb.walk === 0) !== (b.nb.walk === 0)) return c.nb.walk === 0;
+  if (c.margin !== b.margin) return c.margin > b.margin;
+  return c.j < b.j;
+}
+
+function ride(it, i, j) {
+  const st = it.dir.stops, meta = S.lineMeta[it.line];
+  const dmeta = meta.dirs.find((d) => d.id === it.dir.id) || {};
+  const calls = [];
+  for (let k = i; k <= j; k++) if (it.t[k] !== null) calls.push({ id: st[k], t: it.t[k], est: !it.dir.timed[k], unc: !!(it.trip.u && it.trip.u.includes(k)) });
+  return {
+    type: 'ride', line: it.line, dir: it.dir, headsign: dmeta.headsign || '', from: st[i], to: st[j], i, j,
+    dep: it.t[i], arr: it.t[j], calls, service: it.trip.s, note: S.net.services[it.trip.s] ? S.net.services[it.trip.s].note : '',
+    estDep: !it.dir.timed[i], estArr: !it.dir.timed[j],
+  };
+}
+
+function buildDirect(c, inst) {
+  const it = inst[c.x];
+  const legs = [];
+  if (c.w1.walk > 0) legs.push({ type: 'walk', min: c.w1.walk, m: Math.round(walkDist(c.w1.m)), toStop: it.dir.stops[c.i], end: 'start' });
+  legs.push(ride(it, c.i, c.j));
+  if (c.w2.walk > 0) legs.push({ type: 'walk', min: c.w2.walk, m: Math.round(walkDist(c.w2.m)), fromStop: it.dir.stops[c.j], end: 'finish' });
+  return { kind: 'direct', dep: c.dep, arr: c.arr, dur: c.arr - c.dep, legs };
+}
+
+function buildTransfer(c, inst, deps, eg) {
+  const x = inst[c.x], y = inst[c.y];
+  const legs = [];
+  if (c.w1.walk > 0) legs.push({ type: 'walk', min: c.w1.walk, m: Math.round(walkDist(c.w1.m)), toStop: x.dir.stops[c.i], end: 'start' });
+  legs.push(ride(x, c.i, c.j));
+  const tr = { type: 'change', at: x.dir.stops[c.j], to: y.dir.stops[c.m], walk: c.nb.walk, m: Math.round(walkDist(c.nb.m)), wait: c.t2 - x.t[c.j], margin: c.margin, tight: c.margin < TIGHT_MIN };
+  if (tr.tight) {
+    // the next way onward from here if this connection is missed
+    let best = null;
+    for (const nb of transferNeighbours(x.dir.stops[c.j])) {
+      const list = deps.get(nb.id);
+      if (!list) continue;
+      for (let p = lowerBound(list, c.t2 + 1 - (nb.walk ? 0 : 0)); p < list.length; p++) {
+        const d2 = list[p];
+        if (d2.x === c.x || d2.x === c.y || d2.t < x.t[c.j] + nb.walk + TIGHT_MIN) continue;
+        const e2 = eg[d2.x][d2.i];
+        if (!e2) continue;
+        if (!best || e2.arr < best.arr) best = { line: inst[d2.x].line, t: d2.t, arr: e2.arr, stop: nb.id };
+        if (best && d2.t > best.t + 60) break;
+      }
+    }
+    tr.next = best;
+  }
+  legs.push(tr);
+  legs.push(ride(y, c.m, c.n));
+  if (c.w2.walk > 0) legs.push({ type: 'walk', min: c.w2.walk, m: Math.round(walkDist(c.w2.m)), fromStop: y.dir.stops[c.n], end: 'finish' });
+  return { kind: 'transfer', dep: c.dep, arr: c.arr, dur: c.arr - c.dep, legs };
+}
+
+// Next departures from one stop on a date: [{line, dir, headsign, t, est, note, last}] sorted by time.
+export function departures(stopId, dateStr, fromMin) {
+  const out = [];
+  for (const it of tripsOn(dateStr)) {
+    const st = it.dir.stops;
+    for (let i = 0; i < st.length; i++) {
+      if (st[i] !== stopId || it.t[i] === null || it.t[i] < fromMin) continue;
+      let later = false;
+      for (let k = i + 1; k < st.length; k++) if (it.t[k] !== null) { later = true; break; }
+      if (!later) continue;
+      let last = st.length - 1;
+      while (last > i && it.t[last] === null) last--;
+      out.push({ line: it.line, dirId: it.dir.id, t: it.t[i], est: !it.dir.timed[i], note: (S.net.services[it.trip.s] || {}).note || '', endStop: st[last], unc: !!(it.trip.u && it.trip.u.includes(i)) });
+    }
+  }
+  out.sort((p, q) => p.t - q.t);
+  return out;
+}

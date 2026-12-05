@@ -1,0 +1,126 @@
+{
+ "id": "12",
+ "short_name": "12",
+ "name": "Verba – Nariz – EB23 Castro Matoso",
+ "mode": "bus",
+ "pdf": {
+  "file": "aveirobus_media_16.pdf",
+  "title": "VERBA | NARIZ | EB23 CASTRO MATOSO",
+  "validity_text": "1ª edição de junho de 2025. Em vigor a partir de 1 de junho de 2025. Este horário anula e substitui os anteriormente publicados.",
+  "edition": "1ª edição de junho de 2025",
+  "valid_from": "2025-06-01",
+  "format": "image"
+ },
+ "ocr_corrections": [],
+ "report_notes": [
+  "Read from an image-only PDF. Every time was read by two independent methods (OCR of each row, and a nearest-neighbour reader trained on this page's own digits) and then compared cell by cell with the image."
+ ],
+ "directions": [
+  {
+   "direction_id": 0,
+   "headsign": "EB23 Castro Matoso B",
+   "stops": [
+    {"name": "Verba A", "zone": "Z2"},
+    {"name": "R. das Quintas / Verba", "zone": "Z2"},
+    {"name": "Largo do Cruzeiro", "zone": "Z2"},
+    {"name": "R Eng. Silvestre Cunha", "zone": "Z2"},
+    {"name": "Largo do Rossio", "zone": "Z2"},
+    {"name": "R. do Rossio", "zone": "Z2"},
+    {"name": "Travessa das Escolas / Canafa", "zone": "Z2"},
+    {"name": "Escolas de Nariz", "zone": "Z2"},
+    {"name": "Rotunda do Canto da Leira", "zone": "Z2"},
+    {"name": "Fonte de Costeira", "zone": "Z2"},
+    {"name": "Vessada - Bairro", "zone": "Z2"},
+    {"name": "Vessada", "zone": "Z2"},
+    {"name": "Vessada 1", "zone": "Z2"},
+    {"name": "Fonte da Vessada", "zone": "Z2"},
+    {"name": "Vessada / Passagem de Nível", "zone": "Z2"},
+    {"name": "Verba / Póvoa do Valado", "zone": "Z2"},
+    {"name": "Antigas Escolas de Verba", "zone": "Z2"},
+    {"name": "Largo da Capela de Verba", "zone": "Z2"},
+    {"name": "R. Direita de Verba", "zone": "Z2"},
+    {"name": "Verba B", "zone": "Z2"},
+    {"name": "R. do Lameirão A", "zone": "Z2"},
+    {"name": "R. da Charca A", "zone": "Z2"},
+    {"name": "R. do Lamarão A", "zone": "Z2"},
+    {"name": "Cabeço Quintãs A", "zone": "Z2"},
+    {"name": "Alameda / Igreja A", "zone": "Z2"},
+    {"name": "R. Direita / R. do Sol A", "zone": "Z2"},
+    {"name": "Estação Quintãs A", "zone": "Z2"},
+    {"name": "Gândara B", "zone": "Z2"},
+    {"name": "EB23 Castro Matoso B", "zone": "Z2"}
+   ],
+   "tables": [
+    {
+     "day_type": "DIAS ÚTEIS",
+     "service": "WD",
+     "columns": 1,
+     "rows": [
+      ["Verba A", "08:10e"],
+      ["R. do Rossio", "08:16e"],
+      ["Escolas de Nariz", "08:18e"],
+      ["Vessada", "08:22e"],
+      ["Fonte da Vessada", "08:25e"],
+      ["Largo da Capela de Verba", "08:28e"],
+      ["Verba B", "08:32e"],
+      ["Estação Quintãs A", "08:34e"],
+      ["EB23 Castro Matoso B", "08:38e"]
+     ]
+    }
+   ]
+  },
+  {
+   "direction_id": 1,
+   "headsign": "Verba B",
+   "stops": [
+    {"name": "EB23 Castro Matoso A", "zone": "Z2"},
+    {"name": "Gândara A", "zone": "Z2"},
+    {"name": "Estação Quintãs B", "zone": "Z2"},
+    {"name": "R. Direita / R. do Sol B", "zone": "Z2"},
+    {"name": "Alameda / Igreja B", "zone": "Z2"},
+    {"name": "Cabeço Quintãs B", "zone": "Z2"},
+    {"name": "R. do Lamarão B", "zone": "Z2"},
+    {"name": "R. da Charca B", "zone": "Z2"},
+    {"name": "R. do Lameirão B", "zone": "Z2"},
+    {"name": "Verba A", "zone": "Z2"},
+    {"name": "R. das Quintas / Verba", "zone": "Z2"},
+    {"name": "Largo do Cruzeiro", "zone": "Z2"},
+    {"name": "R Eng. Silvestre Cunha", "zone": "Z2"},
+    {"name": "Largo do Rossio", "zone": "Z2"},
+    {"name": "R. do Rossio", "zone": "Z2"},
+    {"name": "Travessa das Escolas / Canafa", "zone": "Z2"},
+    {"name": "Escolas de Nariz", "zone": "Z2"},
+    {"name": "Rotunda do Canto da Leira", "zone": "Z2"},
+    {"name": "Fonte de Costeira", "zone": "Z2"},
+    {"name": "Vessada - Bairro", "zone": "Z2"},
+    {"name": "Vessada", "zone": "Z2"},
+    {"name": "Vessada 1", "zone": "Z2"},
+    {"name": "Fonte da Vessada", "zone": "Z2"},
+    {"name": "Vessada / Passagem de Nível", "zone": "Z2"},
+    {"name": "Verba / Póvoa do Valado", "zone": "Z2"},
+    {"name": "Antigas Escolas de Verba", "zone": "Z2"},
+    {"name": "Largo da Capela de Verba", "zone": "Z2"},
+    {"name": "R. Direita de Verba", "zone": "Z2"},
+    {"name": "Verba B", "zone": "Z2"}
+   ],
+   "tables": [
+    {
+     "day_type": "DIAS ÚTEIS",
+     "service": "WD",
+     "columns": 4,
+     "rows": [
+      ["EB23 Castro Matoso A", "14:10q 16:35t 17:10q 17:30t"],
+      ["Estação Quintãs B", "14:13q 16:38t 17:13q 17:33t"],
+      ["Verba A", "14:23q 16:48t 17:23q 17:43t"],
+      ["R. do Rossio", "14:30q 16:55t 17:30q 17:50t"],
+      ["Escolas de Nariz", "14:32q 16:57t 17:32q 17:52t"],
+      ["Vessada", "14:36q 17:01t 17:36q 17:56t"],
+      ["Fonte da Vessada", "14:38q 17:03t 17:38q 17:58t"],
+      ["Largo da Capela de Verba", "14:42q 17:07t 17:42q 18:02t"],
+      ["Verba B", "14:46q 17:11t 17:46q 18:06t"]
+     ]
+    }
+   ]
+  }
+ ]
+}

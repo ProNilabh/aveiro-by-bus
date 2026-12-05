@@ -1,0 +1,128 @@
+{
+ "id": "ferry",
+ "short_name": "Ferry",
+ "name": "Ferry São Jacinto – Forte da Barra (Linha 13)",
+ "mode": "ferry",
+ "pdf": {
+  "file": "aveirobus_media_19.pdf",
+  "title": "AVEIRO | FORTE DA BARRA (FERRY) | S. JACINTO",
+  "validity_text": "1ª edição de março de 2025. Em vigor a partir de 1 de maio de 2024. Este horário anula e substitui os anteriormente publicados.",
+  "edition": "1ª edição de março de 2025",
+  "valid_from": "2024-05-01",
+  "format": "text"
+ },
+ "notes": {},
+ "name_resolutions": [
+  {
+   "printed": "S. JACINTO",
+   "official": "S. Jacinto",
+   "how": "manual",
+   "note": "capitals and \"(FERRY)\" suffix on the timetable"
+  },
+  {
+   "printed": "FORTE DA BARRA (FERRY)",
+   "official": "Forte da Barra",
+   "how": "manual",
+   "note": "capitals and \"(FERRY)\" suffix on the timetable"
+  }
+ ],
+ "report_notes": [
+  "The validity line is copied exactly as printed: \"1ª edição de março de 2025. Em vigor a partir de 1 de maio de 2024.\"",
+  "Times are printed with a dot (7.40); they are stored as printed and read as 07:40.",
+  "BusWay line 36 (the connection to Aveiro city) belongs to another operator and is not included."
+ ],
+ "directions": [
+  {
+   "direction_id": 0,
+   "headsign": "Forte da Barra",
+   "stops": [
+    {
+     "name": "S. Jacinto",
+     "zone": "ZF"
+    },
+    {
+     "name": "Forte da Barra",
+     "zone": "ZF"
+    }
+   ],
+   "tables": [
+    {
+     "day_type": "DIAS ÚTEIS | WORKING DAYS",
+     "service": "WD",
+     "columns": 13,
+     "rows": [
+      [
+       "S. Jacinto",
+       "6.50 7.40 8.30 9.30 11.30 12.25 14.15 16.25 17.15 18.05 18.45 19.40 22.30"
+      ],
+      [
+       "Forte da Barra",
+       "7.05 7.55 8.45 9.45 11.45 12.40 14.30 16.40 17.30 18.20 19.00 19.55 22.45"
+      ]
+     ]
+    },
+    {
+     "day_type": "SÁBADOS, DOMINGOS E FERIADOS | SATURDAYS, SUNDAYS AND PUBLIC HOLIDAYS",
+     "service": "WE",
+     "columns": 13,
+     "rows": [
+      [
+       "S. Jacinto",
+       "7.40 8.30 9.30 11.40 12.25 14.15 15.15 16.25 17.15 18.00 18.45 19.35 22.30"
+      ],
+      [
+       "Forte da Barra",
+       "7.55 8.45 9.45 11.55 12.40 14.30 15.30 16.40 17.30 18.15 19.00 19.50 22.45"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "direction_id": 1,
+   "headsign": "S. Jacinto",
+   "stops": [
+    {
+     "name": "Forte da Barra",
+     "zone": "ZF"
+    },
+    {
+     "name": "S. Jacinto",
+     "zone": "ZF"
+    }
+   ],
+   "tables": [
+    {
+     "day_type": "DIAS ÚTEIS | WORKING DAYS",
+     "service": "WD",
+     "columns": 13,
+     "rows": [
+      [
+       "Forte da Barra",
+       "7.15 8.05 9.00 10.15 12.00 12.45 14.45 16.50 17.40 18.30 19.15 20.10 23.30"
+      ],
+      [
+       "S. Jacinto",
+       "7.30 8.20 9.15 10.30 12.15 13.00 15.00 17.05 17.55 18.45 19.30 20.25 23.45"
+      ]
+     ]
+    },
+    {
+     "day_type": "SÁBADOS, DOMINGOS E FERIADOS | SATURDAYS, SUNDAYS AND PUBLIC HOLIDAYS",
+     "service": "WE",
+     "columns": 13,
+     "rows": [
+      [
+       "Forte da Barra",
+       "8.05 8.55 10.20 12.00 12.45 14.35 15.35 16.50 17.35 18.30 19.10 20.00 23.30"
+      ],
+      [
+       "S. Jacinto",
+       "8.20 9.10 10.35 12.15 13.00 14.50 15.50 17.05 17.50 18.45 19.25 20.15 23.45"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

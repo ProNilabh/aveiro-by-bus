@@ -1,0 +1,197 @@
+// Start-up, routing, language, theme and the phone bottom sheet.
+import { t, setLang, getLang } from './i18n.js';
+import { S, prefs, loadCore } from './store.js';
+import { h, icon } from './ui.js';
+import * as M from './mapview.js';
+import { planView } from './views/plan.js';
+import { linesView, lineView } from './views/lines.js';
+import { stopsView, stopView } from './views/stops.js';
+import { placesView, placeView } from './views/places.js';
+import { aboutView } from './views/about.js';
+
+const $ = (id) => document.getElementById(id);
+const view = $('view'), panel = $('panel'), scroll = $('scroll');
+const phone = window.matchMedia('(max-width: 859px)');
+
+// ---------------------------------------------------------------- language
+function initLang() {
+  let l = prefs.get('lang', null);
+  if (l !== 'en' && l !== 'pt') {
+    const nav = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
+    l = /^pt\b/i.test(nav) ? 'pt' : 'en';
+  }
+  setLang(l);
+}
+function applyLang() {
+  document.documentElement.lang = getLang();
+  $('skip').textContent = t('app.skip');
+  $('brandTag').textContent = t('app.unofficial');
+  $('langGroup').setAttribute('aria-label', t('app.lang'));
+  $('langGroup').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === getLang())));
+  $('grip').setAttribute('aria-label', t('app.resize'));
+  $('map').setAttribute('aria-label', t('app.map'));
+  drawTabs();
+  applyTheme();
+}
+
+// ---------------------------------------------------------------- theme (follows the device until the user chooses)
+const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+function currentTheme() { const p = prefs.get('theme', null); return p === 'dark' || p === 'light' ? p : (darkQuery.matches ? 'dark' : 'light'); }
+function applyTheme() {
+  const th = currentTheme();
+  document.documentElement.dataset.theme = th;
+  const btn = $('themeBtn');
+  btn.textContent = '';
+  btn.append(icon(th === 'dark' ? 'sun' : 'moon'));
+  btn.setAttribute('aria-label', t(th === 'dark' ? 'app.theme.light' : 'app.theme.dark'));
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', th === 'dark' ? '#0a2242' : '#0f2d52');
+}
+
+// ---------------------------------------------------------------- tabs
+const TABS = [['plan', 'plan'], ['lines', 'lines'], ['stops', 'stop'], ['places', 'building'], ['about', 'info']];
+let currentTab = 'plan';
+function drawTabs() {
+  const nav = $('tabs');
+  nav.setAttribute('aria-label', t('app.sections'));
+  nav.textContent = '';
+  for (const [id, ic] of TABS) {
+    nav.append(h('a', { href: '#/' + id, 'aria-current': id === currentTab ? 'page' : null }, icon(ic), h('span', null, t('nav.' + id))));
+  }
+}
+
+// ---------------------------------------------------------------- bottom sheet (phones)
+const SHEET = { peek: 118, half: 0.52, full: 1 };
+let sheetState = 'half';
+function sheetPx(state) {
+  const max = window.innerHeight - 48 - 58;
+  if (state === 'peek') return SHEET.peek;
+  if (state === 'full') return max;
+  return Math.round(Math.min(max, window.innerHeight * SHEET.half));
+}
+function setSheet(state) {
+  sheetState = state;
+  panel.dataset.sheet = state;
+  panel.style.setProperty('--sheet-h', sheetPx(state) + 'px');
+  setTimeout(() => M.refit(), 220);
+}
+function initSheet() {
+  const grip = $('grip');
+  let startY = 0, startH = 0, moved = false, dragging = false;
+  grip.addEventListener('pointerdown', (e) => {
+    dragging = true; moved = false; startY = e.clientY; startH = panel.getBoundingClientRect().height;
+    grip.setPointerCapture(e.pointerId); panel.classList.add('is-dragging');
+  });
+  grip.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    const dy = startY - e.clientY;
+    if (Math.abs(dy) > 6) moved = true;
+    const hgt = Math.max(SHEET.peek, Math.min(sheetPx('full'), startH + dy));
+    panel.style.setProperty('--sheet-h', hgt + 'px');
+  });
+  const end = () => {
+    if (!dragging) return;
+    dragging = false; panel.classList.remove('is-dragging');
+    if (!moved) return;
+    const hgt = panel.getBoundingClientRect().height;
+    const states = ['peek', 'half', 'full'];
+    states.sort((a, b) => Math.abs(sheetPx(a) - hgt) - Math.abs(sheetPx(b) - hgt));
+    setSheet(states[0]);
+  };
+  grip.addEventListener('pointerup', end);
+  grip.addEventListener('pointercancel', end);
+  grip.addEventListener('click', () => { if (moved) { moved = false; return; } setSheet(sheetState === 'half' ? 'full' : sheetState === 'full' ? 'peek' : 'half'); });
+  grip.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowUp') { e.preventDefault(); setSheet(sheetState === 'peek' ? 'half' : 'full'); }
+    if (e.key === 'ArrowDown') { e.preventDefault(); setSheet(sheetState === 'full' ? 'half' : 'peek'); }
+  });
+  document.addEventListener('abb:expand', () => { if (phone.matches && sheetState !== 'full') setSheet('full'); });
+  // after a search, show the map and the first results together
+  document.addEventListener('abb:results', () => { if (phone.matches && sheetState === 'full' && !document.querySelector('.combo__list:not([hidden])')) setSheet('half'); });
+  window.addEventListener('resize', () => { if (phone.matches) setSheet(sheetState); });
+  if (phone.matches) setSheet('half');
+}
+
+// ---------------------------------------------------------------- router
+function parse() {
+  const raw = location.hash.replace(/^#\/?/, '');
+  const cut = raw.indexOf('?');
+  const pathPart = cut < 0 ? raw : raw.slice(0, cut);
+  const q = {};
+  if (cut >= 0) new URLSearchParams(raw.slice(cut + 1)).forEach((v, k) => { q[k] = v; });
+  let path;
+  try { path = pathPart.split('/').filter(Boolean).map(decodeURIComponent); } catch (e) { path = []; }
+  return { path, q };
+}
+
+let token = 0, lastPath = null;
+async function render() {
+  const mine = ++token;
+  const { path, q } = parse();
+  const top = path[0] || 'plan';
+  const tab = { plan: 'plan', lines: 'lines', line: 'lines', stops: 'stops', stop: 'stops', places: 'places', place: 'places', about: 'about' }[top] || 'plan';
+  if (tab !== currentTab) { currentTab = tab; drawTabs(); }
+  const pathKey = path.join('/');
+  const moved = lastPath !== null && lastPath !== pathKey;
+  lastPath = pathKey;
+  const box = document.createElement('div');
+  try {
+    if (top === 'lines') linesView(box);
+    else if (top === 'line') await lineView(box, path[1], q);
+    else if (top === 'stops') stopsView(box);
+    else if (top === 'stop') await stopView(box, path[1]);
+    else if (top === 'places') placesView(box);
+    else if (top === 'place') placeView(box, path[1]);
+    else if (top === 'about') aboutView(box);
+    else await planView(box, q);
+  } catch (e) {
+    console.error(e);
+    box.textContent = '';
+    box.append(h('p', { class: 'empty' }, t('app.loadfail')));
+  }
+  if (mine !== token) return;
+  view.textContent = '';
+  view.append(...box.childNodes);
+  if (moved) {
+    scroll.scrollTop = 0;
+    if (phone.matches && sheetState === 'peek') setSheet('half');
+    const h1 = view.querySelector('h1');
+    if (h1) { h1.setAttribute('tabindex', '-1'); h1.focus({ preventScroll: true }); }
+  }
+}
+
+// ---------------------------------------------------------------- start
+async function start() {
+  initLang();
+  applyLang();
+  view.append(h('p', { class: 'empty' }, t('app.loading')));
+  try { M.initMap(); } catch (e) { console.error(e); }
+  initSheet();
+  $('langGroup').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-lang]');
+    if (!b) return;
+    setLang(b.dataset.lang); prefs.set('lang', b.dataset.lang); applyLang(); render();
+  });
+  $('themeBtn').addEventListener('click', () => {
+    const next = currentTheme() === 'dark' ? 'light' : 'dark';
+    // choosing what the device already uses goes back to following the device
+    if ((darkQuery.matches ? 'dark' : 'light') === next) { try { localStorage.removeItem('abb:theme'); } catch (e) { /* ignore */ } } else prefs.set('theme', next);
+    applyTheme();
+  });
+  if (darkQuery.addEventListener) darkQuery.addEventListener('change', applyTheme);
+  try {
+    await loadCore();
+  } catch (e) {
+    console.error(e);
+    view.textContent = '';
+    view.append(h('p', { class: 'empty' }, t('app.loadfail')));
+    return;
+  }
+  M.showNetwork(true);
+  window.addEventListener('hashchange', render);
+  await render();
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    navigator.serviceWorker.register('sw.js').catch(() => { /* offline support is optional */ });
+  }
+}
+start();

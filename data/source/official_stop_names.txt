@@ -1,0 +1,576 @@
+# Official Aveirobus stop names
+# Source: the "Paragem" dropdown on the Aveirobus customer-support form (aveirobus.pt/apoio-ao-cliente), copied 5 Dec 2026.
+# Duplicates removed (the form repeats a stop once per line/direction that serves it).
+# The form adds a parish label to each stop; it is ", Aveiro" for almost all of them and is left out below.
+# Stops whose label is a different parish are marked [parish: ...]. Forte da Barra and S. Jacinto have no label in the form.
+# "A" and "B" are the two sides of the road at the same stop (one per direction).
+# Use these spellings for every stop name shown on the site.
+
+## Lines listed in the form's "Linha" dropdown
+Ferry, L01, L02, L03, L04, L05, L06, L07, L08, L10, L11, L12, L15 A, L15 B
+(The website lists Lines 1–8, 10, 11, 12, Linha Azul, Linha Verde and Linha 13 ferry. L15 A / L15 B are probably internal codes for Azul / Verde — unconfirmed.)
+
+## Line destinations in the form's "Direção" dropdown
+Capela De Aradas B
+Colégio D. José I
+Eb23 Castro Matoso B
+Eb23 Rio Novo Príncipe
+Escolas De Santiago
+Escolas Velhas Oliveirinha A
+Estação De Aveiro
+Fonte De Esgueira
+R. Direita Do Carregal B
+São Bento - Póvoa Do Valado B
+Terminal Rodoviário De Aveiro (Cais 1)
+Terminal Rodoviário De Aveiro (Cais 2)
+Travessa Eucalipto
+Vale Caseiro
+Verba B
+
+## Stops
+109 / Atalaia A
+109 / Atalaia B
+109 / Depósito de Cacia A
+109 / Depósito de Cacia B
+109 / Sacobão A
+109 / Sacobão B
+109 / Verdemilho A
+109 / Verdemilho B
+Alaguela A
+Alaguela B
+Alameda / Igreja A
+Alameda / Igreja B
+Alminhas da Taipa A [parish: Nossa Senhora de Fátima e Nariz]
+Alminhas da Taipa B
+Antiga Casa do Povo
+Antigas Escolas de Verba
+Arco do Comércio
+Areais A
+Areais B
+Areosa 1 A
+Areosa A
+Areosa B
+Arquivo Distrital A
+Arquivo Distrital B
+Arrocheira A
+Arrocheira B
+Av. 25 de Abril - Escola José Estevão A
+Av. 25 de Abril - Escola José Estevão B
+Av. 25 de Abril - Escola Mário Sacramento A
+Av. 25 de Abril - Escola Mário Sacramento B
+Av. 5 de Outubro
+Av. Adelino Amaro da Costa A
+Av. Adelino Amaro da Costa B
+Av. da Força Aérea A
+Av. da Força Aérea B
+Av. da Oita A
+Av. da Oita B
+Av. da Universidade A
+Av. da Universidade B
+Av. de Araújo e Silva A
+Av. de Araújo e Silva B
+Av. Dr. Lourenço Peixinho - Capitania A
+Av. Dr. Lourenço Peixinho - Capitania B
+Av. Dr. Lourenço Peixinho - CTT A
+Av. Dr. Lourenço Peixinho - CTT B
+Av. Dr. Lourenço Peixinho - Oita A
+Av. Dr. Lourenço Peixinho - Oita B
+Av. Dr. Mário Sacramento - Centro Saúde A
+Av. Dr. Mário Sacramento - Centro Saúde B
+Av. Santa Joana A
+Av. Santa Joana B
+Azurva (Pontão A17) A
+Azurva (Pontão A17) B
+Azurva / Cacieira A
+Azurva / Cacieira B
+Barrocas A
+Barrocas B
+Benfeitas A
+Benfeitas B
+Bica
+Bico da Gândara A
+Bico da Gândara B
+Bombeiros da Celulose
+Bombeiros Novos
+Botafogo A
+Botafogo B
+Cabeço Quintãs A
+Cabeço Quintãs B
+Caçadores 10 - Misericórdia
+Caçadores 10 - Sé
+Cafelada 1
+Cafelada 2
+Caião A
+Caião B
+Cais da Fonte Nova A
+Cais da Fonte Nova B
+Campinhos Misericórdia A
+Campinhos Misericórdia B
+Campo das Poças A
+Campo das Poças B
+Campo de Futebol Estrela Azul
+Campo do Monte
+Capela da Alumieira A
+Capela da Alumieira B
+Capela da Taipa A
+Capela da Taipa B
+Capela de Aradas A
+Capela de Aradas B
+Capela de S. Brás
+Capela de S. Pedro A
+Capela de S. Pedro B
+Capela de S. Romão A
+Capela de S. Romão B
+Capela de São Geraldo A
+Capela de São Geraldo B
+Capela Qtª do Picado A
+Capela Qtª do Picado B
+Capitão Lebre / Júlio Catarino A
+Capitão Lebre / Júlio Catarino B
+Carregal - Areosa A
+Carregal - Areosa B
+Casa das Framboesas
+Cemitério de Taboeira A
+Cemitério de Taboeira B
+Centro de Saúde A
+Centro de Saúde B
+Centro de Saúde Aradas A
+Centro de Saúde Aradas B
+Ciência Viva
+Cilha da Sardinha
+Coimbrão A
+Coimbrão B
+Colégio D. José I
+Conservatório A
+Conservatório B
+Correguinha
+Correio de Aradas
+Costa do Valado 1 A
+Costa do Valado 1 B
+Costa do Valado 2 A
+Costa do Valado 2 B
+Cruz Alta A
+Cruz Alta B
+Cruz. S. Bernardo A
+Cruz. S. Bernardo B
+Cruzeiro da Feira
+Cruzeiro do Carregal A [parish: Nossa Senhora de Fátima e Nariz]
+Cruzeiro do Carregal B
+EB1 de Eixo
+EB23 Castro Matoso A
+EB23 Castro Matoso B
+EB23 de Eixo
+EB23 Rio Novo Príncipe
+EB23 S. Bernardo A
+EB23 S. Bernardo B
+Eixo - Praça J. Magalhães Lima A
+Eixo - Praça J. Magalhães Lima B
+Escola Areias de Vilar A
+Escola Areias de Vilar B
+Escola da Vera Cruz
+Escola das Leirinhas
+Escola de Eirol A
+Escola de Eirol B
+Escola de Mataduços A
+Escola de Mataduços B
+Escola EB23 de Aradas
+Escola Jaime Magalhães Lima A
+Escola Jaime Magalhães Lima B
+Escola nº1 - A
+Escola nº1 - B
+Escola Primária Aradas
+Escola Primária Bom Sucesso A
+Escola Primária Bom Sucesso B
+Escolas de Nariz
+Escolas de Póvoa do Paço A
+Escolas de Póvoa do Paço B
+Escolas de Santiago
+Escolas Qtª do Picado A
+Escolas Qtª do Picado B
+Escolas Solposto A
+Escolas Solposto B
+Escolas Velhas Azurva A
+Escolas Velhas Azurva B
+Escolas Velhas Oliveirinha A
+Escolas Velhas Oliveirinha B
+Esgueira - Carramona
+Esgueira - Luciano de Castro A
+Esgueira - Luciano de Castro B
+Esgueira - Pelourinho
+Estação da Luz
+Estação de Aveiro
+Estação de Aveiro - Arlindo Vincente
+Estação Quintãs A
+Estação Quintãs B
+Estrada da Refer / Casa do Povo A
+Estrada da Refer / Casa do Povo B
+Estrada Nova / Qtª do Loureiro A
+Estrada Nova / Qtª do Loureiro B
+Estradas de Portugal A
+Estradas de Portugal B
+Eucalipto A
+Eucalipto B
+Fonte da Vessada
+Fonte de Costeira
+Fonte de Esgueira
+Fonte Velha A
+Fonte Velha B
+Forca - Hospital A
+Forca - Hospital B
+Forca - Túnel A
+Forca - Túnel B
+Forte da Barra
+Forum
+Gândara A
+Gândara B
+Gen. Costa Cascais A
+Gen. Costa Cascais B
+Glicínias A
+Glicínias B
+Granja - Bica
+Guarda Fiscal / ISCIA A
+Guarda Fiscal / ISCIA B
+Hipermercados 1 A
+Hipermercados 1 B
+Hipermercados 2 A
+Hipermercados 2 B
+Horta A
+Horta B
+Hospital / Universidade A
+Hospital / Universidade B
+Igreja de Eixo A
+Igreja de Eixo B
+Igreja de Esgueira A
+Igreja de Esgueira B
+Igreja de S. Bernardo A
+Igreja de S. Bernardo B
+Igreja de Taboeira A
+Igreja de Taboeira B
+Igreja Póvoa do Valado
+Igreja Quintãs A
+Igreja Quintãs B
+ISCAUA A
+ISCAUA B
+João Padeiro A
+João Padeiro B
+Junta de Freguesia de Cacia
+Junta de Freguesia de Glória A
+Junta de Freguesia de Glória B
+Junta de Freguesia de Santa Joana
+Junta de Freguesia de São Bernardo A
+Junta de Freguesia de São Bernardo B
+Largo Acácio Rosa A
+Largo Acácio Rosa B
+Largo da Capela de Verba
+Largo da Feira A
+Largo da Feira B
+Largo da Fonte A
+Largo da Fonte B
+Largo do Cruzeiro
+Largo do Rossio
+Largo Manuel Mateus Ventura A
+Lavadouros de Sarrazola A
+Lavadouros de Sarrazola B
+Loja do Cidadão A
+Loja do Cidadão B
+Mamodeiro Centro
+Mercado de Santiago
+Monte Cacia
+Monte do Paço A
+Monte do Paço B
+Navigator
+Nossa Senhora de Fátima
+Olho de Água A
+Olho de Água B
+Parque da Cidade A
+Parque da Cidade B
+Parque Desportivo A
+Parque Desportivo B
+Patela A
+Patela B
+Picoto / Urbanização
+Polivalente Eirol A
+Polivalente Eirol B
+Pontão Nó Central A
+Pontão Nó Central B
+Ponte das Agras A
+Ponte das Agras B
+Póvoa do Valado de Cima
+Qtª Clementina
+Qtª da Condessa A
+Qtª da Condessa B
+Qtª das Rosas A
+Qtª das Rosas B
+Qtª de Santo António
+Qtª do Canha A
+Qtª do Canha B
+Qtª do Meu Sonho A
+Qtª do Meu Sonho B
+Qtª do Picado
+Qtª do Simão
+Qtª do Torto / Chão do Além A
+Qtª do Torto / Chão do Além B
+Qtª do Torto Nascente A
+Qtª do Torto Nascente B
+Qtª São Francisco
+Qtª. Cardadeiras
+R Eng. Silvestre Cunha
+R. 1º de Maio / Alagoas A
+R. 1º de Maio / Alagoas B
+R. 25 Abril A
+R. 25 Abril B
+R. 31 de Janeiro / Griné A
+R. 31 de Janeiro / Griné B
+R. 31 de Janeiro / Laranjeiras A
+R. 31 de Janeiro / Laranjeiras B
+R. 31 de Janeiro / Planalto A
+R. 31 de Janeiro / Planalto B
+R. 8 de Dezembro
+R. Amadeu do Vale 1 A
+R. Amadeu do Vale 1 B
+R. Amadeu do Vale 2 A
+R. Amadeu do Vale 2 B
+R. Anselmo Neto A
+R. Anselmo Neto B
+R. António Rocha Madaíl A
+R. António Rocha Madaíl B
+R. Bartolomeu Conde
+R. Bombeiros Velhos A
+R. Bombeiros Velhos B
+R. Calouste Gulbenkian A
+R. Calouste Gulbenkian B
+R. Cega / Travessa do Marco A
+R. Cega / Travessa do Marco B
+R. Cega A
+R. Cega B
+R. Chão dos Ralos A
+R. Chão dos Ralos B
+R. Clube dos Galitos A
+R. Clube dos Galitos B
+R. Conselheiro Arnaldo Vidal A
+R. Conselheiro Arnaldo Vidal B
+R. D. João Evangelista Lima Vidal A
+R. D. João Evangelista Lima Vidal B
+R. da Arrôta
+R. da Azenha / R. de S. João
+R. da Azenha 3 A
+R. da Azenha 3 B
+R. da Charca A
+R. da Charca B
+R. da Floresta A
+R. da Floresta B
+R. da Igreja A
+R. da Igreja B
+R. da Infância A
+R. da Infância B
+R. da Liberdade
+R. da Liberdade / R. da Paz A
+R. da Liberdade / R. da Paz B
+R. da Liberdade 1 A
+R. da Liberdade 1 B
+R. da Liberdade 2 A
+R. da Liberdade 2 B
+R. da Liberdade 3 A
+R. da Liberdade 3 B
+R. da Qtª do Torto / R. Azenha da Moita A
+R. da Qtª do Torto / R. Azenha da Moita B
+R. da Ribeira A
+R. da Ribeira B
+R. das Flores A
+R. das Flores B
+R. das Quintas / Verba
+R. das Quintas A
+R. das Quintas B
+R. das Rodas / Igreja A [parish: Nossa Senhora de Fátima e Nariz]
+R. das Rodas / Igreja B
+R. das Rodas A [parish: Nossa Senhora de Fátima e Nariz]
+R. das Rodas B
+R. de Aveiro
+R. de Aveiro - Quintãs A
+R. de Aveiro - Quintãs B
+R. de José Rosas
+R. de Ovar - Urbanização Santiago
+R. de São Bartolomeu
+R. de São Brás
+R. de Viseu
+R. Direita / R. da Estação A
+R. Direita / R. da Estação B
+R. Direita / R. do Abreu
+R. Direita / R. do Beato A
+R. Direita / R. do Beato B
+R. Direita / R. do Sol A
+R. Direita / R. do Sol B
+R. Direita / R. dos Louros
+R. Direita 1
+R. Direita 2
+R. Direita de Verba
+R. Direita do Carregal A [parish: Nossa Senhora de Fátima e Nariz]
+R. Direita do Carregal B
+R. Direita Póvoa do Valado
+R. do Barreiro A
+R. do Barreiro B
+R. do Brejo A
+R. do Brejo B
+R. do Caseiro A
+R. do Caseiro B
+R. do Chaimite
+R. do Forno
+R. do Lamarão A
+R. do Lamarão B
+R. do Lameirão A
+R. do Lameirão B
+R. do Marco A
+R. do Marco B
+R. do Padrão A
+R. do Padrão B
+R. do Rossio
+R. do Viso 1 A
+R. do Viso 1 B
+R. do Viso 2 A
+R. do Viso 2 B
+R. dos Campinhos Norte A
+R. dos Campinhos Norte B
+R. dos Campinhos Sul A
+R. dos Campinhos Sul B
+R. Dr. Manuel da Silva A
+R. Dr. Manuel da Silva B
+R. Dr. Mário Sacramento A
+R. Dr. Mário Sacramento B
+R. Dr. Marques da Costa
+R. Dr. Marques da Costa / R. da Cruz A
+R. Dr. Marques da Costa / R. da Cruz B
+R. Fontainhas / Serviços Urbanos CMA A
+R. Fontainhas / Serviços Urbanos CMA B
+R. Forninhos 1 A
+R. Forninhos 1 B
+R. Forninhos 2 A
+R. Forninhos 2 B
+R. J. F. Antiga Casal A
+R. J. F. Antiga Casal B
+R. J. F. Casal - Bombas A
+R. J. F. Casal - Bombas B
+R. J. F. Casal 1 A
+R. J. F. Casal 1 B
+R. João Gonçalves Neto / Arrôtas
+R. João Gonçalves Neto / Praceta do Portela
+R. João Gonçalves Neto / Travessa da Cabreira
+R. José Dias Santos A
+R. José Dias Santos B
+R. José Estevão / Viela do Canto
+R. José Estevão 1
+R. José Estevão 2
+R. Luís de Camões A
+R. Luís de Camões B
+R. Luís G. Carvalho
+R. Maritona 1 A
+R. Maritona 1 B
+R. Maritona 2 A
+R. Maritona 2 B
+R. Melões / Fonte
+R. Melões / Granja de Cima
+R. Melões 1
+R. Molareira
+R. Neves Amado A
+R. Neves Amado B
+R. Nossa Srª das Dores / Carcavelos A
+R. Nossa Srª das Dores / Carcavelos B
+R. Nossa Srª. das Necessidades
+R. Nova de Santiago A
+R. Nova de Santiago B
+R. Padre Américo A
+R. Padre Américo B
+R. Picoto
+R. Picoto / Carrajoa
+R. Solposto / Igreja A
+R. Solposto / Igreja B
+R. Solposto A
+R. Solposto B
+R. Vale do Covo A
+R. Vale do Covo B
+Rego da Venda A
+Rego da Venda B
+Requeixo A
+Requeixo B
+Retiro de Salomão A [parish: Nossa Senhora de Fátima e Nariz]
+Retiro de Salomão B
+Rotunda da Pedra Moura
+Rotunda do Canto da Leira
+Rotunda dos Hipermercados
+Rotunda São Bernardo A
+Rotunda São Bernardo B
+S. Jacinto
+Sanguinheira A [parish: Nossa Senhora de Fátima e Nariz]
+Sanguinheira B
+Santa Eufémia A
+Santa Eufémia B
+Santa Joana
+São Bento - Póvoa do Valado A
+São Bento - Póvoa do Valado B
+São Paio A
+São Paio B
+São Sebastião A
+São Sebastião B
+São Tomé A
+São Tomé B
+Sarrazola - Largo S. Bartolomeu
+Sarrazola - R. da Cruz A
+Sarrazola - R. da Cruz B
+Segurança Social
+Senhora das Dores A
+Senhora das Dores B
+Sra. das Febres A
+Sra. das Febres B
+Taboeira A
+Taboeira B
+Taipa 1 A
+Taipa 1 B
+Taipa 2 A
+Taipa 2 B
+Taipa 3 A
+Taipa 3 B
+Tanques de Aradas A
+Tanques de Aradas B
+Tanques de Esgueira A
+Tanques de Esgueira B
+Terminal Rodoviário de Aveiro (Cais 1)
+Terminal Rodoviário de Aveiro (Cais 2)
+Trav. do Chaimite
+Travessa das Escolas / Canafa
+Travessa Eucalipto
+Universidade - Antiga Reitoria A
+Universidade - Antiga Reitoria B
+Universidade - Crasto
+Universidade - Pavilhão A
+Universidade - Pavilhão B
+Universidade - Reitoria A
+Universidade - Reitoria B
+Universidade - Santiago A
+Universidade - Santiago B
+Urb. Azurva A
+Urb. Azurva B
+Urbanização Nova de Cacia
+Urbanização Nova de Cacia B
+Urbi-Vouga / Alagoas A
+Urbi-Vouga / Alagoas B
+Vale Caseiro
+Verba / Póvoa do Valado
+Verba A
+Verba B
+Vero A
+Vero B
+Vessada
+Vessada - Bairro
+Vessada / Passagem de Nível
+Vessada 1
+Viaduto de Esgueira A
+Viaduto de Esgueira B
+Vilarinho A
+Vilarinho B
+Zona Industrial 1 A
+Zona Industrial 1 B
+Zona Industrial 2 A
+Zona Industrial 2 B
+Zona Industrial 3 A
+Zona Industrial 3 B
+Zona Industrial 4 A
+Zona Industrial 4 B

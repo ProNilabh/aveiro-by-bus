@@ -1,0 +1,15 @@
+route_id,agency_id,route_short_name,route_long_name,route_type,route_color,route_text_color,route_sort_order,route_url
+1,AVEIROBUS,1,Cacia (EB23 Rio Novo Príncipe) – Sarrazola – Aveiro,3,0B7A75,FFFFFF,1,https://www.aveirobus.pt/
+2,AVEIROBUS,2,Monte Cacia (por JF Cacia) – Aveiro – Aradas,3,9A6200,FFFFFF,2,https://www.aveirobus.pt/
+3,AVEIROBUS,3,Cacia (EB23 Rio Novo do Príncipe) – Taboeira – Aveiro,3,5A7D0C,FFFFFF,3,https://www.aveirobus.pt/
+4,AVEIROBUS,4,Carregal – Eixo – Aveiro,3,6F4A2C,FFFFFF,4,https://www.aveirobus.pt/
+5,AVEIROBUS,5,Colégio D. José I – Aveiro (via Solposto),3,B3152B,FFFFFF,5,https://www.aveirobus.pt/
+6,AVEIROBUS,6,Escolas Velhas Oliveirinha – Aveiro,3,3B6A8F,FFFFFF,6,https://www.aveirobus.pt/
+7,AVEIROBUS,7,Colégio D. José I – Aveiro (via Quinta do Torto),3,B4235F,FFFFFF,7,https://www.aveirobus.pt/
+8,AVEIROBUS,8,São Bento – Mamodeiro – Aveiro,3,1B3A7A,FFFFFF,8,https://www.aveirobus.pt/
+10,AVEIROBUS,10,Verba – Nariz – Aveiro,3,7A2233,FFFFFF,9,https://www.aveirobus.pt/
+11,AVEIROBUS,11,Terminal Rodoviário – Universidade Crasto,3,BF4A00,FFFFFF,10,https://www.aveirobus.pt/
+12,AVEIROBUS,12,Verba – Nariz – EB23 Castro Matoso,3,746700,FFFFFF,11,https://www.aveirobus.pt/
+azul,AVEIROBUS,Azul,Linha Centro Azul,3,1463C4,FFFFFF,12,https://www.aveirobus.pt/
+verde,AVEIROBUS,Verde,Linha Centro Verde,3,23833B,FFFFFF,13,https://www.aveirobus.pt/
+ferry,AVEIROBUS,Ferry,Ferry São Jacinto – Forte da Barra (Linha 13),4,3F4A54,FFFFFF,14,https://www.aveirobus.pt/

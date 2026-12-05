@@ -1,0 +1,2 @@
+agency_id,agency_name,agency_url,agency_timezone,agency_lang,agency_phone
+AVEIROBUS,Aveirobus,https://www.aveirobus.pt/,Europe/Lisbon,pt,+351 234 322 322

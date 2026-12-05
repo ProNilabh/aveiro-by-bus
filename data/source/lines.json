@@ -1,0 +1,16 @@
+[
+ {"id": "1", "short_name": "1", "mode": "bus", "color": "0B7A75", "text_color": "FFFFFF", "osm_ref": "L1"},
+ {"id": "2", "short_name": "2", "mode": "bus", "color": "9A6200", "text_color": "FFFFFF", "osm_ref": "L2"},
+ {"id": "3", "short_name": "3", "mode": "bus", "color": "5A7D0C", "text_color": "FFFFFF", "osm_ref": "L3"},
+ {"id": "4", "short_name": "4", "mode": "bus", "color": "6F4A2C", "text_color": "FFFFFF", "osm_ref": "L4"},
+ {"id": "5", "short_name": "5", "mode": "bus", "color": "B3152B", "text_color": "FFFFFF", "osm_ref": "L5"},
+ {"id": "6", "short_name": "6", "mode": "bus", "color": "3B6A8F", "text_color": "FFFFFF", "osm_ref": "L6"},
+ {"id": "7", "short_name": "7", "mode": "bus", "color": "B4235F", "text_color": "FFFFFF", "osm_ref": "L7"},
+ {"id": "8", "short_name": "8", "mode": "bus", "color": "1B3A7A", "text_color": "FFFFFF", "osm_ref": "L8"},
+ {"id": "10", "short_name": "10", "mode": "bus", "color": "7A2233", "text_color": "FFFFFF", "osm_ref": "L10"},
+ {"id": "11", "short_name": "11", "mode": "bus", "color": "BF4A00", "text_color": "FFFFFF", "osm_ref": "L11"},
+ {"id": "12", "short_name": "12", "mode": "bus", "color": "746700", "text_color": "FFFFFF", "osm_ref": "L12"},
+ {"id": "azul", "short_name": "Azul", "mode": "bus", "color": "1463C4", "text_color": "FFFFFF", "osm_ref": "AZUL", "osm_route": "current"},
+ {"id": "verde", "short_name": "Verde", "mode": "bus", "color": "23833B", "text_color": "FFFFFF", "osm_ref": "VERDE", "osm_route": "current"},
+ {"id": "ferry", "short_name": "Ferry", "mode": "ferry", "color": "3F4A54", "text_color": "FFFFFF", "osm_ref": "L13"}
+]

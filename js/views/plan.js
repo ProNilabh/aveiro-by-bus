@@ -1,0 +1,370 @@
+// Plan a trip: the main screen.
+import { t, tr, getLang } from '../i18n.js';
+import { S, loadAllLines, lisbonNow, hm, parseHM, addDays, inFeed, feedDates, activeGroups, holidayOn, alertsForLine, favs, fold, groupsNear } from '../store.js';
+import { plan, pointLatLon, FAR_LIMIT_M } from '../planner.js';
+import { h, icon, badge, dur, fmtDate, fmtDateLong, timeEl, stopName, groupName, gmapsUrl, alertBox, setTitle, lineLabel } from '../ui.js';
+import * as M from '../mapview.js';
+
+// What the user picked. {kind:'stop', gid} | {kind:'place', id} | {kind:'geo', lat, lon}
+const st = { from: null, to: null, date: null, time: null, custom: false, geo: null, focus: null };
+
+export function pointLabel(p) {
+  if (!p) return '';
+  if (p.kind === 'stop') return groupName(p.gid);
+  if (p.kind === 'place') { const pl = S.places.find((x) => x.id === p.id); return pl ? placeLabel(pl) : p.id; }
+  return t('plan.mylocation');
+}
+// the same, for use inside a sentence ("Leave your location")
+function pointPhrase(p) { return p && p.kind === 'geo' ? t('plan.yourlocation') : pointLabel(p); }
+export function placeLabel(pl) {
+  const name = getLang() === 'pt' ? pl.name_pt : (pl.name_en || pl.name_pt);
+  return (pl.ref ? pl.ref + ' ' : '') + name;
+}
+function toPlannerPoint(p) {
+  if (!p) return null;
+  if (p.kind === 'stop') return { kind: 'stop', gid: p.gid };
+  if (p.kind === 'place') { const pl = S.places.find((x) => x.id === p.id); return pl && pl.lat !== undefined ? { kind: 'place', lat: pl.lat, lon: pl.lon } : null; }
+  if (p.kind === 'geo') return { kind: 'geo', lat: p.lat, lon: p.lon };
+  return null;
+}
+const enc = (p) => (!p ? '' : p.kind === 'stop' ? 's:' + p.gid : p.kind === 'place' ? 'p:' + p.id : 'me');
+function dec(s) {
+  if (!s) return null;
+  if (s.startsWith('s:') && S.net.groups[s.slice(2)]) return { kind: 'stop', gid: s.slice(2) };
+  if (s.startsWith('p:') && S.places.some((x) => x.id === s.slice(2))) return { kind: 'place', id: s.slice(2) };
+  if (s === 'me' && st.geo) return { kind: 'geo', lat: st.geo.lat, lon: st.geo.lon };
+  return null;
+}
+export function planHash(from, to, date, time) {
+  const q = [];
+  if (from) q.push('f=' + encodeURIComponent(enc(from)));
+  if (to) q.push('t=' + encodeURIComponent(enc(to)));
+  if (date) q.push('d=' + date);
+  if (time !== null && time !== undefined) q.push('h=' + hm(time).replace(':', ''));
+  return '#/plan' + (q.length ? '?' + q.join('&') : '');
+}
+
+// ------------------------------------------------------------------ searchable list (combobox)
+let comboSeq = 0;
+function combo(label, value, withMe, onPick) {
+  const id = 'cb' + (++comboSeq);
+  const input = h('input', { class: 'input', id, type: 'text', role: 'combobox', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false',
+    'aria-expanded': 'false', 'aria-controls': id + '-list', 'aria-autocomplete': 'list', placeholder: t('plan.ph'), value: pointLabel(value) });
+  const list = h('ul', { class: 'combo__list', id: id + '-list', role: 'listbox', 'aria-label': label, hidden: true });
+  const clear = h('button', { type: 'button', class: 'combo__clear', 'aria-label': t('plan.clear') + ': ' + label, hidden: !value }, icon('x'));
+  const wrap = h('div', { class: 'combo' }, input, clear, list);
+  const field = h('div', { class: 'field' }, h('label', { class: 'field__label', for: id }, label), wrap);
+  let opts = [], active = -1;
+
+  function options(q) {
+    const f = fold(q.trim());
+    const out = [];
+    if (withMe && (!f || fold(t('plan.mylocation')).includes(f))) out.push({ group: '', point: { kind: 'me' }, label: t('plan.mylocation'), sub: t('plan.mylocation.sub'), ic: 'locate' });
+    const groups = Object.values(S.net.groups);
+    const score = (name) => { const n = fold(name); if (!f) return 1; if (n.startsWith(f)) return 3; if (n.split(/[\s\-/(]+/).some((w) => w.startsWith(f))) return 2; return n.includes(f) ? 1 : 0; };
+    if (!f) {
+      for (const gid of favs()) { const g = S.net.groups[gid]; if (g) out.push({ group: t('plan.g.favs'), point: { kind: 'stop', gid }, label: g.n, ic: 'star' }); }
+    }
+    const pl = S.places.map((p) => ({ p, s: Math.max(score(p.name_pt), score(p.name_en || ''), p.ref && f && fold(String(p.ref)) === f ? 4 : 0) })).filter((x) => x.s > 0 && x.p.lat !== undefined);
+    pl.sort((a, b) => b.s - a.s);
+    const stops = groups.map((g) => ({ g, s: score(g.n) })).filter((x) => x.s > 0);
+    stops.sort((a, b) => b.s - a.s || a.g.n.localeCompare(b.g.n, 'pt'));
+    const addStops = () => { for (const x of stops.slice(0, f ? 40 : 400)) out.push({ group: t('plan.g.stops'), point: { kind: 'stop', gid: x.g.id }, label: x.g.n, sub: x.g.stops.length > 1 ? 'A / B' : '', ic: 'stop' }); };
+    const addPlaces = () => {
+      for (const x of pl.filter((x) => x.p.kind === 'campus').slice(0, f ? 25 : 80)) out.push({ group: t('plan.g.campus'), point: { kind: 'place', id: x.p.id }, label: placeLabel(x.p), sub: getLang() === 'pt' ? '' : x.p.name_pt, ic: 'building' });
+      for (const x of pl.filter((x) => x.p.kind !== 'campus').slice(0, 20)) out.push({ group: t('plan.g.places'), point: { kind: 'place', id: x.p.id }, label: placeLabel(x.p), sub: getLang() === 'pt' ? '' : (x.p.name_en ? x.p.name_pt : ''), ic: 'pin' });
+    };
+    if (f) { addStops(); addPlaces(); } else { addPlaces(); addStops(); }
+    return out;
+  }
+  function render() {
+    opts = options(input.value === pointLabel(value) ? '' : input.value);
+    list.textContent = '';
+    let lastGroup = null;
+    if (!opts.length) list.append(h('li', { class: 'combo__opt', role: 'option', 'aria-disabled': 'true' }, t('plan.nomatch', { q: input.value })));
+    opts.forEach((o, i) => {
+      if (o.group && o.group !== lastGroup) { list.append(h('li', { class: 'combo__group', role: 'presentation' }, o.group)); lastGroup = o.group; }
+      const li = h('li', { class: 'combo__opt', role: 'option', id: id + '-o' + i, 'aria-selected': i === active ? 'true' : 'false' },
+        icon(o.ic), h('span', null, o.label, o.sub ? h('small', null, o.sub) : null));
+      li.addEventListener('mousedown', (e) => { e.preventDefault(); choose(i); });
+      list.append(li);
+    });
+  }
+  function open() {
+    if (!list.hidden) return;
+    active = -1; render(); list.hidden = false; input.setAttribute('aria-expanded', 'true');
+    document.dispatchEvent(new CustomEvent('abb:expand'));
+  }
+  function close() { list.hidden = true; input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant'); }
+  function setActive(i) {
+    active = i;
+    list.querySelectorAll('[role=option]').forEach((li) => li.setAttribute('aria-selected', li.id === id + '-o' + i ? 'true' : 'false'));
+    const el = document.getElementById(id + '-o' + i);
+    if (el) { input.setAttribute('aria-activedescendant', el.id); el.scrollIntoView({ block: 'nearest' }); }
+  }
+  function choose(i) {
+    const o = opts[i];
+    if (!o) return;
+    close();
+    input.value = o.label;
+    onPick(o.point);
+  }
+  input.addEventListener('focus', () => { input.select(); open(); });
+  input.addEventListener('input', () => { active = -1; list.hidden = false; input.setAttribute('aria-expanded', 'true'); render(); if (opts.length && input.value.trim()) setActive(0); });
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); if (list.hidden) open(); setActive(Math.min(opts.length - 1, active + 1)); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(Math.max(0, active - 1)); }
+    else if (e.key === 'Enter') { if (!list.hidden && active >= 0) { e.preventDefault(); choose(active); } }
+    else if (e.key === 'Escape') { if (!list.hidden) { e.preventDefault(); close(); input.value = pointLabel(value); } }
+  });
+  input.addEventListener('blur', () => { setTimeout(() => { if (document.activeElement !== input) { close(); input.value = pointLabel(value); } }, 120); });
+  clear.addEventListener('click', () => { onPick(null); });
+  return field;
+}
+
+// ------------------------------------------------------------------ the view
+export async function planView(root, q) {
+  setTitle(t('plan.title'));
+  // state from the address bar (so a search can be bookmarked or shared)
+  if (q.f !== undefined || q.t !== undefined) { st.from = dec(q.f) || (q.f ? st.from : null); st.to = dec(q.t) || (q.t ? st.to : null); }
+  const now = lisbonNow();
+  if (q.d && /^\d{4}-\d{2}-\d{2}$/.test(q.d)) { st.date = q.d; st.custom = true; }
+  if (q.h && /^\d{4}$/.test(q.h)) { st.time = parseInt(q.h.slice(0, 2), 10) * 60 + parseInt(q.h.slice(2), 10); st.custom = true; }
+  if (!q.d && !q.h) st.custom = false;
+  if (!st.custom) { st.date = now.date; st.time = now.minutes; }
+  if (st.date === null) st.date = now.date;
+  if (st.time === null) st.time = now.minutes;
+
+  const update = () => { location.hash = planHash(st.from, st.to, st.custom ? st.date : null, st.custom ? st.time : null); };
+
+  const form = h('form', { class: 'plan', 'aria-label': t('plan.title'), onsubmit: (e) => { e.preventDefault(); update(); run(); } });
+  const od = h('div', { class: 'plan__od' });
+  od.append(
+    combo(t('plan.from'), st.from, true, (p) => pick('from', p)),
+    h('button', { type: 'button', class: 'plan__swap', 'aria-label': t('plan.swap'), onclick: () => { const a = st.from; st.from = st.to; st.to = a; update(); } }, icon('swap')),
+    combo(t('plan.to'), st.to, false, (p) => pick('to', p)),
+  );
+  const dateIn = h('input', { class: 'input', type: 'date', id: 'pd', value: st.date, min: feedDates().start, max: feedDates().end });
+  const timeIn = h('input', { class: 'input', type: 'time', id: 'pt', value: hm(st.time) });
+  dateIn.addEventListener('change', () => { if (dateIn.value) { st.date = dateIn.value; st.custom = true; update(); } });
+  timeIn.addEventListener('change', () => { const m = parseHM(timeIn.value); if (m !== null) { st.time = m; st.custom = true; update(); } });
+  const nowBtn = h('button', { type: 'button', class: 'btn btn--line btn--small', onclick: () => { st.custom = false; update(); if (location.hash === planHash(st.from, st.to, null, null)) rerender(); } }, t('plan.now'));
+  const when = h('div', { class: 'plan__when' },
+    h('div', { class: 'field' }, h('label', { class: 'field__label', for: 'pd' }, t('plan.date')), dateIn),
+    h('div', { class: 'field' }, h('label', { class: 'field__label', for: 'pt' }, t('plan.time')), timeIn),
+    nowBtn);
+  form.append(od, when, h('button', { type: 'submit', class: 'btn plan__go' }, t('plan.search')));
+  const out = h('div', { id: 'results', 'aria-live': 'polite' });
+  root.append(form, out);
+
+  function rerender() { root.textContent = ''; planView(root, q); }
+
+  function pick(which, p) {
+    if (p && p.kind === 'me') {
+      out.textContent = '';
+      out.append(h('p', { class: 'empty' }, t('plan.locating')));
+      if (!navigator.geolocation) { out.textContent = ''; out.append(h('p', { class: 'empty' }, t('plan.loc.denied'))); return; }
+      navigator.geolocation.getCurrentPosition((pos) => {
+        st.geo = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+        st[which] = { kind: 'geo', lat: st.geo.lat, lon: st.geo.lon };
+        M.showMe(st.geo.lat, st.geo.lon);
+        const before = location.hash;
+        update();
+        if (location.hash === before) rerender();
+      }, () => { out.textContent = ''; out.append(h('p', { class: 'empty' }, t('plan.loc.denied'))); rerender(); }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
+      return;
+    }
+    st[which] = p;
+    // keep the keyboard focus somewhere sensible after the form is redrawn
+    st.focus = p && which === 'from' && !st.to ? 'to' : p && which === 'to' && !st.from ? 'from' : (p ? 'results' : which);
+    update();
+  }
+
+  async function run(fromMin) {
+    out.textContent = '';
+    const A = toPlannerPoint(st.from), B = toPlannerPoint(st.to);
+    const aLL = A ? pointLatLon(A) : null, bLL = B ? pointLatLon(B) : null;
+    if (!A || !B) {
+      out.append(h('p', { class: 'empty' }, t('plan.pick')), noteBlock());
+      if (aLL || bLL) M.showEnds(aLL, bLL, pointLabel(st.from), pointLabel(st.to)); else { M.resetView(); }
+      return;
+    }
+    if (enc(st.from) === enc(st.to) && st.from.kind !== 'geo') { out.append(h('p', { class: 'empty' }, t('plan.same'))); return; }
+    if (!inFeed(st.date)) {
+      const f = feedDates();
+      out.append(h('p', { class: 'empty' }, t('plan.nodata', { a: fmtDateLong(f.start), b: fmtDateLong(f.end) })));
+      return;
+    }
+    out.append(h('p', { class: 'empty' }, t('app.loading')));
+    await loadAllLines();
+    const start = fromMin !== undefined ? fromMin : st.time;
+    const res = plan(A, B, st.date, start);
+    out.textContent = '';
+
+    // which timetable applies
+    const groups = activeGroups(st.date).map((g) => tr(S.net.day_groups[g]));
+    const hol = holidayOn(st.date);
+    const dayLine = groups.length ? t('plan.daytype', { date: fmtDate(st.date), types: groups.join(', ') }) : t('plan.daytype.none', { date: fmtDate(st.date) });
+    out.append(h('p', { class: 'sec small muted' }, dayLine + (hol ? ' (' + t('plan.holiday', { x: tr(hol) }) + ')' : '')));
+
+    if (st.from.kind === 'geo' && res.noAccess) { out.append(h('p', { class: 'empty' }, t('plan.loc.far', { km: FAR_LIMIT_M / 1000 }))); }
+
+    const all = [...res.direct, ...res.transfer];
+    let first = null;
+    const section = (title, items) => {
+      if (!items.length) return;
+      out.append(h('h2', { class: 'res__head' }, h('span', null, title)));
+      const ul = h('ul', { class: 'list' });
+      for (const it of items) { const li = tripItem(it, aLL, bLL); ul.append(li); if (!first) first = { it, li }; }
+      out.append(ul);
+    };
+    section(t('plan.directs'), res.direct);
+    section(t('plan.changes'), res.transfer);
+    if (res.walk) section(t('plan.onfoot'), [res.walk]);
+    if (!all.length) {
+      out.append(h('div', { class: 'empty' }, h('p', null, t('plan.none', { date: fmtDate(st.date), time: hm(start) })), h('p', { class: 'small', style: { marginTop: '6px' } }, t('plan.none.hint'))));
+    }
+    const foot = h('div', { class: 'res__foot stack' });
+    const btns = h('div', { class: 'row', style: { flexWrap: 'wrap' } });
+    if (all.length) {
+      const last = Math.max(...all.map((x) => x.dep));
+      btns.append(h('button', { type: 'button', class: 'btn btn--line btn--small', onclick: () => run(last + 1) }, t('plan.later')));
+    }
+    btns.append(h('button', { type: 'button', class: 'btn btn--line btn--small', onclick: () => { st.date = addDays(st.date, 1); st.time = 300; st.custom = true; update(); } }, t('plan.nextday')));
+    foot.append(btns, noteBlock());
+    // Google Maps (live times). Origin is left out for "My location": Google then starts from the phone's own position.
+    if (bLL) {
+      const origin = st.from.kind === 'geo' ? null : aLL;
+      foot.append(h('div', null,
+        h('a', { class: 'btn btn--line', href: gmapsUrl(bLL, origin), target: '_blank', rel: 'noopener' }, icon('ext'), t('plan.gmaps')),
+        h('p', { class: 'gmaps-cap' }, t(st.to.kind === 'stop' ? 'plan.gmaps.cap' : 'plan.gmaps.cap.place'))));
+    }
+    out.append(foot);
+    if (first) { M.showTrip(first.it, aLL, bLL, pointLabel(st.from), pointLabel(st.to)); }
+    else M.showEnds(aLL, bLL, pointLabel(st.from), pointLabel(st.to));
+    // on a phone the form fills the sheet: bring the results into view
+    if (window.matchMedia('(max-width: 859px)').matches) {
+      document.dispatchEvent(new CustomEvent('abb:results'));
+      setTimeout(() => {
+        const sc = document.getElementById('scroll');
+        if (sc && out.isConnected) sc.scrollTop = Math.max(0, out.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop);
+      }, 40);
+    }
+  }
+
+  function noteBlock() { return h('p', { class: 'note' }, t('plan.note')); }
+
+  function tripItem(it, aLL, bLL) {
+    const li = h('li', { class: 'trip', dataset: { open: 'false' } });
+    const sum = h('button', { type: 'button', class: 'trip__sum', 'aria-expanded': 'false' });
+    const rides = (it.legs || []).filter((l) => l.type === 'ride');
+    const estDep = rides.length && rides[0].estDep, estArr = rides.length && rides[rides.length - 1].estArr;
+    sum.append(
+      h('span', { class: 'trip__times' }, timeEl(it.dep, estDep), h('span', { class: 'dash', 'aria-hidden': 'true' }), h('span', { class: 'vh' }, ' – '), timeEl(it.arr, estArr)),
+      h('span', { class: 'trip__dur num' }, dur(it.dur)));
+    const legs = h('span', { class: 'trip__legs' });
+    if (it.kind === 'walk') legs.append(h('span', { class: 'leg-walk' }, icon('walk'), t('plan.walkm', { n: it.dur, m: it.m })));
+    (it.legs || []).forEach((leg, k) => {
+      if (k) legs.append(h('span', { class: 'sep', 'aria-hidden': 'true' }));
+      if (leg.type === 'walk') legs.append(h('span', { class: 'leg-walk' }, icon('walk'), h('span', { class: 'num' }, '~' + leg.min + ' min')));
+      else if (leg.type === 'ride') legs.append(badge(leg.line));
+      else if (leg.type === 'change') legs.append(h('span', { class: leg.tight ? 'tight num' : 'num' }, (leg.tight ? t('plan.tight') + ', ' : '') + t('plan.wait', { n: leg.wait })));
+    });
+    sum.append(legs);
+    const alerted = [...new Set(rides.map((r) => r.line))].filter((l) => alertsForLine(l, st.date).length);
+    if (alerted.length) legs.append(h('span', { class: 'chip chip--alert' }, icon('warn'), t('alert.label')));
+    if (rides.some((r) => r.note && S.net.notes[r.note] && r.note !== 'a')) legs.append(h('span', { class: 'chip chip--warn' }, rides.map((r) => r.note && S.net.notes[r.note] ? tr({ pt: S.net.notes[r.note].short_pt, en: S.net.notes[r.note].short_en }) : '').filter(Boolean).join(', ')));
+    if (rides.length) {
+      const r = rides[0];
+      sum.append(h('span', { class: 'trip__meta' }, t('plan.board', { x: stopName(r.from) }) + (it.kind === 'transfer' ? '. ' + t('plan.changeat', { x: groupName(S.net.stops[r.to].g) }) : '')));
+    }
+    const body = h('div', { class: 'trip__body', hidden: true });
+    sum.addEventListener('click', () => {
+      const open = li.dataset.open !== 'true';
+      li.parentElement.querySelectorAll('.trip').forEach((x) => { x.dataset.open = 'false'; x.querySelector('.trip__sum').setAttribute('aria-expanded', 'false'); x.querySelector('.trip__body').hidden = true; });
+      li.dataset.open = String(open);
+      sum.setAttribute('aria-expanded', String(open));
+      body.hidden = !open;
+      if (open && !body.childElementCount) body.append(steps(it));
+      M.showTrip(it, aLL, bLL, pointLabel(st.from), pointLabel(st.to));
+    });
+    li.append(sum, body);
+    return li;
+  }
+
+  function steps(it) {
+    const box = h('div', { class: 'steps' });
+    const row = (cls, color, time, title, sub, extra) => {
+      const el = h('div', { class: 'step ' + cls, style: color ? { '--c': color } : null },
+        h('div', { class: 'step__time num' }, time || ''),
+        h('div', { class: 'step__rail' }, h('span', { class: 'step__dot' })),
+        h('div', { class: 'step__main' }, h('div', { class: 'step__title' }, title), sub ? h('div', { class: 'step__sub' }, sub) : null, extra || null));
+      box.append(el);
+    };
+    if (it.kind === 'walk') {
+      row('step--walk', null, timeEl(it.dep), t('plan.depart', { x: pointPhrase(st.from) }), t('plan.walkm', { n: it.dur, m: it.m }));
+      row('step--end', null, timeEl(it.arr), t('plan.arrive', { x: pointPhrase(st.to) }));
+      return box;
+    }
+    const legs = it.legs;
+    legs.forEach((leg, k) => {
+      if (leg.type === 'walk' && leg.end === 'start') {
+        row('step--walk', null, timeEl(it.dep), t('plan.depart', { x: pointPhrase(st.from) }), t('plan.walkto', { x: stopName(leg.toStop) }) + ': ' + t('plan.walkm', { n: leg.min, m: leg.m }));
+      } else if (leg.type === 'ride') {
+        const meta = S.lineMeta[leg.line];
+        const n = leg.calls.length - 1;
+        const sub = h('span', null, badge(leg.line), ' ', t('plan.towards', { x: leg.headsign }), ', ', n === 1 ? t('plan.stop1') : t('plan.stopsn', { n }));
+        const extra = h('div', null);
+        const mid = leg.calls.slice(1, -1);
+        if (mid.length) {
+          const ul = h('ul', { class: 'step__stops' });
+          for (const c of mid) ul.append(h('li', null, timeEl(c.t, c.est, c.unc), h('span', null, S.net.stops[c.id].n)));
+          extra.append(ul);
+        }
+        const note = leg.note && S.net.notes[leg.note];
+        if (note) extra.append(h('p', { class: 'small', style: { marginTop: '6px' } }, h('span', { class: 'chip chip--warn' }, tr({ pt: note.short_pt, en: note.short_en })), ' ', tr(note)));
+        for (const a of alertsForLine(leg.line, st.date)) {
+          const ab = alertBox(a, true);
+          ab.append(h('a', { href: '#/line/' + leg.line, style: { display: 'inline-block', marginTop: '4px' } }, t('plan.alert', { x: meta.short })));
+          extra.append(ab);
+        }
+        row('step--ride', meta.color, timeEl(leg.dep, leg.estDep), t('plan.board', { x: stopName(leg.from) }), sub, extra);
+        const next = legs[k + 1];
+        const endRide = !next || next.type === 'walk';
+        row(!next ? 'step--end' : (next.type === 'walk' ? 'step--walk' : 'step--change'), null, timeEl(leg.arr, leg.estArr),
+          t('plan.alight', { x: stopName(leg.to) }),
+          next && next.type === 'walk' ? t('plan.walkm', { n: next.min, m: next.m }) : null,
+          next && next.type === 'change' ? changeInfo(next) : null);
+      } else if (leg.type === 'walk' && leg.end === 'finish') {
+        row('step--end', null, timeEl(it.arr), t('plan.arrive', { x: pointPhrase(st.to) }));
+      }
+    });
+    return box;
+  }
+
+  function changeInfo(c) {
+    const box = h('div', { class: 'step__sub' });
+    const parts = [];
+    if (c.at !== c.to && c.walk > 0) parts.push(t('plan.changewalk', { x: stopName(c.to) }) + ' (' + t('plan.walkm', { n: c.walk, m: c.m }) + ')');
+    else if (c.at !== c.to) parts.push(t('plan.changewalk', { x: stopName(c.to) }));
+    parts.push(t('plan.wait', { n: c.wait }));
+    box.append(parts.join('. ') + '.');
+    if (c.tight) {
+      const p = h('p', { class: 'tight', style: { marginTop: '2px' } }, t('plan.tight') + '. ');
+      p.append(h('span', { style: { fontWeight: '500' } }, c.next ? t('plan.tight.next', { line: lineLabel(c.next.line), t: hm(c.next.t), a: hm(c.next.arr) }) : t('plan.tight.none')));
+      box.append(p);
+    }
+    return box;
+  }
+
+  await run();
+  if (st.focus) {
+    const want = st.focus;
+    st.focus = null;
+    setTimeout(() => {
+      const inputs = root.isConnected ? [] : document.querySelectorAll('#view .plan input[role=combobox]');
+      if (want === 'results') { const r = document.getElementById('results'); if (r) { r.setAttribute('tabindex', '-1'); r.focus({ preventScroll: true }); } }
+      else if (inputs.length === 2) inputs[want === 'from' ? 0 : 1].focus();
+    }, 60);
+  }
+}

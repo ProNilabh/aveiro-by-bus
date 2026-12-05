@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Place stops and buildings · Aveiro by Bus</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../vendor/leaflet/leaflet.css">
+<style>
+  :root { --ink:#0f2d52; --go:#0e7a4b; --bg:#fff; --bg2:#f1f4f7; --text:#17202b; --text2:#52606e; --rule:#cfd6de; --warn:#f6c81a; --bad:#b3261e; --focus:#b25e00; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#12171d; --bg2:#1b222b; --text:#e9eef3; --text2:#a9b4c0; --rule:#38424e; --ink:#0b2340; } }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--bg); display: grid; grid-template-columns: 400px 1fr; grid-template-rows: auto 1fr; }
+  header { grid-column: 1 / -1; background: var(--ink); color: #fff; padding: 8px 12px; display: flex; gap: 8px 12px; align-items: center; flex-wrap: wrap; }
+  header h1 { font-size: 16px; line-height: 1.2; margin: 0; font-weight: 700; min-width: 0; }
+  header a { color: #fff; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
+  .leaflet-bar a { width: 44px !important; height: 44px !important; line-height: 44px !important; }
+  header .sp { flex: 1; }
+  button, select, input { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--rule); border-radius: 3px; padding: 0 10px; min-height: 44px; }
+  header button { background: transparent; color: #fff; border-color: rgba(255,255,255,.5); cursor: pointer; display: inline-flex; align-items: center; }
+  button { cursor: pointer; }
+  button.primary { background: var(--go); border-color: var(--go); color: #fff; font-weight: 600; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  #side { overflow: auto; border-right: 1px solid var(--rule); display: flex; flex-direction: column; min-height: 0; }
+  #tools { padding: 8px 12px; border-bottom: 1px solid var(--rule); display: grid; gap: 8px; grid-template-columns: 1fr 1fr; position: sticky; top: 0; background: var(--bg); z-index: 2; }
+  #tools input { grid-column: 1 / -1; }
+  #tools input, #tools select { width: 100%; min-width: 0; }
+  #count, #msg { grid-column: 1 / -1; font-size: 13px; color: var(--text2); margin: 0; }
+  #msg:empty { display: none; }
+  #msg { color: var(--text); font-weight: 600; }
+  #list { list-style: none; margin: 0; padding: 0; }
+  #list li { border-bottom: 1px solid var(--rule); }
+  #list button { display: block; width: 100%; text-align: left; border: 0; border-radius: 0; padding: 8px 12px; min-height: 52px; background: none; }
+  #list button[aria-current="true"] { background: var(--bg2); box-shadow: inset 4px 0 0 var(--go); }
+  .nm { font-weight: 600; }
+  .meta { font-size: 13px; color: var(--text2); }
+  .tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 0 5px; border-radius: 2px; border: 1px solid var(--rule); margin-right: 4px; }
+  .tag.todo { background: var(--warn); color: #1a1a1a; border-color: var(--warn); }
+  .tag.done { background: var(--go); color: #fff; border-color: var(--go); }
+  .tag.none { background: var(--bad); color: #fff; border-color: var(--bad); }
+  #mapwrap { position: relative; min-height: 0; }
+  #map { position: absolute; inset: 0; }
+  #panel { position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 500; background: var(--bg); border: 1px solid var(--rule); border-radius: 4px; padding: 10px 12px; max-width: 560px; }
+  #panel h2 { font-size: 16px; margin: 0 0 2px; }
+  #panel p { margin: 4px 0; font-size: 13px; color: var(--text2); }
+  #panel .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  #p-msg { color: var(--text); font-weight: 600; }
+  #p-msg:empty { display: none; }
+  #p-list { display: none; }
+  .hint { padding: 12px; color: var(--text2); }
+  .seg { display: inline-flex; }
+  .seg button { border-radius: 0; min-width: 44px; }
+  .seg button[aria-pressed="true"] { background: #fff; color: var(--ink); font-weight: 700; }
+  /* phones: the list and a small map; choosing an item swaps the list for that item's panel and a bigger map */
+  @media (max-width: 860px) {
+    body { grid-template-columns: 1fr; grid-template-rows: auto 1fr 36vh; }
+    /* first row: back link, title, language; second row: the two file buttons */
+    header h1 { flex: 1 1 0; }
+    header .seg { order: 1; flex: none; }
+    header .sp { order: 2; flex: 0 0 100%; height: 0; }
+    header .act { order: 3; flex: 1 1 0; justify-content: center; }
+    #side { border-right: 0; border-bottom: 1px solid var(--rule); grid-row: 2; }
+    #mapwrap { grid-row: 3; display: flex; flex-direction: column; }
+    #map { position: relative; inset: auto; flex: 1 1 0; min-height: 0; }
+    #panel { display: none; position: static; order: -1; max-width: none; border-width: 0 0 1px; border-radius: 0; padding: 8px 12px; max-height: 60vh; overflow: auto; }
+    #p-list { display: inline-block; }
+    body.detail { grid-template-rows: auto 1fr; }
+    body.detail #side, body.detail header .act, body.detail header .sp { display: none; }
+    body.detail #mapwrap { grid-row: 2; }
+    body.detail #panel:not([hidden]) { display: block; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <a href="../index.html" id="back" data-t="back" aria-label="Back to the site">‹ Site</a>
+  <h1 data-t="title">Place stops and buildings</h1>
+  <span class="sp"></span>
+  <span class="seg" role="group" aria-label="Language"><button type="button" id="lang-en" aria-pressed="true">EN</button><button type="button" id="lang-pt" aria-pressed="false">PT</button></span>
+  <button type="button" class="act" id="loadbtn" data-t="load">Load positions</button><input id="file" type="file" accept="application/json,.json" hidden>
+  <button type="button" class="act" id="export" data-t="export">Download positions</button>
+</header>
+<aside id="side">
+  <div id="tools">
+    <input id="q" type="search" aria-label="Search" data-ph="search" placeholder="Search by name">
+    <select id="kind" aria-label="Show">
+      <option value="todo" data-t="f.todo">Needs a position or a check</option>
+      <option value="all" data-t="f.all">All stops and places</option>
+      <option value="set" data-t="f.set">Set in this session</option>
+    </select>
+    <select id="type" aria-label="Type">
+      <option value="any" data-t="t.any">Stops and places</option>
+      <option value="stop" data-t="t.stop">Stops only</option>
+      <option value="place" data-t="t.place">Places only</option>
+    </select>
+    <p id="count" aria-live="polite"></p>
+    <p id="msg" role="status"></p>
+  </div>
+  <ul id="list"></ul>
+  <p class="hint" id="empty" hidden data-t="empty">Nothing matches.</p>
+</aside>
+<div id="mapwrap">
+  <div id="map" role="application" aria-label="Map"></div>
+  <div id="panel" hidden>
+    <h2 id="p-name"></h2>
+    <p id="p-why"></p>
+    <p id="p-pos"></p>
+    <p id="p-msg" role="status"></p>
+    <div class="row">
+      <button type="button" class="primary" id="p-confirm" data-t="confirm">Position is right: confirm it</button>
+      <button type="button" id="p-here" data-t="here">Use my location</button>
+      <button type="button" id="p-clear" data-t="clear">Undo my change</button>
+      <button type="button" id="p-next" data-t="next">Next in the list</button>
+      <button type="button" id="p-list" data-t="list">Back to the list</button>
+    </div>
+    <p data-t="how">Tap or click the map to move the marker to the stop pole or the building entrance. You can also drag the marker.</p>
+  </div>
+</div>
+<script src="../vendor/leaflet/leaflet.js"></script>
+<script>
+(function () {
+  'use strict';
+  var T = {
+    en: { title: 'Place stops and buildings', load: 'Load positions', export: 'Download positions', back: '‹ Site', 'back.al': 'Back to the site', search: 'Search by name',
+      'f.todo': 'Needs a position or a check', 'f.all': 'All stops and places', 'f.set': 'Set in this session', 't.any': 'Stops and places', 't.stop': 'Stops only', 't.place': 'Places only',
+      empty: 'Nothing matches.', confirm: 'Position is right: confirm it', clear: 'Undo my change', next: 'Next in the list', list: 'Back to the list', here: 'Use my location',
+      how: 'Tap or click the map to move the marker to the stop pole or the building entrance. You can also drag the marker. “Use my location” reads your position only when you press it, and nothing is sent anywhere.',
+      'geo.wait': 'Finding your location…', 'geo.ok': 'Marker moved to where you are (accurate to about {m} m). Check it on the map.', 'geo.fail': 'Could not get your location. Tap the map instead.',
+      count: '{n} shown · {s} set in this session', stop: 'Stop', place: 'Place', lines: 'Lines', none: 'no position', approx: 'approximate', order: 'to confirm', ok: 'from OpenStreetMap', manual: 'set by hand', set: 'set now',
+      nopos: 'No position yet. Tap the map where it is.', pos: 'Position', was: 'was', note: '',
+      'why.order': 'OpenStreetMap has a stop point here with no matching name. Check that it is this stop.', 'why.approx': 'Placed by an approximation rule', 'why.missing': 'Could not be placed.',
+      loaded: 'Loaded {n} positions from the file.', badfile: 'That file is not a manual_positions.json export.', nothing: 'Nothing has been set yet.' },
+    pt: { title: 'Posicionar paragens e edifícios', load: 'Carregar posições', export: 'Descarregar posições', back: '‹ Site', 'back.al': 'Voltar ao site', search: 'Procurar por nome',
+      'f.todo': 'Sem posição ou por confirmar', 'f.all': 'Todas as paragens e locais', 'f.set': 'Definidas nesta sessão', 't.any': 'Paragens e locais', 't.stop': 'Só paragens', 't.place': 'Só locais',
+      empty: 'Sem resultados.', confirm: 'A posição está certa: confirmar', clear: 'Desfazer a minha alteração', next: 'Seguinte na lista', list: 'Voltar à lista', here: 'Usar a minha localização',
+      how: 'Toque ou clique no mapa para mover o marcador para o poste da paragem ou a entrada do edifício. Também pode arrastar o marcador. “Usar a minha localização” só lê a sua posição quando carrega no botão, e nada é enviado para lado nenhum.',
+      'geo.wait': 'A obter a sua localização…', 'geo.ok': 'Marcador movido para onde está (precisão de cerca de {m} m). Confirme no mapa.', 'geo.fail': 'Não foi possível obter a sua localização. Toque no mapa.',
+      count: '{n} na lista · {s} definidas nesta sessão', stop: 'Paragem', place: 'Local', lines: 'Linhas', none: 'sem posição', approx: 'aproximada', order: 'por confirmar', ok: 'do OpenStreetMap', manual: 'definida à mão', set: 'definida agora',
+      nopos: 'Ainda sem posição. Toque no mapa onde fica.', pos: 'Posição', was: 'era', note: 'Nota (em inglês): ',
+      'why.order': 'O OpenStreetMap tem aqui um ponto de paragem sem nome correspondente. Confirme que é esta paragem.', 'why.approx': 'Colocada por uma regra de aproximação', 'why.missing': 'Não foi possível posicionar.',
+      loaded: 'Carregadas {n} posições do ficheiro.', badfile: 'Esse ficheiro não é uma exportação manual_positions.json.', nothing: 'Ainda não definiu nada.' }
+  };
+  var lang = (navigator.language || 'en').toLowerCase().indexOf('pt') === 0 ? 'pt' : 'en';
+  function t(k, v) { var s = (T[lang][k] != null ? T[lang][k] : T.en[k]) || k; if (v) for (var x in v) s = s.replace('{' + x + '}', v[x]); return s; }
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = t(el.getAttribute('data-t')); });
+    document.querySelectorAll('[data-ph]').forEach(function (el) { el.placeholder = t(el.getAttribute('data-ph')); });
+    document.getElementById('lang-en').setAttribute('aria-pressed', lang === 'en');
+    document.getElementById('lang-pt').setAttribute('aria-pressed', lang === 'pt');
+    document.getElementById('back').setAttribute('aria-label', t('back.al'));
+    document.title = t('title') + ' · Aveiro by Bus';
+    render();
+  }
+
+  var items = [];        // {type, key, name, sub, status, why, lat, lon, orig:[lat,lon]|null, set:[lat,lon]|null}
+  var cur = null;
+  var map = L.map('map', { zoomControl: true }).setView([40.64, -8.65], 13);
+  map.attributionControl.setPrefix(false);
+  map.attributionControl.setPosition('topright');      // the item panel covers the bottom of the map
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
+  var ctx = L.layerGroup().addTo(map);
+  var marker = L.marker([40.64, -8.65], { draggable: true, keyboard: true });
+  var ghost = L.circleMarker([0, 0], { radius: 7, color: '#b3261e', weight: 2, fill: false, dashArray: '3 3' });
+
+  function csv(text) {
+    var rows = [], row = [], cell = '', q = false;
+    for (var i = 0; i < text.length; i++) {
+      var c = text[i];
+      if (q) { if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
+      else if (c === '"') q = true;
+      else if (c === ',') { row.push(cell); cell = ''; }
+      else if (c === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; }
+      else if (c !== '\r') cell += c;
+    }
+    if (cell || row.length) { row.push(cell); rows.push(row); }
+    var head = rows.shift();
+    return rows.filter(function (r) { return r.length === head.length; }).map(function (r) { var o = {}; head.forEach(function (h, k) { o[h] = r[k]; }); return o; });
+  }
+
+  Promise.all([
+    fetch('../data/gtfs/stops.txt').then(function (r) { return r.text(); }),
+    fetch('../data/network.json').then(function (r) { return r.json(); }),
+    fetch('../data/source/places.json').then(function (r) { return r.json(); })
+  ]).then(function (res) {
+    var net = res[1];
+    var lineName = {};
+    net.lines.forEach(function (l) { lineName[l.id] = l.short; });
+    csv(res[0]).forEach(function (s) {
+      var src = s.position_source || '';
+      var status = src === 'missing' || !s.stop_lat ? 'none' : (src.indexOf('approx') === 0 ? 'approx' : (src === 'osm:order' ? 'order' : (src === 'manual' ? 'manual' : 'ok')));
+      var meta = net.stops[s.stop_id] || {};
+      items.push({ type: 'stop', key: s.stop_name, name: s.stop_name, sub: (meta.l || []).map(function (x) { return lineName[x] || x; }).join(', '), status: status,
+        rule: src.split(':')[1] || '', note: s.position_note || '', orig: s.stop_lat ? [parseFloat(s.stop_lat), parseFloat(s.stop_lon)] : null, set: null });
+    });
+    res[2].places.forEach(function (p) {
+      if (p.ap === 'away') return;
+      var status = p.lat == null ? 'none' : (p.ap === 'approx' ? 'approx' : (String(p.source || '').indexOf('manual') === 0 ? 'manual' : 'ok'));
+      items.push({ type: 'place', key: p.id, name: (p.ref ? p.ref + ' · ' : '') + p.name_pt, sub: p.name_en, status: status, rule: '', note: p.match || p.note_en || '',
+        orig: p.lat != null ? [p.lat, p.lon] : null, set: null });
+    });
+    items.sort(function (a, b) { return a.name.localeCompare(b.name, 'pt'); });
+    items.forEach(function (it) {
+      if (!it.orig) return;
+      L.circleMarker(it.orig, { radius: 4, weight: 1, color: it.type === 'stop' ? '#0f2d52' : '#6b3fa0', fillOpacity: it.status === 'ok' ? .6 : .15 }).bindTooltip(it.name).on('click', function () { select(it); }).addTo(ctx);
+    });
+    applyLang();
+  }).catch(function (e) {
+    document.getElementById('list').innerHTML = '';
+    var p = document.getElementById('empty'); p.hidden = false; p.textContent = 'Could not load the data files (open this page from the published site or a local web server): ' + e;
+  });
+
+  function say(text) { document.getElementById('msg').textContent = text; document.getElementById('p-msg').textContent = text; }
+  function needs(it) { return it.status === 'none' || it.status === 'approx' || it.status === 'order'; }
+  function visible() {
+    var q = document.getElementById('q').value.trim().toLowerCase();
+    var kind = document.getElementById('kind').value, type = document.getElementById('type').value;
+    return items.filter(function (it) {
+      if (type !== 'any' && it.type !== type) return false;
+      if (kind === 'todo' && !(needs(it) && !it.set)) return false;
+      if (kind === 'set' && !it.set) return false;
+      return !q || (it.name + ' ' + it.sub).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').indexOf(q.normalize('NFD').replace(/[̀-ͯ]/g, '')) >= 0;
+    });
+  }
+  function render() {
+    var ul = document.getElementById('list');
+    ul.textContent = '';
+    var vis = visible();
+    vis.forEach(function (it) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      if (it === cur) b.setAttribute('aria-current', 'true');
+      var tag = document.createElement('span');
+      tag.className = 'tag ' + (it.set ? 'done' : (it.status === 'none' ? 'none' : (needs(it) ? 'todo' : '')));
+      tag.textContent = it.set ? t('set') : t(it.status);
+      var nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = it.name;
+      var meta = document.createElement('div'); meta.className = 'meta';
+      meta.appendChild(tag);
+      meta.appendChild(document.createTextNode(t(it.type) + (it.sub ? ' · ' + (it.type === 'stop' ? t('lines') + ' ' : '') + it.sub : '')));
+      b.appendChild(nm); b.appendChild(meta);
+      b.addEventListener('click', function () { select(it); });
+      li.appendChild(b); ul.appendChild(li);
+    });
+    document.getElementById('empty').hidden = vis.length > 0;
+    document.getElementById('count').textContent = t('count', { n: vis.length, s: items.filter(function (i) { return i.set; }).length });
+    if (cur) panel();
+  }
+  function fmt(p) { return p[0].toFixed(6) + ', ' + p[1].toFixed(6); }
+  function panel() {
+    var it = cur, el = document.getElementById('panel');
+    el.hidden = false;
+    document.getElementById('p-name').textContent = it.name;
+    var why = it.status === 'order' ? t('why.order') : (it.status === 'approx' ? t('why.approx') + (it.rule ? ' (' + it.rule + ')' : '') : (it.status === 'none' ? t('why.missing') : t(it.status)));
+    document.getElementById('p-why').textContent = why.replace(/\.$/, '') + (it.note ? '. ' + T[lang].note + it.note.charAt(0).toUpperCase() + it.note.slice(1) : '.');
+    var pos = it.set || it.orig;
+    document.getElementById('p-pos').textContent = pos ? t('pos') + ': ' + fmt(pos) + (it.set && it.orig ? ' (' + t('was') + ' ' + fmt(it.orig) + ')' : '') : t('nopos');
+    document.getElementById('p-confirm').hidden = !it.orig || !!it.set;
+    document.getElementById('p-clear').hidden = !it.set;
+  }
+  function select(it) {
+    cur = it;
+    say('');
+    document.body.classList.add('detail');      // phones: show this item's panel and a bigger map instead of the list
+    document.getElementById('panel').hidden = false;
+    map.invalidateSize();
+    var pos = it.set || it.orig;
+    if (pos) { marker.setLatLng(pos).addTo(map); map.setView(pos, Math.max(map.getZoom(), 18)); } else marker.remove();
+    if (it.orig && it.set) ghost.setLatLng(it.orig).addTo(map); else ghost.remove();
+    render();
+  }
+  function setPos(ll) {
+    if (!cur) return;
+    cur.set = [Math.round(ll.lat * 1e6) / 1e6, Math.round(ll.lng * 1e6) / 1e6];
+    marker.setLatLng(cur.set).addTo(map);
+    if (cur.orig) ghost.setLatLng(cur.orig).addTo(map);
+    render();
+  }
+  map.on('click', function (e) { setPos(e.latlng); });
+  marker.on('dragend', function () { setPos(marker.getLatLng()); });
+  document.getElementById('p-confirm').addEventListener('click', function () { if (cur && cur.orig) { cur.set = cur.orig.slice(); render(); } });
+  document.getElementById('p-clear').addEventListener('click', function () { if (cur) { cur.set = null; select(cur); } });
+  document.getElementById('p-list').addEventListener('click', function () {
+    document.body.classList.remove('detail');
+    map.invalidateSize();
+    var b = document.querySelector('#list button[aria-current="true"]');
+    if (b) { b.scrollIntoView({ block: 'center' }); b.focus(); }
+  });
+  // the phone's own position, read only when this button is pressed; it goes nowhere except into the marker
+  document.getElementById('p-here').addEventListener('click', function () {
+    if (!cur) return;
+    if (!navigator.geolocation) { say(t('geo.fail')); return; }
+    var target = cur;
+    say(t('geo.wait'));
+    navigator.geolocation.getCurrentPosition(function (p) {
+      if (cur !== target) return;
+      setPos({ lat: p.coords.latitude, lng: p.coords.longitude });
+      map.setView(cur.set, Math.max(map.getZoom(), 18));
+      say(t('geo.ok', { m: Math.max(1, Math.round(p.coords.accuracy || 0)) }));
+    }, function () { say(t('geo.fail')); }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+  });
+  document.getElementById('p-next').addEventListener('click', function () {
+    var vis = visible(), k = vis.indexOf(cur);
+    var nx = vis[k + 1] || vis.filter(function (i) { return i !== cur; })[0];
+    if (nx) select(nx);
+  });
+  ['q', 'kind', 'type'].forEach(function (id) { document.getElementById(id).addEventListener('input', render); });
+  document.getElementById('lang-en').addEventListener('click', function () { lang = 'en'; applyLang(); });
+  document.getElementById('lang-pt').addEventListener('click', function () { lang = 'pt'; applyLang(); });
+
+  document.getElementById('export').addEventListener('click', function () {
+    var out = { _about: 'Positions set by hand with tools/place-stops.html. Put this file at data/source/manual_positions.json and run: python3 scripts/place_stops.py (see README), then python3 scripts/build.py', made: new Date().toISOString().slice(0, 10), stops: {}, places: {} };
+    var n = 0;
+    items.forEach(function (it) { if (it.set) { out[it.type === 'stop' ? 'stops' : 'places'][it.key] = it.set; n++; } });
+    if (!n) { say(t('nothing')); return; }
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1) + '\n'], { type: 'application/json' }));
+    a.download = 'manual_positions.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  });
+  document.getElementById('loadbtn').addEventListener('click', function () { document.getElementById('file').click(); });
+  document.getElementById('file').addEventListener('change', function (ev) {
+    var f = ev.target.files[0];
+    if (!f) return;
+    f.text().then(function (txt) {
+      var d;
+      try { d = JSON.parse(txt); } catch (e) { d = null; }
+      if (!d || (typeof d.stops !== 'object' && typeof d.places !== 'object')) { say(t('badfile')); return; }
+      var n = 0;
+      items.forEach(function (it) {
+        var v = (it.type === 'stop' ? d.stops : d.places) || {};
+        var p = v[it.key];
+        if (Array.isArray(p) && p.length === 2 && isFinite(p[0]) && isFinite(p[1])) { it.set = [Number(p[0]), Number(p[1])]; n++; }
+      });
+      document.getElementById('kind').value = 'set';
+      render();
+      say(t('loaded', { n: n }));
+    });
+    ev.target.value = '';
+  });
+})();
+</script>
+</body>
+</html>

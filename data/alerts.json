@@ -1,0 +1,32 @@
+{
+ "_how_to_edit": [
+  "Each alert is a yellow banner on the pages of the lines and stops it names, and on trip plans that use those lines.",
+  "from / until: dates written YYYY-MM-DD. Put null for until when no end date is known. Outside these dates the alert is hidden.",
+  "lines: line ids as they appear in the address bar, for example \"11\".",
+  "stops: official stop names exactly as on the stop pages, including the A or B.",
+  "stops_not_served: for each line, the stops it skips while the alert is in force. The trip planner and the stop pages then stop offering that line at those stops.",
+  "title and text need both \"en\" and \"pt\". To remove an alert, delete its whole { ... } block (and the comma before it)."
+ ],
+ "alerts": [
+  {
+   "id": "l11-ponte-crasto-2026-12",
+   "from": "2026-12-03",
+   "until": null,
+   "lines": ["11"],
+   "stops": ["Universidade - Santiago A", "Universidade - Santiago B"],
+   "stops_not_served": {"11": ["Universidade - Santiago A", "Universidade - Santiago B"]},
+   "title": {
+    "en": "Line 11 diverted: Universidade - Santiago is not served",
+    "pt": "Linha 11 com desvio: Universidade - Santiago não é servida"
+   },
+   "text": {
+    "en": "Since 3 December 2026 Line 11 has been on a detour because of a road collapse at the R. do Crasto bridge. After Universidade - Pavilhão the bus runs along Av. da Universidade, Av. Europa (Mercadona roundabout) and Rotunda do Botafogo to Crasto, and comes back the same way. Universidade - Santiago A and B are not served: use Universidade - Pavilhão or Universidade - Crasto instead. Aveirobus has announced no end date and no revised times.",
+    "pt": "Desde 3 de dezembro de 2026 a linha 11 circula com desvio, devido a um aluimento na ponte da R. do Crasto. Depois de Universidade - Pavilhão, o autocarro segue pela Av. da Universidade, Av. Europa (rotunda do Mercadona) e Rotunda do Botafogo até ao Crasto, e regressa pelo mesmo percurso. As paragens Universidade - Santiago A e B não são servidas: utilize Universidade - Pavilhão ou Universidade - Crasto. A Aveirobus não anunciou data de fim nem horários alterados."
+   },
+   "source": {
+    "label": {"en": "Aveirobus notice of 2 December 2026", "pt": "Aviso da Aveirobus de 2 de dezembro de 2026"},
+    "url": "https://www.aveirobus.pt/sites/default/files/2026-12/Aviso_L11_Desvio_A4_0.pdf"
+   }
+  }
+ ]
+}

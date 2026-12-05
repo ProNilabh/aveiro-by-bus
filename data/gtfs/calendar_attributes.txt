@@ -1,0 +1,10 @@
+service_id,service_group,service_note
+SUN_ACAD,SUN_ACAD,a
+WD,WD,
+WD_E,WD,e
+WD_J,WD,j
+WD_NE,WD,ne
+WD_Q,WD,q
+WD_T,WD,t
+WD_XAUG,WD_XAUG,
+WE,WE,

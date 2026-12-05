@@ -1,0 +1,209 @@
+{
+ "id": "5",
+ "short_name": "5",
+ "name": "Colégio D. José I – Aveiro (via Solposto)",
+ "mode": "bus",
+ "pdf": {
+  "file": "aveirobus_media_10.pdf",
+  "title": "COLÉGIO D. JOSÉ I | AVEIRO (VIA SOLPOSTO)",
+  "validity_text": "1ª edição de junho de 2025. Em vigor a partir de 1 de junho de 2025. Este horário anula e substitui os anteriormente publicados.",
+  "edition": "1ª edição de junho de 2025",
+  "valid_from": "2025-06-01",
+  "format": "image"
+ },
+ "ocr_corrections": [
+  {
+   "printed": "Colégio D. José",
+   "official": "Colégio D. José I",
+   "how": "fuzzy 0.94",
+   "where": "stop diagram",
+   "kind": "OCR misread, corrected against the image"
+  },
+  {
+   "printed": "Av. Dr. L. Peixinho - Capitania B",
+   "official": "Av. Dr. Lourenço Peixinho - Capitania B",
+   "how": "normalised",
+   "where": "stop diagram",
+   "kind": "printed differently from the official list"
+  },
+  {
+   "printed": "Av. Dr. L. Peixinho - Capitania A",
+   "official": "Av. Dr. Lourenço Peixinho - Capitania A",
+   "how": "normalised",
+   "where": "stop diagram",
+   "kind": "printed differently from the official list"
+  },
+  {
+   "printed": "R. do Viso2 B",
+   "official": "R. do Viso 2 B",
+   "how": "fuzzy 0.97",
+   "where": "stop diagram",
+   "kind": "OCR misread, corrected against the image"
+  }
+ ],
+ "report_notes": ["Read from an image-only PDF. Every time was read by two independent methods (OCR of each row, and a nearest-neighbour reader trained on this page's own digits) and then compared cell by cell with the image.", "Direction 0, weekday block: the last 2 columns of the PDF grid have only dashes (no trips) and are not transcribed."],
+ "directions": [
+  {
+   "direction_id": 0,
+   "headsign": "Escolas de Santiago",
+   "stops": [
+    {"name": "Colégio D. José I", "zone": "Z1"},
+    {"name": "R. 8 de Dezembro", "zone": "Z1"},
+    {"name": "R. do Barreiro A", "zone": "Z1"},
+    {"name": "R. Solposto A", "zone": "Z1"},
+    {"name": "R. Solposto / Igreja A", "zone": "Z1"},
+    {"name": "R. do Viso 2 A", "zone": "Z1"},
+    {"name": "Caião A", "zone": "Z1"},
+    {"name": "R. do Viso 1 A", "zone": "Z1"},
+    {"name": "Gen. Costa Cascais A", "zone": "Z1"},
+    {"name": "Igreja de Esgueira A", "zone": "Z1"},
+    {"name": "Fonte de Esgueira", "zone": "Z1"},
+    {"name": "Esgueira - Carramona", "zone": "Z1"},
+    {"name": "Esgueira - Luciano de Castro A", "zone": "Z1"},
+    {"name": "Escola Jaime Magalhães Lima A", "zone": "Z1"},
+    {"name": "Viaduto de Esgueira A", "zone": "Z1"},
+    {"name": "R. Luís G. Carvalho", "zone": "Z1"},
+    {"name": "Av. Dr. Lourenço Peixinho - CTT B", "zone": "Z1"},
+    {"name": "Av. Dr. Lourenço Peixinho - Oita B", "zone": "Z1"},
+    {"name": "Av. Dr. Lourenço Peixinho - Capitania B", "zone": "Z1"},
+    {"name": "Caçadores 10 - Misericórdia", "zone": "Z1"},
+    {"name": "Av. Santa Joana B", "zone": "Z1"},
+    {"name": "Conservatório B", "zone": "Z1"},
+    {"name": "Hospital / Universidade A", "zone": "Z1"},
+    {"name": "Av. da Universidade A", "zone": "Z1"},
+    {"name": "ISCAUA A", "zone": "Z1"},
+    {"name": "R. Nova de Santiago A", "zone": "Z1"},
+    {"name": "Escolas de Santiago", "zone": "Z1"}
+   ],
+   "tables": [
+    {
+     "day_type": "DIAS ÚTEIS",
+     "service": "WD",
+     "columns": 11,
+     "rows": [
+      ["Colégio D. José I", "06:55 07:45 09:00 11:00 12:30 13:00 14:00 15:00 18:05 19:05 20:30"],
+      ["R. Solposto A", "06:57 07:48 09:02 11:02 12:32 13:02 14:02 15:02 18:07 19:07 20:32"],
+      ["R. do Viso 1 A", "07:01 07:54 09:07 11:07 12:36 13:06 14:06 15:06 18:11 19:11 20:36"],
+      ["Igreja de Esgueira A", "07:04 07:58 09:11 11:11 12:39 13:09 14:09 15:09 18:14 19:14 20:39"],
+      ["Escola Jaime Magalhães Lima A", "07:08 08:03 09:15 11:15 12:43 13:13 14:13 15:13 18:18 19:18 20:43"],
+      ["R. Luís G. Carvalho", "07:10 08:05 09:17 11:17 12:45 13:15 14:15 15:15 18:20 19:20 20:45"],
+      ["Av. Dr. Lourenço Peixinho - CTT B", "07:11 08:07 09:19 11:19 12:46 13:16 14:16 15:16 18:21 19:21 20:46"],
+      ["Av. Dr. Lourenço Peixinho - Capitania B", "07:14 08:11 09:23 11:23 12:49 13:19 14:19 15:19 18:24 19:24 20:49"],
+      ["Caçadores 10 - Misericórdia", "07:16 08:13 09:25 11:25 12:51 13:21 14:21 15:21 18:26 19:26 20:51"],
+      ["Hospital / Universidade A", "07:20 08:18 09:29 11:29 12:55 13:25 14:25 15:25 18:30 19:30 20:55"],
+      ["ISCAUA A", "07:22 08:21 09:32 11:32 12:57 13:27 14:27 15:27 18:32 19:32 20:57"],
+      ["Escolas de Santiago", "07:24 08:24 09:34 11:34 12:59 13:29 14:29 15:29 18:34 19:34 20:59"]
+     ]
+    },
+    {
+     "day_type": "FIM-DE-SEMANA E FERIADOS",
+     "service": "WE",
+     "columns": 4,
+     "rows": [
+      ["Colégio D. José I", "07:50 10:10 12:55 16:40"],
+      ["R. Solposto A", "07:51 10:11 12:56 16:41"],
+      ["R. do Viso 1 A", "07:55 10:15 13:00 16:45"],
+      ["Igreja de Esgueira A", "07:57 10:17 13:02 16:47"],
+      ["Escola Jaime Magalhães Lima A", "08:00 10:20 13:05 16:50"],
+      ["R. Luís G. Carvalho", "08:02 10:22 13:07 16:52"],
+      ["Av. Dr. Lourenço Peixinho - CTT B", "08:03 10:23 13:08 16:53"],
+      ["Av. Dr. Lourenço Peixinho - Capitania B", "08:06 10:26 13:11 16:56"],
+      ["Caçadores 10 - Misericórdia", "08:07 10:27 13:12 16:57"],
+      ["Hospital / Universidade A", "08:11 10:31 13:16 17:01"],
+      ["ISCAUA A", "08:13 10:33 13:18 17:03"],
+      ["Escolas de Santiago", "08:14 10:34 13:19 17:04"]
+     ]
+    }
+   ]
+  },
+  {
+   "direction_id": 1,
+   "headsign": "Colégio D. José I",
+   "stops": [
+    {"name": "R. de Ovar - Urbanização Santiago", "zone": "Z1"},
+    {"name": "Mercado de Santiago", "zone": "Z1"},
+    {"name": "R. Nova de Santiago B", "zone": "Z1"},
+    {"name": "ISCAUA B", "zone": "Z1"},
+    {"name": "Av. da Universidade B", "zone": "Z1"},
+    {"name": "Hospital / Universidade B", "zone": "Z1"},
+    {"name": "Conservatório A", "zone": "Z1"},
+    {"name": "Av. Santa Joana A", "zone": "Z1"},
+    {"name": "Caçadores 10 - Sé", "zone": "Z1"},
+    {"name": "Forum", "zone": "Z1"},
+    {"name": "Av. Dr. Lourenço Peixinho - Capitania A", "zone": "Z1"},
+    {"name": "Av. Dr. Lourenço Peixinho - Oita A", "zone": "Z1"},
+    {"name": "Av. Dr. Lourenço Peixinho - CTT A", "zone": "Z1"},
+    {"name": "Estação de Aveiro", "zone": "Z1"},
+    {"name": "R. de Viseu", "zone": "Z1"},
+    {"name": "Viaduto de Esgueira B", "zone": "Z1"},
+    {"name": "Escola Jaime Magalhães Lima B", "zone": "Z1"},
+    {"name": "Esgueira - Luciano de Castro B", "zone": "Z1"},
+    {"name": "Esgueira - Pelourinho", "zone": "Z1"},
+    {"name": "Igreja de Esgueira B", "zone": "Z1"},
+    {"name": "Gen. Costa Cascais B", "zone": "Z1"},
+    {"name": "R. do Viso 1 B", "zone": "Z1"},
+    {"name": "Caião B", "zone": "Z1"},
+    {"name": "R. do Viso 2 B", "zone": "Z1"},
+    {"name": "R. Solposto / Igreja B", "zone": "Z1"},
+    {"name": "R. Solposto B", "zone": "Z1"},
+    {"name": "R. do Barreiro B", "zone": "Z1"},
+    {"name": "R. Molareira", "zone": "Z1"},
+    {"name": "Colégio D. José I", "zone": "Z1"}
+   ],
+   "tables": [
+    {
+     "day_type": "DIAS ÚTEIS",
+     "service": "WD",
+     "columns": 13,
+     "rows": [
+      ["R. de Ovar - Urbanização Santiago", "07:25 07:55 08:25j 10:30 12:00 13:00 13:30 14:30 15:30 16:50 17:35 18:35 20:00"],
+      ["ISCAUA B", "07:28 07:58 08:28j 10:33 12:03 13:03 13:33 14:33 15:33 16:53 17:38 18:38 20:03"],
+      ["Hospital / Universidade B", "07:30 08:00 08:30j 10:35 12:05 13:05 13:35 14:35 15:36 16:56 17:40 18:40 20:05"],
+      ["Caçadores 10 - Sé", "07:34 08:04 08:34j 10:39 12:09 13:09 13:39 14:39 15:40 17:00 17:44 18:44 20:09"],
+      ["Av. Dr. Lourenço Peixinho - Capitania A", "07:36 08:06 08:36j 10:41 12:11 13:11 13:41 14:41 15:42 17:02 17:46 18:46 20:11"],
+      ["Av. Dr. Lourenço Peixinho - CTT A", "07:39 08:09 08:39j 10:44 12:14 13:14 13:44 14:44 15:46 17:06 17:49 18:49 20:14"],
+      ["Estação de Aveiro", "07:40 08:10 08:40j 10:45 12:15 13:15 13:45 14:45 15:47 17:07 17:50 18:50 20:15"],
+      ["Escola Jaime Magalhães Lima B", "07:44 08:14 08:44j 10:49 12:19 13:19 13:49 14:49 15:51 17:11 17:54 18:54 20:19"],
+      ["Igreja de Esgueira B", "07:45 08:16 08:46j 10:51 12:21 13:21 13:51 14:51 15:54 17:14 17:56 18:56 20:21"],
+      ["R. do Viso 1 B", "07:49 08:19 08:49j 10:54 12:24 13:24 13:54 14:54 15:58 17:18 17:59 18:59 20:24"],
+      ["R. Solposto B", "07:53 08:23 08:53j 10:58 12:28 13:28 13:58 14:58 16:02 17:22 18:03 19:03 20:28"],
+      ["Colégio D. José I", "07:55 08:25 08:55j 11:00 12:30 13:30 14:00 15:00 16:05 17:25 18:05 19:05 20:30"]
+     ],
+     "column_marks": {
+      "0": "7",
+      "1": "7",
+      "2": "7",
+      "4": "7",
+      "9": "7",
+      "11": "7"
+     }
+    },
+    {
+     "day_type": "FIM-DE-SEMANA E FERIADOS",
+     "service": "WE",
+     "columns": 4,
+     "rows": [
+      ["R. de Ovar - Urbanização Santiago", "10:45 12:30 17:15 18:30"],
+      ["ISCAUA B", "10:47 12:32 17:17 18:32"],
+      ["Hospital / Universidade B", "10:49 12:34 17:19 18:34"],
+      ["Caçadores 10 - Sé", "10:52 12:37 17:22 18:37"],
+      ["Av. Dr. Lourenço Peixinho - Capitania A", "10:54 12:39 17:24 18:39"],
+      ["Av. Dr. Lourenço Peixinho - CTT A", "10:57 12:42 17:27 18:42"],
+      ["Estação de Aveiro", "10:58 12:43 17:28 18:43"],
+      ["Escola Jaime Magalhães Lima B", "11:01 12:46 17:31 18:46"],
+      ["Igreja de Esgueira B", "11:03 12:48 17:33 18:48"],
+      ["R. do Viso 1 B", "11:06 12:51 17:36 18:51"],
+      ["R. Solposto B", "11:09 12:54 17:39 18:54"],
+      ["Colégio D. José I", "11:10 12:55 17:40 18:55"]
+     ]
+    }
+   ]
+  }
+ ],
+ "info": [
+  {
+   "pt": "● Estes horários têm ligação com os serviços efetuados pela linha 7.",
+   "en": "● These departures connect with line 7 services."
+  }
+ ]
+}

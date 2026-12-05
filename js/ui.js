@@ -1,0 +1,135 @@
+// Small DOM helpers, icons and formatters shared by the views.
+import { t, tr, getLang } from './i18n.js';
+import { S, hm } from './store.js';
+
+export function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  if (attrs) {
+    for (const k in attrs) {
+      const v = attrs[k];
+      if (v === null || v === undefined || v === false) continue;
+      if (k === 'class') el.className = v;
+      else if (k === 'html') el.innerHTML = v;
+      else if (k === 'style' && typeof v === 'object') {
+        for (const prop in v) { if (prop.startsWith('--')) el.style.setProperty(prop, v[prop]); else el.style[prop] = v[prop]; }
+      }
+      else if (k.startsWith('on') && typeof v === 'function') el.addEventListener(k.slice(2), v);
+      else if (k === 'dataset') Object.assign(el.dataset, v);
+      else el.setAttribute(k, v === true ? '' : v);
+    }
+  }
+  for (const kid of kids.flat(Infinity)) {
+    if (kid === null || kid === undefined || kid === false) continue;
+    el.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+  }
+  return el;
+}
+
+const ICONS = {
+  walk: '<circle cx="13" cy="4" r="2"/><path d="M13 8l-3 3v4m3-7l3 3 3 1m-6-4v5l3 3v5m-5-8l-1 4-3 4"/>',
+  bus: '<rect x="4" y="3" width="16" height="15" rx="2"/><path d="M4 11h16M8 18v3m8-3v3"/><circle cx="8.5" cy="14.5" r=".8"/><circle cx="15.5" cy="14.5" r=".8"/>',
+  ferry: '<path d="M3 15l2 5h14l2-5-9-3z"/><path d="M6 13V8h12v5M10 8V4h4v4"/>',
+  swap: '<path d="M7 4v15m0 0l-4-4m4 4l4-4M17 20V5m0 0l-4 4m4-4l4 4"/>',
+  locate: '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/>',
+  star: '<path d="M12 3l2.7 5.9 6.3.7-4.7 4.3 1.3 6.3L12 17l-5.6 3.2 1.3-6.3L3 9.6l6.3-.7z"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10l2 2M5 19l2-2M17 7l2-2"/>',
+  moon: '<path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/>',
+  chev: '<path d="M9 5l7 7-7 7"/>',
+  back: '<path d="M15 5l-7 7 7 7"/>',
+  ext: '<path d="M14 4h6v6m0-6L10 14M19 14v6H4V5h6"/>',
+  warn: '<path d="M12 3l10 18H2z"/><path d="M12 10v5m0 2.5v.5"/>',
+  x: '<path d="M5 5l14 14M19 5L5 19"/>',
+  pin: '<path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+  stop: '<path d="M12 3v18"/><circle cx="12" cy="7" r="3.2"/><circle cx="12" cy="17" r="3.2"/>',
+  building: '<path d="M4 21V7l8-4 8 4v14M9 21v-5h6v5M8 10h2m4 0h2M8 13h2m4 0h2"/>',
+  plan: '<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M6 8.5V14a4 4 0 004 4h5.5"/>',
+  lines: '<path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="1.8"/><circle cx="15" cy="12" r="1.8"/><circle cx="10" cy="18" r="1.8"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-9.5v.5"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  map: '<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14m6-12v14"/>',
+};
+export function icon(name, cls) {
+  const s = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${cls ? ` class="${cls}"` : ''}>${ICONS[name] || ''}</svg>`;
+  const span = document.createElement('span');
+  span.innerHTML = s;
+  return span.firstChild;
+}
+
+export function badge(lineId, large) {
+  const m = S.lineMeta[lineId];
+  if (!m) return h('span', { class: 'badge', style: { background: '#555' } }, lineId);
+  const el = h('span', { class: 'badge' + (large ? ' badge--lg' : ''), style: { background: m.color, color: m.text } });
+  if (m.mode === 'ferry') el.append(icon('ferry'));
+  el.append(m.short);
+  return el;
+}
+
+export function lineLabel(lineId) {
+  const m = S.lineMeta[lineId];
+  if (!m) return lineId;
+  if (m.mode === 'ferry') return getLang() === 'pt' ? 'ferry' : 'ferry';
+  return (getLang() === 'pt' ? 'linha ' : 'line ') + m.short;
+}
+
+export function dur(min) {
+  if (min < 60) return t('plan.min', { n: min });
+  return t('plan.hmin', { h: Math.floor(min / 60), n: String(min % 60).padStart(2, '0') });
+}
+
+const WD = { en: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], pt: ['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom'] };
+const MON = { en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], pt: ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'] };
+const MONL = { en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+  pt: ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'] };
+function parts(dateStr) {
+  const d = new Date(dateStr + 'T12:00:00Z');
+  return { wd: (d.getUTCDay() + 6) % 7, day: d.getUTCDate(), mon: d.getUTCMonth(), year: d.getUTCFullYear() };
+}
+// "Mon 7 Dec" / "seg, 7 dez"
+export function fmtDate(dateStr) {
+  const p = parts(dateStr), l = getLang() === 'pt' ? 'pt' : 'en';
+  return l === 'pt' ? `${WD.pt[p.wd]}, ${p.day} ${MON.pt[p.mon]}` : `${WD.en[p.wd]} ${p.day} ${MON.en[p.mon]}`;
+}
+// "13 September 2026" / "13 de setembro de 2026"
+export function fmtDateLong(dateStr) {
+  if (!dateStr) return '';
+  const p = parts(dateStr);
+  return getLang() === 'pt' ? `${p.day} de ${MONL.pt[p.mon]} de ${p.year}` : `${p.day} ${MONL.en[p.mon]} ${p.year}`;
+}
+
+export function timeEl(min, est, unc) {
+  const el = h('span', { class: 't' + (est ? ' is-est' : '') });
+  if (est) el.append(h('span', { 'aria-hidden': 'true' }, '≈'), h('span', { class: 'vh' }, t('plan.est') + ' '));
+  el.append(hm(min));
+  if (unc) el.append('?');
+  return el;
+}
+
+export function stopName(id) { const s = S.net.stops[id]; return s ? s.n : id; }
+export function groupName(gid) { const g = S.net.groups[gid]; return g ? g.n : gid; }
+
+export function gmapsUrl(dest, origin) {
+  let u = 'https://www.google.com/maps/dir/?api=1';
+  if (origin) u += '&origin=' + origin[0].toFixed(6) + ',' + origin[1].toFixed(6);
+  u += '&destination=' + dest[0].toFixed(6) + ',' + dest[1].toFixed(6) + '&travelmode=transit';
+  return u;
+}
+
+export function alertBox(a, compact) {
+  const box = h('div', { class: 'alert' + (compact ? ' alert--compact' : ''), role: 'note' });
+  box.append(h('p', { class: 'alert__title' }, icon('warn'), h('span', null, tr(a.title))));
+  if (!compact) {
+    box.append(h('p', { class: 'alert__text' }, tr(a.text)));
+    const meta = h('p', { class: 'alert__meta' });
+    // "Since 3 December 2026, until 20 December 2026." or "Since 3 December 2026. No end date announced."
+    const since = a.from ? t('alert.since', { date: fmtDateLong(a.from) }) : '';
+    const end = a.until ? t('alert.until', { date: fmtDateLong(a.until) }) : t('alert.open');
+    let when = end;
+    if (since) when = a.until ? since + ', ' + end : since + '. ' + end;
+    meta.append(when.charAt(0).toUpperCase() + when.slice(1) + '. ');
+    if (a.source && a.source.url) meta.append(t('alert.source') + ': ', h('a', { href: a.source.url, rel: 'noopener', target: '_blank' }, tr(a.source.label) || a.source.url));
+    box.append(meta);
+  }
+  return box;
+}
+
+export function setTitle(text) { document.title = (text ? text + ' – ' : '') + 'Aveiro by Bus (' + t('app.unofficial') + ')'; }

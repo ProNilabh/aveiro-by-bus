@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aveiro by Bus (unofficial)</title>
+<meta name="description" content="Unofficial student guide to Aveiro's city buses and ferry: timetables, stops, a trip planner and the University of Aveiro campus.">
+<meta name="theme-color" content="#0f2d52">
+<meta name="color-scheme" content="light dark">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a class="skip" href="#panel" id="skip">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="#/plan" id="brand">
+    <svg class="brand__mark" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 3v18" stroke="currentColor" stroke-width="3" fill="none"/><circle cx="5" cy="6" r="3.2" fill="#0f2d52" stroke="currentColor" stroke-width="2"/><circle cx="5" cy="18" r="3.2" fill="#0f2d52" stroke="currentColor" stroke-width="2"/><path d="M11 6h10M11 12h7M11 18h10" stroke="currentColor" stroke-width="2.4" fill="none"/></svg>
+    <span class="brand__name">Aveiro by Bus</span>
+    <span class="brand__tag" id="brandTag">unofficial</span>
+  </a>
+  <div class="top__tools">
+    <div class="seg seg--lang" role="group" id="langGroup" aria-label="Language">
+      <button type="button" data-lang="en" lang="en">EN</button>
+      <button type="button" data-lang="pt" lang="pt">PT</button>
+    </div>
+    <button type="button" class="iconbtn" id="themeBtn" aria-label="Switch theme"></button>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs" aria-label="Sections"></nav>
+
+<main class="panel" id="panel" tabindex="-1">
+  <button type="button" class="grip" id="grip" aria-label="Resize panel"><span></span></button>
+  <div class="panel__scroll" id="scroll">
+    <div id="view" class="view"></div>
+  </div>
+</main>
+
+<div id="map" class="map"></div>
+
+<noscript><p class="noscript">This guide needs JavaScript to read the timetables. The official timetables are at <a href="https://www.aveirobus.pt/">aveirobus.pt</a>.</p></noscript>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

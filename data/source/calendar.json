@@ -1,0 +1,58 @@
+{
+ "_about": "Dates that decide which timetable applies on which day. Edit this file, then run: python3 scripts/build.py",
+ "timezone": "Europe/Lisbon",
+ "feed_start_date": "2026-12-01",
+ "feed_end_date": "2027-08-31",
+
+ "holidays": [
+  {"date": "2026-01-01", "pt": "Ano Novo", "en": "New Year's Day"},
+  {"date": "2026-04-03", "pt": "Sexta-feira Santa", "en": "Good Friday"},
+  {"date": "2026-04-05", "pt": "Domingo de Páscoa", "en": "Easter Sunday"},
+  {"date": "2026-04-25", "pt": "Dia da Liberdade", "en": "Freedom Day"},
+  {"date": "2026-05-01", "pt": "Dia do Trabalhador", "en": "Labour Day"},
+  {"date": "2026-05-12", "pt": "Feriado Municipal de Aveiro (Santa Joana)", "en": "Aveiro municipal holiday (Santa Joana)"},
+  {"date": "2026-06-04", "pt": "Corpo de Deus", "en": "Corpus Christi"},
+  {"date": "2026-06-10", "pt": "Dia de Portugal", "en": "Portugal Day"},
+  {"date": "2026-08-15", "pt": "Assunção de Nossa Senhora", "en": "Assumption Day"},
+  {"date": "2026-10-05", "pt": "Implantação da República", "en": "Republic Day"},
+  {"date": "2026-11-01", "pt": "Dia de Todos os Santos", "en": "All Saints' Day"},
+  {"date": "2026-12-01", "pt": "Restauração da Independência", "en": "Restoration of Independence"},
+  {"date": "2026-12-08", "pt": "Imaculada Conceição", "en": "Immaculate Conception"},
+  {"date": "2026-12-25", "pt": "Natal", "en": "Christmas Day"},
+  {"date": "2027-01-01", "pt": "Ano Novo", "en": "New Year's Day"},
+  {"date": "2027-03-26", "pt": "Sexta-feira Santa", "en": "Good Friday"},
+  {"date": "2027-03-28", "pt": "Domingo de Páscoa", "en": "Easter Sunday"},
+  {"date": "2027-04-25", "pt": "Dia da Liberdade", "en": "Freedom Day"},
+  {"date": "2027-05-01", "pt": "Dia do Trabalhador", "en": "Labour Day"},
+  {"date": "2027-05-12", "pt": "Feriado Municipal de Aveiro (Santa Joana)", "en": "Aveiro municipal holiday (Santa Joana)"},
+  {"date": "2027-05-27", "pt": "Corpo de Deus", "en": "Corpus Christi"},
+  {"date": "2027-06-10", "pt": "Dia de Portugal", "en": "Portugal Day"},
+  {"date": "2027-08-15", "pt": "Assunção de Nossa Senhora", "en": "Assumption Day"},
+  {"date": "2027-10-05", "pt": "Implantação da República", "en": "Republic Day"},
+  {"date": "2027-11-01", "pt": "Dia de Todos os Santos", "en": "All Saints' Day"},
+  {"date": "2027-12-01", "pt": "Restauração da Independência", "en": "Restoration of Independence"},
+  {"date": "2027-12-08", "pt": "Imaculada Conceição", "en": "Immaculate Conception"},
+  {"date": "2027-12-25", "pt": "Natal", "en": "Christmas Day"}
+ ],
+ "holidays_note": "Portugal's 13 mandatory national holidays plus Aveiro's municipal holiday (12 May). Carnival Tuesday is not a mandatory holiday and is not included.",
+
+ "school_years": [
+  {
+   "label": "2026/2027",
+   "source": "Despacho n.º 8368/2024, de 25 de julho, alterado pelos Despachos n.º 9989/2025 e n.º 10430/2026",
+   "first_day": "2026-09-11",
+   "last_day": "2027-06-11",
+   "terms": [["2026-09-11", "2026-12-15"], ["2027-01-04", "2027-03-19"], ["2027-04-05", "2027-06-11"]],
+   "breaks": [["2027-02-08", "2027-02-10"]],
+   "june_30": "2027-06-30",
+   "assumptions": [
+    "Classes started between 11 and 15 September 2026 (each school chose); 11 September is used. Secondary science-humanities courses started on 21 September 2026. Both dates are before the feed window, so they change nothing in the current data.",
+    "Classes end on 4 June 2027 (years 9, 11, 12), 11 June 2027 (years 5-8, 10) and 30 June 2027 (pre-school, years 1-4). 11 June is used for 'Escolar' trips."
+   ]
+  }
+ ],
+
+ "sunday_evening_seasons": [
+  {"label": "2026/2027", "start": "2026-09-13", "end": "2027-06-30", "note": "2.º domingo de setembro até 30 de junho"}
+ ]
+}

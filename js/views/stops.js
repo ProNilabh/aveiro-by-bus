@@ -1,0 +1,173 @@
+// Stop list and the stop page (next departures by line and direction).
+import { t, tr, getLang } from '../i18n.js';
+import { S, loadAllLines, lisbonNow, hm, parseHM, addDays, inFeed, feedDates, alertsForGroup, closedStops, favs, isFav, toggleFav, fold, distM, walkMin } from '../store.js';
+import { departures } from '../planner.js';
+import { h, icon, badge, fmtDate, fmtDateLong, gmapsUrl, alertBox, setTitle } from '../ui.js';
+import { planHash, placeLabel } from './plan.js';
+import { zoneLabel } from './lines.js';
+import * as M from '../mapview.js';
+
+function groupRow(g) {
+  const lines = new Set();
+  for (const sid of g.stops) for (const l of S.net.stops[sid].l) lines.add(l);
+  const order = S.net.lines.map((l) => l.id).filter((id) => lines.has(id));
+  return h('li', null, h('a', { class: 'item', href: '#/stop/' + g.id },
+    h('span', { class: 'item__main' }, h('span', { class: 'item__title', lang: 'pt' }, g.n)),
+    h('span', { class: 'item__end' }, order.slice(0, 6).map((id) => badge(id)), icon('chev'))));
+}
+
+export function stopsView(root) {
+  setTitle(t('stops.title'));
+  const input = h('input', { class: 'input', type: 'search', id: 'sq', placeholder: t('stops.search'), autocomplete: 'off', 'aria-label': t('stops.search') });
+  root.append(h('div', { class: 'sec stack' }, h('h1', { class: 'h1' }, t('stops.title')), input));
+  const out = h('div');
+  root.append(out);
+  const groups = Object.values(S.net.groups).sort((a, b) => a.n.localeCompare(b.n, 'pt'));
+  function draw() {
+    out.textContent = '';
+    const f = fold(input.value.trim());
+    if (!f) {
+      const fv = favs().map((id) => S.net.groups[id]).filter(Boolean);
+      if (fv.length) { out.append(h('h2', { class: 'listhead' }, t('stops.favs')), h('ul', { class: 'list' }, fv.map(groupRow))); }
+    }
+    const hit = groups.filter((g) => !f || fold(g.n).includes(f));
+    out.append(h('h2', { class: 'listhead' }, t('stops.all') + ' (' + t('stops.count', { n: hit.length }) + ')'));
+    if (!hit.length) out.append(h('p', { class: 'empty' }, t('plan.nomatch', { q: input.value })));
+    out.append(h('ul', { class: 'list' }, hit.map(groupRow)));
+  }
+  input.addEventListener('input', draw);
+  draw();
+  M.resetView();
+  M.showNetwork(true);
+}
+
+const when = { date: null, time: null, custom: false };
+
+export async function stopView(root, gid) {
+  const g = S.net.groups[gid];
+  if (!g) { root.append(h('p', { class: 'empty' }, t('stop.notfound'))); return; }
+  setTitle(g.n);
+  const now = lisbonNow();
+  if (!when.custom) { when.date = now.date; when.time = now.minutes; }
+
+  root.append(h('div', { class: 'sec', style: { paddingBottom: '0', borderBottom: '0' } }, h('a', { class: 'back', href: '#/stops' }, icon('back'), t('nav.stops'))));
+  const favBtn = h('button', { type: 'button', class: 'fav', 'aria-pressed': String(isFav(gid)), 'aria-label': isFav(gid) ? t('stop.fav.remove') : t('stop.fav.add') }, icon('star'));
+  favBtn.addEventListener('click', () => { const on = toggleFav(gid); favBtn.setAttribute('aria-pressed', String(on)); favBtn.setAttribute('aria-label', on ? t('stop.fav.remove') : t('stop.fav.add')); });
+  const zones = [...new Set(g.stops.map((s) => S.net.stops[s].z).filter(Boolean))];
+  const lines = S.net.lines.map((l) => l.id).filter((id) => g.stops.some((s) => S.net.stops[s].l.includes(id)));
+  root.append(h('div', { class: 'sec' },
+    h('div', { class: 'row row--between', style: { alignItems: 'flex-start' } }, h('h1', { class: 'h1', lang: 'pt' }, g.n), favBtn),
+    h('dl', { class: 'kv', style: { marginTop: '8px' } },
+      h('dt', null, t('stop.lines')), h('dd', null, lines.map((id) => [h('a', { class: 'hit', href: '#/line/' + id, style: { textDecoration: 'none' } }, badge(id)), ' '])),
+      zones.length ? [h('dt', null, t('stop.zone')), h('dd', null, zones.map(zoneLabel).join(', '))] : null),
+    g.stops.length > 1 ? h('p', { class: 'small muted', style: { marginTop: '6px' } }, t('stop.sides')) : null,
+    g.stops.some((s) => S.net.stops[s].ap) ? h('p', { class: 'small', style: { marginTop: '6px' } }, h('span', { class: 'chip chip--warn' }, '≈'), ' ',
+      t(g.stops.every((s) => S.net.stops[s].ap === 'missing') ? 'stop.nopos'
+        : (g.stops.every((s) => !S.net.stops[s].ap || S.net.stops[s].ap === 'order') ? 'stop.unconfirmed' : 'stop.approx'))) : null));
+  for (const a of alertsForGroup(gid, when.date)) root.append(alertBox(a));
+
+  // when
+  const dateIn = h('input', { class: 'input', type: 'date', value: when.date, min: feedDates().start, max: feedDates().end, 'aria-label': t('plan.date') });
+  const timeIn = h('input', { class: 'input', type: 'time', value: hm(when.time), 'aria-label': t('plan.time') });
+  const redo = () => { root.textContent = ''; stopView(root, gid); };
+  dateIn.addEventListener('change', () => { if (dateIn.value) { when.date = dateIn.value; when.custom = true; redo(); } });
+  timeIn.addEventListener('change', () => { const m = parseHM(timeIn.value); if (m !== null) { when.time = m; when.custom = true; redo(); } });
+  root.append(h('div', { class: 'sec' }, h('h2', { class: 'h2' }, t('stop.next')),
+    h('div', { class: 'plan__when', style: { marginTop: '8px' } }, dateIn, timeIn,
+      h('button', { type: 'button', class: 'btn btn--line btn--small', onclick: () => { when.custom = false; redo(); } }, t('plan.now')))));
+
+  const depBox = h('div', { 'aria-live': 'polite' }, h('p', { class: 'empty' }, t('app.loading')));
+  root.append(depBox);
+
+  // actions
+  const ll = g.lat !== undefined ? [g.lat, g.lon] : null;
+  const actions = h('div', { class: 'sec stack' },
+    h('div', { class: 'row', style: { flexWrap: 'wrap' } },
+      h('a', { class: 'btn btn--line btn--small', href: planHash({ kind: 'stop', gid }, null) }, t('stop.planfrom')),
+      h('a', { class: 'btn btn--line btn--small', href: planHash(null, { kind: 'stop', gid }) }, t('stop.planto'))),
+    ll ? h('div', null, h('a', { class: 'btn btn--line', href: gmapsUrl(ll), target: '_blank', rel: 'noopener' }, icon('ext'), t('stop.gmaps')), h('p', { class: 'gmaps-cap' }, t('stop.gmaps.cap'))) : null,
+    h('p', { class: 'note' }, t('plan.note')));
+  root.append(actions);
+
+  // nearby places
+  if (ll) {
+    const near = S.places.filter((p) => p.lat !== undefined).map((p) => ({ p, m: distM(ll[0], ll[1], p.lat, p.lon) })).filter((x) => x.m <= 450).sort((a, b) => a.m - b.m).slice(0, 8);
+    if (near.length) {
+      root.append(h('h2', { class: 'listhead' }, t('stop.places')));
+      root.append(h('ul', { class: 'list' }, near.map((x) => h('li', null, h('a', { class: 'item', href: '#/place/' + x.p.id },
+        h('span', { class: 'item__main' }, h('span', { class: 'item__title' }, placeLabel(x.p))),
+        h('span', { class: 'item__end num' }, t('plan.walk', { n: walkMin(x.m) }), icon('chev')))))));
+    }
+  }
+  M.showGroup(gid);
+
+  if (!inFeed(when.date)) {
+    const f = feedDates();
+    depBox.textContent = '';
+    depBox.append(h('p', { class: 'empty' }, t('plan.nodata', { a: fmtDateLong(f.start), b: fmtDateLong(f.end) })));
+    return;
+  }
+  await loadAllLines();
+  depBox.textContent = '';
+  const closedAll = closedStops(when.date);
+  for (const sid of g.stops) {
+    const s = S.net.stops[sid];
+    if (g.stops.length > 1 || s.s) depBox.append(h('h3', { class: 'sidehead' }, s.s ? h('span', { class: 'chip chip--side' }, s.s) : null, s.s ? t('stop.side', { s: s.s }) : s.n));
+    // every line direction that departs from this stop
+    const pairs = [];
+    for (const l of S.net.lines) {
+      const data = S.lines[l.id];
+      if (!data) continue;
+      for (const dir of data.dirs) {
+        const i = dir.stops.indexOf(sid);
+        if (i < 0) continue;
+        pairs.push({ line: l.id, dir, departs: dir.stops.some((x, k) => x === sid && k < dir.stops.length - 1) });
+      }
+    }
+    if (!pairs.length) continue;
+    const today = departures(sid, when.date, when.time);
+    let any = false;
+    for (const pr of pairs) {
+      const meta = S.lineMeta[pr.line];
+      const dmeta = meta.dirs.find((d) => d.id === pr.dir.id) || {};
+      const box = h('div', { class: 'dep' });
+      box.append(h('div', { class: 'dep__head' }, h('a', { class: 'hit', href: '#/line/' + pr.line + '?dir=' + pr.dir.id, style: { textDecoration: 'none' } }, badge(pr.line)), h('span', { class: 'dep__dir' }, t('stop.towards', { x: dmeta.headsign || '' }))));
+      if (closedAll[pr.line] && closedAll[pr.line].has(sid)) {
+        box.append(h('p', { class: 'small tight', style: { marginTop: '4px' } }, t('stop.closed')));
+        depBox.append(box); any = true; continue;
+      }
+      if (!pr.departs) { box.append(h('p', { class: 'small muted', style: { marginTop: '4px' } }, t('stop.lastStop'))); depBox.append(box); any = true; continue; }
+      const list = today.filter((d) => d.line === pr.line && d.dirId === pr.dir.id);
+      if (list.length) {
+        const times = h('div', { class: 'dep__times' });
+        const shown = list.slice(0, 6);
+        const shared = shown.every((d) => d.note === shown[0].note) ? shown[0].note : null;
+        shown.forEach((d, k) => {
+          const el = h('span', { class: 'dep__t' + (k === 0 ? ' is-first' : '') }, (d.est ? '≈' : '') + hm(d.t) + (d.unc ? '?' : ''));
+          const note = d.note && S.net.notes[d.note];
+          if (note && shared === null) el.append(h('small', { title: tr(note) }, tr({ pt: note.short_pt, en: note.short_en })));
+          // a trip that ends before the usual last stop says so
+          const end = S.net.stops[d.endStop];
+          if (end && end.n !== dmeta.headsign) el.append(h('small', null, t('line.to', { x: end.n })));
+          times.append(el);
+        });
+        box.append(times);
+        if (shared && S.net.notes[shared]) box.append(h('p', { class: 'dep__note' }, tr(S.net.notes[shared])));
+        if (shown.some((d) => d.est)) box.append(h('p', { class: 'dep__note' }, '≈ ' + t('plan.est')));
+      } else {
+        // look ahead for the first departure on a later day
+        let found = null;
+        for (let k = 1; k <= 7 && !found; k++) {
+          const day = addDays(when.date, k);
+          if (!inFeed(day)) break;
+          const d = departures(sid, day, 0).filter((x) => x.line === pr.line && x.dirId === pr.dir.id);
+          if (d.length) found = { day, t: d[0].t, est: d[0].est };
+        }
+        box.append(h('p', { class: 'small muted', style: { marginTop: '4px' } }, t('stop.none') + ' ' + (found ? t('stop.first', { date: fmtDate(found.day), t: (found.est ? '≈' : '') + hm(found.t) }) : t('stop.noservice'))));
+      }
+      depBox.append(box);
+      any = true;
+    }
+    if (!any) depBox.append(h('p', { class: 'empty' }, t('stop.noservice')));
+  }
+}

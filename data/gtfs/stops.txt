@@ -1,0 +1,549 @@
+stop_id,stop_name,stop_lat,stop_lon,zone_id,location_type,platform_code,position_source,position_note
+109-atalaia-a,109 / Atalaia A,40.668246,-8.608039,Z2,0,A,osm,node/5398020241
+109-atalaia-b,109 / Atalaia B,40.668168,-8.607883,Z2,0,B,osm,node/5398020242
+109-deposito-de-cacia-a,109 / Depósito de Cacia A,40.665869,-8.609975,Z2,0,A,osm,node/5398020239
+109-deposito-de-cacia-b,109 / Depósito de Cacia B,40.665787,-8.609794,Z2,0,B,osm,node/5398020240
+109-sacobao-a,109 / Sacobão A,40.623448,-8.650548,Z1,0,A,osm,node/5403721324
+109-sacobao-b,109 / Sacobão B,40.623533,-8.650711,Z1,0,B,osm,node/5403721323
+109-verdemilho-a,109 / Verdemilho A,40.620672,-8.652947,Z1,0,A,osm,node/3575233596
+109-verdemilho-b,109 / Verdemilho B,40.620736,-8.653068,Z1,0,B,osm,node/5403721327
+alaguela-a,Alaguela A,40.629746,-8.573282,Z2,0,A,osm,node/5402265142
+alaguela-b,Alaguela B,40.629647,-8.573318,Z2,0,B,osm,node/5402265143
+alameda-igreja-a,Alameda / Igreja A,40.584219,-8.618276,Z2,0,A,osm,node/5405381395
+alameda-igreja-b,Alameda / Igreja B,40.584228,-8.61841,Z2,0,B,osm,node/5405381394
+alminhas-da-taipa-a,Alminhas da Taipa A,40.594515,-8.547403,Z2,0,A,osm,node/5401447549
+alminhas-da-taipa-b,Alminhas da Taipa B,40.594583,-8.547534,Z2,0,B,osm,node/5401447552
+antiga-casa-do-povo,Antiga Casa do Povo,40.610751,-8.63547,Z1,0,,osm,node/5403605327
+antigas-escolas-de-verba,Antigas Escolas de Verba,40.558738,-8.593111,Z2,0,,osm,node/5410260328
+arco-do-comercio,Arco do Comércio,40.642507,-8.651568,Z1,0,,approx:timing,placed along the route between Escola da Vera Cruz and R. Clube dos Galitos A in proportion to the printed times
+areais-a,Areais A,40.628668,-8.628754,Z1,0,A,osm,node/5395534121
+areais-b,Areais B,40.628635,-8.62865,Z1,0,B,osm,node/5403414329
+areosa-1-a,Areosa 1 A,40.632643,-8.58007,Z2,0,A,osm,node/12488290245
+areosa-a,Areosa A,40.631632,-8.578234,Z2,0,A,osm,node/5402265150
+areosa-b,Areosa B,40.631535,-8.578314,Z2,0,B,osm,node/5402265151
+arquivo-distrital-a,Arquivo Distrital A,40.605042,-8.639401,Z1,0,A,osm,node/5412037206
+arquivo-distrital-b,Arquivo Distrital B,40.605389,-8.640569,Z1,0,B,osm,node/5412037205
+arrocheira-a,Arrocheira A,40.663428,-8.623993,Z1,0,A,osm:order,"OSM stop point node/5396335647, on the route between R. das Flores A and Escola de Mataduços A and part of this line's OSM route; its OSM name is ""Arrocheiras"""
+arrocheira-b,Arrocheira B,40.663339,-8.623889,Z1,0,B,osm:order,"OSM stop point node/5396335648, on the route between Escola de Mataduços B and R. das Flores B and part of this line's OSM route; its OSM name is ""Arrocheiras"""
+av-25-de-abril-escola-jose-estevao-a,Av. 25 de Abril - Escola José Estevão A,40.638529,-8.649731,Z1,0,A,osm,node/5368271758
+av-25-de-abril-escola-jose-estevao-b,Av. 25 de Abril - Escola José Estevão B,40.638615,-8.650071,Z1,0,B,osm,node/1699892416
+av-25-de-abril-escola-mario-sacramento-a,Av. 25 de Abril - Escola Mário Sacramento A,40.636563,-8.64727,Z1,0,A,osm,node/5368271761
+av-25-de-abril-escola-mario-sacramento-b,Av. 25 de Abril - Escola Mário Sacramento B,40.636686,-8.647664,Z1,0,B,osm,node/5368271760
+av-5-de-outubro-a,Av. 5 de Outubro A,40.640624,-8.648154,Z1,0,A,approx:opposite,"across the road from Av. 5 de Outubro B, which is itself approximate"
+av-5-de-outubro-b,Av. 5 de Outubro B,40.640744,-8.648351,Z1,0,B,approx:street,middle of the route's run along Av. 5 de Outubro (484 m)
+av-adelino-amaro-da-costa-a,Av. Adelino Amaro da Costa A,40.640011,-8.640606,Z1,0,A,osm:order,"OSM stop point node/5394204040, on the route between Forca - Túnel A and Terminal Rodoviário de Aveiro (Cais 2); its OSM name is ""Forca - Loja do Cidadão"""
+av-adelino-amaro-da-costa-b,Av. Adelino Amaro da Costa B,40.640008,-8.640356,Z1,0,B,osm:order,"OSM stop point node/5394204039, on the route between Terminal Rodoviário de Aveiro (Cais 2) and Forca - Túnel B; its OSM name is ""Forca - Loja do Cidadão"""
+av-da-forca-aerea-a,Av. da Força Aérea A,40.647782,-8.644992,Z1,0,A,osm,node/14294036634
+av-da-forca-aerea-b,Av. da Força Aérea B,40.647658,-8.645142,Z1,0,B,osm,node/14049654914
+av-da-oita-a,Av. da Oita A,40.634798,-8.648349,Z1,0,A,osm,node/1699881440
+av-da-oita-b,Av. da Oita B,40.635171,-8.648107,Z1,0,B,osm,node/5368271755
+av-da-universidade-a,Av. da Universidade A,40.63152,-8.654851,Z1,0,A,osm,node/4852045629
+av-da-universidade-b,Av. da Universidade B,40.631626,-8.654715,Z1,0,B,osm,node/4852088191
+av-de-araujo-e-silva-a,Av. de Araújo e Silva A,40.63372,-8.649403,Z1,0,A,osm,node/1699728722
+av-de-araujo-e-silva-b,Av. de Araújo e Silva B,40.633716,-8.649258,Z1,0,B,osm,node/5409307682
+av-dr-lourenco-peixinho-capitania-a,Av. Dr. Lourenço Peixinho - Capitania A,40.641957,-8.651307,Z1,0,A,osm,node/12714314218
+av-dr-lourenco-peixinho-capitania-b,Av. Dr. Lourenço Peixinho - Capitania B,40.642155,-8.651392,Z1,0,B,osm,node/12714040354
+av-dr-lourenco-peixinho-ctt-a,Av. Dr. Lourenço Peixinho - CTT A,40.643259,-8.644672,Z1,0,A,osm,node/4852088188
+av-dr-lourenco-peixinho-ctt-b,Av. Dr. Lourenço Peixinho - CTT B,40.64339,-8.645105,Z1,0,B,osm,node/1699701236
+av-dr-lourenco-peixinho-oita-a,Av. Dr. Lourenço Peixinho - Oita A,40.642762,-8.647194,Z1,0,A,osm,node/4852045623
+av-dr-lourenco-peixinho-oita-b,Av. Dr. Lourenço Peixinho - Oita B,40.642962,-8.64735,Z1,0,B,osm,node/4852045622
+av-dr-mario-sacramento-centro-saude-a,Av. Dr. Mário Sacramento - Centro Saúde A,40.631845,-8.64831,Z1,0,A,osm:order,"OSM stop point node/1362965517, on the route between R. Dr. Mário Sacramento A and Av. da Oita A; its OSM name is ""Rua Doutor Mário Sacramento - Centro de Saúde A"""
+av-dr-mario-sacramento-centro-saude-b,Av. Dr. Mário Sacramento - Centro Saúde B,40.631384,-8.648412,Z1,0,B,osm:order,"OSM stop point node/1362965504, on the route between Av. da Oita B and R. Dr. Mário Sacramento B; its OSM name is ""Rua Doutor Mário Sacramento - Centro de Saúde B"""
+av-santa-joana-a,Av. Santa Joana A,40.637798,-8.65216,Z1,0,A,osm,node/1699728731
+av-santa-joana-b,Av. Santa Joana B,40.638376,-8.651834,Z1,0,B,osm,node/1799579515
+azurva-cacieira-a,Azurva / Cacieira A,40.636708,-8.588401,Z2,0,A,osm,node/5402570671
+azurva-cacieira-b,Azurva / Cacieira B,40.636332,-8.587186,Z2,0,B,osm,node/5402570670
+azurva-pontao-a17-a,Azurva (Pontão A17) A,40.638752,-8.603123,Z2,0,A,osm,node/1901192161
+azurva-pontao-a17-b,Azurva (Pontão A17) B,40.638639,-8.603146,Z2,0,B,osm,node/2185740642
+barrocas-a,Barrocas A,40.645926,-8.642659,Z1,0,A,osm,node/14049654921
+barrocas-b,Barrocas B,40.645822,-8.642842,Z1,0,B,osm,node/13906889841
+benfeitas-a,Benfeitas A,40.629116,-8.569479,Z2,0,A,osm,node/5402264481
+benfeitas-b,Benfeitas B,40.629024,-8.569499,Z2,0,B,osm,node/5402264482
+bica,Bica,40.574331,-8.593038,Z2,0,,approx:interpolated,evenly spaced along the route between R. do Chaimite and Gândara A
+bico-da-gandara-a,Bico da Gândara A,40.603215,-8.609776,Z2,0,A,approx:interpolated,evenly spaced along the route between EB23 Castro Matoso B and Junta de Freguesia de São Bernardo A
+bico-da-gandara-b,Bico da Gândara B,40.60309,-8.609807,Z2,0,B,approx:opposite,"across the road from Bico da Gândara A, which is itself approximate"
+bombeiros-da-celulose,Bombeiros da Celulose,40.68268,-8.595691,Z2,0,,approx:interpolated,evenly spaced along the route between João Padeiro A and Junta de Freguesia de Cacia
+bombeiros-novos,Bombeiros Novos,40.643818,-8.651343,Z1,0,,osm,node/14294137871
+botafogo-a,Botafogo A,40.616902,-8.654498,Z1,0,A,osm,node/5403721329
+botafogo-b,Botafogo B,40.617708,-8.655093,Z1,0,B,osm,node/5403721331
+cabeco-quintas-a,Cabeço Quintãs A,40.58172,-8.617527,Z2,0,A,osm,node/4874252554
+cabeco-quintas-b,Cabeço Quintãs B,40.58165,-8.617593,Z2,0,B,osm,node/5405381403
+cacadores-10-misericordia,Caçadores 10 - Misericórdia,40.640793,-8.653032,Z1,0,,osm:order,"OSM stop point node/2808808538, on the route between Av. Dr. Lourenço Peixinho - Capitania B and Av. 25 de Abril - Escola José Estevão B; its OSM name is ""Rua Caçadores 10 - Misericórdia"""
+cacadores-10-se,Caçadores 10 - Sé,40.639984,-8.651159,Z1,0,,osm:order,"OSM stop point node/2834104313, on the route between Av. Santa Joana A and Av. Dr. Lourenço Peixinho - Capitania A; its OSM name is ""R. Caçadores 10 - Sé"""
+cafelada-1,Cafelada 1,40.568919,-8.589577,Z2,0,,approx:interpolated,evenly spaced along the route between R. do Chaimite and Gândara A
+cafelada-2,Cafelada 2,40.571496,-8.591728,Z2,0,,approx:interpolated,evenly spaced along the route between R. do Chaimite and Gândara A
+caiao-a,Caião A,40.63956,-8.622085,Z1,0,A,osm,node/5403333724
+caiao-b,Caião B,40.639925,-8.622471,Z1,0,B,osm,node/5403333725
+cais-da-fonte-nova-a,Cais da Fonte Nova A,40.639286,-8.643428,Z1,0,A,approx:street,"on Cais da Fonte Nova, where the route runs along it (309 m); position along it from the printed times"
+cais-da-fonte-nova-b,Cais da Fonte Nova B,40.639325,-8.643586,Z1,0,B,approx:opposite,"across the road from Cais da Fonte Nova A, which is itself approximate"
+campinhos-misericordia-a,Campinhos Misericórdia A,40.615212,-8.612619,Z2,0,A,osm,node/5395534166
+campinhos-misericordia-b,Campinhos Misericórdia B,40.615558,-8.612736,Z2,0,B,osm,node/5395534167
+campo-das-pocas-a,Campo das Poças A,40.593354,-8.540677,Z2,0,A,osm,node/5401447542
+campo-das-pocas-b,Campo das Poças B,40.593283,-8.540723,Z2,0,B,osm,node/5401447543
+campo-de-futebol-estrela-azul,Campo de Futebol Estrela Azul,40.681676,-8.60146,Z2,0,,osm,node/5396679250
+campo-de-futebol-estrela-azul-a,Campo de Futebol Estrela Azul A,40.681744,-8.601517,Z2,0,A,osm,node/4873436914
+campo-do-monte,Campo do Monte,40.621416,-8.57403,Z2,0,,osm,node/5402264501
+capela-da-alumieira-a,Capela da Alumieira A,40.663439,-8.628561,Z1,0,A,osm:order,"OSM stop point node/2906200959, on the route between R. das Flores A and Escola de Mataduços A and part of this line's OSM route; its OSM name is ""Capela d'Alumieira"""
+capela-da-alumieira-b,Capela da Alumieira B,40.663505,-8.628494,Z1,0,B,osm:order,"OSM stop point node/4873436918, on the route between Escola de Mataduços B and R. das Flores B and part of this line's OSM route; its OSM name is ""Capela d'Alumieira"""
+capela-da-taipa-a,Capela da Taipa A,40.598983,-8.531896,Z2,0,A,osm,node/5401447596
+capela-da-taipa-b,Capela da Taipa B,40.59908,-8.531981,Z2,0,B,osm,node/5401447597
+capela-de-aradas-a,Capela de Aradas A,40.622003,-8.643386,Z1,0,A,osm,node/5403604506
+capela-de-aradas-b,Capela de Aradas B,40.622246,-8.643756,Z1,0,B,osm,node/5403604505
+capela-de-s-bras,Capela de S. Brás,40.627858,-8.616705,Z1,0,,osm,node/5394204054
+capela-de-s-pedro-a,Capela de S. Pedro A,40.653599,-8.583957,Z2,0,A,osm,node/5398472038
+capela-de-s-pedro-b,Capela de S. Pedro B,40.653557,-8.583794,Z2,0,B,osm,node/5398472039
+capela-de-s-romao-a,Capela de S. Romão A,40.63048,-8.597837,Z1,0,A,osm,node/5403411400
+capela-de-s-romao-b,Capela de S. Romão B,40.630547,-8.597764,Z1,0,B,osm,node/5403411399
+capela-de-sao-geraldo-a,Capela de São Geraldo A,40.634486,-8.628847,Z1,0,A,osm,node/5394204048
+capela-de-sao-geraldo-b,Capela de São Geraldo B,40.635031,-8.629736,Z1,0,B,osm,node/5395534150
+capela-qta-do-picado-a,Capela Qtª do Picado A,40.595605,-8.625099,Z2,0,A,osm,node/5412038926
+capela-qta-do-picado-b,Capela Qtª do Picado B,40.595506,-8.625117,Z2,0,B,osm,node/5412038927
+capitao-lebre-julio-catarino-a,Capitão Lebre / Júlio Catarino A,40.613786,-8.652883,Z1,0,A,osm,node/5412037179
+capitao-lebre-julio-catarino-b,Capitão Lebre / Júlio Catarino B,40.613851,-8.653015,Z1,0,B,osm,node/5412037180
+carregal-areosa-a,Carregal - Areosa A,40.577953,-8.558634,Z2,0,A,osm,node/5401229911
+carregal-areosa-b,Carregal - Areosa B,40.578026,-8.558726,Z2,0,B,osm,node/5401229910
+casa-das-framboesas,Casa das Framboesas,40.644855,-8.618743,Z1,0,,osm,node/5235682724
+cemiterio-de-taboeira-a,Cemitério de Taboeira A,40.659062,-8.583393,Z2,0,A,osm,node/5398472049
+cemiterio-de-taboeira-b,Cemitério de Taboeira B,40.659107,-8.583288,Z2,0,B,osm,node/5398472050
+centro-de-saude-a,Centro de Saúde A,40.631911,-8.647805,Z1,0,A,approx:timing,placed along the route between Av. de Araújo e Silva A and Forca - Túnel A in proportion to the printed times
+centro-de-saude-aradas-a,Centro de Saúde Aradas A,40.605365,-8.636493,Z1,0,A,osm,node/5412037208
+centro-de-saude-aradas-b,Centro de Saúde Aradas B,40.605552,-8.63645,Z1,0,B,osm,node/5412037210
+centro-de-saude-b,Centro de Saúde B,40.632109,-8.64786,Z1,0,B,approx:opposite,"across the road from Centro de Saúde A, which is itself approximate"
+ciencia-viva,Ciência Viva,40.638786,-8.657069,Z1,0,,approx:timing,placed along the route between Conservatório B and R. Clube dos Galitos B in proportion to the printed times
+cilha-da-sardinha,Cilha da Sardinha,40.622567,-8.566033,Z2,0,,osm,node/5402264520
+coimbrao-a,Coimbrão A,40.60732,-8.633596,Z2,0,A,osm,node/5412037211
+coimbrao-b,Coimbrão B,40.6073,-8.633705,Z2,0,B,osm,node/5412037212
+colegio-d-jose-i,Colégio D. José I,40.631651,-8.606547,Z1,0,,osm,node/3309670572
+conservatorio-a,Conservatório A,40.636228,-8.654303,Z1,0,A,osm,node/12559359154
+conservatorio-b,Conservatório B,40.636406,-8.65437,Z1,0,B,osm:order,"OSM stop point node/12463934474, on the route between Av. Santa Joana B and Hospital / Universidade A; its OSM name is ""Baixa Santo António"""
+correguinha,Correguinha,40.676543,-8.59986,Z2,0,,osm,node/12714709940
+correio-de-aradas,Correio de Aradas,40.618133,-8.642121,Z1,0,,osm,node/5403605321
+costa-do-valado-1-a,Costa do Valado 1 A,40.592751,-8.604362,Z2,0,A,approx:interpolated,evenly spaced along the route between R. do Chaimite and Gândara A
+costa-do-valado-1-b,Costa do Valado 1 B,40.592704,-8.604516,Z2,0,B,approx:opposite,"across the road from Costa do Valado 1 A, which is itself approximate"
+costa-do-valado-2-a,Costa do Valado 2 A,40.59527,-8.606801,Z2,0,A,approx:interpolated,evenly spaced along the route between R. do Chaimite and Gândara A
+costa-do-valado-2-b,Costa do Valado 2 B,40.595191,-8.60693,Z2,0,B,approx:opposite,"across the road from Costa do Valado 2 A, which is itself approximate"
+cruz-alta-a,Cruz Alta A,40.613398,-8.620188,Z2,0,A,approx:timing,placed along the route between EB23 Castro Matoso B and Junta de Freguesia de São Bernardo A in proportion to the printed times
+cruz-alta-b,Cruz Alta B,40.613317,-8.620316,Z2,0,B,approx:opposite,"across the road from Cruz Alta A, which is itself approximate"
+cruz-s-bernardo-a,Cruz. S. Bernardo A,40.631603,-8.644839,Z1,0,A,approx:interpolated,evenly spaced along the route between R. do Caseiro A and R. Dr. Mário Sacramento A
+cruz-s-bernardo-b,Cruz. S. Bernardo B,40.631507,-8.644947,Z1,0,B,approx:opposite,"across the road from Cruz. S. Bernardo A, which is itself approximate"
+cruzeiro-da-feira,Cruzeiro da Feira,40.609565,-8.589326,Z2,0,,osm,node/5395534137
+cruzeiro-do-carregal-a,Cruzeiro do Carregal A,40.578881,-8.549832,Z2,0,A,osm,node/5401231030
+cruzeiro-do-carregal-b,Cruzeiro do Carregal B,40.578929,-8.549903,Z2,0,B,osm,node/5401231031
+eb1-de-eixo,EB1 de Eixo,40.628069,-8.566782,Z2,0,,approx:interpolated,evenly spaced along the route between Eixo - Praça J. Magalhães Lima A and R. do Forno
+eb23-castro-matoso-a,EB23 Castro Matoso A,40.601531,-8.605595,Z2,0,A,osm,node/4874195966
+eb23-castro-matoso-b,EB23 Castro Matoso B,40.601411,-8.605554,Z2,0,B,osm,node/5405326919
+eb23-de-eixo,EB23 de Eixo,40.625702,-8.568761,Z2,0,,approx:interpolated,evenly spaced along the route between Eixo - Praça J. Magalhães Lima A and R. do Forno
+eb23-rio-novo-principe,EB23 Rio Novo Príncipe,40.681312,-8.59982,Z2,0,,osm,node/4873436913
+eb23-s-bernardo-a,EB23 S. Bernardo A,40.624736,-8.637272,Z1,0,A,osm:order,"OSM stop point node/5403434425, on the route between Santa Eufémia A and R. do Brejo A; its OSM name is ""Ernesto Paiva"""
+eb23-s-bernardo-b,EB23 S. Bernardo B,40.623953,-8.636671,Z1,0,B,osm:order,"OSM stop point node/1699734128, on the route between R. do Brejo B and Santa Eufémia B; its OSM name is ""EB 23 S. Bernardo"""
+eixo-praca-j-magalhaes-lima-a,Eixo - Praça J. Magalhães Lima A,40.628919,-8.564491,Z2,0,A,osm:order,"OSM stop point node/5402264478, on the route between Igreja de Eixo A and R. do Forno; its OSM name is ""Praça J. Magalhães Lima A"""
+eixo-praca-j-magalhaes-lima-b,Eixo - Praça J. Magalhães Lima B,40.628851,-8.564499,Z2,0,B,osm:order,"OSM stop point node/5402264477, on the route between Eixo - Praça J. Magalhães Lima A and Igreja de Eixo B; its OSM name is ""Praça J. Magalhães Lima B"""
+escola-areias-de-vilar-a,Escola Areias de Vilar A,40.626466,-8.630787,Z1,0,A,osm,node/5403414331
+escola-areias-de-vilar-b,Escola Areias de Vilar B,40.626394,-8.630847,Z1,0,B,osm,node/5403414332
+escola-da-vera-cruz,Escola da Vera Cruz,40.644182,-8.651614,Z1,0,,osm:order,"OSM stop point node/14294137870, on the route between R. António Rocha Madaíl A and R. Clube dos Galitos A and part of this line's OSM route; its OSM name is empty"
+escola-das-leirinhas,Escola das Leirinhas,40.613296,-8.637532,Z1,0,,osm,node/5403605324
+escola-de-eirol-a,Escola de Eirol A,40.608009,-8.531185,Z2,0,A,osm,node/5401447626
+escola-de-eirol-b,Escola de Eirol B,40.607989,-8.531266,Z2,0,B,osm,node/5401447625
+escola-de-mataducos-a,Escola de Mataduços A,40.660039,-8.62862,Z1,0,A,osm,node/5396335640
+escola-de-mataducos-b,Escola de Mataduços B,40.660246,-8.628659,Z1,0,B,osm,node/1393202030
+escola-eb23-de-aradas,Escola EB23 de Aradas,40.610218,-8.648421,Z1,0,,approx:timing,placed along the route between Escola Primária Bom Sucesso A and Largo Acácio Rosa A in proportion to the printed times
+escola-jaime-magalhaes-lima-a,Escola Jaime Magalhães Lima A,40.646566,-8.633897,Z1,0,A,osm,node/12488290246
+escola-jaime-magalhaes-lima-b,Escola Jaime Magalhães Lima B,40.646347,-8.633398,Z1,0,B,osm,node/12488290247
+escola-no1-a,Escola nº1 - A,40.634518,-8.644537,Z1,0,A,approx:timing,placed along the route between Av. de Araújo e Silva A and Forca - Túnel A in proportion to the printed times
+escola-no1-b,Escola nº1 - B,40.63455,-8.644697,Z1,0,B,approx:opposite,"across the road from Escola nº1 - A, which is itself approximate"
+escola-primaria-aradas,Escola Primária Aradas,40.620488,-8.641425,Z1,0,,osm,node/5403661476
+escola-primaria-bom-sucesso-a,Escola Primária Bom Sucesso A,40.607435,-8.644973,Z1,0,A,osm,node/5412037202
+escola-primaria-bom-sucesso-b,Escola Primária Bom Sucesso B,40.607377,-8.64503,Z1,0,B,osm,node/5412037203
+escolas-de-nariz,Escolas de Nariz,40.537495,-8.590708,Z2,0,,osm:order,"OSM stop point node/4874315941, on the route between Largo do Cruzeiro and Rotunda do Canto da Leira and part of this line's OSM route; its OSM name is empty"
+escolas-de-povoa-do-paco-a,Escolas de Póvoa do Paço A,40.676975,-8.627272,Z2,0,A,osm,node/5396335662
+escolas-de-povoa-do-paco-b,Escolas de Póvoa do Paço B,40.676939,-8.627228,Z2,0,B,osm,node/5396335661
+escolas-de-santiago,Escolas de Santiago,40.627035,-8.649216,Z1,0,,osm,node/1364747305
+escolas-qta-do-picado-a,Escolas Qtª do Picado A,40.597407,-8.626782,Z2,0,A,osm,node/5412038921
+escolas-qta-do-picado-b,Escolas Qtª do Picado B,40.597346,-8.626872,Z2,0,B,osm,node/5412038922
+escolas-solposto-a,Escolas Solposto A,40.625629,-8.613979,Z1,0,A,osm,node/5395534160
+escolas-solposto-b,Escolas Solposto B,40.624867,-8.614065,Z1,0,B,osm,node/5395534159
+escolas-velhas-azurva-a,Escolas Velhas Azurva A,40.637672,-8.592711,Z2,0,A,osm,node/5402570674
+escolas-velhas-azurva-b,Escolas Velhas Azurva B,40.637585,-8.592711,Z2,0,B,osm,node/5402570673
+escolas-velhas-oliveirinha-a,Escolas Velhas Oliveirinha A,40.606085,-8.595606,Z2,0,A,osm,node/5395534182
+escolas-velhas-oliveirinha-b,Escolas Velhas Oliveirinha B,40.606009,-8.594726,Z2,0,B,osm,node/5395534183
+esgueira-carramona,Esgueira - Carramona,40.64844,-8.630387,Z1,0,,osm,node/1506392529
+esgueira-luciano-de-castro-a,Esgueira - Luciano de Castro A,40.647453,-8.633154,Z1,0,A,osm,node/12587793311
+esgueira-luciano-de-castro-b,Esgueira - Luciano de Castro B,40.647693,-8.632388,Z1,0,B,osm,node/5398378851
+esgueira-pelourinho,Esgueira - Pelourinho,40.648243,-8.628366,Z1,0,,osm,node/1506393470
+estacao-da-luz,Estação da Luz,40.584474,-8.619003,Z2,0,,approx:interpolated,evenly spaced along the route between Igreja Quintãs B and Igreja Quintãs A
+estacao-de-aveiro,Estação de Aveiro,40.643414,-8.64143,Z1,0,,osm,node/4857573219
+estacao-de-aveiro-arlindo-vincente,Estação de Aveiro - Arlindo Vincente,40.640755,-8.642004,Z1,0,,approx:timing,placed along the route between Av. Dr. Lourenço Peixinho - CTT A and Forca - Túnel A in proportion to the printed times
+estacao-quintas-a,Estação Quintãs A,40.591472,-8.610252,Z2,0,A,osm,node/5405327163
+estacao-quintas-b,Estação Quintãs B,40.591534,-8.610363,Z2,0,B,osm,node/5405327164
+estrada-da-refer-casa-do-povo-a,Estrada da Refer / Casa do Povo A,40.686688,-8.600058,Z2,0,A,osm,node/5396679246
+estrada-da-refer-casa-do-povo-b,Estrada da Refer / Casa do Povo B,40.687348,-8.60044,Z2,0,B,osm,node/5396679248
+estrada-nova-qta-do-loureiro-a,Estrada Nova / Qtª do Loureiro A,40.663828,-8.586249,Z2,0,A,osm,node/5398472052
+estrada-nova-qta-do-loureiro-b,Estrada Nova / Qtª do Loureiro B,40.663844,-8.586114,Z2,0,B,osm,node/5398472051
+estradas-de-portugal-a,Estradas de Portugal A,40.66138,-8.613252,Z1,0,A,osm,node/5398020238
+estradas-de-portugal-b,Estradas de Portugal B,40.661305,-8.613075,Z1,0,B,osm,node/5398020237
+eucalipto-a,Eucalipto A,40.62644,-8.647236,Z1,0,A,osm,node/5403604501
+eucalipto-b,Eucalipto B,40.625785,-8.647082,Z1,0,B,osm,node/5403604498
+fonte-da-vessada,Fonte da Vessada,40.558898,-8.585609,Z2,0,,osm,node/4874315947
+fonte-de-costeira,Fonte de Costeira,40.543565,-8.588882,Z2,0,,osm,node/4874315944
+fonte-de-esgueira,Fonte de Esgueira,40.64991,-8.6271,Z1,0,,osm,node/5398378854
+fonte-velha-a,Fonte Velha A,40.590761,-8.621039,Z2,0,A,osm,node/5412038932
+fonte-velha-b,Fonte Velha B,40.590744,-8.621151,Z2,0,B,osm,node/5412038933
+forca-hospital-a,Forca - Hospital A,40.638039,-8.634962,Z1,0,A,osm:order,"OSM stop point node/14294036640, on the route between Forca - Túnel A and Terminal Rodoviário de Aveiro (Cais 2) and part of this line's OSM route; its OSM name is empty"
+forca-hospital-b,Forca - Hospital B,40.637591,-8.635538,Z1,0,B,osm:order,"OSM stop point node/14294036639, on the route between Terminal Rodoviário de Aveiro (Cais 2) and Forca - Túnel B and part of this line's OSM route; its OSM name is empty"
+forca-tunel-a,Forca - Túnel A,40.640676,-8.641452,Z1,0,A,osm,node/5395534139
+forca-tunel-b,Forca - Túnel B,40.640887,-8.641393,Z1,0,B,osm,node/5394204043
+forte-da-barra,Forte da Barra,40.649904,-8.730027,ZF,0,,osm,node/2466332078
+forum,Forum,40.640893,-8.652987,Z1,0,,osm:order,"OSM stop point node/2541193609, on the route between Av. Santa Joana A and Av. Dr. Lourenço Peixinho - Capitania A and part of this line's OSM route; its OSM name is ""R. Caçadores 10 - Misericórdia"""
+gandara-a,Gândara A,40.598111,-8.608247,Z2,0,A,osm,node/5405326920
+gandara-b,Gândara B,40.598268,-8.608488,Z2,0,B,osm,node/4874522244
+gen-costa-cascais-a,Gen. Costa Cascais A,40.644455,-8.624692,Z1,0,A,osm,node/5398378859
+gen-costa-cascais-b,Gen. Costa Cascais B,40.644126,-8.624634,Z1,0,B,osm,node/4897308747
+glicinias-a,Glicínias A,40.626706,-8.645682,Z1,0,A,osm,node/5403434434
+glicinias-b,Glicínias B,40.626221,-8.645386,Z1,0,B,osm,node/5403434435
+granja-bica,Granja - Bica,40.599054,-8.580684,Z2,0,,osm,node/5395634176
+guarda-fiscal-iscia-a,Guarda Fiscal / ISCIA A,40.636883,-8.63299,Z1,0,A,osm,node/5394204047
+guarda-fiscal-iscia-b,Guarda Fiscal / ISCIA B,40.636821,-8.632878,Z1,0,B,osm,node/5395534148
+hipermercados-1-a,Hipermercados 1 A,40.650509,-8.617228,Z1,0,A,osm,node/5398378869
+hipermercados-1-b,Hipermercados 1 B,40.650551,-8.616939,Z1,0,B,osm,node/5398378868
+hipermercados-2-a,Hipermercados 2 A,40.648964,-8.619624,Z1,0,A,osm,node/5398378865
+hipermercados-2-b,Hipermercados 2 B,40.648727,-8.619491,Z1,0,B,osm,node/5398378864
+horta-a,Horta A,40.621927,-8.546959,Z2,0,A,osm,node/5370055669
+horta-b,Horta B,40.621855,-8.547037,Z2,0,B,osm,node/5401501451
+hospital-universidade-a,Hospital / Universidade A,40.63474,-8.65619,Z1,0,A,osm,node/4852045630
+hospital-universidade-b,Hospital / Universidade B,40.63494,-8.655731,Z1,0,B,osm,node/4852045631
+igreja-de-eixo-a,Igreja de Eixo A,40.628167,-8.561787,Z2,0,A,osm,node/5402264473
+igreja-de-eixo-b,Igreja de Eixo B,40.628183,-8.562081,Z2,0,B,osm,node/5402264474
+igreja-de-esgueira-a,Igreja de Esgueira A,40.647943,-8.626876,Z1,0,A,osm,node/2897858047
+igreja-de-esgueira-b,Igreja de Esgueira B,40.647579,-8.626773,Z1,0,B,osm,node/5398378856
+igreja-de-s-bernardo-a,Igreja de S. Bernardo A,40.619783,-8.626373,Z1,0,A,approx:interpolated,evenly spaced along the route between Junta de Freguesia de São Bernardo A and Santa Eufémia A
+igreja-de-s-bernardo-b,Igreja de S. Bernardo B,40.619676,-8.626463,Z1,0,B,approx:opposite,"across the road from Igreja de S. Bernardo A, which is itself approximate"
+igreja-de-taboeira-a,Igreja de Taboeira A,40.655693,-8.57946,Z2,0,A,osm,node/5398472043
+igreja-de-taboeira-b,Igreja de Taboeira B,40.655818,-8.579442,Z2,0,B,osm,node/5398472044
+igreja-povoa-do-valado,Igreja Póvoa do Valado,40.575226,-8.593237,Z2,0,,approx:timing,placed along the route between Gândara B and R. do Chaimite in proportion to the printed times
+igreja-quintas-a,Igreja Quintãs A,40.584399,-8.618883,Z2,0,A,osm,node/5405381399
+igreja-quintas-b,Igreja Quintãs B,40.584418,-8.61898,Z2,0,B,osm,node/5405381400
+iscaua-a,ISCAUA A,40.630701,-8.653378,Z1,0,A,osm,node/4852045632
+iscaua-b,ISCAUA B,40.630871,-8.653275,Z1,0,B,osm,node/1699814700
+joao-padeiro-a,João Padeiro A,40.679204,-8.593898,Z2,0,A,osm,node/12714709941
+joao-padeiro-b,João Padeiro B,40.679291,-8.593931,Z2,0,B,osm,node/3575233906
+junta-de-freguesia-de-cacia,Junta de Freguesia de Cacia,40.683928,-8.597794,Z2,0,,osm,node/4873436915
+junta-de-freguesia-de-gloria-a,Junta de Freguesia de Glória A,40.632144,-8.649729,Z1,0,A,osm,node/4857334679
+junta-de-freguesia-de-gloria-b,Junta de Freguesia de Glória B,40.632289,-8.649705,Z1,0,B,osm,node/4857334680
+junta-de-freguesia-de-santa-joana,Junta de Freguesia de Santa Joana,40.632239,-8.61893,Z1,0,,osm,node/5395660099
+junta-de-freguesia-de-sao-bernardo-a,Junta de Freguesia de São Bernardo A,40.617027,-8.62333,Z1,0,A,osm,node/2906053934
+junta-de-freguesia-de-sao-bernardo-b,Junta de Freguesia de São Bernardo B,40.616781,-8.623325,Z1,0,B,osm,node/5409351472
+largo-acacio-rosa-a,Largo Acácio Rosa A,40.610397,-8.648599,Z1,0,A,osm,node/5412037196
+largo-acacio-rosa-b,Largo Acácio Rosa B,40.610299,-8.648721,Z1,0,B,osm,node/5412037195
+largo-da-capela-de-verba,Largo da Capela de Verba,40.558889,-8.596708,Z2,0,,osm,node/4874252551
+largo-da-feira-a,Largo da Feira A,40.607968,-8.591582,Z2,0,A,osm,node/5395634186
+largo-da-fonte-a,Largo da Fonte A,40.673213,-8.629094,Z1,0,A,osm,node/3774378053
+largo-da-fonte-b,Largo da Fonte B,40.67329,-8.629011,Z1,0,B,osm,node/5396335659
+largo-do-cruzeiro,Largo do Cruzeiro,40.541267,-8.595525,Z2,0,,osm,node/4874315937
+largo-do-rossio,Largo do Rossio,40.53643,-8.595182,Z2,0,,approx:interpolated,evenly spaced along the route between R Eng. Silvestre Cunha and R. do Rossio
+largo-manuel-mateus-ventura-a,Largo Manuel Mateus Ventura A,40.675766,-8.590232,Z2,0,A,osm,node/5398472060
+lavadouros-de-sarrazola-a,Lavadouros de Sarrazola A,40.687958,-8.60101,Z2,0,A,osm,node/5396679244
+lavadouros-de-sarrazola-b,Lavadouros de Sarrazola B,40.688143,-8.601621,Z2,0,B,osm,node/4873464186
+loja-do-cidadao-a,Loja do Cidadão A,40.638245,-8.639001,Z1,0,A,osm:order,"OSM stop point node/14294036672, on the route between Forca - Túnel A and Terminal Rodoviário de Aveiro (Cais 2) and part of this line's OSM route; its OSM name is empty"
+loja-do-cidadao-b,Loja do Cidadão B,40.638246,-8.638811,Z1,0,B,osm:order,"OSM stop point node/14294036671, on the route between Terminal Rodoviário de Aveiro (Cais 2) and Forca - Túnel B and part of this line's OSM route; its OSM name is empty"
+mamodeiro-centro,Mamodeiro Centro,40.577405,-8.593597,Z2,0,,approx:interpolated,evenly spaced along the route between R. do Chaimite and Gândara A
+mercado-de-santiago,Mercado de Santiago,40.627002,-8.65086,Z1,0,,osm,node/1364747303
+monte-cacia,Monte Cacia,40.67258,-8.604395,Z2,0,,osm,node/12714709939
+monte-do-paco-a,Monte do Paço A,40.667608,-8.619077,Z1,0,A,osm,node/1721651402
+monte-do-paco-b,Monte do Paço B,40.667533,-8.618983,Z1,0,B,osm,node/5396335652
+navigator,Navigator,40.680862,-8.593913,Z2,0,,approx:interpolated,evenly spaced along the route between João Padeiro A and Junta de Freguesia de Cacia
+nossa-senhora-de-fatima,Nossa Senhora de Fátima,40.583276,-8.596315,Z2,0,,approx:interpolated,evenly spaced along the route between R. do Chaimite and Gândara A
+olho-de-agua-a,Olho de Água A,40.653954,-8.624044,Z1,0,A,osm,node/3414738004
+olho-de-agua-b,Olho de Água B,40.653923,-8.623774,Z1,0,B,osm,node/3414738003
+parque-da-cidade-a,Parque da Cidade A,40.635902,-8.652243,Z1,0,A,approx:opposite,across the road from Parque da Cidade B
+parque-da-cidade-b,Parque da Cidade B,40.635978,-8.652129,Z1,0,B,osm:order,"OSM stop point node/1699728724, on the route between Av. de Araújo e Silva B and Conservatório B; its OSM name is ""Av. Araújo Silva / R. Castro Matoso"""
+parque-desportivo-a,Parque Desportivo A,40.615515,-8.53904,Z2,0,A,osm,node/5401501445
+parque-desportivo-b,Parque Desportivo B,40.61535,-8.539003,Z2,0,B,osm,node/5401501446
+patela-a,Patela A,40.63204,-8.627424,Z1,0,A,osm,node/5395534155
+patela-b,Patela B,40.631627,-8.62699,Z1,0,B,osm,node/5395534152
+picoto-urbanizacao,Picoto / Urbanização,40.606765,-8.5838,Z2,0,,osm,node/5395534135
+polivalente-eirol-a,Polivalente Eirol A,40.611176,-8.536637,Z2,0,A,osm,node/5401501441
+polivalente-eirol-b,Polivalente Eirol B,40.611093,-8.536713,Z2,0,B,osm,node/5401501440
+pontao-no-central-a,Pontão Nó Central A,40.635637,-8.635866,Z1,0,A,osm,node/1699826778
+pontao-no-central-b,Pontão Nó Central B,40.635789,-8.635715,Z1,0,B,osm,node/1699826804
+ponte-das-agras-a,Ponte das Agras A,40.649745,-8.6329,Z1,0,A,osm,node/5174144702
+ponte-das-agras-b,Ponte das Agras B,40.649701,-8.632649,Z1,0,B,osm,node/5174144701
+povoa-do-valado-de-cima,Póvoa do Valado de Cima,40.581323,-8.595662,Z2,0,,approx:interpolated,evenly spaced along the route between Gândara B and R. do Chaimite
+qta-cardadeiras,Qtª. Cardadeiras,40.646896,-8.618509,Z1,0,,approx:interpolated,evenly spaced along the route between R. de São Bartolomeu and Hipermercados 2 B
+qta-clementina,Qtª Clementina,40.670119,-8.618201,Z1,0,,osm,node/1721651331
+qta-da-condessa-a,Qtª da Condessa A,40.653732,-8.580887,Z2,0,A,osm,node/5398472041
+qta-da-condessa-b,Qtª da Condessa B,40.653625,-8.580824,Z2,0,B,osm,node/5398472042
+qta-das-rosas-a,Qtª das Rosas A,40.628094,-8.596265,Z1,0,A,osm,node/5403411403
+qta-das-rosas-b,Qtª das Rosas B,40.628183,-8.596238,Z1,0,B,osm,node/5403411402
+qta-de-santo-antonio,Qtª de Santo António,40.654283,-8.620933,Z1,0,,osm,node/5398020233
+qta-do-canha-a,Qtª do Canha A,40.624493,-8.646281,Z1,0,A,osm,node/5403604502
+qta-do-canha-b,Qtª do Canha B,40.624457,-8.646419,Z1,0,B,osm,node/5403604503
+qta-do-meu-sonho-a,Qtª do Meu Sonho A,40.62209,-8.630086,Z1,0,A,approx:interpolated,evenly spaced along the route between Junta de Freguesia de São Bernardo A and Santa Eufémia A
+qta-do-meu-sonho-b,Qtª do Meu Sonho B,40.621994,-8.630193,Z1,0,B,approx:opposite,"across the road from Qtª do Meu Sonho A, which is itself approximate"
+qta-do-picado,Qtª do Picado,40.600162,-8.629357,Z2,0,,osm,node/5412037217
+qta-do-simao,Qtª do Simão,40.658151,-8.615625,Z1,0,,osm,node/5398020234
+qta-do-torto-chao-do-alem-a,Qtª do Torto / Chão do Além A,40.624814,-8.606476,Z1,0,A,osm,node/5403411411
+qta-do-torto-chao-do-alem-b,Qtª do Torto / Chão do Além B,40.624746,-8.606526,Z1,0,B,osm,node/5403411412
+qta-do-torto-nascente-a,Qtª do Torto Nascente A,40.626522,-8.602205,Z1,0,A,osm,node/5403411410
+qta-do-torto-nascente-b,Qtª do Torto Nascente B,40.62646,-8.602128,Z1,0,B,osm,node/5403411409
+qta-sao-francisco,Qtª São Francisco,40.6208,-8.568529,Z2,0,,osm,node/5402264518
+r-1o-de-maio-alagoas-a,R. 1º de Maio / Alagoas A,40.63956,-8.610887,Z1,0,A,osm,node/2066397987
+r-1o-de-maio-alagoas-b,R. 1º de Maio / Alagoas B,40.63945,-8.610833,Z1,0,B,osm,node/5402570684
+r-25-abril-a,R. 25 Abril A,40.683029,-8.619731,Z2,0,A,osm,node/5396335669
+r-25-abril-b,R. 25 Abril B,40.682984,-8.619659,Z2,0,B,osm,node/5396335668
+r-31-de-janeiro-grine-a,R. 31 de Janeiro / Griné A,40.640558,-8.615463,Z1,0,A,osm,node/2185740650
+r-31-de-janeiro-grine-b,R. 31 de Janeiro / Griné B,40.640508,-8.615584,Z1,0,B,osm,node/5402570695
+r-31-de-janeiro-laranjeiras-a,R. 31 de Janeiro / Laranjeiras A,40.639425,-8.61389,Z1,0,A,osm,node/5402570692
+r-31-de-janeiro-laranjeiras-b,R. 31 de Janeiro / Laranjeiras B,40.639351,-8.613975,Z1,0,B,osm,node/5402570694
+r-31-de-janeiro-planalto-a,R. 31 de Janeiro / Planalto A,40.638074,-8.612106,Z1,0,A,osm,node/5402570690
+r-31-de-janeiro-planalto-b,R. 31 de Janeiro / Planalto B,40.637948,-8.61211,Z1,0,B,osm,node/5402570689
+r-8-de-dezembro,R. 8 de Dezembro,40.632203,-8.611067,Z1,0,,osm,node/5403333786
+r-amadeu-do-vale-1-a,R. Amadeu do Vale 1 A,40.678353,-8.599653,Z2,0,A,osm,node/5398472065
+r-amadeu-do-vale-1-b,R. Amadeu do Vale 1 B,40.678417,-8.599666,Z2,0,B,osm,node/5398472066
+r-amadeu-do-vale-2-a,R. Amadeu do Vale 2 A,40.67783,-8.604258,Z2,0,A,osm,node/5398472069
+r-amadeu-do-vale-2-b,R. Amadeu do Vale 2 B,40.677914,-8.60419,Z2,0,B,osm,node/5398472068
+r-anselmo-neto-a,R. Anselmo Neto A,40.613479,-8.613287,Z2,0,A,osm,node/5395534169
+r-anselmo-neto-b,R. Anselmo Neto B,40.613572,-8.613317,Z2,0,B,osm,node/5395534170
+r-antonio-rocha-madail-a,R. António Rocha Madaíl A,40.647712,-8.64764,Z1,0,A,osm,node/13905947750
+r-antonio-rocha-madail-b,R. António Rocha Madaíl B,40.647719,-8.647433,Z1,0,B,osm,node/14049654917
+r-bartolomeu-conde,R. Bartolomeu Conde,40.683277,-8.597733,Z2,0,,osm,node/5396679253
+r-bombeiros-velhos-a,R. Bombeiros Velhos A,40.631335,-8.65177,Z1,0,A,osm,node/1699814703
+r-bombeiros-velhos-b,R. Bombeiros Velhos B,40.631666,-8.651259,Z1,0,B,osm,node/5417734727
+r-calouste-gulbenkian-a,R. Calouste Gulbenkian A,40.636467,-8.656624,Z1,0,A,approx:street,"on R. Calouste Gulbenkian, where the route runs along it (357 m); position along it from the printed times"
+r-calouste-gulbenkian-b,R. Calouste Gulbenkian B,40.636554,-8.656504,Z1,0,B,approx:opposite,"across the road from R. Calouste Gulbenkian A, which is itself approximate"
+r-cega-a,R. Cega A,40.609835,-8.616092,Z2,0,A,approx:street,middle of the route's run along R. Cega (1609 m)
+r-cega-b,R. Cega B,40.609746,-8.616208,Z2,0,B,approx:opposite,"across the road from R. Cega A, which is itself approximate"
+r-cega-travessa-do-marco-a,R. Cega / Travessa do Marco A,40.609676,-8.615882,Z2,0,A,approx:street,middle of the route's run along R. Cega (1609 m)
+r-cega-travessa-do-marco-b,R. Cega / Travessa do Marco B,40.609586,-8.615999,Z2,0,B,approx:opposite,"across the road from R. Cega / Travessa do Marco A, which is itself approximate"
+r-chao-dos-ralos-a,R. Chão dos Ralos A,40.686327,-8.620272,Z2,0,A,osm,node/5396679224
+r-chao-dos-ralos-b,R. Chão dos Ralos B,40.686344,-8.620166,Z2,0,B,osm,node/5396679223
+r-clube-dos-galitos-a,R. Clube dos Galitos A,40.640963,-8.656007,Z1,0,A,osm,node/1799461738
+r-clube-dos-galitos-b,R. Clube dos Galitos B,40.640836,-8.655933,Z1,0,B,osm,node/5407623407
+r-conselheiro-arnaldo-vidal-a,R. Conselheiro Arnaldo Vidal A,40.607451,-8.598448,Z2,0,A,osm,node/5395534179
+r-conselheiro-arnaldo-vidal-b,R. Conselheiro Arnaldo Vidal B,40.607213,-8.598198,Z2,0,B,osm,node/5395534180
+r-d-joao-evangelista-lima-vidal-a,R. D. João Evangelista Lima Vidal A,40.631119,-8.625162,Z1,0,A,osm,node/5395534156
+r-d-joao-evangelista-lima-vidal-b,R. D. João Evangelista Lima Vidal B,40.631032,-8.624912,Z1,0,B,osm,node/5394204050
+r-da-arrota,R. da Arrôta,40.585727,-8.597656,Z2,0,,approx:interpolated,evenly spaced along the route between R. do Chaimite and Gândara A
+r-da-azenha-3-a,R. da Azenha 3 A,40.631978,-8.60217,Z1,0,A,osm,node/5403333801
+r-da-azenha-3-b,R. da Azenha 3 B,40.632129,-8.602205,Z1,0,B,osm,node/2066395967
+r-da-azenha-r-de-s-joao,R. da Azenha / R. de S. João,40.634143,-8.606244,Z1,0,,osm,node/5403333799
+r-da-charca-a,R. da Charca A,40.575855,-8.61037,Z2,0,A,osm,node/5410259983
+r-da-charca-b,R. da Charca B,40.575809,-8.610448,Z2,0,B,osm,node/5410259982
+r-da-floresta-a,R. da Floresta A,40.668384,-8.62214,Z1,0,A,osm,node/5396335655
+r-da-floresta-b,R. da Floresta B,40.668461,-8.622073,Z1,0,B,osm,node/5396335656
+r-da-igreja-a,R. da Igreja A,40.687704,-8.615632,Z2,0,A,osm,node/5396679231
+r-da-igreja-b,R. da Igreja B,40.687642,-8.615676,Z2,0,B,osm,node/5396679230
+r-da-infancia-a,R. da Infância A,40.657493,-8.580395,Z2,0,A,osm,node/5398472046
+r-da-infancia-b,R. da Infância B,40.657346,-8.580265,Z2,0,B,osm,node/5398472047
+r-da-liberdade,R. da Liberdade,40.672108,-8.587514,Z2,0,,approx:street,middle of the route's run along R. da Liberdade (353 m)
+r-da-liberdade-1-a,R. da Liberdade 1 A,40.655768,-8.624616,Z1,0,A,osm,node/3414383519
+r-da-liberdade-1-b,R. da Liberdade 1 B,40.656013,-8.624688,Z1,0,B,osm,node/5396335636
+r-da-liberdade-2-a,R. da Liberdade 2 A,40.656785,-8.625875,Z1,0,A,osm,node/5396335638
+r-da-liberdade-2-b,R. da Liberdade 2 B,40.656956,-8.625936,Z1,0,B,osm,node/4873436916
+r-da-liberdade-3-a,R. da Liberdade 3 A,40.658452,-8.627253,Z1,0,A,osm,node/5396335639
+r-da-liberdade-3-b,R. da Liberdade 3 B,40.658574,-8.627199,Z1,0,B,osm,node/4873436917
+r-da-liberdade-r-da-paz-a,R. da Liberdade / R. da Paz A,40.670825,-8.588282,Z2,0,A,osm,node/5398472054
+r-da-liberdade-r-da-paz-b,R. da Liberdade / R. da Paz B,40.670633,-8.588246,Z2,0,B,osm,node/5398472053
+r-da-qta-do-torto-r-azenha-da-moita-a,R. da Qtª do Torto / R. Azenha da Moita A,40.625199,-8.610989,Z1,0,A,osm,node/5403411417
+r-da-qta-do-torto-r-azenha-da-moita-b,R. da Qtª do Torto / R. Azenha da Moita B,40.625166,-8.611302,Z1,0,B,osm,node/5403411418
+r-da-ribeira-a,R. da Ribeira A,40.635483,-8.584459,Z2,0,A,osm,node/5402570667
+r-da-ribeira-b,R. da Ribeira B,40.635408,-8.584517,Z2,0,B,osm,node/5402570668
+r-das-flores-a,R. das Flores A,40.661173,-8.622198,Z1,0,A,osm,node/3414383518
+r-das-flores-b,R. das Flores B,40.661255,-8.62235,Z1,0,B,osm,node/5396335649
+r-das-quintas-a,R. das Quintas A,40.622919,-8.615199,Z1,0,A,osm,node/5403414321
+r-das-quintas-b,R. das Quintas B,40.622886,-8.615096,Z1,0,B,osm,node/5403414322
+r-das-quintas-verba,R. das Quintas / Verba,40.552514,-8.602003,Z2,0,,osm,node/5410259990
+r-das-rodas-a,R. das Rodas A,40.589128,-8.533681,Z2,0,A,osm,node/5401231069
+r-das-rodas-b,R. das Rodas B,40.589203,-8.533741,Z2,0,B,osm,node/5401231068
+r-das-rodas-igreja-a,R. das Rodas / Igreja A,40.58654,-8.536572,Z2,0,A,osm,node/5401231062
+r-das-rodas-igreja-b,R. das Rodas / Igreja B,40.586477,-8.536959,Z2,0,B,osm,node/5401231063
+r-de-aveiro,R. de Aveiro,40.580282,-8.595162,Z2,0,,approx:interpolated,evenly spaced along the route between R. do Chaimite and Gândara A
+r-de-aveiro-quintas-a,R. de Aveiro - Quintãs A,40.586818,-8.619064,Z2,0,A,osm,node/5412038936
+r-de-aveiro-quintas-b,R. de Aveiro - Quintãs B,40.586762,-8.619161,Z2,0,B,osm,node/5412038937
+r-de-jose-rosas,R. de José Rosas,40.584474,-8.619003,Z2,0,,approx:timing,placed along the route between Igreja Quintãs B and Igreja Quintãs A in proportion to the printed times
+r-de-ovar-urbanizacao-santiago,R. de Ovar - Urbanização Santiago,40.627229,-8.64822,Z1,0,,osm:order,"OSM stop point node/1364747314, on the route between Eucalipto A and Mercado de Santiago and part of this line's OSM route; its OSM name is ""R. de Ovar"""
+r-de-sao-bartolomeu,R. de São Bartolomeu,40.645041,-8.616953,Z1,0,,osm,node/1731964600
+r-de-sao-bras,R. de São Brás,40.629777,-8.620237,Z1,0,,osm,node/5394204053
+r-de-viseu,R. de Viseu,40.645254,-8.642375,Z1,0,,osm,node/1497656442
+r-direita-1,R. Direita 1,40.584474,-8.619003,Z2,0,,approx:interpolated,evenly spaced along the route between Igreja Quintãs B and Igreja Quintãs A
+r-direita-2,R. Direita 2,40.584474,-8.619003,Z2,0,,approx:interpolated,evenly spaced along the route between Igreja Quintãs B and Igreja Quintãs A
+r-direita-de-verba,R. Direita de Verba,40.559374,-8.601211,Z2,0,,osm,node/5410260331
+r-direita-do-carregal-a,R. Direita do Carregal A,,,Z2,0,A,missing,
+r-direita-do-carregal-b,R. Direita do Carregal B,,,Z2,0,B,missing,
+r-direita-povoa-do-valado,R. Direita Póvoa do Valado,40.575452,-8.593247,Z2,0,,approx:street,middle of the route's run along R. Direita Póvoa do Valado (2309 m)
+r-direita-r-da-estacao-a,R. Direita / R. da Estação A,40.593161,-8.622671,Z2,0,A,osm,node/5412038928
+r-direita-r-da-estacao-b,R. Direita / R. da Estação B,40.593341,-8.62299,Z2,0,B,osm,node/5412038929
+r-direita-r-do-abreu,R. Direita / R. do Abreu,40.616038,-8.63984,Z1,0,,osm,node/5403605322
+r-direita-r-do-beato-a,R. Direita / R. do Beato A,40.603232,-8.630886,Z2,0,A,osm,node/5412037214
+r-direita-r-do-beato-b,R. Direita / R. do Beato B,40.603569,-8.631259,Z2,0,B,osm,node/5412037215
+r-direita-r-do-sol-a,R. Direita / R. do Sol A,40.586711,-8.614986,Z2,0,A,osm,node/5405381392
+r-direita-r-do-sol-b,R. Direita / R. do Sol B,40.586727,-8.615173,Z2,0,B,osm,node/4874252552
+r-direita-r-dos-louros,R. Direita / R. dos Louros,40.600256,-8.629579,Z2,0,,approx:street,middle of the route's run along R. Direita (787 m)
+r-do-barreiro-a,R. do Barreiro A,40.62993,-8.61381,Z1,0,A,osm,node/5403333776
+r-do-barreiro-b,R. do Barreiro B,40.629824,-8.613726,Z1,0,B,osm,node/5403333777
+r-do-brejo-a,R. do Brejo A,40.623256,-8.64231,Z1,0,A,osm,node/5403434429
+r-do-brejo-b,R. do Brejo B,40.623237,-8.642396,Z1,0,B,osm,node/5403434430
+r-do-caseiro-a,R. do Caseiro A,40.62808,-8.639339,Z1,0,A,osm,node/1700009009
+r-do-caseiro-b,R. do Caseiro B,40.62805,-8.639541,Z1,0,B,osm,node/1700008998
+r-do-chaimite,R. do Chaimite,40.566064,-8.587904,Z2,0,,osm,node/4874315951
+r-do-forno,R. do Forno,40.623186,-8.571814,Z2,0,,osm,node/5402264494
+r-do-lamarao-a,R. do Lamarão A,40.579535,-8.613945,Z2,0,A,osm,node/5405381405
+r-do-lamarao-b,R. do Lamarão B,40.579487,-8.614591,Z2,0,B,osm,node/5405381404
+r-do-lameirao-a,R. do Lameirão A,40.56899,-8.607979,Z2,0,A,approx:interpolated,evenly spaced along the route between Verba B and R. da Charca A
+r-do-lameirao-b,R. do Lameirão B,40.569059,-8.608118,Z2,0,B,approx:opposite,"across the road from R. do Lameirão A, which is itself approximate"
+r-do-marco-a,R. do Marco A,40.612758,-8.615496,Z2,0,A,osm,node/5395534172
+r-do-marco-b,R. do Marco B,40.612686,-8.615559,Z2,0,B,osm,node/5395534173
+r-do-padrao-a,R. do Padrão A,40.678215,-8.592151,Z2,0,A,osm:order,"OSM stop point node/5398472063, on the route between João Padeiro A and Largo Manuel Mateus Ventura A and part of this line's OSM route; its OSM name is ""Escola Quinta do Loureiro"""
+r-do-padrao-b,R. do Padrão B,40.678256,-8.592011,Z2,0,B,osm:order,"OSM stop point node/5398472062, on the route between R. da Liberdade / R. da Paz B and João Padeiro B and part of this line's OSM route; its OSM name is ""Escola Quinta do Loureiro"""
+r-do-rossio,R. do Rossio,40.53379,-8.595814,Z2,0,,osm:order,"OSM stop point node/4874315940, on the route between Largo do Cruzeiro and Rotunda do Canto da Leira and part of this line's OSM route; its OSM name is empty"
+r-do-viso-1-a,R. do Viso 1 A,40.642604,-8.623225,Z1,0,A,osm,node/5403333721
+r-do-viso-1-b,R. do Viso 1 B,40.642651,-8.623405,Z1,0,B,osm,node/5403333722
+r-do-viso-2-a,R. do Viso 2 A,40.637316,-8.620204,Z1,0,A,osm,node/5403333741
+r-do-viso-2-b,R. do Viso 2 B,40.636952,-8.619984,Z1,0,B,osm,node/5403333744
+r-dos-campinhos-norte-a,R. dos Campinhos Norte A,40.6226,-8.613143,Z2,0,A,osm,node/5395534161
+r-dos-campinhos-norte-b,R. dos Campinhos Norte B,40.622304,-8.613176,Z2,0,B,osm,node/5395534162
+r-dos-campinhos-sul-a,R. dos Campinhos Sul A,40.619538,-8.612885,Z2,0,A,osm:order,"OSM stop point node/5395534125, on the route between Campinhos Misericórdia A and R. dos Campinhos Norte A and part of this line's OSM route; its OSM name is ""R. dos Campinho Sul"""
+r-dos-campinhos-sul-b,R. dos Campinhos Sul B,40.619805,-8.612993,Z2,0,B,osm:order,"OSM stop point node/5395534164, on the route between R. dos Campinhos Norte B and Campinhos Misericórdia B and part of this line's OSM route; its OSM name is ""R. dos Campinho Sul"""
+r-dr-manuel-da-silva-a,R. Dr. Manuel da Silva A,40.669866,-8.625487,Z1,0,A,osm,node/5396335658
+r-dr-manuel-da-silva-b,R. Dr. Manuel da Silva B,40.669929,-8.625373,Z1,0,B,osm,node/3774378657
+r-dr-mario-sacramento-a,R. Dr. Mário Sacramento A,40.629319,-8.647913,Z1,0,A,osm,node/1362965506
+r-dr-mario-sacramento-b,R. Dr. Mário Sacramento B,40.628622,-8.647989,Z1,0,B,osm,node/1362965512
+r-dr-marques-da-costa,R. Dr. Marques da Costa,40.68788,-8.605042,Z2,0,,approx:street,middle of the route's run along R. Dr. Marques da Costa (400 m)
+r-dr-marques-da-costa-r-da-cruz-a,R. Dr. Marques da Costa / R. da Cruz A,40.687138,-8.607388,Z2,0,A,osm,node/5396679238
+r-dr-marques-da-costa-r-da-cruz-b,R. Dr. Marques da Costa / R. da Cruz B,40.687081,-8.607115,Z2,0,B,osm,node/5396679239
+r-eng-silvestre-cunha,R Eng. Silvestre Cunha,40.538846,-8.593522,Z2,0,,osm:order,"OSM stop point node/4874315938, on the route between Largo do Cruzeiro and Rotunda do Canto da Leira; its OSM name is empty"
+r-fontainhas-servicos-urbanos-cma-a,R. Fontainhas / Serviços Urbanos CMA A,40.651218,-8.599484,Z1,0,A,approx:street,middle of the route's run along R. Fontainhas (672 m)
+r-fontainhas-servicos-urbanos-cma-b,R. Fontainhas / Serviços Urbanos CMA B,40.651091,-8.59948,Z1,0,B,approx:opposite,"across the road from R. Fontainhas / Serviços Urbanos CMA A, which is itself approximate"
+r-forninhos-1-a,R. Forninhos 1 A,40.621384,-8.617907,Z1,0,A,osm,node/3294339210
+r-forninhos-1-b,R. Forninhos 1 B,40.621325,-8.617957,Z1,0,B,osm,node/5403414323
+r-forninhos-2-a,R. Forninhos 2 A,40.624089,-8.621705,Z1,0,A,osm,node/3294339211
+r-forninhos-2-b,R. Forninhos 2 B,40.62398,-8.62173,Z1,0,B,osm,node/5403414325
+r-j-f-antiga-casal-a,R. J. F. Antiga Casal A,40.651928,-8.612974,Z1,0,A,osm:order,"OSM stop point node/5398378873, on the route between Zona Industrial 1 A and Hipermercados 1 A and part of this line's OSM route; its OSM name is ""R. João Francisco do Casal - Antiga Casal"""
+r-j-f-antiga-casal-b,R. J. F. Antiga Casal B,40.651758,-8.613044,Z1,0,B,osm:order,"OSM stop point node/5398378872, on the route between Hipermercados 1 B and Zona Industrial 1 B and part of this line's OSM route; its OSM name is ""R. João Francisco do Casal - Antiga Casal"""
+r-j-f-casal-1-a,R. J. F. Casal 1 A,40.653152,-8.615832,Z1,0,A,osm:order,"OSM stop point node/5398378870, on the route between Zona Industrial 1 A and Hipermercados 1 A and part of this line's OSM route; its OSM name is ""R. João Francisco do Casal"""
+r-j-f-casal-1-b,R. J. F. Casal 1 B,40.652943,-8.615571,Z1,0,B,osm:order,"OSM stop point node/5398378871, on the route between Hipermercados 1 B and Zona Industrial 1 B and part of this line's OSM route; its OSM name is ""R. João Francisco do Casal"""
+r-j-f-casal-bombas-a,R. J. F. Casal - Bombas A,40.651544,-8.608974,Z1,0,A,osm:order,"OSM stop point node/5398378876, on the route between Zona Industrial 1 A and Hipermercados 1 A and part of this line's OSM route; its OSM name is ""R. João Francisco do Casal - Bombas"""
+r-j-f-casal-bombas-b,R. J. F. Casal - Bombas B,40.651407,-8.609028,Z1,0,B,osm:order,"OSM stop point node/5398378875, on the route between Hipermercados 1 B and Zona Industrial 1 B and part of this line's OSM route; its OSM name is ""R. João Francisco do Casal - Bombas"""
+r-joao-goncalves-neto-arrotas,R. João Gonçalves Neto / Arrôtas,40.618672,-8.637938,Z1,0,,osm,node/5403661474
+r-joao-goncalves-neto-praceta-do-portela,R. João Gonçalves Neto / Praceta do Portela,40.616005,-8.634005,Z1,0,,osm,node/5403661472
+r-joao-goncalves-neto-travessa-da-cabreira,R. João Gonçalves Neto / Travessa da Cabreira,40.613606,-8.632218,Z1,0,,osm,node/5403661471
+r-jose-dias-santos-a,R. José Dias Santos A,40.680231,-8.6241,Z2,0,A,osm,node/5396335664
+r-jose-dias-santos-b,R. José Dias Santos B,40.680309,-8.623964,Z2,0,B,osm,node/5396335665
+r-jose-estevao-1,R. José Estevão 1,40.626967,-8.561714,Z2,0,,osm,node/5402265132
+r-jose-estevao-2,R. José Estevão 2,40.620682,-8.571965,Z2,0,,osm,node/5402264507
+r-jose-estevao-viela-do-canto,R. José Estevão / Viela do Canto,40.624856,-8.5645,Z2,0,,osm,node/5402265127
+r-luis-de-camoes-a,R. Luís de Camões A,40.648875,-8.631411,Z1,0,A,approx:opposite,across the road from R. Luís de Camões B
+r-luis-de-camoes-b,R. Luís de Camões B,40.648958,-8.631383,Z1,0,B,osm:order,"OSM stop point node/14284741368, on the route between Esgueira - Luciano de Castro B and Ponte das Agras B; its OSM name is empty"
+r-luis-g-carvalho,R. Luís G. Carvalho,40.644547,-8.642972,Z1,0,,osm,node/4852045621
+r-maritona-1-a,R. Maritona 1 A,40.609175,-8.606814,Z2,0,A,osm,node/5395534175
+r-maritona-1-b,R. Maritona 1 B,40.609071,-8.606708,Z2,0,B,osm,node/5395534176
+r-maritona-2-a,R. Maritona 2 A,40.611094,-8.611666,Z2,0,A,osm,node/5395534127
+r-maritona-2-b,R. Maritona 2 B,40.610838,-8.611309,Z2,0,B,osm,node/5395534130
+r-meloes-1,R. Melões 1,40.605342,-8.592823,Z2,0,,osm,node/5395634182
+r-meloes-fonte,R. Melões / Fonte,40.602678,-8.590054,Z2,0,,osm,node/5395634181
+r-meloes-granja-de-cima,R. Melões / Granja de Cima,40.600402,-8.587031,Z2,0,,osm,node/5395634178
+r-molareira,R. Molareira,40.63169,-8.610444,Z1,0,,osm:order,"OSM stop point node/5403333789, on the route between R. do Barreiro B and Colégio D. José I; its OSM name is ""R. Moleira"""
+r-neves-amado-a,R. Neves Amado A,40.640275,-8.635717,Z1,0,A,approx:street,"on R. Neves Amado, where the route runs along it (156 m); position along it from the printed times"
+r-neves-amado-b,R. Neves Amado B,40.640253,-8.635904,Z1,0,B,approx:opposite,"across the road from R. Neves Amado A, which is itself approximate"
+r-nossa-sra-das-dores-carcavelos-a,R. Nossa Srª das Dores / Carcavelos A,40.604801,-8.529125,Z2,0,A,osm,node/5401447623
+r-nossa-sra-das-dores-carcavelos-b,R. Nossa Srª das Dores / Carcavelos B,40.604766,-8.529205,Z2,0,B,osm,node/2937423695
+r-nossa-sra-das-necessidades,R. Nossa Srª. das Necessidades,40.656763,-8.619345,Z1,0,,osm,node/5368810865
+r-nova-de-santiago-a,R. Nova de Santiago A,40.629247,-8.651884,Z1,0,A,osm,node/4857334678
+r-nova-de-santiago-b,R. Nova de Santiago B,40.629258,-8.651691,Z1,0,B,osm,node/1699716531
+r-padre-americo-a,R. Padre Américo A,40.628182,-8.62733,Z1,0,A,osm,node/5403414328
+r-padre-americo-b,R. Padre Américo B,40.628087,-8.62739,Z1,0,B,osm,node/3294339215
+r-picoto,R. Picoto,40.603426,-8.575371,Z2,0,,osm,node/5395534134
+r-picoto-carrajoa,R. Picoto / Carrajoa,40.601069,-8.576622,Z2,0,,osm,node/5395534188
+r-solposto-a,R. Solposto A,40.629921,-8.615123,Z1,0,A,osm,node/5395660092
+r-solposto-b,R. Solposto B,40.629747,-8.61517,Z1,0,B,osm,node/5395660093
+r-solposto-igreja-a,R. Solposto / Igreja A,40.632432,-8.616851,Z1,0,A,osm,node/5395660097
+r-solposto-igreja-b,R. Solposto / Igreja B,40.63246,-8.616969,Z1,0,B,osm,node/5395660096
+r-vale-do-covo-a,R. Vale do Covo A,40.65287,-8.595527,Z1,0,A,osm,node/5398472034
+r-vale-do-covo-b,R. Vale do Covo B,40.652954,-8.595653,Z1,0,B,osm,node/5398472035
+rego-da-venda-a,Rego da Venda A,40.608797,-8.601384,Z2,0,A,osm:order,"OSM stop point node/5395534131, on the route between R. Conselheiro Arnaldo Vidal A and R. Maritona 1 A and part of this line's OSM route; its OSM name is ""Pego da Venda"""
+rego-da-venda-b,Rego da Venda B,40.608636,-8.601259,Z2,0,B,osm:order,"OSM stop point node/5395534178, on the route between R. Maritona 1 B and R. Conselheiro Arnaldo Vidal B and part of this line's OSM route; its OSM name is ""Pego da Venda"""
+requeixo-a,Requeixo A,40.59165,-8.530396,Z2,0,A,osm,node/5401231074
+requeixo-b,Requeixo B,40.591704,-8.530455,Z2,0,B,osm,node/5401231075
+retiro-de-salomao-a,Retiro de Salomão A,40.592916,-8.536179,Z2,0,A,osm,node/5401447534
+retiro-de-salomao-b,Retiro de Salomão B,40.592904,-8.536358,Z2,0,B,osm,node/5401447535
+rotunda-da-pedra-moura,Rotunda da Pedra Moura,40.61027,-8.632175,Z1,0,,osm,node/5403605334
+rotunda-do-canto-da-leira,Rotunda do Canto da Leira,40.540522,-8.588937,Z2,0,,osm,node/4874315943
+rotunda-dos-hipermercados,Rotunda dos Hipermercados,40.653565,-8.616937,Z1,0,,osm,node/5398062287
+rotunda-sao-bernardo-a,Rotunda São Bernardo A,40.625852,-8.635853,Z1,0,A,osm,node/1699734143
+rotunda-sao-bernardo-b,Rotunda São Bernardo B,40.626087,-8.636484,Z1,0,B,osm,node/1699734145
+s-jacinto,S. Jacinto,40.660682,-8.72975,ZF,0,,osm,node/1918728880
+sanguinheira-a,Sanguinheira A,40.577566,-8.55444,Z2,0,A,osm,node/5401231024
+sanguinheira-b,Sanguinheira B,40.577821,-8.554547,Z2,0,B,osm,node/5401231025
+santa-eufemia-a,Santa Eufémia A,40.624454,-8.633755,Z1,0,A,osm,node/1699734142
+santa-eufemia-b,Santa Eufémia B,40.624478,-8.633983,Z1,0,B,osm,node/5403414336
+santa-joana,Santa Joana,40.632215,-8.622374,Z1,0,,osm,node/5395660101
+sao-bento-povoa-do-valado-a,São Bento - Póvoa do Valado A,40.587025,-8.601298,Z2,0,A,approx:opposite,"across the road from São Bento - Póvoa do Valado B, which is itself approximate"
+sao-bento-povoa-do-valado-b,São Bento - Póvoa do Valado B,40.587088,-8.601154,Z2,0,B,approx:interpolated,evenly spaced along the route between R. do Chaimite and Gândara A
+sao-paio-a,São Paio A,40.584893,-8.540472,Z2,0,A,osm,node/5401231055
+sao-paio-b,São Paio B,40.584615,-8.540518,Z2,0,B,osm,node/5401231056
+sao-sebastiao-a,São Sebastião A,40.626376,-8.557665,Z2,0,A,osm,node/1901137994
+sao-sebastiao-b,São Sebastião B,40.626302,-8.557791,Z2,0,B,osm,node/5401501482
+sao-tome-a,São Tomé A,40.589975,-8.602526,Z2,0,A,approx:interpolated,evenly spaced along the route between R. do Chaimite and Gândara A
+sao-tome-b,São Tomé B,40.589948,-8.602688,Z2,0,B,approx:opposite,"across the road from São Tomé A, which is itself approximate"
+sarrazola-largo-s-bartolomeu,Sarrazola - Largo S. Bartolomeu,40.688245,-8.601547,Z2,0,,approx:timing,placed along the route between Lavadouros de Sarrazola A and R. Dr. Marques da Costa / R. da Cruz A in proportion to the printed times
+sarrazola-r-da-cruz-a,Sarrazola - R. da Cruz A,40.686793,-8.612852,Z2,0,A,osm:order,"OSM stop point node/5396679235, on the route between R. Dr. Marques da Costa / R. da Cruz A and R. da Igreja A and part of this line's OSM route; its OSM name is ""R. da Cruz"""
+sarrazola-r-da-cruz-b,Sarrazola - R. da Cruz B,40.686743,-8.612569,Z2,0,B,osm:order,"OSM stop point node/5396679233, on the route between R. da Igreja B and R. Dr. Marques da Costa / R. da Cruz B and part of this line's OSM route; its OSM name is ""R. da Cruz"""
+seguranca-social,Segurança Social,40.643118,-8.648252,Z1,0,,osm:order,"OSM stop point node/14294137869, on the route between Av. Dr. Lourenço Peixinho - Capitania A and Bombeiros Novos and part of this line's OSM route; its OSM name is empty"
+senhora-das-dores-a,Senhora das Dores A,40.612144,-8.650712,Z1,0,A,osm,node/5412037184
+senhora-das-dores-b,Senhora das Dores B,40.612023,-8.650739,Z1,0,B,osm,node/5412037185
+sra-das-febres-a,Sra. das Febres A,40.646418,-8.652226,Z1,0,A,osm:order,"OSM stop point node/13905936393, on the route between R. António Rocha Madaíl A and R. Clube dos Galitos A and part of this line's OSM route; its OSM name is empty"
+sra-das-febres-b,Sra. das Febres B,40.646487,-8.651604,Z1,0,B,osm:order,"OSM stop point node/14294137868, on the route between Bombeiros Novos and R. António Rocha Madaíl B and part of this line's OSM route; its OSM name is empty"
+taboeira-a,Taboeira A,40.65237,-8.590167,Z2,0,A,osm,node/5398472036
+taboeira-b,Taboeira B,40.652281,-8.590081,Z2,0,B,osm,node/5398472037
+taipa-1-a,Taipa 1 A,40.596366,-8.543399,Z2,0,A,osm,node/5401447559
+taipa-1-b,Taipa 1 B,40.596488,-8.543417,Z2,0,B,osm,node/5401447558
+taipa-2-a,Taipa 2 A,40.596502,-8.539188,Z2,0,A,osm,node/5401447581
+taipa-2-b,Taipa 2 B,40.596558,-8.539404,Z2,0,B,osm,node/5401447582
+taipa-3-a,Taipa 3 A,40.596707,-8.536191,Z2,0,A,osm,node/5401447589
+taipa-3-b,Taipa 3 B,40.596641,-8.536629,Z2,0,B,osm,node/5401447590
+tanques-de-aradas-a,Tanques de Aradas A,40.620237,-8.642359,Z1,0,A,osm,node/5405107639
+tanques-de-aradas-b,Tanques de Aradas B,40.620499,-8.642449,Z1,0,B,approx:opposite,across the road from Tanques de Aradas A
+tanques-de-esgueira-a,Tanques de Esgueira A,40.64276,-8.622132,Z1,0,A,osm,node/1731964632
+tanques-de-esgueira-b,Tanques de Esgueira B,40.642553,-8.621765,Z1,0,B,osm,node/2185740653
+terminal-rodoviario-de-aveiro-cais-1,Terminal Rodoviário de Aveiro (Cais 1),40.643922,-8.63921,Z1,0,,osm,node/9820884008
+terminal-rodoviario-de-aveiro-cais-2,Terminal Rodoviário de Aveiro (Cais 2),40.643901,-8.639123,Z1,0,,osm,node/11476891544
+trav-do-chaimite,Trav. do Chaimite,40.569934,-8.590066,Z2,0,,approx:interpolated,evenly spaced along the route between Gândara B and R. do Chaimite
+travessa-das-escolas-canafa,Travessa das Escolas / Canafa,40.535759,-8.593422,Z2,0,,approx:interpolated,evenly spaced along the route between R. do Rossio and Escolas de Nariz
+travessa-eucalipto,Travessa Eucalipto,40.627046,-8.648072,Z1,0,,approx:interpolated,evenly spaced along the route between Escolas de Santiago and Eucalipto A
+universidade-antiga-reitoria-a,Universidade - Antiga Reitoria A,40.634982,-8.656954,Z1,0,A,osm,node/4852045624
+universidade-antiga-reitoria-b,Universidade - Antiga Reitoria B,40.634896,-8.656838,Z1,0,B,osm,node/4852088193
+universidade-crasto,Universidade - Crasto,40.623045,-8.659236,Z1,0,,osm,node/4852045628
+universidade-pavilhao-a,Universidade - Pavilhão A,40.630144,-8.655054,Z1,0,A,osm,node/4852045626
+universidade-pavilhao-b,Universidade - Pavilhão B,40.629868,-8.654764,Z1,0,B,osm,node/4852088190
+universidade-reitoria-a,Universidade - Reitoria A,40.631607,-8.657195,Z1,0,A,osm,node/4852045625
+universidade-reitoria-b,Universidade - Reitoria B,40.631734,-8.65725,Z1,0,B,osm,node/4852088192
+universidade-santiago-a,Universidade - Santiago A,40.629812,-8.659574,Z1,0,A,osm,node/4852088189
+universidade-santiago-b,Universidade - Santiago B,40.62995,-8.659106,Z1,0,B,osm,node/4852045627
+urb-azurva-a,Urb. Azurva A,40.637861,-8.597794,Z2,0,A,osm,node/2185740645
+urb-azurva-b,Urb. Azurva B,40.637679,-8.596571,Z2,0,B,osm,node/2185740647
+urbanizacao-nova-de-cacia,Urbanização Nova de Cacia,40.678855,-8.605202,Z2,0,,approx:interpolated,evenly spaced along the route between Campo de Futebol Estrela Azul and Vale Caseiro
+urbanizacao-nova-de-cacia-a,Urbanização Nova de Cacia A,40.678627,-8.605412,Z2,0,A,osm,node/5398020248
+urbanizacao-nova-de-cacia-b,Urbanização Nova de Cacia B,40.678552,-8.605276,Z2,0,B,osm,node/5398020249
+urbi-vouga-alagoas-a,Urbi-Vouga / Alagoas A,40.639555,-8.606786,Z1,0,A,osm,node/2185740656
+urbi-vouga-alagoas-b,Urbi-Vouga / Alagoas B,40.639451,-8.606798,Z1,0,B,osm,node/5402570681
+vale-caseiro,Vale Caseiro,40.67501,-8.606815,Z2,0,,osm,node/5398020244
+verba-a,Verba A,40.560952,-8.608786,Z2,0,A,osm,node/5410259987
+verba-b,Verba B,40.561355,-8.608607,Z2,0,B,osm,node/5410259986
+verba-povoa-do-valado,Verba / Póvoa do Valado,40.560583,-8.590605,Z2,0,,osm,node/5410260321
+vero-a,Vero A,40.663798,-8.620433,Z1,0,A,osm,node/5396335650
+vero-b,Vero B,40.663791,-8.620266,Z1,0,B,osm,node/5396335651
+vessada,Vessada,40.552526,-8.587558,Z2,0,,osm,node/4874315946
+vessada-1,Vessada 1,40.555483,-8.585687,Z2,0,,approx:interpolated,evenly spaced along the route between Vessada and Fonte da Vessada
+vessada-bairro,Vessada - Bairro,40.549103,-8.58855,Z2,0,,osm,node/4874315945
+vessada-passagem-de-nivel,Vessada / Passagem de Nível,40.560755,-8.58697,Z2,0,,osm,node/4874315948
+viaduto-de-esgueira-a,Viaduto de Esgueira A,40.646464,-8.635981,Z1,0,A,osm,node/12492164574
+viaduto-de-esgueira-b,Viaduto de Esgueira B,40.646308,-8.635917,Z1,0,B,osm,node/12492164575
+vilarinho-a,Vilarinho A,40.689675,-8.621083,Z2,0,A,osm,node/5396679226
+vilarinho-b,Vilarinho B,40.689718,-8.620956,Z2,0,B,osm,node/5396679227
+zona-industrial-1-a,Zona Industrial 1 A,40.648185,-8.608057,Z1,0,A,osm,node/5398378878
+zona-industrial-1-b,Zona Industrial 1 B,40.648146,-8.608251,Z1,0,B,osm,node/5398378879
+zona-industrial-2-a,Zona Industrial 2 A,40.645616,-8.606149,Z1,0,A,osm,node/5398378881
+zona-industrial-2-b,Zona Industrial 2 B,40.645453,-8.606123,Z1,0,B,osm,node/5398378882
+zona-industrial-3-a,Zona Industrial 3 A,40.647883,-8.602359,Z1,0,A,osm,node/5398378884
+zona-industrial-3-b,Zona Industrial 3 B,40.64802,-8.602205,Z1,0,B,osm,node/5398378885
+zona-industrial-4-a,Zona Industrial 4 A,40.650816,-8.602376,Z1,0,A,osm,node/5398378888
+zona-industrial-4-b,Zona Industrial 4 B,40.650817,-8.602226,Z1,0,B,osm,node/5398378887

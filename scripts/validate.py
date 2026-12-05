@@ -1,0 +1,427 @@
+#!/usr/bin/env python3
+"""Check the generated data against the timetable transcriptions and a set of sanity rules.
+
+    python3 scripts/validate.py                 # checks data/gtfs, data/*.json against data/source
+    python3 scripts/validate.py --pdf-dir DIR   # also re-reads the text PDFs (Line 11, Azul, Verde, ferry) with pdftotext
+
+Checks:
+  1. times never go backwards along a trip
+  2. each table produces exactly as many trips as the PDF has columns
+  3. every stop name is in the official list (an A/B side missing from the list is reported, not fatal)
+  4. every stop has coordinates, or is flagged as approximate / missing
+  5. no time is past 26:00
+  6. each line's stop sequence, and every printed time, matches the transcription of the PDF
+  7. calendar: holidays match the computed national + municipal holidays; services have dates
+  8. the website JSON agrees with the GTFS files; alerts.json names real lines and stops
+
+Exit code 0 = no errors (warnings are listed). Standard library only.
+"""
+import argparse
+import csv
+import datetime as dt
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+from collections import defaultdict
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from lib_names import load_official, split_side, slug, strip_accents
+from lib_calendar import Calendar, expected_holidays, GROUPS
+import build_gtfs as B
+
+ROOT = os.path.dirname(HERE)
+SRC = os.path.join(ROOT, 'data', 'source')
+GTFS = os.path.join(ROOT, 'data', 'gtfs')
+
+errors, warnings, passed = [], [], []
+
+
+def err(msg):
+    errors.append(msg)
+
+
+def warn(msg):
+    warnings.append(msg)
+
+
+def ok(msg):
+    passed.append(msg)
+
+
+def read(name):
+    with open(os.path.join(GTFS, name), newline='', encoding='utf-8-sig') as f:
+        return list(csv.DictReader(f))
+
+
+def mins(hms):
+    h, m = hms.split(':')[:2]
+    return int(h) * 60 + int(m)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--pdf-dir', help='folder with the aveirobus_media_N.pdf files (optional extra check)')
+    args = ap.parse_args()
+
+    official = set(load_official(os.path.join(SRC, 'official_stop_names.txt')))
+    official_bases = {split_side(n)[0] for n in official}
+    sources = B.load_sources()
+    stops = read('stops.txt')
+    trips = read('trips.txt')
+    stop_times = read('stop_times.txt')
+    routes = read('routes.txt')
+    calendar = read('calendar.txt')
+    cal_dates = read('calendar_dates.txt')
+    stop_by_id = {s['stop_id']: s for s in stops}
+    st_by_trip = defaultdict(list)
+    for st in stop_times:
+        st_by_trip[st['trip_id']].append(st)
+    for v in st_by_trip.values():
+        v.sort(key=lambda x: int(x['stop_sequence']))
+    trips_by_route = defaultdict(list)
+    for t in trips:
+        trips_by_route[t['route_id']].append(t)
+
+    # 1 + 5
+    bad_order = bad_late = 0
+    for tid, sts in st_by_trip.items():
+        prev = None
+        for st in sts:
+            t = mins(st['departure_time'])
+            if st['arrival_time'] != st['departure_time']:
+                err('trip %s: arrival and departure differ at %s' % (tid, st['stop_id']))
+            if prev is not None and t < prev:
+                bad_order += 1
+                err('trip %s: time goes backwards at %s (%s after %02d:%02d)' % (tid, st['stop_id'], st['departure_time'], prev // 60, prev % 60))
+            if t > 26 * 60:
+                bad_late += 1
+                err('trip %s: time past 26:00 at %s (%s)' % (tid, st['stop_id'], st['departure_time']))
+            prev = t
+        if len(sts) < 2:
+            err('trip %s has fewer than 2 stops' % tid)
+    if not bad_order:
+        ok('1. times never go backwards (%d trips, %d stop times)' % (len(st_by_trip), len(stop_times)))
+    if not bad_late:
+        ok('5. no time is past 26:00 (latest %s)' % max((st['departure_time'] for st in stop_times), default='-'))
+
+    # 3
+    missing_side = []
+    bad_names = 0
+    for s in stops:
+        n = s['stop_name']
+        if n in official:
+            continue
+        base, side = split_side(n)
+        if side and base in official_bases:
+            missing_side.append(n)
+        else:
+            bad_names += 1
+            err('stop name not in the official list: %r' % n)
+        if slug(n) != s['stop_id']:
+            err('stop id %r does not match its name %r' % (s['stop_id'], n))
+    if not bad_names:
+        ok('3. every stop name is in the official list (%d stops)' % len(stops))
+    for n in missing_side:
+        warn('3. %r: the official list has this stop without this A/B side; the side comes from the timetable' % n)
+
+    # 4
+    no_pos = 0
+    for s in stops:
+        has = s['stop_lat'] != '' and s['stop_lon'] != ''
+        src = s.get('position_source', '')
+        if not has and src != 'missing':
+            no_pos += 1
+            err('stop %r has no coordinates and is not flagged' % s['stop_name'])
+        if has:
+            lat, lon = float(s['stop_lat']), float(s['stop_lon'])
+            if not (40.50 < lat < 40.76 and -8.80 < lon < -8.45):
+                err('stop %r is outside the Aveiro area (%s, %s)' % (s['stop_name'], lat, lon))
+        if src.startswith('approx'):
+            warn('4. approximate position (%s): %s' % (src.split(':', 1)[-1], s['stop_name']))
+        elif src == 'osm:order':
+            warn('4. position from an OpenStreetMap stop point found by order, not by name (to confirm): %s' % s['stop_name'])
+        elif src == 'missing':
+            warn('4. NO position yet: %s' % s['stop_name'])
+    if not no_pos:
+        n_osm = sum(1 for s in stops if s.get('position_source') == 'osm')
+        n_man = sum(1 for s in stops if s.get('position_source') == 'manual')
+        ok('4. every stop has coordinates or is flagged (%d from OpenStreetMap by name, %d from OpenStreetMap by order, %d set by hand, %d approximate, %d missing)' % (
+            n_osm, sum(1 for s in stops if s.get('position_source') == 'osm:order'), n_man,
+            sum(1 for s in stops if s.get('position_source', '').startswith('approx')), sum(1 for s in stops if s.get('position_source') == 'missing')))
+
+    # 2 + 6
+    col_errors = seq_errors = time_errors = 0
+    n_tables = n_cells = 0
+    for entry, src in sources:
+        rid = entry['id']
+        if rid not in {r['route_id'] for r in routes}:
+            err('line %s is in data/source but not in routes.txt' % rid)
+            continue
+        for direction in src['directions']:
+            did = str(direction['direction_id'])
+            names = [s['name'] for s in direction['stops']]
+            dtrips = [t for t in trips_by_route[rid] if t['direction_id'] == did]
+            # stop sequence: the GTFS order (by stop_sequence = position in the line) must reproduce the transcription
+            seen = {}
+            for t in dtrips:
+                for st in st_by_trip[t['trip_id']]:
+                    k = int(st['stop_sequence'])
+                    nm = stop_by_id[st['stop_id']]['stop_name']
+                    if seen.setdefault(k, nm) != nm:
+                        seq_errors += 1
+                        err('line %s dir %s: position %d is both %r and %r' % (rid, did, k, seen[k], nm))
+            for k, nm in seen.items():
+                if k < 1 or k > len(names) or names[k - 1] != nm:
+                    seq_errors += 1
+                    err('line %s dir %s: stop %d in GTFS is %r but the timetable has %r' % (rid, did, k, nm, names[k - 1] if 0 < k <= len(names) else '?'))
+            unserved = [n for i, n in enumerate(names) if (i + 1) not in seen]
+            for n in unserved:
+                warn('6. line %s dir %s: %r is in the stop diagram but no trip calls there' % (rid, did, n))
+            for table in direction['tables']:
+                n_tables += 1
+                group = table['service']
+                cols = B.table_columns(table)
+                ridx = B.row_indices(direction, table)
+                got_cols = defaultdict(list)
+                for t in dtrips:
+                    g, c = t['timetable_column'].split(':')
+                    if g == group:
+                        got_cols[int(c)].append(t)
+                expect = [c for c in range(1, table['columns'] + 1) if any(cell for cell in cols[c - 1])]
+                if sorted(got_cols) != expect:
+                    col_errors += 1
+                    err('line %s dir %s %s: PDF has %d columns with times, GTFS has trips for columns %s' % (rid, did, table['day_type'], len(expect), sorted(got_cols)))
+                # every printed time
+                for cnum in expect:
+                    col = cols[cnum - 1]
+                    printed = {ridx[r]: cell['t'] for r, cell in enumerate(col) if cell}
+                    n_cells += len(printed)
+                    union = {}
+                    for t in got_cols.get(cnum, []):
+                        for st in st_by_trip[t['trip_id']]:
+                            if st.get('timepoint') == '1':
+                                union[int(st['stop_sequence']) - 1] = mins(st['departure_time'])
+                    if union != printed:
+                        time_errors += 1
+                        diff = {k: (printed.get(k), union.get(k)) for k in set(printed) | set(union) if printed.get(k) != union.get(k)}
+                        err('line %s dir %s %s column %d: printed times and GTFS differ at stop positions %s' % (rid, did, table['day_type'], cnum, diff))
+    if not col_errors:
+        ok('2. trip counts match the PDF columns (%d tables)' % n_tables)
+    if not seq_errors:
+        ok('6a. every line\'s stop sequence matches the transcription')
+    if not time_errors:
+        ok('6b. every printed time is in the GTFS files unchanged (%d cells)' % n_cells)
+
+    # uncertain cells
+    unc = [st for st in stop_times if st.get('uncertain')]
+    for st in unc:
+        warn('uncertain cell: trip %s at %s (%s)' % (st['trip_id'], stop_by_id[st['stop_id']]['stop_name'], st['departure_time'][:5]))
+    ok('uncertain cells: %d' % len(unc))
+
+    # 7 calendar
+    cal = Calendar()
+    years = sorted({cal.start.year, cal.end.year})
+    exp = set()
+    for y in range(years[0], years[-1] + 1):
+        exp |= expected_holidays(y)
+    listed = set(cal.holidays)
+    in_window = lambda x: cal.start <= x <= cal.end
+    miss = sorted(x for x in exp if in_window(x) and x not in listed)
+    extra = sorted(x for x in listed if in_window(x) and x not in exp)
+    if miss or extra:
+        err('calendar.json holidays differ from the computed list: missing %s, unexpected %s' % ([str(x) for x in miss], [str(x) for x in extra]))
+    else:
+        ok('7. holidays in the feed window match the computed national + Aveiro municipal holidays (%d dates)' % sum(1 for x in listed if in_window(x)))
+    used = {t['service_id'] for t in trips}
+    have = {c['service_id'] for c in calendar}
+    for sid in sorted(used - have):
+        err('service %s is used by trips but missing from calendar.txt' % sid)
+    for c in calendar:
+        days = sum(int(c[d]) for d in ('monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'))
+        adds = sum(1 for cd in cal_dates if cd['service_id'] == c['service_id'] and cd['exception_type'] == '1')
+        if not days and not adds:
+            warn('7. service %s never runs inside the feed window' % c['service_id'])
+
+    # 8 website JSON
+    try:
+        net = json.load(open(os.path.join(ROOT, 'data', 'network.json'), encoding='utf-8'))
+        n_json = 0
+        for line in net['lines']:
+            data = json.load(open(os.path.join(ROOT, 'data', 'lines', line['id'] + '.json'), encoding='utf-8'))
+            for d in data['dirs']:
+                n_json += len(d['trips'])
+                for trip in d['trips']:
+                    ts = [x for x in trip['t'] if x is not None]
+                    if ts != sorted(ts):
+                        err('website data: line %s has a trip with times out of order' % line['id'])
+                    if len(trip['t']) != len(d['stops']):
+                        err('website data: line %s trip length does not match its stop list' % line['id'])
+        if n_json != len(trips):
+            err('website data has %d trips, GTFS has %d: run scripts/build_site_data.py' % (n_json, len(trips)))
+        elif set(net['stops']) != set(stop_by_id):
+            err('website data and GTFS have different stops: run scripts/build_site_data.py')
+        else:
+            ok('8a. website JSON agrees with the GTFS files (%d trips, %d stops)' % (n_json, len(net['stops'])))
+        alerts = json.load(open(os.path.join(ROOT, 'data', 'alerts.json'), encoding='utf-8')).get('alerts', [])
+        names = {s['stop_name'] for s in stops}
+        line_ids = {r['route_id'] for r in routes}
+        bad = 0
+        for a in alerts:
+            for l in a.get('lines', []) + list(a.get('stops_not_served', {})):
+                if l not in line_ids:
+                    bad += 1
+                    warn('8. alert %s names line %r, which is not on the site (yet)' % (a.get('id'), l))
+            for n in a.get('stops', []) + [x for v in a.get('stops_not_served', {}).values() for x in v]:
+                if n not in names:
+                    bad += 1
+                    err('alert %s names an unknown stop %r' % (a.get('id'), n))
+            for k in ('title', 'text'):
+                if not (a.get(k, {}).get('en') and a.get(k, {}).get('pt')):
+                    err('alert %s needs %s in both en and pt' % (a.get('id'), k))
+            for k in ('from', 'until'):
+                if a.get(k):
+                    try:
+                        dt.date.fromisoformat(a[k])
+                    except ValueError:
+                        err('alert %s: %s must be YYYY-MM-DD' % (a.get('id'), k))
+        if not bad:
+            ok('8b. alerts.json: %d alert(s), all lines and stops exist' % len(alerts))
+    except FileNotFoundError as e:
+        err('website data missing: %s' % e)
+
+    # optional: re-read the text PDFs
+    check_image_readings(sources)
+    if args.pdf_dir:
+        check_text_pdfs(args.pdf_dir, sources)
+
+    print('PASSED')
+    for p in passed:
+        print('  ok  ' + p)
+    if warnings:
+        print('WARNINGS (%d)' % len(warnings))
+        for w in warnings:
+            print('  ..  ' + w)
+    if errors:
+        print('ERRORS (%d)' % len(errors))
+        for e in errors:
+            print('  !!  ' + e)
+        return 1
+    print('No errors.')
+    return 0
+
+
+TIME = re.compile(r'^\d{1,2}[:.]\d{2}$')
+
+
+def check_text_pdfs(pdf_dir, sources):
+    """Independent re-read of the text-based PDFs: every row of times must equal the transcription."""
+    if not shutil.which('pdftotext'):
+        warn('pdftotext not found: skipped the PDF re-read')
+        return
+    for entry, src in sources:
+        pdf = src.get('pdf', {})
+        if pdf.get('format') != 'text':
+            continue
+        path = None
+        for fn in os.listdir(pdf_dir):
+            if fn.endswith(pdf['file']):
+                path = os.path.join(pdf_dir, fn)
+        if not path:
+            warn('PDF %s not found in %s' % (pdf['file'], pdf_dir))
+            continue
+        text = subprocess.run(['pdftotext', '-layout', path, '-'], capture_output=True, text=True).stdout
+        rows, heads = [], []
+        head = ''
+        for line in text.splitlines():
+            toks = line.split()
+            times = [t for t in toks if TIME.match(t)]
+            if len(times) >= 3:
+                rows.append(times)
+                heads.append(head)
+            elif DAY_HEADING.search(line):
+                head = ' '.join(toks)
+        # The PDF may print the tables in another order than the transcription keeps them (the ferry sheet
+        # groups by day type, then direction), so every table is looked up as a block of consecutive rows.
+        used = [False] * len(rows)
+        bad = 0
+        total = 0
+        for d in src['directions']:
+            for table in d['tables']:
+                block = [[re.sub(r'[a-z?]', '', c) for c in cells.split() if c != '-'] for name, cells in table['rows']]
+                total += len(block)
+                hit = None
+                for i in range(len(rows) - len(block) + 1):
+                    if not any(used[i:i + len(block)]) and rows[i:i + len(block)] == block:
+                        if hit is None or squash(table['day_type']) in squash(heads[i]):
+                            hit = i
+                            if squash(table['day_type']) in squash(heads[i]):
+                                break
+                if hit is None:
+                    bad += 1
+                    err('PDF re-read, line %s dir %s %s: this table is not in the PDF text layer as transcribed' % (entry['id'], d['direction_id'], table['day_type']))
+                    continue
+                for i in range(hit, hit + len(block)):
+                    used[i] = True
+                if squash(table['day_type']) not in squash(heads[hit]):
+                    bad += 1
+                    err('PDF re-read, line %s dir %s: the table is under the heading %r in the PDF, the transcription says %r' % (
+                        entry['id'], d['direction_id'], heads[hit], table['day_type']))
+        left = used.count(False)
+        if left:
+            bad += 1
+            err('PDF re-read, line %s: %d row(s) of times in the PDF are not in the transcription' % (entry['id'], left))
+        if not bad:
+            ok('PDF re-read: line %s matches the PDF text layer (%d rows, day-type headings included)' % (entry['id'], total))
+
+
+def check_image_readings(sources):
+    """The image-only timetables: every transcribed cell must equal the saved machine reading of the page."""
+    path = os.path.join(SRC, 'ocr_readings.json')
+    if not os.path.exists(path):
+        warn('data/source/ocr_readings.json not found: the image timetables were not compared with the machine readings')
+        return
+    doc = json.load(open(path, encoding='utf-8'))['lines']
+    for entry, src in sources:
+        if src.get('pdf', {}).get('format') != 'image':
+            continue
+        rec = doc.get(entry['id'])
+        if not rec:
+            err('image readings: line %s is missing from ocr_readings.json' % entry['id'])
+            continue
+        tabs = [(d['direction_id'], t) for d in src['directions'] for t in d['tables']]
+        if len(tabs) != len(rec['tables']):
+            err('image readings: line %s has %d tables, the readings file has %d' % (entry['id'], len(tabs), len(rec['tables'])))
+            continue
+        cells = diff = bad = 0
+        for (did, table), got in zip(tabs, rec['tables']):
+            for (name, row), grow in zip(table['rows'], got['rows']):
+                mine = [re.sub(r'[a-z?]', '', c) for c in row.split()]
+                if len(mine) != len(grow):
+                    bad += 1
+                    err('image readings: line %s dir %s %s, row %r: %d cells, readings file has %d' % (entry['id'], did, table['day_type'], name, len(mine), len(grow)))
+                    continue
+                for c, g in zip(mine, grow):
+                    glyph, ocr = (g, g) if isinstance(g, str) else g
+                    cells += 1
+                    if glyph != ocr:
+                        diff += 1
+                    if c != glyph:
+                        bad += 1
+                        err('image readings: line %s dir %s %s, row %r: transcription %s, glyph reader %s, OCR %s' % (entry['id'], did, table['day_type'], name, c, glyph, ocr))
+        if not bad:
+            ok('image readings: line %s equals the glyph reading of the page (%d cells; OCR differs on %d)' % (entry['id'], cells, diff))
+
+
+DAY_HEADING = re.compile(r'DIAS\s+ÚTEIS|SÁBADOS?|DOMINGOS?|FIM[- ]DE[- ]SEMANA|FERIADOS|WORKING DAYS', re.I)
+
+
+def squash(text):
+    return re.sub(r'[^a-z0-9]', '', strip_accents(text).lower())
+
+
+if __name__ == '__main__':
+    sys.exit(main())
