@@ -1,6 +1,7 @@
 // Small DOM helpers, icons and formatters shared by the views.
 import { t, tr, getLang } from './i18n.js';
 import { S, hm } from './store.js';
+import { FEEDBACK_URL, AUTHOR_URL } from './config.js';
 
 export function h(tag, attrs, ...kids) {
   const el = document.createElement(tag);
@@ -47,12 +48,26 @@ const ICONS = {
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-9.5v.5"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   map: '<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14m6-12v14"/>',
+  turn: '<path d="M4.6 9.2a7.5 7.5 0 0 1 14.45-1.27"/><path d="M20 4.5l-.95 3.45-2.95-2.1"/><path d="M7 12.5h10V20H7z"/>',
+  north: '<path d="M12 3l4.2 9H7.8z" fill="currentColor"/><path d="M7.8 12L12 21l4.2-9"/>',
 };
 export function icon(name, cls) {
   const s = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${cls ? ` class="${cls}"` : ''}>${ICONS[name] || ''}</svg>`;
   const span = document.createElement('span');
   span.innerHTML = s;
   return span.firstChild;
+}
+
+// "Made by a master's student at the University of Aveiro." No name; the middle part is a link only if AUTHOR_URL is set.
+export function madeBy() {
+  const who = t('made.who');
+  return h('span', null, t('made.pre') + ' ', AUTHOR_URL ? h('a', { href: AUTHOR_URL, target: '_blank', rel: 'noopener' }, who) : who, '.');
+}
+
+// A link to the feedback form (a Google Form, so it opens in a new tab and sends no referrer). null when no form is set.
+export function feedbackLink(label, cls) {
+  if (!FEEDBACK_URL) return null;
+  return h('a', { class: cls || null, href: FEEDBACK_URL, target: '_blank', rel: 'noopener noreferrer' }, label);
 }
 
 export function badge(lineId, large) {

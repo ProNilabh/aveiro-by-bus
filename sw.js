@@ -1,9 +1,9 @@
 // Optional offline support. Same-origin files only: map tiles are never stored here
 // (OpenStreetMap's tile policy forbids bulk downloading; the browser's own cache handles tiles).
-const CACHE = 'aveiro-by-bus-v2';
+const CACHE = 'aveiro-by-bus-v3';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
-  'js/main.js', 'js/i18n.js', 'js/store.js', 'js/planner.js', 'js/ui.js', 'js/mapview.js',
+  'js/main.js', 'js/config.js', 'js/i18n.js', 'js/store.js', 'js/planner.js', 'js/ui.js', 'js/mapview.js',
   'js/views/plan.js', 'js/views/lines.js', 'js/views/stops.js', 'js/views/places.js', 'js/views/about.js',
   'vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.css',
   'vendor/fonts/barlow-latin-400-normal.woff2', 'vendor/fonts/barlow-latin-500-normal.woff2',
@@ -12,11 +12,14 @@ const SHELL = [
   'icons/icon.svg', 'icons/icon-192.png',
   'data/network.json', 'data/places.json', 'data/alerts.json',
 ];
+// Files the site can run without (the map-turning plugin): stored when present, never a reason for the install to fail.
+const OPTIONAL = ['vendor/leaflet-rotate/leaflet-rotate-src.js'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
     await cache.addAll(SHELL);
+    for (const file of OPTIONAL) { try { await cache.add(file); } catch (e) { /* optional */ } }
     try {
       const net = await (await fetch('data/network.json', { cache: 'no-cache' })).json();
       await cache.addAll(net.lines.map((l) => 'data/lines/' + encodeURIComponent(l.id) + '.json'));
@@ -33,12 +36,14 @@ self.addEventListener('activate', (event) => {
 });
 
 // Network first, so a new timetable shows up as soon as it is published; the stored copy is the fallback when offline.
+// Files are re-checked with the server on every load (a short "has it changed?" request), so that after an update
+// nobody runs a mix of old and new files.
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
   event.respondWith((async () => {
     try {
-      const res = await fetch(req);
+      const res = await (req.mode === 'navigate' ? fetch(req) : fetch(req, { cache: 'no-cache' }));
       if (res.ok) { const cache = await caches.open(CACHE); cache.put(req, res.clone()); }
       return res;
     } catch (e) {

@@ -12,6 +12,18 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="css/app.css">
+<link rel="modulepreload" href="js/main.js">
+<link rel="modulepreload" href="js/config.js">
+<link rel="modulepreload" href="js/i18n.js">
+<link rel="modulepreload" href="js/store.js">
+<link rel="modulepreload" href="js/ui.js">
+<link rel="modulepreload" href="js/mapview.js">
+<link rel="modulepreload" href="js/planner.js">
+<link rel="modulepreload" href="js/views/plan.js">
+<link rel="modulepreload" href="js/views/lines.js">
+<link rel="modulepreload" href="js/views/stops.js">
+<link rel="modulepreload" href="js/views/places.js">
+<link rel="modulepreload" href="js/views/about.js">
 </head>
 <body>
 <a class="skip" href="#panel" id="skip">Skip to content</a>
@@ -36,7 +48,7 @@
 <main class="panel" id="panel" tabindex="-1">
   <button type="button" class="grip" id="grip" aria-label="Resize panel"><span></span></button>
   <div class="panel__scroll" id="scroll">
-    <div id="view" class="view"></div>
+    <div id="view" class="view"><p class="empty" id="boot"><span lang="en">Loading…</span><br><span lang="pt">A carregar…</span></p></div>
   </div>
 </main>
 
@@ -44,7 +56,17 @@
 
 <noscript><p class="noscript">This guide needs JavaScript to read the timetables. The official timetables are at <a href="https://www.aveirobus.pt/">aveirobus.pt</a>.</p></noscript>
 
+<script>
+// Safety net: if the app has not started after 15 seconds (a file did not arrive on a weak connection), say so and offer a reload.
+setTimeout(function () {
+  var boot = document.getElementById('boot');
+  if (!boot || !boot.parentNode) return;      // the app started and replaced the placeholder
+  boot.innerHTML = '<span lang="en">The site could not start. Check your connection, then reload.</span><br><span lang="pt">O site não arrancou. Verifique a ligação e recarregue a página.</span><br><button type="button" class="btn btn--line btn--small" style="margin-top:10px" onclick="location.reload()">Reload / Recarregar</button>';
+}, 15000);
+</script>
 <script src="vendor/leaflet/leaflet.js"></script>
+<!-- Optional: lets people turn the map. Remove this line and the folder to go without it (see vendor/leaflet-rotate/README.txt). -->
+<script src="vendor/leaflet-rotate/leaflet-rotate-src.js"></script>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>

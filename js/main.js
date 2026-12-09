@@ -30,6 +30,7 @@ function applyLang() {
   $('langGroup').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === getLang())));
   $('grip').setAttribute('aria-label', t('app.resize'));
   $('map').setAttribute('aria-label', t('app.map'));
+  M.relabel();
   drawTabs();
   applyTheme();
 }
@@ -164,6 +165,7 @@ async function render() {
 async function start() {
   initLang();
   applyLang();
+  view.textContent = '';          // replaces the placeholder that index.html shows until the scripts have arrived
   view.append(h('p', { class: 'empty' }, t('app.loading')));
   try { M.initMap(); } catch (e) { console.error(e); }
   initSheet();
@@ -187,7 +189,8 @@ async function start() {
     view.append(h('p', { class: 'empty' }, t('app.loadfail')));
     return;
   }
-  M.showNetwork(true);
+  M.showNetwork(false);
+  M.showHome();          // open on the campus, the centre and the station; a line or a trip then frames itself
   window.addEventListener('hashchange', render);
   await render();
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {

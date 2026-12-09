@@ -70,5 +70,14 @@ d) Map tiles shown in the browser
 --------------------
 
 vendor/leaflet/   Leaflet 1.9.4, BSD 2-Clause License (see vendor/leaflet/LICENSE)
+vendor/leaflet-rotate/
+                  leaflet-rotate 0.6.2, (c) its contributors, GNU General Public
+                  License v3.0 (see vendor/leaflet-rotate/LICENSE and README.txt).
+                  Used only to let people turn the map. It is a separate, optional
+                  component under its own licence: the MIT licence in section 1 does
+                  not apply to it. Anyone who redistributes this site together with
+                  the plugin must also follow the GPL for the plugin. To have a copy
+                  without GPL code, delete the folder and its <script> line in
+                  index.html; the map then stays north-up.
 vendor/fonts/     Barlow and Barlow Semi Condensed, (c) The Barlow Project Authors,
                   SIL Open Font License 1.1 (see vendor/fonts/OFL.txt)

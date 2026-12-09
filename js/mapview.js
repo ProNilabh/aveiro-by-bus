@@ -1,38 +1,63 @@
 // The Leaflet map behind the panel: all stops, one line, or one planned trip.
 import { S, shapeBetween } from './store.js';
 import { t } from './i18n.js';
+import { icon } from './ui.js';
 
 const L = window.L;
 let map = null, stopsLayer = null, overlay = null, meMarker = null;
+let zoomCtl = null, turnBtn = null, northBtn = null;
+// Turning the map needs the leaflet-rotate plugin (vendor/leaflet-rotate, loaded in index.html).
+// Without it everything here still works and the map simply stays north-up.
+let canTurn = false;
 const AVEIRO = [40.6405, -8.6500];
 const INK = '#14202e';
+const TURN_AFTER = 12;    // degrees two fingers must twist before the map starts to turn, so that pinching to zoom does not tilt it
+const SNAP_NORTH = 10;    // let go within this many degrees of north and the map straightens itself
+const TURN_STEP = 45;     // degrees per press of the "Turn the map" button
+const phoneQuery = window.matchMedia('(max-width: 859px)');
 
 export function initMap() {
   if (!L) return;
-  map = L.map('map', { zoomControl: false, preferCanvas: true, attributionControl: true, minZoom: 10, maxZoom: 19 });
+  canTurn = typeof L.Map.prototype.setBearing === 'function';
+  const opts = { zoomControl: false, preferCanvas: true, attributionControl: true, minZoom: 10, maxZoom: 19 };
+  // two-finger turning on touch screens, Shift + mouse wheel on a computer; no tilting, no compass sensor
+  if (canTurn) Object.assign(opts, { rotate: true, bearing: 0, rotateControl: false, touchRotate: true, touchPitch: false, pitchDrag: false, shiftKeyRotate: true, compassBearing: false });
+  map = L.map('map', opts);
   map.attributionControl.setPrefix(false);
   // OpenStreetMap standard tiles: attribution shown, tiles fetched only as the user pans (no prefetching).
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',
   }).addTo(map);
-  L.control.zoom({ position: 'topright' }).addTo(map);
+  zoomCtl = L.control.zoom({ position: 'topright' }).addTo(map);
   stopsLayer = L.layerGroup().addTo(map);
   overlay = L.layerGroup().addTo(map);
   map.setView(AVEIRO, 14);
   window.addEventListener('resize', () => map.invalidateSize());
   // On phones the panel is a sheet over the lower part of the map, so the credit goes to the top-left corner where it stays visible.
-  const phone = window.matchMedia('(max-width: 859px)');
-  const place = () => map.attributionControl.setPosition(phone.matches ? 'topleft' : 'bottomright');
+  const place = () => map.attributionControl.setPosition(phoneQuery.matches ? 'topleft' : 'bottomright');
   place();
-  if (phone.addEventListener) phone.addEventListener('change', place);
+  if (phoneQuery.addEventListener) phoneQuery.addEventListener('change', place);
+  if (canTurn) {
+    try { addTurnControl(); tameTwoFingerTurn(); } catch (e) { console.error(e); }
+  }
+  relabel();
 }
 
 export function ready() { return !!map; }
+export function canTurnMap() { return canTurn; }
+
+// Names of the map buttons in the current language (called again when the language changes).
+export function relabel() {
+  if (!map) return;
+  const name = (el, text) => { if (el) { el.title = text; el.setAttribute('aria-label', text); } };
+  if (zoomCtl) { name(zoomCtl._zoomInButton, t('map.zoomin')); name(zoomCtl._zoomOutButton, t('map.zoomout')); }
+  name(turnBtn, t('map.turn'));
+  name(northBtn, t('map.north'));
+}
 
 function pad() {
-  const phone = window.matchMedia('(max-width: 859px)').matches;
-  if (!phone) return { paddingTopLeft: [30, 30], paddingBottomRight: [30, 30] };
+  if (!phoneQuery.matches) return { paddingTopLeft: [30, 30], paddingBottomRight: [30, 30] };
   const panel = document.getElementById('panel');
   const sheet = panel ? panel.getBoundingClientRect().height : 0;
   const mapH = document.getElementById('map').getBoundingClientRect().height;
@@ -44,8 +69,137 @@ function pad() {
 export function fit(latlngs, maxZoom) {
   if (!map || !latlngs || !latlngs.length) return;
   map.invalidateSize();
+  if (canTurn && Math.abs(map.getBearing()) > 0.05) { fitTurned(latlngs, maxZoom || 17); return; }
   const b = L.latLngBounds(latlngs);
   map.fitBounds(b, { ...pad(), maxZoom: maxZoom || 17, animate: false });
+}
+
+// The same as fit(), for a map that has been turned: Leaflet's own fitBounds pads as if north were up.
+// Work in map pixels turned the way the screen is turned, find the zoom at which the points fill the free
+// part of the map, then choose the centre that puts the middle of the points in the middle of that free part.
+function fitTurned(latlngs, maxZoom) {
+  const p = pad(), size = map.getSize(), z0 = map.getZoom();
+  const freeW = Math.max(40, size.x - p.paddingTopLeft[0] - p.paddingBottomRight[0]);
+  const freeH = Math.max(40, size.y - p.paddingTopLeft[1] - p.paddingBottomRight[1]);
+  const a = map.getBearing() * Math.PI / 180, cos = Math.cos(a), sin = Math.sin(a);
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const ll of latlngs) {
+    const q = map.project(L.latLng(ll), z0);
+    const x = q.x * cos - q.y * sin, y = q.x * sin + q.y * cos;
+    if (x < x0) x0 = x; if (x > x1) x1 = x;
+    if (y < y0) y0 = y; if (y > y1) y1 = y;
+  }
+  const scale = Math.min(freeW / Math.max(1e-6, x1 - x0), freeH / Math.max(1e-6, y1 - y0));
+  const zoom = Math.max(map.getMinZoom(), Math.min(maxZoom, Math.floor(z0 + Math.log2(scale) + 1e-9)));
+  const k = Math.pow(2, zoom - z0);
+  // the middle of the points, at the new zoom, shifted so that it lands in the middle of the free part and not of the whole map
+  const cx = (x0 + x1) / 2 * k + size.x / 2 - (p.paddingTopLeft[0] + freeW / 2);
+  const cy = (y0 + y1) / 2 * k + size.y / 2 - (p.paddingTopLeft[1] + freeH / 2);
+  const centre = map.unproject(L.point(cx * cos + cy * sin, -cx * sin + cy * cos), zoom);     // turned back to north-up map pixels
+  map.setView(centre, zoom, { animate: false });
+}
+
+// ---------------------------------------------------------------- turning the map
+// The middle of the part of the map that is not under the panel: the map turns around this point.
+function freeCentre() {
+  const p = pad(), size = map.getSize();
+  return L.point((p.paddingTopLeft[0] + size.x - p.paddingBottomRight[0]) / 2, (p.paddingTopLeft[1] + size.y - p.paddingBottomRight[1]) / 2);
+}
+
+let turnFrame = 0;
+function turnTo(target) {
+  if (!canTurn) return;
+  cancelAnimationFrame(turnFrame);
+  const from = map.getBearing();
+  const goal = ((target % 360) + 360) % 360;
+  const delta = ((goal - from) % 360 + 540) % 360 - 180;       // the short way round
+  if (Math.abs(delta) < 0.01) { if (from !== goal) map.setBearing(goal); return; }
+  const pt = freeCentre(), anchor = map.containerPointToLatLng(pt);
+  const set = (b) => {
+    map.setBearing(b);
+    const off = map.latLngToContainerPoint(anchor).subtract(pt);   // keep the same place under the middle of the free part
+    if (Math.abs(off.x) > 0.5 || Math.abs(off.y) > 0.5) map.panBy(off, { animate: false });
+  };
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { set(goal); return; }
+  const t0 = performance.now(), ms = 220;
+  const step = (now) => {
+    const k = Math.min(1, (now - t0) / ms);
+    if (k >= 1) { set(goal); return; }
+    set(from + delta * (1 - Math.pow(1 - k, 3)));
+    turnFrame = requestAnimationFrame(step);
+  };
+  turnFrame = requestAnimationFrame(step);
+}
+
+function syncTurn() {
+  if (!northBtn) return;
+  const b = map.getBearing();
+  const north = Math.abs(b) < 0.05 || Math.abs(b - 360) < 0.05;
+  northBtn.disabled = north;
+  const needle = northBtn.firstChild;
+  if (needle) needle.style.transform = 'rotate(' + b.toFixed(1) + 'deg)';     // the needle keeps pointing at north
+}
+
+// Two buttons, so that the map can also be turned with one finger, a mouse or the keyboard.
+function addTurnControl() {
+  const Turn = L.Control.extend({
+    options: { position: 'topleft' },
+    onAdd() {
+      const box = L.DomUtil.create('div', 'leaflet-bar mapturn');
+      const button = (cls, ico, fn) => {
+        const b = L.DomUtil.create('button', cls, box);
+        b.type = 'button';
+        b.append(icon(ico));
+        L.DomEvent.on(b, 'click', (e) => { L.DomEvent.stop(e); fn(); });
+        return b;
+      };
+      turnBtn = button('mapturn__btn', 'turn', () => turnTo((Math.floor(map.getBearing() / TURN_STEP + 1e-6) + 1) * TURN_STEP));
+      northBtn = button('mapturn__btn mapturn__north', 'north', () => turnTo(0));
+      L.DomEvent.disableClickPropagation(box);
+      return box;
+    },
+  });
+  new Turn().addTo(map);
+  map.on('rotate', syncTurn);
+  syncTurn();
+}
+
+// The plugin turns the map with every small twist of two fingers, which tilts it whenever someone pinches to zoom.
+// Hold the turning back until the fingers have twisted by TURN_AFTER degrees, and straighten up near north on release.
+function tameTwoFingerTurn() {
+  const g = map.touchGestures;
+  if (!g || typeof g._onTouchStart !== 'function' || typeof g._onTouchMove !== 'function' || typeof g._onTouchEnd !== 'function') return;
+  const twist = (e) => Math.atan2(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY) * 180 / Math.PI;
+  const between = (a, b) => ((a - b) % 360 + 540) % 360 - 180;
+  const was = g.enabled();
+  if (was) g.disable();
+  const start = g._onTouchStart, move = g._onTouchMove, end = g._onTouchEnd;
+  g._onTouchStart = function (e) {
+    const before = this._gesture;
+    if (e.touches && e.touches.length === 2) cancelAnimationFrame(turnFrame);     // fingers win over a turn that is still playing
+    start.call(this, e);
+    if (!before && this._gesture && this._rotating) { this._abbTwist = twist(e); this._abbFree = false; this._rotating = false; }
+  };
+  g._onTouchMove = function (e) {
+    if (this._gesture && this.rotate && this._abbFree === false && e.touches && e.touches.length === 2 && Math.abs(between(twist(e), this._abbTwist)) >= TURN_AFTER) {
+      // start turning from where the fingers are now, without a jump
+      const vx = e.touches[0].clientX - e.touches[1].clientX, vy = e.touches[0].clientY - e.touches[1].clientY;
+      this._startTheta = Math.atan(vx / vy);
+      this._startBearing = this._map.getBearing() + (vy < 0 ? 180 : 0);
+      this._rotating = true;
+      this._abbFree = true;
+    }
+    move.call(this, e);
+  };
+  g._onTouchEnd = function () {
+    const turned = this._abbFree === true;
+    this._abbFree = null;
+    end.call(this);
+    if (!turned) return;
+    const settle = () => { const b = map.getBearing(); if (b !== 0 && (b < SNAP_NORTH || b > 360 - SNAP_NORTH)) turnTo(0); };
+    if (map._animatingZoom) map.once('zoomend', settle); else settle();     // let the zoom finish first
+  };
+  if (was) g.enable();
 }
 
 export function clear() { if (overlay) overlay.clearLayers(); }
@@ -74,6 +228,14 @@ export function showNetwork(fitAll) {
 export function dimNetwork(dim) {
   if (!map) return;
   if (dim) map.removeLayer(stopsLayer); else stopsLayer.addTo(map);
+}
+
+// Where the site opens: the campus, the centre and the station (the places list), not the whole region.
+export function showHome() {
+  if (!map) return;
+  const pts = (S.places || []).filter((p) => p.lat !== undefined && p.lat !== null).map((p) => [p.lat, p.lon]);
+  if (pts.length > 1) fit(pts, 15);
+  else showNetwork(true);
 }
 
 function casing(latlngs) { return L.polyline(latlngs, { color: '#fff', weight: 9, opacity: 0.9, lineCap: 'round', lineJoin: 'round', interactive: false }); }

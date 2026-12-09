@@ -2,7 +2,7 @@
 import { t, tr, getLang } from '../i18n.js';
 import { S, loadAllLines, lisbonNow, hm, parseHM, addDays, inFeed, feedDates, activeGroups, holidayOn, alertsForLine, favs, fold, groupsNear } from '../store.js';
 import { plan, pointLatLon, FAR_LIMIT_M } from '../planner.js';
-import { h, icon, badge, dur, fmtDate, fmtDateLong, timeEl, stopName, groupName, gmapsUrl, alertBox, setTitle, lineLabel } from '../ui.js';
+import { h, icon, badge, dur, fmtDate, fmtDateLong, timeEl, stopName, groupName, gmapsUrl, alertBox, setTitle, lineLabel, madeBy, feedbackLink } from '../ui.js';
 import * as M from '../mapview.js';
 
 // What the user picked. {kind:'stop', gid} | {kind:'place', id} | {kind:'geo', lat, lon}
@@ -185,7 +185,7 @@ export async function planView(root, q) {
     const A = toPlannerPoint(st.from), B = toPlannerPoint(st.to);
     const aLL = A ? pointLatLon(A) : null, bLL = B ? pointLatLon(B) : null;
     if (!A || !B) {
-      out.append(h('p', { class: 'empty' }, t('plan.pick')), noteBlock());
+      out.append(madeBlock(), h('p', { class: 'empty' }, t('plan.pick')), noteBlock());
       if (aLL || bLL) M.showEnds(aLL, bLL, pointLabel(st.from), pointLabel(st.to)); else { M.resetView(); }
       return;
     }
@@ -253,6 +253,13 @@ export async function planView(root, q) {
   }
 
   function noteBlock() { return h('p', { class: 'note' }, t('plan.note')); }
+
+  // First screen only: who made the site, and the feedback form.
+  function madeBlock() {
+    const fb = feedbackLink([t('feedback.give'), icon('ext')], 'btn btn--line btn--small');
+    if (fb) { const full = t('feedback.give') + ' (' + t('feedback.where') + ')'; fb.setAttribute('aria-label', full); fb.title = full; }
+    return h('div', { class: 'made' }, h('p', { class: 'made__by' }, madeBy()), fb);
+  }
 
   function tripItem(it, aLL, bLL) {
     const li = h('li', { class: 'trip', dataset: { open: 'false' } });

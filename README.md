@@ -2,23 +2,46 @@
 
 A free, open-source, **unofficial** website that helps students use Aveirobus, the city buses and ferry of Aveiro, Portugal: a trip planner, line timetables, stop pages and the University of Aveiro campus buildings, over a map. English and Portuguese, light and dark.
 
-It is not affiliated with Aveirobus, Transdev or the Câmara Municipal de Aveiro. The official source is <https://www.aveirobus.pt/>.
+It is not affiliated with Aveirobus, Transdev, the Câmara Municipal de Aveiro or the University of Aveiro. The official source is <https://www.aveirobus.pt/>.
 
 It covers the 13 bus lines that have a timetable (1 to 8, 10, 11, 12, Azul, Verde) and the São Jacinto ferry. Every time and every stop comes from the official timetable PDFs. `data/REPORT.md` lists everything that was corrected, approximated or unclear.
 
 ## Publish it on GitHub Pages
 
-1. On GitHub, create a new repository named `aveiro-bus`.
-2. **Add file → Upload files**. Unzip `aveiro-bus.zip` and drag the *contents* of the folder (not the folder itself) into the page. There are 97 files; GitHub accepts up to 100 per upload, so one drag is enough.
-3. **Commit changes**.
-4. **Settings → Pages → Deploy from a branch →** branch `main`, folder `/ (root)` **→ Save**.
-5. After a minute the site is at `https://USERNAME.github.io/aveiro-bus/`.
+The site is live at <https://pronilabh.github.io/aveiro-by-bus/>.
+
+To publish a change, run these three commands in the folder (Command Prompt on Windows):
+
+```
+git add -A
+git commit -m "Describe the change"
+git push
+```
+
+GitHub Pages republishes by itself, usually within a minute or two. A browser may keep showing the old files for a few minutes; a hard reload (Ctrl+F5) shows the new ones at once.
+
+To set it up from scratch in a new repository:
+
+1. On GitHub, create a new, empty, public repository.
+2. In the folder run `git init`, `git add -A`, `git commit -m "First version"`, `git branch -M main`, `git remote add origin https://github.com/YOUR-USERNAME/REPO-NAME.git`, `git push -u origin main`.
+3. On GitHub: **Settings → Pages → Deploy from a branch →** branch `main`, folder `/ (root)` **→ Save**.
+4. After a minute the site is at `https://YOUR-USERNAME.github.io/REPO-NAME/`.
 
 Notes:
 
-- The empty file `.nojekyll` tells GitHub not to process the files. Some file managers hide it; if it did not upload, create it with **Add file → Create new file**, name `.nojekyll`, leave it empty.
-- Every address in the site is relative, so it also works from another folder, for example `nilabhpandey.com/aveiro-bus/`.
-- Put your repository address in **one** place: `js/views/about.js`, the line `export const REPO_URL = …`. The About page uses it for "Report an issue".
+- Uploading in the browser (**Add file → Upload files**) also works, but GitHub takes at most 100 files per upload and the site has 101, so it needs two batches. Drag the *contents* of the folder, not the folder itself.
+- The empty file `.nojekyll` tells GitHub not to process the files. Git includes it automatically. In a browser upload, create it with **Add file → Create new file**, name `.nojekyll`, leave it empty.
+- Every address in the site is relative, so it also works from another folder, for example `nilabhpandey.com/aveiro-by-bus/`.
+
+## Settings you may want to change
+
+They are all in one small file, `js/config.js`:
+
+| Setting | What it does |
+|---|---|
+| `FEEDBACK_URL` | The feedback form (a Google Form). Linked under the planner on the first screen and on the About page. Set it to `''` to hide both links. |
+| `AUTHOR_URL` | Optional. Your own page. When set, the words "a master's student at the University of Aveiro" in the credit become a link to it. Empty by default: the credit is plain text and no name appears on any page. (The `LICENSE` file names the copyright holder of the code.) |
+| `REPO_URL` | Optional. The GitHub repository. When set, the About page shows "Source code on GitHub". Empty by default: no GitHub link is shown. |
 
 ## Try it on your own computer
 
@@ -35,7 +58,8 @@ Then open <http://localhost:8000/>.
 | Path | What it is |
 |---|---|
 | `index.html`, `css/`, `js/` | The website. Plain HTML, CSS and JavaScript; nothing to build. |
-| `vendor/` | Leaflet (the map library) and the Barlow font, both stored here so no other site is contacted except the map tiles. |
+| `js/config.js` | The feedback form address and two optional links (see above). |
+| `vendor/` | Leaflet (the map library), the leaflet-rotate plugin (turning the map) and the Barlow font, all stored here so no other site is contacted except the map tiles. |
 | `data/network.json`, `data/lines/*.json`, `data/places.json` | What the website loads. Generated; do not edit by hand. |
 | `data/alerts.json` | Service alerts. **You edit this one by hand** (see below). |
 | `data/gtfs/` | GTFS-style files generated from the transcriptions: `agency`, `routes`, `stops`, `trips`, `stop_times`, `calendar`, `calendar_dates`, `shapes`, `feed_info`, plus `calendar_attributes` (which day type and footnote each service is). The operator has its own `agency_id`, so another operator can be added. |
@@ -145,6 +169,11 @@ Website:
 - **Accessibility check.** Every screen was run through axe-core (WCAG 2.1 A and AA rules) in both themes at phone and desktop size, with no failures.
 - **Dark map.** The same tiles with a colour filter, so no second tile provider is needed.
 - **Route drawing.** The street file in the kit has named streets only, so roundabouts and unnamed links are missing. Loose street ends within 75 m are joined so routes can be traced; a drawn route can therefore cut a corner at a roundabout.
+- **Turning the map.** Two fingers on a phone; the two buttons at the top left of the map (turn 45° clockwise, and north up); Shift + mouse wheel on a computer. Leaflet cannot turn a map by itself, so this uses the leaflet-rotate plugin. Three things were added on top of it: the map only starts turning once the fingers have twisted 12°, so pinching to zoom does not tilt it; letting go within 10° of north straightens it; and the buttons turn it around the middle of the part of the map that is not under the panel. A line, a trip or a stop is framed correctly while the map is turned. Street names turn with the map, because the map tiles are pictures. Tilting and the phone's compass are switched off.
+- **First screen.** The map opens on the campus, the centre and the station (the places list), not on the whole region. The Lines and Stops lists still show the whole network.
+- **Credit and feedback.** Under the planner on the first screen: "Made by a master's student at the University of Aveiro" and a "Give feedback" button for the Google Form. No name is shown. The About page links the same form under "Found a mistake?". The form opens in a new tab and no referrer is sent to it.
+- **Very large windows.** The map is capped at 8000 × 4400 px. Page-capture robots use windows tens of thousands of pixels tall, and an uncapped map would ask the tile server for thousands of tiles at once.
+- **Updates.** Once the offline copy (`sw.js`) is installed, the site re-checks every file with the server on each load, so nobody runs a mix of old and new files after an update.
 
 ## Name ideas
 
@@ -159,10 +188,12 @@ Working title: **Aveiro by Bus (unofficial)**. Three short alternatives that do 
 - Code: MIT (see `LICENSE`).
 - Stop coordinates, building coordinates and route shapes: derived from OpenStreetMap, **© OpenStreetMap contributors**, published under the **ODbL**. Anyone reusing them must keep the credit and the licence.
 - Map: © OpenStreetMap contributors. Map library: Leaflet (BSD-2-Clause). Font: Barlow (OFL 1.1).
+- Turning the map: leaflet-rotate 0.6.2, under the **GPL-3.0**, which is stricter than MIT. It is a separate, optional component: this site's own code stays MIT, but a copy of the site that includes the plugin has to follow the GPL for the plugin. To have a copy without it, delete `vendor/leaflet-rotate/` and its `<script>` line in `index.html`; the map then stays north-up and everything else works. See `vendor/leaflet-rotate/README.txt`.
 - Timetable facts: transcribed from the PDFs published by Aveirobus. Campus building list: University of Aveiro campus map.
 
 ## Not built yet
 
-- Live bus positions (needs GTFS-Realtime from Transdev).
+- Live bus positions. They need GTFS-Realtime data, which has to be requested from the Câmara Municipal de Aveiro as the transport authority.
 - BusWay lines. The operator is kept separate in the data (`agency_id`), so they can be added.
-- Moving the site to `nilabhpandey.com/aveiro-bus` (it already works from any folder).
+- Street names that stay upright while the map is turned. That needs vector map tiles instead of pictures.
+- Moving the site to `nilabhpandey.com/aveiro-by-bus` (it already works from any folder).
