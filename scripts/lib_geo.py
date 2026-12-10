@@ -101,3 +101,48 @@ def simplify(pts, tol):
             stack.append((i, bi))
             stack.append((bi, j))
     return [p for p, k in zip(pts, keep) if k]
+
+
+def stops_off_route(stops, trips, stop_times, shapes, limit=25.0):
+    """Where a drawn route does not reach a stop it calls at.
+
+    All four arguments are rows of the GTFS files as dicts (stops.txt, trips.txt, stop_times.txt, shapes.txt).
+    A call's place on the route is the point of its trip's shape at the call's shape_dist_traveled.
+    -> list of (route_id, direction_id, stop_name, metres), one per stop and direction, largest distance first,
+    for the calls whose place on the route is more than `limit` metres from the stop itself."""
+    from bisect import bisect_left
+    pos = {}
+    for r in stops:
+        if r.get('stop_lat') and r.get('stop_lon'):
+            pos[r['stop_id']] = (r['stop_name'], to_xy(float(r['stop_lon']), float(r['stop_lat'])))
+    by_shape = {}
+    for r in shapes:
+        by_shape.setdefault(r['shape_id'], []).append((int(r['shape_pt_sequence']), float(r['shape_dist_traveled']),
+                                                      to_xy(float(r['shape_pt_lon']), float(r['shape_pt_lat']))))
+    geo = {}
+    for sid, rows in by_shape.items():
+        rows.sort()
+        geo[sid] = ([x[1] for x in rows], [x[2] for x in rows])
+    trip = {t['trip_id']: t for t in trips}
+    worst = {}
+    for r in stop_times:
+        t = trip.get(r['trip_id'])
+        if not t or not t.get('shape_id') or r.get('shape_dist_traveled') in (None, '') or r['stop_id'] not in pos or t['shape_id'] not in geo:
+            continue
+        cum, pts = geo[t['shape_id']]
+        d = float(r['shape_dist_traveled'])
+        k = bisect_left(cum, d)
+        if k <= 0:
+            q = pts[0]
+        elif k >= len(cum):
+            q = pts[-1]
+        else:
+            span = cum[k] - cum[k - 1]
+            f = (d - cum[k - 1]) / span if span else 0.0
+            q = (pts[k - 1][0] + f * (pts[k][0] - pts[k - 1][0]), pts[k - 1][1] + f * (pts[k][1] - pts[k - 1][1]))
+        name, xy = pos[r['stop_id']]
+        off = dist_xy(xy, q)
+        key = (t['route_id'], t['direction_id'], name)
+        if off > limit and off > worst.get(key, 0.0):
+            worst[key] = off
+    return sorted(((k[0], k[1], k[2], round(v)) for k, v in worst.items()), key=lambda x: (-x[3], x[0], x[1], x[2]))

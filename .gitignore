@@ -1,1 +1,6 @@
-__pycache__/ before git add -A
+# Python's cache folders (made when the scripts in scripts/ are run)
+__pycache__/
+
+# The operator's raw GTFS export and other archives must not be published from this folder
+GTFS_Data*/
+*.zip

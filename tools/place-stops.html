@@ -190,7 +190,7 @@
     net.lines.forEach(function (l) { lineName[l.id] = l.short; });
     csv(res[0]).forEach(function (s) {
       var src = s.position_source || '';
-      var status = src === 'missing' || !s.stop_lat ? 'none' : (src.indexOf('approx') === 0 ? 'approx' : (src === 'osm:order' ? 'order' : (src === 'manual' ? 'manual' : 'ok')));
+      var status = src === 'missing' || !s.stop_lat ? 'none' : (src.indexOf('approx') === 0 ? 'approx' : (src === 'osm:order' || src === 'feed:alias' ? 'order' : (src === 'manual' ? 'manual' : 'ok')));
       var meta = net.stops[s.stop_id] || {};
       items.push({ type: 'stop', key: s.stop_name, name: s.stop_name, sub: (meta.l || []).map(function (x) { return lineName[x] || x; }).join(', '), status: status,
         rule: src.split(':')[1] || '', note: s.position_note || '', orig: s.stop_lat ? [parseFloat(s.stop_lat), parseFloat(s.stop_lon)] : null, set: null });
@@ -310,7 +310,7 @@
   document.getElementById('lang-pt').addEventListener('click', function () { lang = 'pt'; applyLang(); });
 
   document.getElementById('export').addEventListener('click', function () {
-    var out = { _about: 'Positions set by hand with tools/place-stops.html. Put this file at data/source/manual_positions.json and run: python3 scripts/place_stops.py (see README), then python3 scripts/build.py', made: new Date().toISOString().slice(0, 10), stops: {}, places: {} };
+    var out = { _about: 'Positions set by hand with tools/place-stops.html. Put this file at data/source/manual_positions.json and run: python3 scripts/place_stops.py (see MAINTAINING.md), then python3 scripts/build.py', made: new Date().toISOString().slice(0, 10), stops: {}, places: {} };
     var n = 0;
     items.forEach(function (it) { if (it.set) { out[it.type === 'stop' ? 'stops' : 'places'][it.key] = it.set; n++; } });
     if (!n) { say(t('nothing')); return; }

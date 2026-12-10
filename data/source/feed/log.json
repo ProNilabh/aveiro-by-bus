@@ -1,0 +1,2367 @@
+{
+ "ambiguous": [
+  {
+   "export": [
+    "R. Solposto / Igreja A (078294) on 11 trips",
+    "R. Solposto / Igreja B (078062) on 3 trips"
+   ],
+   "line": "6:0",
+   "stop": "R. Solposto / Igreja A",
+   "used": "R. Solposto / Igreja A"
+  }
+ ],
+ "export_calls_missing_on_site": [],
+ "lines": {
+  "1": {
+   "absent": [],
+   "adjoining": 0,
+   "compared": 35,
+   "dates": {
+    "weekday": "2026-08-18",
+    "weekend": "2026-08-22"
+   },
+   "days_in_export": 16,
+   "export_only_trips": [],
+   "paired": 35,
+   "printed": 490,
+   "route": "L01",
+   "route_lines_from_export": true,
+   "route_lines_partly_from_export": false,
+   "same": 490,
+   "same_edition": true,
+   "site_only_trips": []
+  },
+  "10": {
+   "absent": [
+    {
+     "column": "WD:6",
+     "direction": 1,
+     "export": "",
+     "pdf": "14:17",
+     "stop": "R. do Rossio",
+     "trip": "10-1-WD_NE-06"
+    },
+    {
+     "column": "WD:6",
+     "direction": 1,
+     "export": "",
+     "pdf": "14:18",
+     "stop": "Escolas de Nariz",
+     "trip": "10-1-WD_NE-06"
+    },
+    {
+     "column": "WD:6",
+     "direction": 1,
+     "export": "",
+     "pdf": "14:24",
+     "stop": "Fonte da Vessada",
+     "trip": "10-1-WD_NE-06"
+    },
+    {
+     "column": "WD:6",
+     "direction": 1,
+     "export": "",
+     "pdf": "14:31",
+     "stop": "Verba B",
+     "trip": "10-1-WD_NE-06"
+    }
+   ],
+   "adjoining": 24,
+   "compared": 38,
+   "dates": {
+    "weekday": "2026-08-18",
+    "weekend": "2026-08-22"
+   },
+   "days_in_export": 16,
+   "export_only_trips": [],
+   "paired": 38,
+   "printed": 506,
+   "route": "L10",
+   "route_lines_from_export": true,
+   "route_lines_partly_from_export": false,
+   "same": 478,
+   "same_edition": true,
+   "site_only_trips": []
+  },
+  "11": {
+   "absent": [],
+   "adjoining": 0,
+   "compared": 0,
+   "dates": {
+    "weekday": "2026-09-01"
+   },
+   "days_in_export": 2,
+   "export_only_trips": [
+    "weekday 07:55 Estação de Aveiro -> 08:23 Estação de Aveiro",
+    "weekday 08:20 Estação de Aveiro -> 08:48 Estação de Aveiro",
+    "weekday 08:25 Estação de Aveiro -> 08:53 Estação de Aveiro",
+    "weekday 08:50 Estação de Aveiro -> 09:18 Estação de Aveiro",
+    "weekday 08:57 Estação de Aveiro -> 09:25 Estação de Aveiro",
+    "weekday 09:20 Estação de Aveiro -> 09:48 Estação de Aveiro",
+    "weekday 09:55 Estação de Aveiro -> 10:23 Estação de Aveiro",
+    "weekday 10:20 Estação de Aveiro -> 10:48 Estação de Aveiro",
+    "weekday 12:20 Estação de Aveiro -> 12:48 Estação de Aveiro",
+    "weekday 13:20 Estação de Aveiro -> 13:48 Estação de Aveiro",
+    "weekday 15:40 Estação de Aveiro -> 16:08 Estação de Aveiro",
+    "weekday 16:33 Estação de Aveiro -> 17:08 Estação de Aveiro",
+    "weekday 17:23 Estação de Aveiro -> 17:58 Estação de Aveiro",
+    "weekday 18:00 Estação de Aveiro -> 18:35 Estação de Aveiro",
+    "weekday 18:40 Estação de Aveiro -> 19:15 Estação de Aveiro"
+   ],
+   "paired": 0,
+   "printed": 0,
+   "route": "L11",
+   "route_lines_from_export": false,
+   "route_lines_partly_from_export": true,
+   "same": 0,
+   "same_edition": false,
+   "site_only_trips": []
+  },
+  "12": {
+   "absent": [],
+   "adjoining": 0,
+   "compared": 0,
+   "dates": {},
+   "export_only_trips": [],
+   "paired": 0,
+   "printed": 0,
+   "route": "",
+   "route_lines_from_export": false,
+   "route_lines_partly_from_export": false,
+   "same": 0,
+   "site_only_trips": []
+  },
+  "2": {
+   "absent": [
+    {
+     "column": "WD:8",
+     "direction": 0,
+     "export": "",
+     "pdf": "13:58",
+     "stop": "Rotunda da Pedra Moura",
+     "trip": "2-0-WD-08"
+    },
+    {
+     "column": "WD:8",
+     "direction": 0,
+     "export": "",
+     "pdf": "14:00",
+     "stop": "Escola das Leirinhas",
+     "trip": "2-0-WD-08"
+    },
+    {
+     "column": "WD:8",
+     "direction": 0,
+     "export": "",
+     "pdf": "14:05",
+     "stop": "Capela de Aradas A",
+     "trip": "2-0-WD-08"
+    }
+   ],
+   "adjoining": 50,
+   "compared": 41,
+   "dates": {
+    "weekday": "2026-08-18",
+    "weekend": "2026-08-22"
+   },
+   "days_in_export": 16,
+   "export_only_trips": [
+    "weekday 21:50 Estação de Aveiro -> 22:04 Monte Cacia"
+   ],
+   "paired": 41,
+   "printed": 637,
+   "route": "L02",
+   "route_lines_from_export": true,
+   "route_lines_partly_from_export": false,
+   "same": 584,
+   "same_edition": true,
+   "site_only_trips": []
+  },
+  "3": {
+   "absent": [
+    {
+     "column": "WD:5",
+     "direction": 0,
+     "export": "13:03",
+     "pdf": "13:02",
+     "stop": "Av. Dr. Lourenço Peixinho - CTT B",
+     "trip": "3-0-WD_NE-05"
+    },
+    {
+     "column": "WD:5",
+     "direction": 0,
+     "export": "13:06",
+     "pdf": "13:05",
+     "stop": "Av. Dr. Lourenço Peixinho - Capitania B",
+     "trip": "3-0-WD_NE-05"
+    },
+    {
+     "column": "WD:5",
+     "direction": 0,
+     "export": "13:09",
+     "pdf": "13:08",
+     "stop": "Caçadores 10 - Misericórdia",
+     "trip": "3-0-WD_NE-05"
+    },
+    {
+     "column": "WD:5",
+     "direction": 0,
+     "export": "13:12",
+     "pdf": "13:11",
+     "stop": "Hospital / Universidade A",
+     "trip": "3-0-WD_NE-05"
+    },
+    {
+     "column": "WD:5",
+     "direction": 0,
+     "export": "13:14",
+     "pdf": "13:13",
+     "stop": "ISCAUA A",
+     "trip": "3-0-WD_NE-05"
+    },
+    {
+     "column": "WD:5",
+     "direction": 0,
+     "export": "13:17",
+     "pdf": "13:16",
+     "stop": "Travessa Eucalipto",
+     "trip": "3-0-WD_NE-05"
+    },
+    {
+     "column": "WD:8",
+     "direction": 0,
+     "export": "16:53",
+     "pdf": "16:52",
+     "stop": "Av. Dr. Lourenço Peixinho - CTT B",
+     "trip": "3-0-WD_NE-08"
+    },
+    {
+     "column": "WD:8",
+     "direction": 0,
+     "export": "16:56",
+     "pdf": "16:55",
+     "stop": "Av. Dr. Lourenço Peixinho - Capitania B",
+     "trip": "3-0-WD_NE-08"
+    },
+    {
+     "column": "WD:8",
+     "direction": 0,
+     "export": "16:59",
+     "pdf": "16:58",
+     "stop": "Caçadores 10 - Misericórdia",
+     "trip": "3-0-WD_NE-08"
+    },
+    {
+     "column": "WD:8",
+     "direction": 0,
+     "export": "17:02",
+     "pdf": "17:01",
+     "stop": "Hospital / Universidade A",
+     "trip": "3-0-WD_NE-08"
+    },
+    {
+     "column": "WD:8",
+     "direction": 0,
+     "export": "17:04",
+     "pdf": "17:03",
+     "stop": "ISCAUA A",
+     "trip": "3-0-WD_NE-08"
+    },
+    {
+     "column": "WD:8",
+     "direction": 0,
+     "export": "17:07",
+     "pdf": "17:06",
+     "stop": "Travessa Eucalipto",
+     "trip": "3-0-WD_NE-08"
+    },
+    {
+     "column": "WD:10",
+     "direction": 0,
+     "export": "18:40",
+     "pdf": "18:38",
+     "stop": "Av. Dr. Lourenço Peixinho - CTT B",
+     "trip": "3-0-WD_NE-10"
+    },
+    {
+     "column": "WD:10",
+     "direction": 0,
+     "export": "18:43",
+     "pdf": "18:41",
+     "stop": "Av. Dr. Lourenço Peixinho - Capitania B",
+     "trip": "3-0-WD_NE-10"
+    },
+    {
+     "column": "WD:10",
+     "direction": 0,
+     "export": "18:45",
+     "pdf": "18:43",
+     "stop": "Caçadores 10 - Misericórdia",
+     "trip": "3-0-WD_NE-10"
+    },
+    {
+     "column": "WD:10",
+     "direction": 0,
+     "export": "18:49",
+     "pdf": "18:47",
+     "stop": "Hospital / Universidade A",
+     "trip": "3-0-WD_NE-10"
+    },
+    {
+     "column": "WD:10",
+     "direction": 0,
+     "export": "18:51",
+     "pdf": "18:49",
+     "stop": "ISCAUA A",
+     "trip": "3-0-WD_NE-10"
+    },
+    {
+     "column": "WD:10",
+     "direction": 0,
+     "export": "18:53",
+     "pdf": "18:51",
+     "stop": "Travessa Eucalipto",
+     "trip": "3-0-WD_NE-10"
+    },
+    {
+     "column": "WD:1",
+     "direction": 1,
+     "export": "08:01",
+     "pdf": "08:00",
+     "stop": "R. do Padrão B",
+     "trip": "3-1-WD-01"
+    },
+    {
+     "column": "WD:2",
+     "direction": 1,
+     "export": "09:01",
+     "pdf": "09:00",
+     "stop": "R. do Padrão B",
+     "trip": "3-1-WD-02"
+    },
+    {
+     "column": "WD:4",
+     "direction": 1,
+     "export": "11:36",
+     "pdf": "11:37",
+     "stop": "Escola Jaime Magalhães Lima B",
+     "trip": "3-1-WD_NE-04"
+    },
+    {
+     "column": "WD:4",
+     "direction": 1,
+     "export": "11:40",
+     "pdf": "11:41",
+     "stop": "Tanques de Esgueira B",
+     "trip": "3-1-WD_NE-04"
+    },
+    {
+     "column": "WD:4",
+     "direction": 1,
+     "export": "11:50",
+     "pdf": "11:51",
+     "stop": "Zona Industrial 4 B",
+     "trip": "3-1-WD_NE-04"
+    },
+    {
+     "column": "WD:4",
+     "direction": 1,
+     "export": "11:55",
+     "pdf": "11:56",
+     "stop": "Taboeira B",
+     "trip": "3-1-WD_NE-04"
+    },
+    {
+     "column": "WD:4",
+     "direction": 1,
+     "export": "11:57",
+     "pdf": "11:58",
+     "stop": "Igreja de Taboeira B",
+     "trip": "3-1-WD_NE-04"
+    },
+    {
+     "column": "WD:4",
+     "direction": 1,
+     "export": "12:02",
+     "pdf": "12:03",
+     "stop": "R. da Liberdade / R. da Paz B",
+     "trip": "3-1-WD_NE-04"
+    },
+    {
+     "column": "WD:4",
+     "direction": 1,
+     "export": "12:04",
+     "pdf": "12:05",
+     "stop": "R. do Padrão B",
+     "trip": "3-1-WD_NE-04"
+    },
+    {
+     "column": "WD:5",
+     "direction": 1,
+     "export": "13:19",
+     "pdf": "13:18",
+     "stop": "R. do Padrão B",
+     "trip": "3-1-WD-05"
+    },
+    {
+     "column": "WD:6",
+     "direction": 1,
+     "export": "13:42",
+     "pdf": "13:43",
+     "stop": "Escola Jaime Magalhães Lima B",
+     "trip": "3-1-WD_NE-06"
+    },
+    {
+     "column": "WD:6",
+     "direction": 1,
+     "export": "13:46",
+     "pdf": "13:47",
+     "stop": "Tanques de Esgueira B",
+     "trip": "3-1-WD_NE-06"
+    },
+    {
+     "column": "WD:6",
+     "direction": 1,
+     "export": "13:56",
+     "pdf": "13:57",
+     "stop": "Zona Industrial 4 B",
+     "trip": "3-1-WD_NE-06"
+    },
+    {
+     "column": "WD:6",
+     "direction": 1,
+     "export": "14:01",
+     "pdf": "14:02",
+     "stop": "Taboeira B",
+     "trip": "3-1-WD_NE-06"
+    },
+    {
+     "column": "WD:6",
+     "direction": 1,
+     "export": "14:03",
+     "pdf": "14:04",
+     "stop": "Igreja de Taboeira B",
+     "trip": "3-1-WD_NE-06"
+    },
+    {
+     "column": "WD:6",
+     "direction": 1,
+     "export": "14:08",
+     "pdf": "14:09",
+     "stop": "R. da Liberdade / R. da Paz B",
+     "trip": "3-1-WD_NE-06"
+    },
+    {
+     "column": "WD:6",
+     "direction": 1,
+     "export": "14:10",
+     "pdf": "14:11",
+     "stop": "R. do Padrão B",
+     "trip": "3-1-WD_NE-06"
+    },
+    {
+     "column": "WD:7",
+     "direction": 1,
+     "export": "14:42",
+     "pdf": "14:43",
+     "stop": "Escola Jaime Magalhães Lima B",
+     "trip": "3-1-WD_NE-07"
+    },
+    {
+     "column": "WD:7",
+     "direction": 1,
+     "export": "14:46",
+     "pdf": "14:47",
+     "stop": "Tanques de Esgueira B",
+     "trip": "3-1-WD_NE-07"
+    },
+    {
+     "column": "WD:7",
+     "direction": 1,
+     "export": "14:56",
+     "pdf": "14:57",
+     "stop": "Zona Industrial 4 B",
+     "trip": "3-1-WD_NE-07"
+    },
+    {
+     "column": "WD:7",
+     "direction": 1,
+     "export": "15:01",
+     "pdf": "15:02",
+     "stop": "Taboeira B",
+     "trip": "3-1-WD_NE-07"
+    },
+    {
+     "column": "WD:7",
+     "direction": 1,
+     "export": "15:03",
+     "pdf": "15:04",
+     "stop": "Igreja de Taboeira B",
+     "trip": "3-1-WD_NE-07"
+    },
+    {
+     "column": "WD:7",
+     "direction": 1,
+     "export": "15:08",
+     "pdf": "15:09",
+     "stop": "R. da Liberdade / R. da Paz B",
+     "trip": "3-1-WD_NE-07"
+    },
+    {
+     "column": "WD:7",
+     "direction": 1,
+     "export": "15:10",
+     "pdf": "15:11",
+     "stop": "R. do Padrão B",
+     "trip": "3-1-WD_NE-07"
+    },
+    {
+     "column": "WD:8",
+     "direction": 1,
+     "export": "17:00",
+     "pdf": "16:59",
+     "stop": "R. do Padrão B",
+     "trip": "3-1-WD-08"
+    }
+   ],
+   "adjoining": 0,
+   "compared": 33,
+   "dates": {
+    "weekday": "2026-08-18",
+    "weekend": "2026-08-22"
+   },
+   "days_in_export": 16,
+   "export_only_trips": [],
+   "paired": 33,
+   "printed": 486,
+   "route": "L03",
+   "route_lines_from_export": true,
+   "route_lines_partly_from_export": false,
+   "same": 443,
+   "same_edition": true,
+   "site_only_trips": []
+  },
+  "4": {
+   "absent": [],
+   "adjoining": 0,
+   "compared": 50,
+   "dates": {
+    "weekday": "2026-08-18",
+    "weekend": "2026-08-22"
+   },
+   "days_in_export": 16,
+   "export_only_trips": [],
+   "paired": 50,
+   "printed": 707,
+   "route": "L04",
+   "route_lines_from_export": true,
+   "route_lines_partly_from_export": false,
+   "same": 707,
+   "same_edition": true,
+   "site_only_trips": []
+  },
+  "5": {
+   "absent": [],
+   "adjoining": 0,
+   "compared": 31,
+   "dates": {
+    "weekday": "2026-08-18",
+    "weekend": "2026-08-22"
+   },
+   "days_in_export": 16,
+   "export_only_trips": [],
+   "paired": 31,
+   "printed": 372,
+   "route": "L05",
+   "route_lines_from_export": true,
+   "route_lines_partly_from_export": false,
+   "same": 372,
+   "same_edition": true,
+   "site_only_trips": []
+  },
+  "6": {
+   "absent": [],
+   "adjoining": 30,
+   "compared": 28,
+   "dates": {
+    "weekday": "2026-08-18",
+    "weekend": "2026-08-22"
+   },
+   "days_in_export": 16,
+   "export_only_trips": [],
+   "paired": 28,
+   "printed": 380,
+   "route": "L06",
+   "route_lines_from_export": true,
+   "route_lines_partly_from_export": false,
+   "same": 350,
+   "same_edition": true,
+   "site_only_trips": []
+  },
+  "7": {
+   "absent": [],
+   "adjoining": 0,
+   "compared": 25,
+   "dates": {
+    "weekday": "2026-08-18",
+    "weekend": "2026-08-22"
+   },
+   "days_in_export": 16,
+   "export_only_trips": [],
+   "paired": 25,
+   "printed": 375,
+   "route": "L07",
+   "route_lines_from_export": true,
+   "route_lines_partly_from_export": false,
+   "same": 375,
+   "same_edition": true,
+   "site_only_trips": []
+  },
+  "8": {
+   "absent": [],
+   "adjoining": 72,
+   "compared": 42,
+   "dates": {
+    "weekday": "2026-08-18",
+    "weekend": "2026-08-22"
+   },
+   "days_in_export": 16,
+   "export_only_trips": [],
+   "paired": 42,
+   "printed": 735,
+   "route": "L08",
+   "route_lines_from_export": true,
+   "route_lines_partly_from_export": false,
+   "same": 663,
+   "same_edition": true,
+   "site_only_trips": []
+  },
+  "azul": {
+   "absent": [],
+   "adjoining": 0,
+   "compared": 34,
+   "dates": {
+    "weekday": "2026-08-18",
+    "weekend": "2026-08-22"
+   },
+   "days_in_export": 16,
+   "export_only_trips": [
+    "weekday 06:50 Terminal Rodoviário de Aveiro (Cais 1) -> 07:30 Terminal Rodoviário de Aveiro (Cais 1)",
+    "weekday 07:30 Terminal Rodoviário de Aveiro (Cais 1) -> 08:10 Terminal Rodoviário de Aveiro (Cais 1)",
+    "weekday 08:10 Terminal Rodoviário de Aveiro (Cais 1) -> 08:50 Terminal Rodoviário de Aveiro (Cais 1)",
+    "weekday 08:50 Terminal Rodoviário de Aveiro (Cais 1) -> 09:30 Terminal Rodoviário de Aveiro (Cais 1)",
+    "weekday 09:30 Terminal Rodoviário de Aveiro (Cais 1) -> 10:10 Terminal Rodoviário de Aveiro (Cais 1)",
+    "weekday 10:10 Terminal Rodoviário de Aveiro (Cais 1) -> 10:50 Terminal Rodoviário de Aveiro (Cais 1)",
+    "weekday 10:50 Terminal Rodoviário de Aveiro (Cais 1) -> 11:30 Terminal Rodoviário de Aveiro (Cais 1)",
+    "weekday 11:30 Terminal Rodoviário de Aveiro (Cais 1) -> 12:10 Terminal Rodoviário de Aveiro (Cais 1)",
+    "weekday 12:10 Terminal Rodoviário de Aveiro (Cais 1) -> 12:50 Terminal Rodoviário de Aveiro (Cais 1)",
+    "weekday 12:50 Terminal Rodoviário de Aveiro (Cais 1) -> 13:30 Terminal Rodoviário de Aveiro (Cais 1)",
+    "weekday 13:30 Terminal Rodoviário de Aveiro (Cais 1) -> 14:10 Terminal Rodoviário de Aveiro (Cais 1)",
+    "weekday 14:10 Terminal Rodoviário de Aveiro (Cais 1) -> 14:50 Terminal Rodoviário de Aveiro (Cais 1)",
+    "weekday 14:50 Terminal Rodoviário de Aveiro (Cais 1) -> 15:30 Terminal Rodoviário de Aveiro (Cais 1)",
+    "weekday 15:30 Terminal Rodoviário de Aveiro (Cais 1) -> 16:10 Terminal Rodoviário de Aveiro (Cais 1)",
+    "weekday 16:10 Terminal Rodoviário de Aveiro (Cais 1) -> 16:50 Terminal Rodoviário de Aveiro (Cais 1)",
+    "weekday 16:50 Terminal Rodoviário de Aveiro (Cais 1) -> 17:30 Terminal Rodoviário de Aveiro (Cais 1)",
+    "weekday 17:30 Terminal Rodoviário de Aveiro (Cais 1) -> 18:10 Terminal Rodoviário de Aveiro (Cais 1)",
+    "weekday 18:10 Terminal Rodoviário de Aveiro (Cais 1) -> 18:50 Terminal Rodoviário de Aveiro (Cais 1)",
+    "weekday 18:50 Terminal Rodoviário de Aveiro (Cais 1) -> 19:30 Terminal Rodoviário de Aveiro (Cais 1)",
+    "weekday 19:30 Terminal Rodoviário de Aveiro (Cais 1) -> 20:10 Terminal Rodoviário de Aveiro (Cais 1)",
+    "weekday 20:10 Terminal Rodoviário de Aveiro (Cais 1) -> 20:50 Terminal Rodoviário de Aveiro (Cais 1)",
+    "weekday 21:10 Terminal Rodoviário de Aveiro (Cais 1) -> 21:50 Terminal Rodoviário de Aveiro (Cais 1)",
+    "weekday 22:30 Terminal Rodoviário de Aveiro (Cais 1) -> 23:10 Terminal Rodoviário de Aveiro (Cais 1)",
+    "weekend 06:50 Terminal Rodoviário de Aveiro (Cais 1) -> 07:30 Terminal Rodoviário de Aveiro (Cais 1)",
+    "weekend 08:10 Terminal Rodoviário de Aveiro (Cais 1) -> 08:50 Terminal Rodoviário de Aveiro (Cais 1)",
+    "weekend 09:30 Terminal Rodoviário de Aveiro (Cais 1) -> 10:10 Terminal Rodoviário de Aveiro (Cais 1)",
+    "weekend 10:50 Terminal Rodoviário de Aveiro (Cais 1) -> 11:30 Terminal Rodoviário de Aveiro (Cais 1)",
+    "weekend 12:10 Terminal Rodoviário de Aveiro (Cais 1) -> 12:50 Terminal Rodoviário de Aveiro (Cais 1)",
+    "weekend 13:30 Terminal Rodoviário de Aveiro (Cais 1) -> 14:10 Terminal Rodoviário de Aveiro (Cais 1)",
+    "weekend 14:50 Terminal Rodoviário de Aveiro (Cais 1) -> 15:30 Terminal Rodoviário de Aveiro (Cais 1)",
+    "weekend 16:10 Terminal Rodoviário de Aveiro (Cais 1) -> 16:50 Terminal Rodoviário de Aveiro (Cais 1)",
+    "weekend 17:30 Terminal Rodoviário de Aveiro (Cais 1) -> 18:10 Terminal Rodoviário de Aveiro (Cais 1)",
+    "weekend 18:50 Terminal Rodoviário de Aveiro (Cais 1) -> 19:30 Terminal Rodoviário de Aveiro (Cais 1)",
+    "weekend 20:10 Terminal Rodoviário de Aveiro (Cais 1) -> 20:50 Terminal Rodoviário de Aveiro (Cais 1)"
+   ],
+   "paired": 0,
+   "printed": 0,
+   "route": "L15 A",
+   "route_lines_from_export": true,
+   "route_lines_partly_from_export": false,
+   "same": 0,
+   "same_edition": false,
+   "site_only_trips": [
+    "azul-0-WD-01",
+    "azul-0-WD-02",
+    "azul-0-WD-03",
+    "azul-0-WD-04",
+    "azul-0-WD-05",
+    "azul-0-WD-06",
+    "azul-0-WD-07",
+    "azul-0-WD-08",
+    "azul-0-WD-09",
+    "azul-0-WD-10",
+    "azul-0-WD-11",
+    "azul-0-WD-12",
+    "azul-0-WD-13",
+    "azul-0-WD-14",
+    "azul-0-WD-15",
+    "azul-0-WD-16",
+    "azul-0-WD-17",
+    "azul-0-WD-18",
+    "azul-0-WD-19",
+    "azul-0-WD-20",
+    "azul-0-WD-21",
+    "azul-0-WD-22",
+    "azul-0-WD-23",
+    "azul-0-WE-01",
+    "azul-0-WE-02",
+    "azul-0-WE-03",
+    "azul-0-WE-04",
+    "azul-0-WE-05",
+    "azul-0-WE-06",
+    "azul-0-WE-07",
+    "azul-0-WE-08",
+    "azul-0-WE-09",
+    "azul-0-WE-10",
+    "azul-0-WE-11"
+   ]
+  },
+  "ferry": {
+   "absent": [],
+   "adjoining": 0,
+   "compared": 52,
+   "dates": {
+    "weekday": "2026-08-24",
+    "weekend": "2026-08-29"
+   },
+   "days_in_export": 10,
+   "export_only_trips": [],
+   "paired": 52,
+   "printed": 104,
+   "route": "00",
+   "route_lines_from_export": true,
+   "route_lines_partly_from_export": false,
+   "same": 104,
+   "same_edition": true,
+   "site_only_trips": []
+  },
+  "verde": {
+   "absent": [],
+   "adjoining": 0,
+   "compared": 34,
+   "dates": {
+    "weekday": "2026-08-18",
+    "weekend": "2026-08-22"
+   },
+   "days_in_export": 16,
+   "export_only_trips": [
+    "weekday 07:10 Terminal Rodoviário de Aveiro (Cais 2) -> 07:50 Terminal Rodoviário de Aveiro (Cais 2)",
+    "weekday 07:50 Terminal Rodoviário de Aveiro (Cais 2) -> 08:30 Terminal Rodoviário de Aveiro (Cais 2)",
+    "weekday 08:30 Terminal Rodoviário de Aveiro (Cais 2) -> 09:10 Terminal Rodoviário de Aveiro (Cais 2)",
+    "weekday 09:10 Terminal Rodoviário de Aveiro (Cais 2) -> 09:50 Terminal Rodoviário de Aveiro (Cais 2)",
+    "weekday 09:50 Terminal Rodoviário de Aveiro (Cais 2) -> 10:30 Terminal Rodoviário de Aveiro (Cais 2)",
+    "weekday 10:30 Terminal Rodoviário de Aveiro (Cais 2) -> 11:10 Terminal Rodoviário de Aveiro (Cais 2)",
+    "weekday 11:10 Terminal Rodoviário de Aveiro (Cais 2) -> 11:50 Terminal Rodoviário de Aveiro (Cais 2)",
+    "weekday 11:50 Terminal Rodoviário de Aveiro (Cais 2) -> 12:30 Terminal Rodoviário de Aveiro (Cais 2)",
+    "weekday 12:30 Terminal Rodoviário de Aveiro (Cais 2) -> 13:10 Terminal Rodoviário de Aveiro (Cais 2)",
+    "weekday 13:10 Terminal Rodoviário de Aveiro (Cais 2) -> 13:50 Terminal Rodoviário de Aveiro (Cais 2)",
+    "weekday 13:50 Terminal Rodoviário de Aveiro (Cais 2) -> 14:30 Terminal Rodoviário de Aveiro (Cais 2)",
+    "weekday 14:30 Terminal Rodoviário de Aveiro (Cais 2) -> 15:10 Terminal Rodoviário de Aveiro (Cais 2)",
+    "weekday 15:10 Terminal Rodoviário de Aveiro (Cais 2) -> 15:50 Terminal Rodoviário de Aveiro (Cais 2)",
+    "weekday 15:50 Terminal Rodoviário de Aveiro (Cais 2) -> 16:30 Terminal Rodoviário de Aveiro (Cais 2)",
+    "weekday 16:30 Terminal Rodoviário de Aveiro (Cais 2) -> 17:10 Terminal Rodoviário de Aveiro (Cais 2)",
+    "weekday 17:10 Terminal Rodoviário de Aveiro (Cais 2) -> 17:50 Terminal Rodoviário de Aveiro (Cais 2)",
+    "weekday 17:50 Terminal Rodoviário de Aveiro (Cais 2) -> 18:30 Terminal Rodoviário de Aveiro (Cais 2)",
+    "weekday 18:30 Terminal Rodoviário de Aveiro (Cais 2) -> 19:10 Terminal Rodoviário de Aveiro (Cais 2)",
+    "weekday 19:10 Terminal Rodoviário de Aveiro (Cais 2) -> 19:50 Terminal Rodoviário de Aveiro (Cais 2)",
+    "weekday 19:50 Terminal Rodoviário de Aveiro (Cais 2) -> 20:30 Terminal Rodoviário de Aveiro (Cais 2)",
+    "weekday 20:30 Terminal Rodoviário de Aveiro (Cais 2) -> 21:10 Terminal Rodoviário de Aveiro (Cais 2)",
+    "weekday 21:50 Terminal Rodoviário de Aveiro (Cais 2) -> 22:30 Terminal Rodoviário de Aveiro (Cais 2)",
+    "weekday 23:10 Terminal Rodoviário de Aveiro (Cais 2) -> 23:50 Terminal Rodoviário de Aveiro (Cais 2)",
+    "weekend 07:30 Terminal Rodoviário de Aveiro (Cais 2) -> 08:10 Terminal Rodoviário de Aveiro (Cais 2)",
+    "weekend 08:50 Terminal Rodoviário de Aveiro (Cais 2) -> 09:30 Terminal Rodoviário de Aveiro (Cais 2)",
+    "weekend 10:10 Terminal Rodoviário de Aveiro (Cais 2) -> 10:50 Terminal Rodoviário de Aveiro (Cais 2)",
+    "weekend 11:30 Terminal Rodoviário de Aveiro (Cais 2) -> 12:10 Terminal Rodoviário de Aveiro (Cais 2)",
+    "weekend 12:50 Terminal Rodoviário de Aveiro (Cais 2) -> 13:30 Terminal Rodoviário de Aveiro (Cais 2)",
+    "weekend 14:10 Terminal Rodoviário de Aveiro (Cais 2) -> 14:50 Terminal Rodoviário de Aveiro (Cais 2)",
+    "weekend 15:30 Terminal Rodoviário de Aveiro (Cais 2) -> 16:10 Terminal Rodoviário de Aveiro (Cais 2)",
+    "weekend 16:50 Terminal Rodoviário de Aveiro (Cais 2) -> 17:30 Terminal Rodoviário de Aveiro (Cais 2)",
+    "weekend 18:10 Terminal Rodoviário de Aveiro (Cais 2) -> 18:50 Terminal Rodoviário de Aveiro (Cais 2)",
+    "weekend 19:30 Terminal Rodoviário de Aveiro (Cais 2) -> 20:10 Terminal Rodoviário de Aveiro (Cais 2)",
+    "weekend 20:50 Terminal Rodoviário de Aveiro (Cais 2) -> 21:30 Terminal Rodoviário de Aveiro (Cais 2)"
+   ],
+   "paired": 0,
+   "printed": 0,
+   "route": "L15 B",
+   "route_lines_from_export": true,
+   "route_lines_partly_from_export": false,
+   "same": 0,
+   "same_edition": false,
+   "site_only_trips": [
+    "verde-0-WD-01",
+    "verde-0-WD-02",
+    "verde-0-WD-03",
+    "verde-0-WD-04",
+    "verde-0-WD-05",
+    "verde-0-WD-06",
+    "verde-0-WD-07",
+    "verde-0-WD-08",
+    "verde-0-WD-09",
+    "verde-0-WD-10",
+    "verde-0-WD-11",
+    "verde-0-WD-12",
+    "verde-0-WD-13",
+    "verde-0-WD-14",
+    "verde-0-WD-15",
+    "verde-0-WD-16",
+    "verde-0-WD-17",
+    "verde-0-WD-18",
+    "verde-0-WD-19",
+    "verde-0-WD-20",
+    "verde-0-WD-21",
+    "verde-0-WD-22",
+    "verde-0-WD-23",
+    "verde-0-WE-01",
+    "verde-0-WE-02",
+    "verde-0-WE-03",
+    "verde-0-WE-04",
+    "verde-0-WE-05",
+    "verde-0-WE-06",
+    "verde-0-WE-07",
+    "verde-0-WE-08",
+    "verde-0-WE-09",
+    "verde-0-WE-10",
+    "verde-0-WE-11"
+   ]
+  }
+ },
+ "lines_without_route": [
+  "12"
+ ],
+ "names_adopted": [
+  {
+   "code": "019851",
+   "export": "Campo de Futebol Estrela Azul",
+   "line": "1:1",
+   "pdf": "Campo de Futebol Estrela Azul A",
+   "position": 46,
+   "trips": 18
+  },
+  {
+   "code": "039854",
+   "export": "Urbanização Nova de Cacia",
+   "line": "2:0",
+   "pdf": "Urbanização Nova de Cacia A",
+   "position": 8,
+   "trips": 18
+  },
+  {
+   "code": "040606",
+   "export": "João Padeiro A",
+   "line": "2:1",
+   "pdf": "João Padeiro B",
+   "position": 46,
+   "trips": 5
+  },
+  {
+   "code": "039854",
+   "export": "Urbanização Nova de Cacia",
+   "line": "3:0",
+   "pdf": "Urbanização Nova de Cacia A",
+   "position": 4,
+   "trips": 4
+  },
+  {
+   "code": "039927",
+   "export": "R. Nova de Santiago B",
+   "line": "6:1",
+   "pdf": "R. Nova de Santiago A",
+   "position": 3,
+   "trips": 14
+  },
+  {
+   "code": "078215",
+   "export": "Gândara B",
+   "line": "8:0",
+   "pdf": "Gândara A",
+   "position": 18,
+   "trips": 21
+  },
+  {
+   "code": "078214",
+   "export": "Gândara A",
+   "line": "8:1",
+   "pdf": "Gândara B",
+   "position": 28,
+   "trips": 21
+  }
+ ],
+ "order_only": {
+  "11:0": {
+   "export_stops": 20,
+   "same_names": 7,
+   "share": 0.7,
+   "stops": 10
+  },
+  "11:1": {
+   "export_stops": 20,
+   "same_names": 6,
+   "share": 0.6,
+   "stops": 10
+  },
+  "azul:0": {
+   "export_stops": 22,
+   "same_names": 20,
+   "share": 0.909,
+   "stops": 22
+  },
+  "verde:0": {
+   "export_stops": 24,
+   "same_names": 24,
+   "share": 1.0,
+   "stops": 24
+  }
+ },
+ "position_check": {
+  "by_previous_source": {
+   "approx": {
+    "max_m": 1666,
+    "median_m": 164,
+    "over_100m": 48,
+    "over_50m": 57,
+    "stops": 71
+   },
+   "osm": {
+    "max_m": 592,
+    "median_m": 9,
+    "over_100m": 22,
+    "over_50m": 57,
+    "stops": 466
+   }
+  },
+  "further_than_50m": [
+   {
+    "code": "078096",
+    "lines": [
+     "8"
+    ],
+    "m": 1666,
+    "name": "Bica",
+    "old_src": "approx:interpolated"
+   },
+   {
+    "code": "078097",
+    "lines": [
+     "8"
+    ],
+    "m": 1650,
+    "name": "Mamodeiro Centro",
+    "old_src": "approx:interpolated"
+   },
+   {
+    "code": "040614",
+    "lines": [
+     "8"
+    ],
+    "m": 1519,
+    "name": "Cafelada 2",
+    "old_src": "approx:interpolated"
+   },
+   {
+    "code": "080705",
+    "lines": [
+     "8"
+    ],
+    "m": 1440,
+    "name": "R. de Aveiro",
+    "old_src": "approx:interpolated"
+   },
+   {
+    "code": "078099",
+    "lines": [
+     "8"
+    ],
+    "m": 957,
+    "name": "Nossa Senhora de Fátima",
+    "old_src": "approx:interpolated"
+   },
+   {
+    "code": "078230",
+    "lines": [
+     "10"
+    ],
+    "m": 788,
+    "name": "Estação da Luz",
+    "old_src": "approx:interpolated"
+   },
+   {
+    "code": "077929",
+    "lines": [
+     "8"
+    ],
+    "m": 688,
+    "name": "Cafelada 1",
+    "old_src": "approx:interpolated"
+   },
+   {
+    "code": "040404",
+    "lines": [
+     "3"
+    ],
+    "m": 622,
+    "name": "R. Fontainhas / Serviços Urbanos CMA B",
+    "old_src": "approx:opposite"
+   },
+   {
+    "code": "040210",
+    "lines": [
+     "3"
+    ],
+    "m": 606,
+    "name": "R. Fontainhas / Serviços Urbanos CMA A",
+    "old_src": "approx:street"
+   },
+   {
+    "code": "040721",
+    "lines": [
+     "7"
+    ],
+    "m": 592,
+    "name": "Patela A",
+    "old_src": "osm"
+   },
+   {
+    "code": "078087",
+    "lines": [
+     "7"
+    ],
+    "m": 566,
+    "name": "Patela B",
+    "old_src": "osm"
+   },
+   {
+    "code": "078100",
+    "lines": [
+     "8"
+    ],
+    "m": 560,
+    "name": "R. da Arrôta",
+    "old_src": "approx:interpolated"
+   },
+   {
+    "code": "078140",
+    "lines": [
+     "10"
+    ],
+    "m": 496,
+    "name": "R. Direita 2",
+    "old_src": "approx:interpolated"
+   },
+   {
+    "code": "040101",
+    "lines": [
+     "3"
+    ],
+    "m": 491,
+    "name": "R. do Padrão A",
+    "old_src": "osm:order"
+   },
+   {
+    "code": "040607",
+    "lines": [
+     "3"
+    ],
+    "m": 461,
+    "name": "R. do Padrão B",
+    "old_src": "osm:order"
+   },
+   {
+    "code": "040902",
+    "lines": [
+     "8"
+    ],
+    "m": 461,
+    "name": "São Bento - Póvoa do Valado A",
+    "old_src": "approx:opposite"
+   },
+   {
+    "code": "040704",
+    "lines": [
+     "8"
+    ],
+    "m": 398,
+    "name": "Cruz. S. Bernardo B",
+    "old_src": "approx:opposite"
+   },
+   {
+    "code": "078231",
+    "lines": [
+     "10"
+    ],
+    "m": 375,
+    "name": "R. de José Rosas",
+    "old_src": "approx:timing"
+   },
+   {
+    "code": "019909",
+    "lines": [
+     "2"
+    ],
+    "m": 362,
+    "name": "Navigator",
+    "old_src": "approx:interpolated"
+   },
+   {
+    "code": "077848",
+    "lines": [
+     "8"
+    ],
+    "m": 356,
+    "name": "São Bento - Póvoa do Valado B",
+    "old_src": "approx:interpolated"
+   },
+   {
+    "code": "078305",
+    "lines": [
+     "8"
+    ],
+    "m": 341,
+    "name": "Cruz. S. Bernardo A",
+    "old_src": "approx:interpolated"
+   },
+   {
+    "code": "019911",
+    "lines": [
+     "2"
+    ],
+    "m": 315,
+    "name": "Bombeiros da Celulose",
+    "old_src": "approx:interpolated"
+   },
+   {
+    "code": "078130",
+    "lines": [
+     "10",
+     "12"
+    ],
+    "m": 300,
+    "name": "Travessa das Escolas / Canafa",
+    "old_src": "approx:interpolated"
+   },
+   {
+    "code": "078106",
+    "lines": [
+     "8"
+    ],
+    "m": 296,
+    "name": "Bico da Gândara A",
+    "old_src": "approx:interpolated"
+   },
+   {
+    "code": "078108",
+    "lines": [
+     "8"
+    ],
+    "m": 289,
+    "name": "R. Cega A",
+    "old_src": "approx:street"
+   },
+   {
+    "code": "040720",
+    "lines": [
+     "8"
+    ],
+    "m": 275,
+    "name": "São Tomé B",
+    "old_src": "approx:opposite"
+   },
+   {
+    "code": "078245",
+    "lines": [
+     "6"
+    ],
+    "m": 267,
+    "name": "Estação de Aveiro - Arlindo Vincente",
+    "old_src": "approx:timing"
+   },
+   {
+    "code": "036981",
+    "lines": [
+     "4"
+    ],
+    "m": 253,
+    "name": "EB23 de Eixo",
+    "old_src": "approx:interpolated"
+   },
+   {
+    "code": "077837",
+    "lines": [
+     "8"
+    ],
+    "m": 251,
+    "name": "R. Cega B",
+    "old_src": "approx:opposite"
+   },
+   {
+    "code": "077984",
+    "lines": [
+     "3"
+    ],
+    "m": 231,
+    "name": "Zona Industrial 1 B",
+    "old_src": "osm"
+   },
+   {
+    "code": "080703",
+    "lines": [
+     "3"
+    ],
+    "m": 212,
+    "name": "Travessa Eucalipto",
+    "old_src": "approx:interpolated"
+   },
+   {
+    "code": "077844",
+    "lines": [
+     "8"
+    ],
+    "m": 197,
+    "name": "São Tomé A",
+    "old_src": "approx:interpolated"
+   },
+   {
+    "code": "019842",
+    "lines": [
+     "1"
+    ],
+    "m": 184,
+    "name": "Sarrazola - Largo S. Bartolomeu",
+    "old_src": "approx:timing"
+   },
+   {
+    "code": "040602",
+    "lines": [
+     "1"
+    ],
+    "m": 184,
+    "name": "R. Dr. Marques da Costa",
+    "old_src": "approx:street"
+   },
+   {
+    "code": "077836",
+    "lines": [
+     "8"
+    ],
+    "m": 183,
+    "name": "Cruz Alta B",
+    "old_src": "approx:opposite"
+   },
+   {
+    "code": "078238",
+    "lines": [
+     "10",
+     "12"
+    ],
+    "m": 182,
+    "name": "R. do Lameirão A",
+    "old_src": "approx:interpolated"
+   },
+   {
+    "code": "040745",
+    "lines": [
+     "10",
+     "12"
+    ],
+    "m": 175,
+    "name": "R. do Lameirão B",
+    "old_src": "approx:opposite"
+   },
+   {
+    "code": "040038",
+    "lines": [
+     "11"
+    ],
+    "m": 173,
+    "name": "Av. 5 de Outubro A",
+    "old_src": "approx:opposite"
+   },
+   {
+    "code": "078077",
+    "lines": [
+     "6"
+    ],
+    "m": 172,
+    "name": "Junta de Freguesia de Santa Joana",
+    "old_src": "osm"
+   },
+   {
+    "code": "078128",
+    "lines": [
+     "10",
+     "12"
+    ],
+    "m": 170,
+    "name": "Largo do Rossio",
+    "old_src": "approx:interpolated"
+   },
+   {
+    "code": "040616",
+    "lines": [
+     "8"
+    ],
+    "m": 168,
+    "name": "R. Direita Póvoa do Valado",
+    "old_src": "approx:street"
+   },
+   {
+    "code": "078107",
+    "lines": [
+     "8"
+    ],
+    "m": 164,
+    "name": "R. Cega / Travessa do Marco B",
+    "old_src": "approx:opposite"
+   },
+   {
+    "code": "078131",
+    "lines": [
+     "10",
+     "12"
+    ],
+    "m": 164,
+    "name": "Escolas de Nariz",
+    "old_src": "osm:order"
+   },
+   {
+    "code": "040100",
+    "lines": [
+     "3"
+    ],
+    "m": 160,
+    "name": "R. da Liberdade",
+    "old_src": "approx:street"
+   },
+   {
+    "code": "040713",
+    "lines": [
+     "8"
+    ],
+    "m": 157,
+    "name": "R. Cega / Travessa do Marco A",
+    "old_src": "approx:street"
+   },
+   {
+    "code": "019574",
+    "lines": [
+     "4"
+    ],
+    "m": 155,
+    "name": "EB1 de Eixo",
+    "old_src": "approx:interpolated"
+   },
+   {
+    "code": "040611",
+    "lines": [
+     "6"
+    ],
+    "m": 151,
+    "name": "Campinhos Misericórdia B",
+    "old_src": "osm"
+   },
+   {
+    "code": "040202",
+    "lines": [
+     "2"
+    ],
+    "m": 149,
+    "name": "Qtª do Simão",
+    "old_src": "osm"
+   },
+   {
+    "code": "040004",
+    "lines": [
+     "Verde"
+    ],
+    "m": 146,
+    "name": "Cais da Fonte Nova B",
+    "old_src": "approx:opposite"
+   },
+   {
+    "code": "078219",
+    "lines": [
+     "8"
+    ],
+    "m": 145,
+    "name": "Igreja Póvoa do Valado",
+    "old_src": "approx:timing"
+   },
+   {
+    "code": "078221",
+    "lines": [
+     "8"
+    ],
+    "m": 145,
+    "name": "R. do Chaimite",
+    "old_src": "osm"
+   },
+   {
+    "code": "040103",
+    "lines": [
+     "8"
+    ],
+    "m": 145,
+    "name": "Cruz Alta A",
+    "old_src": "approx:timing"
+   },
+   {
+    "code": "078228",
+    "lines": [
+     "10"
+    ],
+    "m": 140,
+    "name": "Senhora das Dores A",
+    "old_src": "osm"
+   },
+   {
+    "code": "080696",
+    "lines": [
+     "11"
+    ],
+    "m": 135,
+    "name": "Universidade - Crasto",
+    "old_src": "osm"
+   },
+   {
+    "code": "078218",
+    "lines": [
+     "8"
+    ],
+    "m": 130,
+    "name": "Póvoa do Valado de Cima",
+    "old_src": "approx:interpolated"
+   },
+   {
+    "code": "040801",
+    "lines": [
+     "6"
+    ],
+    "m": 128,
+    "name": "Escolas Velhas Oliveirinha B",
+    "old_src": "osm"
+   },
+   {
+    "code": "019860",
+    "lines": [
+     "2"
+    ],
+    "m": 124,
+    "name": "Vale Caseiro",
+    "old_src": "osm"
+   },
+   {
+    "code": "040619",
+    "lines": [
+     "8"
+    ],
+    "m": 123,
+    "name": "Costa do Valado 2 B",
+    "old_src": "approx:opposite"
+   },
+   {
+    "code": "078175",
+    "lines": [
+     "10"
+    ],
+    "m": 123,
+    "name": "Botafogo B",
+    "old_src": "osm"
+   },
+   {
+    "code": "019827",
+    "lines": [
+     "1"
+    ],
+    "m": 121,
+    "name": "Escolas de Póvoa do Paço A",
+    "old_src": "osm"
+   },
+   {
+    "code": "077843",
+    "lines": [
+     "8"
+    ],
+    "m": 117,
+    "name": "Costa do Valado 1 A",
+    "old_src": "approx:interpolated"
+   },
+   {
+    "code": "078233",
+    "lines": [
+     "10",
+     "12"
+    ],
+    "m": 115,
+    "name": "R. da Charca B",
+    "old_src": "osm"
+   },
+   {
+    "code": "078220",
+    "lines": [
+     "8"
+    ],
+    "m": 114,
+    "name": "Trav. do Chaimite",
+    "old_src": "approx:interpolated"
+   },
+   {
+    "code": "078208",
+    "lines": [
+     "6"
+    ],
+    "m": 107,
+    "name": "R. Melões / Granja de Cima",
+    "old_src": "osm"
+   },
+   {
+    "code": "078216",
+    "lines": [
+     "8"
+    ],
+    "m": 107,
+    "name": "Costa do Valado 2 A",
+    "old_src": "approx:interpolated"
+   },
+   {
+    "code": "040617",
+    "lines": [
+     "7"
+    ],
+    "m": 106,
+    "name": "R. do Brejo B",
+    "old_src": "osm"
+   },
+   {
+    "code": "039785",
+    "lines": [
+     "4"
+    ],
+    "m": 104,
+    "name": "Carregal - Areosa B",
+    "old_src": "osm"
+   },
+   {
+    "code": "040615",
+    "lines": [
+     "10",
+     "12"
+    ],
+    "m": 103,
+    "name": "Vessada 1",
+    "old_src": "approx:interpolated"
+   },
+   {
+    "code": "077818",
+    "lines": [
+     "11"
+    ],
+    "m": 102,
+    "name": "Universidade - Reitoria A",
+    "old_src": "osm"
+   },
+   {
+    "code": "078214",
+    "lines": [
+     "12",
+     "8"
+    ],
+    "m": 101,
+    "name": "Gândara A",
+    "old_src": "osm"
+   },
+   {
+    "code": "078078",
+    "lines": [
+     "6"
+    ],
+    "m": 99,
+    "name": "Capela de São Geraldo B",
+    "old_src": "osm"
+   },
+   {
+    "code": "078193",
+    "lines": [
+     "7"
+    ],
+    "m": 99,
+    "name": "R. do Brejo A",
+    "old_src": "osm"
+   },
+   {
+    "code": "040033",
+    "lines": [
+     "Azul"
+    ],
+    "m": 97,
+    "name": "Cais da Fonte Nova A",
+    "old_src": "approx:street"
+   },
+   {
+    "code": "078215",
+    "lines": [
+     "12",
+     "8"
+    ],
+    "m": 95,
+    "name": "Gândara B",
+    "old_src": "osm"
+   },
+   {
+    "code": "039839",
+    "lines": [
+     "1"
+    ],
+    "m": 94,
+    "name": "Sarrazola - R. da Cruz B",
+    "old_src": "osm:order"
+   },
+   {
+    "code": "078112",
+    "lines": [
+     "8"
+    ],
+    "m": 93,
+    "name": "Qtª do Meu Sonho A",
+    "old_src": "approx:interpolated"
+   },
+   {
+    "code": "078111",
+    "lines": [
+     "8"
+    ],
+    "m": 92,
+    "name": "Igreja de S. Bernardo B",
+    "old_src": "approx:opposite"
+   },
+   {
+    "code": "019701",
+    "lines": [
+     "10",
+     "12"
+    ],
+    "m": 92,
+    "name": "Verba B",
+    "old_src": "osm"
+   },
+   {
+    "code": "077841",
+    "lines": [
+     "8"
+    ],
+    "m": 91,
+    "name": "Bico da Gândara B",
+    "old_src": "approx:opposite"
+   },
+   {
+    "code": "040624",
+    "lines": [
+     "10"
+    ],
+    "m": 90,
+    "name": "109 / Verdemilho B",
+    "old_src": "osm"
+   },
+   {
+    "code": "040029",
+    "lines": [
+     "Azul"
+    ],
+    "m": 90,
+    "name": "Parque da Cidade A",
+    "old_src": "approx:opposite"
+   },
+   {
+    "code": "040300",
+    "lines": [
+     "3"
+    ],
+    "m": 88,
+    "name": "R. J. F. Casal - Bombas A",
+    "old_src": "osm:order"
+   },
+   {
+    "code": "040104",
+    "lines": [
+     "11"
+    ],
+    "m": 87,
+    "name": "Universidade - Reitoria B",
+    "old_src": "osm"
+   },
+   {
+    "code": "040618",
+    "lines": [
+     "8"
+    ],
+    "m": 80,
+    "name": "Costa do Valado 1 B",
+    "old_src": "approx:opposite"
+   },
+   {
+    "code": "078148",
+    "lines": [
+     "10"
+    ],
+    "m": 75,
+    "name": "R. Direita / R. do Beato B",
+    "old_src": "osm"
+   },
+   {
+    "code": "078059",
+    "lines": [
+     "4"
+    ],
+    "m": 73,
+    "name": "Sanguinheira A",
+    "old_src": "osm"
+   },
+   {
+    "code": "039844",
+    "lines": [
+     "1"
+    ],
+    "m": 72,
+    "name": "Estrada da Refer / Casa do Povo B",
+    "old_src": "osm"
+   },
+   {
+    "code": "040701",
+    "lines": [
+     "3"
+    ],
+    "m": 70,
+    "name": "Cemitério de Taboeira B",
+    "old_src": "osm"
+   },
+   {
+    "code": "039601",
+    "lines": [
+     "6"
+    ],
+    "m": 70,
+    "name": "R. Maritona 1 B",
+    "old_src": "osm"
+   },
+   {
+    "code": "039701",
+    "lines": [
+     "10",
+     "12"
+    ],
+    "m": 70,
+    "name": "Verba A",
+    "old_src": "osm"
+   },
+   {
+    "code": "078229",
+    "lines": [
+     "10"
+    ],
+    "m": 68,
+    "name": "R. Direita 1",
+    "old_src": "approx:interpolated"
+   },
+   {
+    "code": "078262",
+    "lines": [
+     "1",
+     "10",
+     "2",
+     "3",
+     "4",
+     "5",
+     "7",
+     "8"
+    ],
+    "m": 67,
+    "name": "Esgueira - Luciano de Castro A",
+    "old_src": "osm"
+   },
+   {
+    "code": "040042",
+    "lines": [
+     "1",
+     "2"
+    ],
+    "m": 65,
+    "name": "R. Luís de Camões A",
+    "old_src": "approx:opposite"
+   },
+   {
+    "code": "040302",
+    "lines": [
+     "3"
+    ],
+    "m": 65,
+    "name": "R. de São Bartolomeu",
+    "old_src": "osm"
+   },
+   {
+    "code": "078287",
+    "lines": [
+     "1",
+     "10",
+     "2",
+     "3",
+     "4",
+     "5",
+     "7",
+     "8"
+    ],
+    "m": 64,
+    "name": "Esgueira - Luciano de Castro B",
+    "old_src": "osm"
+   },
+   {
+    "code": "040742",
+    "lines": [
+     "6"
+    ],
+    "m": 61,
+    "name": "R. do Marco B",
+    "old_src": "osm"
+   },
+   {
+    "code": "019821",
+    "lines": [
+     "1"
+    ],
+    "m": 60,
+    "name": "R. da Floresta A",
+    "old_src": "osm"
+   },
+   {
+    "code": "019985",
+    "lines": [
+     "4"
+    ],
+    "m": 60,
+    "name": "Campo das Poças A",
+    "old_src": "osm"
+   },
+   {
+    "code": "019807",
+    "lines": [
+     "1"
+    ],
+    "m": 59,
+    "name": "Escola de Mataduços A",
+    "old_src": "osm"
+   },
+   {
+    "code": "039841",
+    "lines": [
+     "1"
+    ],
+    "m": 57,
+    "name": "R. Dr. Marques da Costa / R. da Cruz B",
+    "old_src": "osm"
+   },
+   {
+    "code": "078203",
+    "lines": [
+     "6"
+    ],
+    "m": 57,
+    "name": "Escolas Velhas Oliveirinha A",
+    "old_src": "osm"
+   },
+   {
+    "code": "078083",
+    "lines": [
+     "7"
+    ],
+    "m": 57,
+    "name": "Qtª do Torto Nascente B",
+    "old_src": "osm"
+   },
+   {
+    "code": "077865",
+    "lines": [
+     "2"
+    ],
+    "m": 56,
+    "name": "Estradas de Portugal A",
+    "old_src": "osm"
+   },
+   {
+    "code": "077917",
+    "lines": [
+     "3"
+    ],
+    "m": 56,
+    "name": "R. da Liberdade / R. da Paz A",
+    "old_src": "osm"
+   },
+   {
+    "code": "039792",
+    "lines": [
+     "4"
+    ],
+    "m": 56,
+    "name": "Requeixo B",
+    "old_src": "osm"
+   },
+   {
+    "code": "078209",
+    "lines": [
+     "6"
+    ],
+    "m": 56,
+    "name": "R. Melões / Fonte",
+    "old_src": "osm"
+   },
+   {
+    "code": "040709",
+    "lines": [
+     "10"
+    ],
+    "m": 53,
+    "name": "Escola Primária Bom Sucesso B",
+    "old_src": "osm"
+   },
+   {
+    "code": "078310",
+    "lines": [
+     "11"
+    ],
+    "m": 53,
+    "name": "Universidade - Santiago A",
+    "old_src": "osm"
+   },
+   {
+    "code": "077813",
+    "lines": [
+     "1",
+     "10",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "m": 52,
+    "name": "Estação de Aveiro",
+    "old_src": "osm"
+   },
+   {
+    "code": "039967",
+    "lines": [
+     "11"
+    ],
+    "m": 52,
+    "name": "Universidade - Pavilhão B",
+    "old_src": "osm"
+   },
+   {
+    "code": "078006",
+    "lines": [
+     "3"
+    ],
+    "m": 51,
+    "name": "Cemitério de Taboeira A",
+    "old_src": "osm"
+   },
+   {
+    "code": "040500",
+    "lines": [
+     "3"
+    ],
+    "m": 51,
+    "name": "R. J. F. Casal 1 B",
+    "old_src": "osm:order"
+   },
+   {
+    "code": "077888",
+    "lines": [
+     "4"
+    ],
+    "m": 51,
+    "name": "Alaguela B",
+    "old_src": "osm"
+   },
+   {
+    "code": "077833",
+    "lines": [
+     "8"
+    ],
+    "m": 51,
+    "name": "Qtª do Meu Sonho B",
+    "old_src": "approx:opposite"
+   }
+  ],
+  "stops_with_code": 539
+ },
+ "positions_decided": {
+  "alias": 1,
+  "name": 57,
+  "none": 11,
+  "order": 57,
+  "trip": 869
+ },
+ "route_lines": {
+  "from the export": 894,
+  "from the export (stops skipped in between)": 2,
+  "no route in the export": 4
+ },
+ "route_lines_earlier_route": {
+  "11": {
+   "from_export": 11,
+   "taken": [
+    {
+     "from": "Av. Santa Joana B",
+     "line": "11:0",
+     "to": "Conservatório B"
+    },
+    {
+     "from": "Conservatório B",
+     "line": "11:0",
+     "to": "Universidade - Antiga Reitoria A"
+    },
+    {
+     "from": "Universidade - Antiga Reitoria A",
+     "line": "11:0",
+     "to": "Universidade - Reitoria A"
+    },
+    {
+     "from": "Universidade - Reitoria A",
+     "line": "11:0",
+     "to": "Universidade - Pavilhão A"
+    },
+    {
+     "from": "Universidade - Pavilhão A",
+     "line": "11:0",
+     "to": "Universidade - Santiago A"
+    },
+    {
+     "from": "Universidade - Santiago A",
+     "line": "11:0",
+     "to": "Universidade - Crasto"
+    },
+    {
+     "from": "Universidade - Crasto",
+     "line": "11:1",
+     "to": "Universidade - Santiago B"
+    },
+    {
+     "from": "Universidade - Santiago B",
+     "line": "11:1",
+     "to": "Universidade - Pavilhão B"
+    },
+    {
+     "from": "Universidade - Pavilhão B",
+     "line": "11:1",
+     "to": "Universidade - Reitoria B"
+    },
+    {
+     "from": "Universidade - Reitoria B",
+     "line": "11:1",
+     "to": "Universidade - Antiga Reitoria B"
+    },
+    {
+     "from": "Universidade - Antiga Reitoria B",
+     "line": "11:1",
+     "to": "Conservatório A"
+    }
+   ],
+   "traced": 7
+  }
+ },
+ "route_lines_missing": [
+  {
+   "from": "Escola Primária Bom Sucesso A",
+   "line": "10:0",
+   "to": "Escola EB23 de Aradas",
+   "why": "no official code"
+  },
+  {
+   "from": "Escola EB23 de Aradas",
+   "line": "10:0",
+   "to": "Largo Acácio Rosa A",
+   "why": "no official code"
+  },
+  {
+   "from": "Largo Acácio Rosa B",
+   "line": "10:1",
+   "to": "Escola EB23 de Aradas",
+   "why": "no official code"
+  },
+  {
+   "from": "Escola EB23 de Aradas",
+   "line": "10:1",
+   "to": "Escola Primária Bom Sucesso B",
+   "why": "no official code"
+  }
+ ],
+ "routes_without_line": [],
+ "same_place_codes": [],
+ "site_calls_missing_in_export": [
+  {
+   "line": "10:1",
+   "stop": "R. das Quintas / Verba",
+   "trips": 1
+  },
+  {
+   "line": "10:1",
+   "stop": "Largo do Cruzeiro",
+   "trips": 1
+  },
+  {
+   "line": "10:1",
+   "stop": "R Eng. Silvestre Cunha",
+   "trips": 1
+  },
+  {
+   "line": "10:1",
+   "stop": "Largo do Rossio",
+   "trips": 1
+  },
+  {
+   "line": "10:1",
+   "stop": "R. do Rossio",
+   "trips": 1
+  },
+  {
+   "line": "10:1",
+   "stop": "Travessa das Escolas / Canafa",
+   "trips": 1
+  },
+  {
+   "line": "10:1",
+   "stop": "Escolas de Nariz",
+   "trips": 1
+  },
+  {
+   "line": "10:1",
+   "stop": "Rotunda do Canto da Leira",
+   "trips": 1
+  },
+  {
+   "line": "10:1",
+   "stop": "Fonte de Costeira",
+   "trips": 1
+  },
+  {
+   "line": "10:1",
+   "stop": "Vessada - Bairro",
+   "trips": 1
+  },
+  {
+   "line": "10:1",
+   "stop": "Vessada",
+   "trips": 1
+  },
+  {
+   "line": "10:1",
+   "stop": "Vessada 1",
+   "trips": 1
+  },
+  {
+   "line": "10:1",
+   "stop": "Fonte da Vessada",
+   "trips": 1
+  },
+  {
+   "line": "10:1",
+   "stop": "Vessada / Passagem de Nível",
+   "trips": 1
+  },
+  {
+   "line": "10:1",
+   "stop": "Verba / Póvoa do Valado",
+   "trips": 1
+  },
+  {
+   "line": "10:1",
+   "stop": "Antigas Escolas de Verba",
+   "trips": 1
+  },
+  {
+   "line": "10:1",
+   "stop": "Largo da Capela de Verba",
+   "trips": 1
+  },
+  {
+   "line": "10:1",
+   "stop": "R. Direita de Verba",
+   "trips": 1
+  },
+  {
+   "line": "10:1",
+   "stop": "Verba B",
+   "trips": 1
+  },
+  {
+   "line": "2:0",
+   "stop": "Escola Primária Aradas",
+   "trips": 1
+  },
+  {
+   "line": "2:0",
+   "stop": "R. João Gonçalves Neto / Arrôtas",
+   "trips": 1
+  },
+  {
+   "line": "2:0",
+   "stop": "R. João Gonçalves Neto / Praceta do Portela",
+   "trips": 1
+  },
+  {
+   "line": "2:0",
+   "stop": "R. João Gonçalves Neto / Travessa da Cabreira",
+   "trips": 1
+  },
+  {
+   "line": "2:0",
+   "stop": "Rotunda da Pedra Moura",
+   "trips": 1
+  },
+  {
+   "line": "2:0",
+   "stop": "Antiga Casa do Povo",
+   "trips": 1
+  },
+  {
+   "line": "2:0",
+   "stop": "Escola das Leirinhas",
+   "trips": 1
+  },
+  {
+   "line": "2:0",
+   "stop": "R. Direita / R. do Abreu",
+   "trips": 1
+  },
+  {
+   "line": "2:0",
+   "stop": "Correio de Aradas",
+   "trips": 1
+  },
+  {
+   "line": "2:0",
+   "stop": "Tanques de Aradas A",
+   "trips": 1
+  },
+  {
+   "line": "2:0",
+   "stop": "Capela de Aradas A",
+   "trips": 1
+  }
+ ],
+ "splits": [
+  {
+   "apart_m": 556,
+   "stop": "Patela A",
+   "stops": [
+    {
+     "code": "078191",
+     "lat": 40.631809,
+     "lines": [
+      "6"
+     ],
+     "lon": -8.627114
+    },
+    {
+     "code": "040721",
+     "lat": 40.627087,
+     "lines": [
+      "7"
+     ],
+     "lon": -8.624854
+    }
+   ]
+  },
+  {
+   "apart_m": 548,
+   "stop": "Patela B",
+   "stops": [
+    {
+     "code": "040723",
+     "lat": 40.63153,
+     "lines": [
+      "6"
+     ],
+     "lon": -8.626835
+    },
+    {
+     "code": "078087",
+     "lat": 40.626858,
+     "lines": [
+      "7"
+     ],
+     "lon": -8.624654
+    }
+   ]
+  }
+ ],
+ "stop_offset_from_route_line_m": {
+  "max": 15.9,
+  "median": 5.0,
+  "stops": 1675
+ },
+ "stops_without_code": [
+  {
+   "line": "12",
+   "stop": "Alameda / Igreja A"
+  },
+  {
+   "line": "12",
+   "stop": "Alameda / Igreja B"
+  },
+  {
+   "line": "11",
+   "stop": "Av. 5 de Outubro B"
+  },
+  {
+   "line": "12",
+   "stop": "Cabeço Quintãs A"
+  },
+  {
+   "line": "10",
+   "stop": "Escola EB23 de Aradas"
+  },
+  {
+   "line": "12",
+   "stop": "Estação Quintãs A"
+  },
+  {
+   "line": "12",
+   "stop": "Estação Quintãs B"
+  },
+  {
+   "line": "12",
+   "stop": "R. Direita / R. do Sol A"
+  },
+  {
+   "line": "12",
+   "stop": "R. Direita / R. do Sol B"
+  },
+  {
+   "line": "12",
+   "stop": "R. do Lamarão A"
+  }
+ ],
+ "times": {
+  "between": 9379,
+  "estimate +0": 4404,
+  "estimate +1": 312,
+  "estimate +2": 71,
+  "estimate -1": 4244,
+  "estimate -2": 75,
+  "estimate -3": 33,
+  "estimate off by more than 3": 11,
+  "kept: printed time differs from the export": 229,
+  "kept: stop not in the export trip": 0,
+  "taken": 9150
+ },
+ "unresolved_split": []
+}

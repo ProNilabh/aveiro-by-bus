@@ -1,0 +1,30 @@
+{
+ "end": "20260902",
+ "export": {
+  "routes": 13,
+  "service_days": 16,
+  "stops": 541,
+  "trips": 4114
+ },
+ "imported": "2026-12-10",
+ "provided_by": "Câmara Municipal de Aveiro, Divisão de Mobilidade e Transportes",
+ "publisher": "AVEIRO TRANSDEV",
+ "received": "2026-12-10",
+ "route_map": {
+  "1": "L01",
+  "10": "L10",
+  "11": "L11",
+  "2": "L02",
+  "3": "L03",
+  "4": "L04",
+  "5": "L05",
+  "6": "L06",
+  "7": "L07",
+  "8": "L08",
+  "azul": "L15 A",
+  "ferry": "00",
+  "verde": "L15 B"
+ },
+ "start": "20260818",
+ "version": "1.0"
+}

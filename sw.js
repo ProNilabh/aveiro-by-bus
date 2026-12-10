@@ -1,6 +1,7 @@
 // Optional offline support. Same-origin files only: map tiles are never stored here
 // (OpenStreetMap's tile policy forbids bulk downloading; the browser's own cache handles tiles).
-const CACHE = 'aveiro-by-bus-v3';
+// The name carries the release number (version.json): a new release replaces everything stored by the old one.
+const CACHE = 'aveiro-by-bus-0.1.0';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/main.js', 'js/config.js', 'js/i18n.js', 'js/store.js', 'js/planner.js', 'js/ui.js', 'js/mapview.js',

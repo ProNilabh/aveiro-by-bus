@@ -56,7 +56,7 @@ export async function loadLine(id) {
     const d = await getJSON('data/lines/' + encodeURIComponent(id) + '.json');
     for (const dir of d.dirs) {
       dir.line = id;
-      dir.cum = cumulative(dir.shape);
+      dir.segs = dir.segs || {};
     }
     S.lines[id] = d;
   }
@@ -83,43 +83,47 @@ export function walkMin(straightM) {
 }
 export function walkDist(straightM) { return straightM * (S.net ? S.net.walk.factor : 1.3); }
 
-function cumulative(shape) {
-  const cum = [0];
-  for (let i = 1; i < shape.length; i++) cum.push(cum[i - 1] + distM(shape[i - 1][0], shape[i - 1][1], shape[i][0], shape[i][1]));
-  return cum;
+// The route is stored as stretches between two consecutive calls: dir.segs['i-j'] is the road from stop i to
+// stop j (indices in dir.stops). A stretch the data does not have is drawn as a straight line between the stops.
+function stretch(dir, a, b) {
+  const seg = dir.segs[a + '-' + b];
+  if (seg && seg.length > 1) return seg;
+  return [a, b].map((k) => S.net.stops[dir.stops[k]]).filter((s) => s && s.lat !== undefined).map((s) => [s.lat, s.lon]);
 }
 
-// The part of a direction's path between two of its stops (by index in dir.stops).
-export function shapeBetween(dir, i, j) {
-  const a = S.net.stops[dir.stops[i]], b = S.net.stops[dir.stops[j]];
-  const straight = [a, b].filter((s) => s && s.lat !== undefined).map((s) => [s.lat, s.lon]);
-  if (!dir.shape || dir.shape.length < 2 || !a || !b || a.lat === undefined || b.lat === undefined) return straight;
-  const pa = nearestOnShape(dir, a.lat, a.lon, 0);
-  const pb = nearestOnShape(dir, b.lat, b.lon, pa.d);
-  if (pb.d <= pa.d) return straight;
-  const out = [pa.pt];
-  for (let k = 0; k < dir.shape.length; k++) if (dir.cum[k] > pa.d && dir.cum[k] < pb.d) out.push(dir.shape[k]);
-  out.push(pb.pt);
+// The route between two stops of a direction (by index in dir.stops), for a trip whose times are `times`
+// (null = the trip does not call there, so it may take another road).
+export function shapeBetween(dir, i, j, times) {
+  const calls = [];
+  for (let k = i; k <= j; k++) if (k === i || k === j || !times || times[k] !== null) calls.push(k);
+  const out = [];
+  for (let n = 0; n < calls.length - 1; n++) {
+    for (const p of stretch(dir, calls[n], calls[n + 1])) {
+      const last = out[out.length - 1];
+      if (!last || last[0] !== p[0] || last[1] !== p[1]) out.push(p);
+    }
+  }
   return out;
 }
 
-function nearestOnShape(dir, lat, lon, minD) {
-  let best = null;
-  const kx = Math.cos((lat * Math.PI) / 180);
-  for (let k = 0; k < dir.shape.length - 1; k++) {
-    if (dir.cum[k + 1] < minD) continue;
-    const [y1, x1] = dir.shape[k], [y2, x2] = dir.shape[k + 1];
-    const dx = (x2 - x1) * kx, dy = y2 - y1;
-    const l2 = dx * dx + dy * dy;
-    let tt = l2 ? (((lon - x1) * kx) * dx + (lat - y1) * dy) / l2 : 0;
-    tt = Math.max(0, Math.min(1, tt));
-    const py = y1 + tt * (y2 - y1), px = x1 + tt * (x2 - x1);
-    const d2 = ((lon - px) * kx) ** 2 + (lat - py) ** 2;
-    const along = dir.cum[k] + tt * (dir.cum[k + 1] - dir.cum[k]);
-    if (along < minD) continue;
-    if (!best || d2 < best.d2) best = { d2, d: along, pt: [py, px] };
+// Everything a direction drives on, as a list of stretches (each road once, whichever trips use it).
+export function dirParts(dir) {
+  if (dir.parts) return dir.parts;
+  const seen = new Set(), parts = [];
+  for (const trip of dir.trips) {
+    let prev = -1;
+    trip.t.forEach((x, k) => {
+      if (x === null) return;
+      if (prev >= 0 && !seen.has(prev + '-' + k)) {
+        seen.add(prev + '-' + k);
+        const p = stretch(dir, prev, k);
+        if (p.length > 1) parts.push(p);
+      }
+      prev = k;
+    });
   }
-  return best || { d: minD, pt: [lat, lon] };
+  dir.parts = parts;
+  return parts;
 }
 
 // ---------------------------------------------------------------- stops

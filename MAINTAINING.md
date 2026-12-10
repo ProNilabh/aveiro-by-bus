@@ -1,0 +1,204 @@
+# Maintaining Aveiro by Bus
+
+Notes for whoever updates the site or its data. The short description of the project and the patch notes are in `README.md`.
+
+## Releases and version numbers
+
+The site uses semantic versioning, MAJOR.MINOR.PATCH.
+
+- **PATCH** (0.1.0 → 0.1.1): bug fixes or small corrections only, nothing new for users.
+- **MINOR** (0.1.1 → 0.2.0): a new feature or a noticeable improvement.
+- **MAJOR** (0.x → 1.0.0): reserved for the official public launch, and later for a complete redesign or rewrite. Never bumped without the owner's say-so.
+
+For every release:
+
+1. Set the number and the date in `version.json`. This is the only place the number is typed for the data: the build copies it into `data/gtfs/feed_info.txt` and `data/network.json`, and the About page shows it.
+2. Put the same number in the cache name at the top of `sw.js` (`aveiro-by-bus-0.1.0`). A new name makes phones fetch the new files.
+3. In `README.md`, move the current "Patch notes" section to the top of "Previous patch notes" (as a `### vX.Y.Z (date)` heading) and write the new one at the top (`## Patch notes — vX.Y.Z (date)`, 3 to 6 short bullets). Old patch notes are never deleted.
+4. Run `python3 scripts/build.py`. Its last check fails if the number is not the same in all of these places or if the README headings are missing.
+
+## What is in the folder
+
+| Path | What it is |
+|---|---|
+| `index.html`, `css/`, `js/` | The website. Plain HTML, CSS and JavaScript; nothing to build. |
+| `js/config.js` | The feedback form address and two optional links (see "Settings"). |
+| `version.json` | The release number and date. |
+| `vendor/` | Leaflet (the map library), the leaflet-rotate plugin (turning the map) and the Barlow font, all stored here so no other site is contacted except the map tiles. |
+| `data/network.json`, `data/lines/*.json`, `data/places.json` | What the website loads. Generated; do not edit by hand. |
+| `data/alerts.json` | Service alerts. **Edited by hand** (see "Edit alerts"). |
+| `data/gtfs/` | GTFS-style files generated from the transcriptions: `agency`, `routes`, `stops`, `trips`, `stop_times`, `calendar`, `calendar_dates`, `shapes`, `feed_info`, plus `calendar_attributes` (which day type and footnote each service is). Extra columns say where a value comes from: `position_source` in `stops.txt`, `time_source` in `stop_times.txt`. |
+| `data/source/lines/` | One transcription per timetable PDF. The record of every printed time on the site. |
+| `data/source/feed/` | What the site takes from the operator's GTFS export: stop codes and positions, route lines, times between the printed ones, and a log of the comparison. The export itself is not in the repository. |
+| `data/source/` (other files) | `calendar.json`, the official stop list, `places.json`, the OpenStreetMap stop positions and traced paths (the fallback), the placement log, and `ocr_readings.json` (the two machine readings of every cell of the image timetables). |
+| `data/REPORT.md` | Every name correction, uncertain cell, approximate stop and mismatch, and the full comparison with the operator's export (section 6). |
+| `scripts/` | Python scripts (standard library only) that turn `data/source/` into `data/gtfs/` and the website JSON, and check the result. |
+| `tools/place-stops.html` | Map page for confirming or fixing stop and building positions. |
+| `sw.js`, `manifest.webmanifest`, `icons/` | Lets phones install the site as an app and open it offline. |
+
+To look at the site on a computer, start a small server in the folder (`python3 -m http.server 8000`) and open <http://localhost:8000/>. A page opened straight from the disk cannot load its data.
+
+## Settings
+
+All in one small file, `js/config.js`:
+
+| Setting | What it does |
+|---|---|
+| `FEEDBACK_URL` | The feedback form (a Google Form). Linked under the planner on the first screen and on the About page. Set it to `''` to hide both links. |
+| `AUTHOR_URL` | Optional. When set, the words "a master's student at the University of Aveiro" in the credit become a link to it. Empty by default: the credit is plain text and no name appears on any page. (The `LICENSE` file names the copyright holder of the code.) |
+| `REPO_URL` | Optional. The GitHub repository. When set, the About page shows "Source code on GitHub". Empty by default: no GitHub link is shown. |
+
+## Which source decides what
+
+1. **The timetable PDFs** published by Aveirobus decide which lines exist, the times, the day types and the validity dates. Always. A printed time is never changed.
+2. **`official_stop_names.txt`** decides how a stop name is spelled.
+3. **The operator's GTFS export**, shared by the Câmara Municipal de Aveiro, decides which stop of a pair a line calls at (A, B or no letter), where a stop is, the route between two stops, and the time at a stop for which the PDF prints none. It covers 18 August to 2 September 2026 only (school holidays), has no Line 12, and has Line 11, Azul and Verde as they were before their current timetables, so it cannot replace the PDFs.
+4. **OpenStreetMap** provides the map, the campus buildings, and the stops and routes the export does not have.
+
+## Update a timetable
+
+1. Open the line's file in `data/source/lines/`, for example `11.json`.
+2. Each table has `rows`: a stop name and its times, in the same order as the columns of the PDF. Change the times. `-` means the bus does not call there. Keep the number of times in every row equal to `columns`.
+   - A lower-case letter straight after a time is a footnote: `e` school days, `j` until 30 June, `q` school Wednesdays and Fridays, `t` school Mondays, Tuesdays and Thursdays. Example: `07:45j`.
+   - A `?` after a time marks it as uncertain; the site then shows the `?`.
+3. If the edition changed, update `pdf.validity_text`, `pdf.edition` and `pdf.valid_from`.
+4. If stops were added or removed, edit the `stops` list of that direction (full stop order, official spellings, zone).
+5. Run `python3 scripts/build.py`. It rebuilds `data/gtfs/`, the website JSON and `data/REPORT.md`, then runs the checks. Fix anything it reports under ERRORS. Add `--pdf-dir FOLDER` to also re-read the text PDFs and compare them with the transcriptions.
+6. Publish the changed files as a new release.
+
+Less common fields in a line file:
+
+- `"timed_only": true` on a stop: the stop is served only by trips that print a time for it (Line 10 has two).
+- `"added_from"` on a stop: the PDF diagram for that direction does not show the stop; it says where the stop comes from (Lines 6 and 10 have four from the operator's export).
+- `not_served` on a direction: stops that some trips skip. `when_trip_serves` / `when_trip_lacks` name the stop that tells those trips apart; `"Name#2"` means the second time that name appears in the direction.
+- `column_marks` on a table: columns the PDF marks as connecting with another line (the dots on Lines 5 and 7).
+- `report_notes`: free text that is copied into section 4.5 of `data/REPORT.md`.
+
+When a timetable changes, the times taken from the export for that line may no longer fit. The build only uses an export time between two printed times that the export has at the same minute, so a changed trip falls back to estimates by itself; run the import again (next section) to refresh the comparison.
+
+## The operator's GTFS export
+
+The Câmara Municipal de Aveiro sent a GTFS export of the network in December 2026. The raw files are **not** kept in the repository, because the terms for republishing them have not been agreed. To import an export (a new one, or the same one again after a timetable change):
+
+1. Unzip it into a new, empty folder outside the site folder.
+2. Run `python3 -I scripts/import_feed.py FOLDER`.
+3. Run `python3 scripts/build.py`.
+
+The import compares every transcribed trip with the export and writes only what the site uses to `data/source/feed/`: `about.json` (which export), `stops.json` (official code, name, position), `positions.json` (which official stop each stop of each line is), `times.json` (times between the printed ones), `segments.json` (route lines between consecutive stops) and `log.json` (everything it found: printed times that are not in the export, stops that differ, what was left out). It never writes to `data/source/lines/`. The build then applies it, and section 6 of `data/REPORT.md` shows the result.
+
+Without `data/source/feed/` the build still works, from the PDFs and OpenStreetMap alone, as it did before version 0.1.0.
+
+Things to ask the Câmara for when there is a chance: an export that covers school days, Line 12, and the current Line 11, Azul and Verde; the terms for publishing data derived from it; GTFS-Realtime for live positions.
+
+## Fix stop and building positions
+
+Of the 549 stops, 539 are on the official position from the export. One of those (Av. 5 de Outubro A) is in the export under an older name and is flagged "to confirm". Eight stops that only Line 12 uses come from OpenStreetMap by name, and two are placed by an approximation rule (Av. 5 de Outubro B and Escola EB23 de Aradas). On the campus, 10 places have an approximate position and 1 has none. The site draws the flagged ones with a dashed outline and says so on their pages.
+
+To fix them:
+
+1. Open `tools/place-stops.html` on the published site (or locally). It lists everything that needs a position or a check. It works on a phone, so it can be used standing at the stop.
+2. Pick an item. Then do one of three things: tap the map where the stop pole or the building entrance is; press **Use my location** when you are standing there; or press **Position is right: confirm it**.
+3. Press **Download positions**. It saves a file called `manual_positions.json`. Save it as `data/source/manual_positions.json` and run `python3 scripts/build.py`. A position set by hand wins over every other source.
+
+**Load positions** reads a file you downloaded earlier, so you can continue where you stopped. The tool stores nothing in the browser and sends nothing anywhere; "Use my location" reads the phone's position only when pressed.
+
+### Routes traced on OpenStreetMap
+
+Line 12, the city-centre part of Line 11 and the detour of Line 10 to Escola EB23 de Aradas are not in the export, so their route is traced on the OpenStreetMap road network. Tracing needs the two OpenStreetMap files of the project kit, which are not in the repository because they are large.
+
+- After a stop of Line 11 has moved, trace its path again through the positions the site uses: `python3 scripts/place_stops.py --stops osm_stops_routes.geojson --streets osm_buildings_places_streets.geojson --paths-only 11`, then `python3 scripts/build.py`.
+- Without `--paths-only` the script does its full job: it looks every stop up in OpenStreetMap again, recomputes the fallback positions and traces every line (about five minutes). An entry of `data/source/stop_positions.json` marked `"keep": true` is left alone, and Line 11 is traced through the positions the site uses again at the end. Run it after stops were added to or removed from a line file, so the fallback stays in step.
+- Line 12 is deliberately **not** traced through the official Gândara stops: see the note on Line 12 in section 4.5 of `data/REPORT.md`.
+
+## Edit alerts
+
+`data/alerts.json` needs no script: edit it and publish it. Each alert has:
+
+- `from` and `until`: dates as `YYYY-MM-DD`. Use `null` for `until` when no end date is known. Outside these dates the alert hides itself.
+- `lines`: the line ids, as in the address bar (`"11"`, `"azul"`).
+- `stops`: official stop names, exactly as on the stop pages, with the A or B.
+- `stops_not_served`: for each line, the stops it skips while the alert lasts. The planner and stop pages then stop offering that line at those stops.
+- `title` and `text` in both `en` and `pt`, and an optional `source` link.
+
+The alert appears as a yellow banner on those line and stop pages, as one line on the list of lines, and on trip plans that use those lines. The Line 11 detour (Aveirobus notice of 2 December 2026) is in the file.
+
+## Each summer: the calendar
+
+`data/source/calendar.json` holds the dates that decide which timetable applies on which day: the feed window, public holidays, school terms and the Sunday-evening season of Line 11. The data currently covers **1 December 2026 to 31 August 2027**; outside that window the site says it has no data. Each summer, add the next school year and holidays, move `feed_end`, and run `python3 scripts/build.py`. The script checks the holiday list against the dates it computes itself (13 national holidays plus 12 May).
+
+## How the data was made
+
+- **Timetables.**
+  - *Text PDFs* (Line 11, Azul, Verde, ferry) were read from their text layer and compared with a rendering of the page. `scripts/validate.py --pdf-dir` reads them again independently, day-type headings included.
+  - *Image PDFs* (Lines 1 to 8, 10, 12) were rendered at their native 300 to 430 dpi. Every time was read by two unrelated methods: Tesseract OCR on each row, and a reader that learns the digit shapes from the page itself. Across 5,408 cells they disagreed on one time (Line 10: 20:51, which the OCR read as 20:54) and on ten dashes that the OCR read as stray characters; each was settled by looking at the image. Then every table was laid out with the reading printed under each cell and compared with the image by eye, cell by cell, and every stop diagram was compared label by label. No cell is marked uncertain.
+  - *Checked against the export.* On the 375 trips that exist in both, 4,792 printed times were compared with the operator's export: 4,742 are the same minute. The other 50 were read again in the PDF images; the site shows what is printed, and keeps it.
+- **Stop names.** Spelled as in `official_stop_names.txt`. Where the PDF abbreviates ("T. Rodoviário", "R. João G. Neto") or the OCR slipped ("Fomo" for "Forno"), the official spelling is used and the difference is listed in `data/REPORT.md`.
+- **Which stop of a pair.** Where the export names a different stop of a pair (A, B or no letter) from the one the PDF diagram prints, the site follows the export, because the export assigns stops trip by trip from the operator's own system. Seven places; listed in section 6.2 of the report.
+- **One name, two stops.** Patela A and Patela B are each two different stops, about 550 m apart: one pair on Line 6 and one on Line 7. The site shows them as "Patela A (Linha 6)" and "Patela A (Linha 7)".
+- **Stops with no printed time.** They stay in the stop sequence. Their time comes from the export when the trip exists there and the printed times around it agree; otherwise it is interpolated between the printed times before and after, in proportion to distance along the route, and rounded down. Both kinds are marked `timepoint=0` in GTFS and shown with **≈**.
+- **A dash in a timetable row** means that trip does not call at that stop. No time is estimated for it.
+- **End-of-line loops.** On Lines 2, 6, 8 and 10 the PDF prints the loop at the end of the line twice: at the end of the outward table and at the start of the return table. Both trips are kept as printed and linked (`continues_as`, `block_id`), and a stop page lists that bus once.
+- **Zones** are read from the Z1/Z2 markers on each stop diagram (ZF for the ferry).
+- **Stop positions.** The official position from the export, by stop code. For the stops the export does not have: names are normalised (accents, R./Rua, Av./Avenida, Qtª/Quinta …) and matched to OpenStreetMap stop points; the A/B letter is never taken from OpenStreetMap.
+- **Route lines.** Cut from the export's route shape between each pair of consecutive stops. Line 11 is in the export on an earlier route, so only the stretches whose two stops directly follow each other in the export too (the university part) are taken from it. Everything else is traced on OpenStreetMap.
+- **Campus.** All 55 entries of the campus map legend. 41 sit on the OpenStreetMap building with the same number, letter or name; the others are placed from the campus drawing, fitted to those 41 (median error 10 m), and flagged. ESTGA, ESAN and ECOMARE are outside Aveiro and have no position.
+- **Day types.** As printed: "Dias úteis", "Dias úteis (exceto agosto)", "Fim-de-semana e feriados", "Domingos ou 2.ª feira se feriado". Holidays are Portugal's 13 mandatory national holidays plus Aveiro's municipal holiday (12 May). See section 5 of `data/REPORT.md`.
+- **Walking time** = straight-line distance × 1.3 ÷ 80 m per minute, rounded up, always shown with "~".
+
+## Decisions made while building
+
+Timetable data:
+
+- **Empty columns.** Seven tables end their weekday block with one or two columns of dashes only. They hold no trips and are left out.
+- **Line 4, the Eixo loop.** The PDF says services that start or end at R. Direita do Carregal skip the stops between R. do Forno and R. José Estevão. Applied as printed. The second "Igreja de Eixo A" of the diagram is also left out of those trips; the PDF does not say, see the report.
+- **Line 6, Granja.** Three trips with a dash at Granja - Bica take 2 minutes where the loop takes 7, so the loop stops are left out of them. The export confirms it and shows those trips calling at Largo da Feira B, which was added for them.
+- **Line 10, Quintãs.** Two timetable rows are missing from the stop diagrams ("Igreja Quintãs B" one way, "Escola EB23 de Aradas" the other). They are served only by the trips that print a time for them. The trips that start at Igreja Quintãs B also call at three more stops the diagram does not show; they come from the export.
+- **Line 12, Gândara.** Not settled: the official stops of that name are the ones Line 8 uses, and Line 12 may have its own pair nearby. See section 4.5 of the report.
+- **Odd printed times kept as printed.** Line 2 (15:39 then 15:52), Line 6 (08:52 then 09:05) and Line 10 (20:33 then 20:50) show a jump that looks like a misprint. They are not changed. Line 3 has 43 printed times that differ from the export by one or two minutes; they are kept as printed too.
+- **Lines 5 and 7.** The dots under some columns ("these departures connect with line 7 / 5") are shown as ● in the column header.
+- **Validity dates** are shown exactly as printed, including Lines 2, 6 and 8 ("1.ª edição de fevereiro de 2026. Em vigor a partir de 1 de junho de 2025") and the ferry ("março de 2025 … 1 de maio de 2024").
+- **School calendar.** "Escolar" trips run on the 2026/27 school-term days in `calendar.json` (11 September to 15 December, 4 January to 19 March without Carnival, 5 April to 11 June). "Até 30 de junho" trips run on weekdays from 11 September to 30 June, school breaks included. Still to be checked against how Aveirobus actually runs them: the export has no school days.
+- **"Domingos ou 2.ª feira se feriado"** (Line 11) is read as: Sunday evenings in the season, moved to Monday when that Monday is a public holiday.
+
+Website:
+
+- **Trip planner.** Direct trips first, then trips with one change. A change is allowed between stops up to a 300 m walk apart. A change with less than 5 minutes to spare (after the walk) is marked "tight" and shows the next connection after it. Options that leave earlier and arrive later than another option are dropped. When the same bus can be caught at several stops, the one with the least walking is offered. With three or more direct trips, a trip with a change is listed only if it leaves in the same stretch of time. A "walk all the way" option appears under 2.5 km.
+- **Around a chosen stop** the planner also looks at other stops within about 350 m, so it can still find a trip when your stop is closed by an alert. Around a place or your location it uses stops within 800 m (the nearest four if there are fewer).
+- **Alerts and the planner.** A stop listed under `stops_not_served` is removed from that line's trips while the alert lasts, so the planner never tells you to board there.
+- **Google Maps button.** Destination is the stop or place you chose; origin is left out for "My location" so Google starts from the phone's own position. The caption says "same stop" for a stop and "same place" for a place.
+- **Dates and times** always use Aveiro local time (Europe/Lisbon), whatever the phone's time zone.
+- **After midnight.** A printed time before 03:30 at the end of a table belongs to the previous service day.
+- **Line colours** are this site's own and deliberately differ from the official map. All pass WCAG AA with white text.
+- **Font.** Barlow (SIL Open Font License), stored in `vendor/fonts/`, with tabular figures for times.
+- **Timetable rows** are 44 px tall on touch screens so every stop is a full-size tap target; on a mouse they are 30 px to keep the table dense. Long stop names wrap onto a second line.
+- **Privacy.** No cookies, no analytics. `localStorage` holds only language, theme and favourite stops, always inside `try/catch`. Location is read only when "My location" is tapped and never leaves the device.
+- **Favourites after the Patela split.** A favourite saved as "Patela" before version 0.1.0 no longer matches a stop and has to be saved again.
+- **Map tiles** come from OpenStreetMap's standard tile server with attribution, loaded only as the map is moved. The offline cache (`sw.js`) never stores tiles. On phones the "© OpenStreetMap contributors" credit sits in the top-left corner of the map, because the panel covers the bottom.
+- **Touch targets.** Everything tappable is at least 44 px in both directions on a touch screen, checked by script on every screen. Where a control looks smaller (the language switch, the panel grip), its touch area extends past its outline.
+- **Accessibility check.** Before each release so far, every screen was run through axe-core (WCAG 2.1 A and AA rules) in both themes at phone and desktop size, with no failures.
+- **Dark map.** The same tiles with a colour filter, so no second tile provider is needed.
+- **Routes traced on OpenStreetMap.** The street file in the kit has named streets only, so roundabouts and unnamed links are missing. Loose street ends within 75 m are joined so routes can be traced; a traced route can therefore cut a corner at a roundabout. A terminus that is not on that street network (the bus terminal) is joined to the route by a straight line.
+- **Turning the map.** Two fingers on a phone; the two buttons at the top left of the map (turn 45° clockwise, and north up); Shift + mouse wheel on a computer. Leaflet cannot turn a map by itself, so this uses the leaflet-rotate plugin. Three things were added on top of it: the map only starts turning once the fingers have twisted 12°, so pinching to zoom does not tilt it; letting go within 10° of north straightens it; and the buttons turn it around the middle of the part of the map that is not under the panel. A line, a trip or a stop is framed correctly while the map is turned. Street names turn with the map, because the map tiles are pictures. Tilting and the phone's compass are switched off.
+- **First screen.** The map opens on the campus, the centre and the station (the places list), not on the whole region. The Lines and Stops lists still show the whole network.
+- **Credit and feedback.** Under the planner on the first screen: "Made by a master's student at the University of Aveiro" and a "Give feedback" button for the Google Form. No name is shown. The About page links the same form under "Found a mistake?". The form opens in a new tab and no referrer is sent to it.
+- **Very large windows.** The map is capped at 8000 × 4400 px. Page-capture robots use windows tens of thousands of pixels tall, and an uncapped map would ask the tile server for thousands of tiles at once.
+- **Updates.** Once the offline copy (`sw.js`) is installed, the site re-checks every file with the server on each load, so nobody runs a mix of old and new files after an update. A tab that was already open when a release is published keeps its old code until it is reloaded.
+
+## Credits and licences
+
+The full terms are in `LICENSE`. In short:
+
+- Code: MIT.
+- Stop positions, route lines and times taken from the operator's GTFS export: shared with this project by the Câmara Municipal de Aveiro; no licence was stated, so ask the Câmara before reusing them.
+- Data derived from OpenStreetMap (building positions, the remaining stop positions and traced routes): **© OpenStreetMap contributors**, under the **ODbL**. Anyone reusing them must keep the credit and the licence.
+- Map: © OpenStreetMap contributors. Map library: Leaflet (BSD-2-Clause). Font: Barlow (OFL 1.1).
+- Turning the map: leaflet-rotate 0.6.2, under the **GPL-3.0**, which is stricter than MIT. It is a separate, optional component: this site's own code stays MIT, but a copy of the site that includes the plugin has to follow the GPL for the plugin. To have a copy without it, delete `vendor/leaflet-rotate/` and its `<script>` line in `index.html`; the map then stays north-up and everything else works. See `vendor/leaflet-rotate/README.txt`.
+- Timetable facts: transcribed from the PDFs published by Aveirobus. Campus building list: University of Aveiro campus map.
+
+## Not built yet
+
+- Live bus positions. They need GTFS-Realtime data, which has been requested from the Câmara Municipal de Aveiro as the transport authority.
+- Line 12, the current Line 11 and school-day trips from official data. The export received so far does not have them.
+- BusWay lines. The operator is kept separate in the data (`agency_id`), so they can be added.
+- Street names that stay upright while the map is turned. That needs vector map tiles instead of pictures.
+- Moving the site to `nilabhpandey.com/aveiro-by-bus` (it already works from any folder).

@@ -164,6 +164,12 @@ export async function lineView(root, id, q) {
       if (note) legend.append(h('li', null, h('b', null, noteMark[n] + ' '), tr(note)));
     }
     if (dir.timed.includes(0)) legend.append(h('li', null, t('line.legend.est')));
+    const on = cols.map((c) => c.trips.find((x) => x.x)).find(Boolean);
+    if (on) {
+      const next = data.dirs[on.x[1][0]];
+      const nm = next && meta.dirs.find((d) => d.id === next.id);
+      if (nm) legend.append(h('li', null, t('line.legend.continues', { x: nm.headsign })));
+    }
     if (cols.some((c) => c.t.includes(null))) legend.append(h('li', null, t('line.legend.dash')));
     if (anyUnc) legend.append(h('li', null, t('line.legend.uncertain')));
     if (closed.size) legend.append(h('li', null, t('line.legend.closed')));

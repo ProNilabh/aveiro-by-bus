@@ -8,14 +8,20 @@ import * as M from '../mapview.js';
 export function aboutView(root) {
   setTitle(t('about.title'));
   const f = feedDates();
+  const app = S.net.app || {};
+  const ex = S.net.export;          // the operator's schedule data shared by the Câmara (null when the build does not use it)
+  const ymd = (x) => (x && x.length === 8 ? x.slice(0, 4) + '-' + x.slice(4, 6) + '-' + x.slice(6, 8) : x);
   const ext = (href, text, cls) => h('a', { href, target: '_blank', rel: 'noopener', class: cls || null }, text);
   root.append(
     h('div', { class: 'sec' }, h('h1', { class: 'h1' }, t('about.title'))),
     h('div', { class: 'sec prose' }, h('h2', { class: 'h2' }, t('about.unofficial.h')), h('p', null, madeBy(), ' ' + t('about.unofficial')),
       h('p', null, t('about.official') + ' ', ext('https://www.aveirobus.pt/', 'aveirobus.pt'), '. ', ext('https://www.aveirobus.pt/gama-tarifaria', t('about.fares')), '.')),
     h('div', { class: 'sec prose' }, h('h2', { class: 'h2' }, t('about.data.h')),
-      h('ul', null, h('li', null, t('about.data.timetables')), h('li', null, t('about.data.names')), h('li', null, t('about.data.map')), h('li', null, t('about.data.campus')), h('li', null, t('about.data.est')), h('li', null, t('about.data.approx'))),
-      h('p', null, t('about.updated', { date: fmtDateLong(S.net.generated), a: fmtDateLong(f.start), b: fmtDateLong(f.end) }))),
+      h('ul', null, h('li', null, t('about.data.timetables')), h('li', null, t('about.data.names')),
+        ex ? h('li', null, t('about.data.export', { a: fmtDateLong(ymd(ex.start)), b: fmtDateLong(ymd(ex.end)) })) : null,
+        h('li', null, t(ex ? 'about.data.map' : 'about.data.map.only')), h('li', null, t('about.data.campus')), h('li', null, t('about.data.est')), h('li', null, t('about.data.approx'))),
+      h('p', null, t('about.updated', { date: fmtDateLong(S.net.generated), a: fmtDateLong(f.start), b: fmtDateLong(f.end) })),
+      app.version ? h('p', { class: 'small muted' }, t('about.version', { v: app.version, date: fmtDateLong(app.date) })) : null),
     // the feedback form if there is one, otherwise GitHub issues if a repository is given, otherwise nothing
     FEEDBACK_URL ? h('div', { class: 'sec prose' }, h('h2', { class: 'h2' }, t('about.error.h')), h('p', null, t('about.error')), h('p', null, feedbackLink(t('about.error.link'), 'solo')))
       : REPO_URL ? h('div', { class: 'sec prose' }, h('h2', { class: 'h2' }, t('about.error.h')), h('p', null, t('about.error.gh')), h('p', null, ext(REPO_URL + '/issues', t('about.error.gh.link'), 'solo'))) : null,

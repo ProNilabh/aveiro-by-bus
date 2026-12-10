@@ -8,7 +8,7 @@ with the site because they are large):
         --stops   path/to/osm_stops_routes.geojson \
         --streets path/to/osm_buildings_places_streets.geojson
 
-What it does (see README "How stop positions are decided"):
+What it does (see MAINTAINING.md, "How the data was made"):
   1. Normalises names (accents, R./Rua, Av./Avenida ...) and looks every official stop name up
      among the OSM stop points. The A/B letter is NOT taken from OSM: it is decided by the
      direction of travel (Portugal drives on the right, so the stop is on the right-hand side).
@@ -18,8 +18,19 @@ What it does (see README "How stop positions are decided"):
      (`match: order`, listed in the report so it can be checked).
   4. Stops still without a position are placed by an approximation rule and flagged `approx`.
   5. Positions in data/source/manual_positions.json (exported by tools/place-stops.html) win.
+  6. An entry of data/source/stop_positions.json marked "keep": true is left as it is.
+
+These positions are the fallback. Where the operator's GTFS export has the stop (data/source/feed/),
+scripts/build.py uses the official position instead.
 
 Outputs: data/source/stop_positions.json, data/source/shapes.json, data/source/placement_log.json
+
+With --paths-only LINES (for example --paths-only 11,12) it does one thing only: it traces the paths of those
+lines again, through the positions the site uses now (official positions from data/source/feed/ included), and
+replaces their entries in data/source/shapes.json. Nothing else is touched. Use it for the lines whose route is
+drawn from OpenStreetMap after stops have moved. A later full run remembers those lines and traces them the
+same way again.
+
 Standard library only.
 """
 import argparse
@@ -481,11 +492,84 @@ def chain_parts(parts, start_xy):
     return out
 
 
+SPUR_M = 25.0                  # a terminus further than this from the road network is joined to the path by a straight line
+
+
+def write_shapes(shapes):
+    with open(os.path.join(SRC, 'shapes.json'), 'w', encoding='utf-8') as f:
+        f.write('{\n' + ',\n'.join(' %s: %s' % (json.dumps(k), json.dumps(v, ensure_ascii=False, separators=(',', ':'))) for k, v in sorted(shapes.items())) + '\n}\n')
+
+
+def retrace_paths(g, wanted):
+    """--paths-only: trace the paths of these lines again through the positions the site uses now."""
+    import build_gtfs as B
+    from lib_feed import Overlay
+    overlay = Overlay()
+    built = B.build(overlay, quiet=True)
+    shapes = json.load(open(os.path.join(SRC, 'shapes.json'), encoding='utf-8'))
+    done = 0
+    for entry, src in load_lines():
+        if entry['id'] not in wanted:
+            continue
+        if src.get('mode') == 'ferry':
+            print('line %s is a ferry: not traced on roads' % entry['id'])
+            continue
+        ref = entry.get('osm_ref', 'L' + entry['id'])
+        _trust[ref] = entry.get('osm_route', 'default')
+        for d in src['directions']:
+            key = '%s:%s' % (entry['id'], d['direction_id'])
+            rows = built['resolved'][key]
+            located = []
+            for i, r in enumerate(rows):
+                pos = built['stops'][r['id']]['pos']
+                if pos:
+                    located.append((i, r['pdf'], to_xy(pos['lon'], pos['lat'])))
+            res = trace(g, [[{'key': n, 'xy': xy}] for i, n, xy in located], ref) if len(located) >= 2 else None
+            if res is None:
+                print('line %s: no path found, the stored path is kept' % key)
+                continue
+            chosen, segs, cost = res
+            pts, dists = join_path(chosen, segs)
+            names = [n for i, n, xy in located]
+            off = [dist_xy(xy, c['q']) for (i, n, xy), c in zip(located, chosen)]
+            from_export = overlay.segments.get(key, {})
+            spurs = []
+            # a terminus that is not on the road network (inside a bus station, on a campus road the street file
+            # does not have): join it to the path with a straight line, unless the export draws that stretch
+            if off[-1] > SPUR_M and ('%d-%d' % (located[-2][0], located[-1][0])) not in from_export:
+                pts.append(located[-1][2])
+                dists[-1] += off[-1]
+                spurs.append([names[-1], round(off[-1])])
+            if off[0] > SPUR_M and ('%d-%d' % (located[0][0], located[1][0])) not in from_export:
+                pts.insert(0, located[0][2])
+                dists = [0.0] + [x + off[0] for x in dists[1:]]
+                spurs.append([names[0], round(off[0])])
+            away = [[n, round(o)] for n, o in zip(names, off) if o > SPUR_M and not any(n == sp[0] for sp in spurs)]
+            bridged = [[names[k - 1], names[k]] for k, c in enumerate(chosen) if c.get('bridged')]
+            ll = [to_lonlat(*q) for q in simplify(pts, 1.5)]
+            shapes[key] = {
+                'points': [[round(lat, 6), round(lon, 6)] for lon, lat in ll],
+                'stops': [[n, round(x, 1)] for n, x in zip(names, dists)],
+                'length_m': round(dists[-1], 1),
+                'left_side_stops': [n for n, c in zip(names, chosen) if not c['right']],
+                'unplaced': [r['pdf'] for r in rows if not built['stops'][r['id']]['pos']],
+                'traced_through': 'positions on the site',
+                'spurs': spurs, 'away_from_path': away, 'bridged': bridged,
+            }
+            done += 1
+            print('line %s: %d stops, %.0f m; straight line to a terminus: %s; stops more than %d m from the path: %s; on the left: %s; no road link: %s' % (
+                key, len(names), dists[-1], spurs or 'none', SPUR_M, away or 'none', shapes[key]['left_side_stops'] or 'none', bridged or 'none'))
+    if done:
+        write_shapes(shapes)
+        print('data/source/shapes.json: %d paths replaced. Now run: python3 scripts/build.py' % done)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--stops', required=True)
     ap.add_argument('--streets', required=True)
     ap.add_argument('--debug', default='', help='comma-separated line ids: print the order-matching candidates')
+    ap.add_argument('--paths-only', default='', help='comma-separated line ids: only trace these lines\' paths again, through the positions the site uses now')
     args = ap.parse_args()
 
     from lib_names import load_official
@@ -496,6 +580,9 @@ def main():
     g, added, gaps_added = build_graph(streets_fc, routes)
     print('graph: %d nodes, %d directed edges (%d relation-only pieces, %d joins across holes in the street data); %d OSM stop points' % (
         len(g.xy), len(g.edges), added, gaps_added, len(osm_stops)))
+    if args.paths_only:
+        retrace_paths(g, {x.strip() for x in args.paths_only.split(',') if x.strip()})
+        return
 
     by_key = defaultdict(list)
     for st in osm_stops:
@@ -1070,16 +1157,30 @@ def main():
         q['lat'] = round(q['lat'], 6)
         q['lon'] = round(q['lon'], 6)
         out[n] = q
+    # An entry marked "keep": true in the stored file was decided by hand there (its "detail" says why): it is not recomputed.
+    prev_path = os.path.join(SRC, 'stop_positions.json')
+    if os.path.exists(prev_path):
+        for n, q in json.load(open(prev_path, encoding='utf-8')).items():
+            if q.get('keep') and n in out:
+                out[n] = q
     with open(os.path.join(SRC, 'stop_positions.json'), 'w', encoding='utf-8') as f:
         f.write('{\n' + ',\n'.join(' %s: %s' % (json.dumps(n, ensure_ascii=False), json.dumps(p, ensure_ascii=False)) for n, p in out.items()) + '\n}\n')
-    with open(os.path.join(SRC, 'shapes.json'), 'w', encoding='utf-8') as f:
-        f.write('{\n' + ',\n'.join(' %s: %s' % (json.dumps(k), json.dumps(v, ensure_ascii=False, separators=(',', ':'))) for k, v in sorted(shapes.items())) + '\n}\n')
+    # Paths that were traced through the positions the site uses (--paths-only) stay that way: they are traced
+    # again below, after the new files are written.
+    keep_path = os.path.join(SRC, 'shapes.json')
+    sticky = set()
+    if os.path.exists(keep_path):
+        sticky = {k.split(':')[0] for k, v in json.load(open(keep_path, encoding='utf-8')).items() if v.get('traced_through')}
+    write_shapes(shapes)
     json.dump(log, open(os.path.join(SRC, 'placement_log.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     c = lambda f: sum(1 for p in out.values() if f(p))
     print('placed %d stops: %d by name in OSM, %d by order on the route, %d approximate, %d manual' % (
         len(out), c(lambda p: p.get('match') == 'name'), c(lambda p: p.get('match') == 'order'), c(lambda p: p['source'] == 'approx'), c(lambda p: p['source'] == 'manual')))
     for k in ('conflicts', 'wrong_side', 'no_path', 'osm_ref_differs', 'bridged'):
         print(' %s: %d' % (k, len(log[k])))
+    if sticky:
+        print('tracing again through the positions the site uses: line(s) %s' % ', '.join(sorted(sticky)))
+        retrace_paths(g, sticky)
 
 
 if __name__ == '__main__':

@@ -1,8 +1,10 @@
 # Data report
 
-Generated 2026-12-05 by `scripts/make_report.py`. It lists every correction made while reading the official timetables, every cell that could not be read with certainty, every stop placed by an approximation rule, and everything that did not match.
+Generated 2026-12-10 by `scripts/make_report.py`. It lists every correction made while reading the official timetables, every cell that could not be read with certainty, every stop placed by an approximation rule, and everything that did not match.
 
-Source of truth: the Aveirobus timetable PDFs for lines, stop order, times, day types and validity dates; `official_stop_names.txt` for spellings; OpenStreetMap only for positions and road shapes.
+Release 0.1.0 (2026-12-10).
+
+Which source decides what: the Aveirobus timetable PDFs for lines, times, day types and validity dates, always; `official_stop_names.txt` for spellings; the operator's GTFS export shared by the Câmara Municipal de Aveiro (section 6) for which stop of a pair a line calls at, stop positions, route lines and times at stops with no printed time; OpenStreetMap for the map, the campus, and the few stops and routes the export does not have.
 
 ## Lines on the site
 
@@ -13,7 +15,7 @@ Source of truth: the Aveirobus timetable PDFs for lines, stop order, times, day 
 | 3 | aveirobus_media_8.pdf | image (OCR + visual check) | 2025-06-01 | 2 | 100 | 4 | 33 | 39 | 0 |
 | 4 | aveirobus_media_9.pdf | image (OCR + visual check) | 2025-06-01 | 2 | 124 | 4 | 53 | 53 | 0 |
 | 5 | aveirobus_media_10.pdf | image (OCR + visual check) | 2025-06-01 | 2 | 55 | 4 | 32 | 32 | 0 |
-| 6 | aveirobus_media_11.pdf | image (OCR + visual check) | 2025-06-01 | 2 | 77 | 4 | 28 | 28 | 0 |
+| 6 | aveirobus_media_11.pdf | image (OCR + visual check) | 2025-06-01 | 2 | 78 | 4 | 28 | 28 | 0 |
 | 7 | aveirobus_media_12.pdf | image (OCR + visual check) | 2025-06-01 | 2 | 69 | 4 | 25 | 25 | 0 |
 | 8 | aveirobus_media_13.pdf | image (OCR + visual check) | 2025-06-01 | 2 | 77 | 4 | 45 | 45 | 0 |
 | 10 | aveirobus_media_14.pdf | image (OCR + visual check) | 2025-06-01 | 2 | 98 | 4 | 41 | 45 | 0 |
@@ -178,61 +180,19 @@ None. Every time cell was read with certainty.
 
 ## 3. Stop positions that are not certain
 
-548 stops in total: 427 found in OpenStreetMap by name, 45 taken from an OpenStreetMap stop point by order (3.1), 0 set by hand, 74 placed by an approximation rule (3.2), 2 without a position.
+549 stops in total: 538 with the official position from the operator's GTFS export (section 6), 1 more from that export under an older stop name (3.0), 8 found in OpenStreetMap by name, 0 taken from an OpenStreetMap stop point by order (3.1), 0 set by hand, 2 placed by an approximation rule (3.2), 0 without a position.
 
-Everything in 3.1 and 3.2 is drawn on the map with a dashed outline, marked on the stop page, and listed in `tools/place-stops.html`, where each one can be confirmed or moved by tapping the map.
+Everything in 3.0, 3.1 and 3.2 is drawn on the map with a dashed outline, marked on the stop page, and listed in `tools/place-stops.html`, where each one can be confirmed or moved by tapping the map.
+
+### 3.0 From the export, under an older stop name
+
+| Stop | Official code | In the export | Why it is taken to be this stop |
+|---|---|---|---|
+| Av. 5 de Outubro A | 040038 | export stop "Av. 5 de Outubro" | The timetable edition in force prints this stop with an A/B letter; the export (older) has one stop with this street name, and it lies on the line's path on this side. To be confirmed on the ground. |
 
 ### 3.1 Taken from an OpenStreetMap stop point by order, not by name
 
-OpenStreetMap has a stop point on the route, on the correct side of the road and in the right place between its neighbours, but with no name or a different name. The point is real; which timetable stop it is was worked out from the stop order, the printed times, the street names and the stop across the road. Please check these first.
-
-| Stop | Lines | How it was identified |
-|---|---|---|
-| Arrocheira A | 1 | OSM stop point node/5396335647, on the route between R. das Flores A and Escola de Mataduços A and part of this line's OSM route; its OSM name is "Arrocheiras" |
-| Arrocheira B | 1 | OSM stop point node/5396335648, on the route between Escola de Mataduços B and R. das Flores B and part of this line's OSM route; its OSM name is "Arrocheiras" |
-| Av. Adelino Amaro da Costa A | 6, Azul | OSM stop point node/5394204040, on the route between Forca - Túnel A and Terminal Rodoviário de Aveiro (Cais 2); its OSM name is "Forca - Loja do Cidadão" |
-| Av. Adelino Amaro da Costa B | 6, Verde | OSM stop point node/5394204039, on the route between Terminal Rodoviário de Aveiro (Cais 2) and Forca - Túnel B; its OSM name is "Forca - Loja do Cidadão" |
-| Av. Dr. Mário Sacramento - Centro Saúde A | 10, 2, 7, 8 | OSM stop point node/1362965517, on the route between R. Dr. Mário Sacramento A and Av. da Oita A; its OSM name is "Rua Doutor Mário Sacramento - Centro de Saúde A" |
-| Av. Dr. Mário Sacramento - Centro Saúde B | 10, 2, 7, 8 | OSM stop point node/1362965504, on the route between Av. da Oita B and R. Dr. Mário Sacramento B; its OSM name is "Rua Doutor Mário Sacramento - Centro de Saúde B" |
-| Caçadores 10 - Misericórdia | 1, 10, 2, 3, 4, 5, 6, 7, 8 | OSM stop point node/2808808538, on the route between Av. Dr. Lourenço Peixinho - Capitania B and Av. 25 de Abril - Escola José Estevão B; its OSM name is "Rua Caçadores 10 - Misericórdia" |
-| Caçadores 10 - Sé | 1, 10, 2, 3, 4, 5, 6, 7, 8 | OSM stop point node/2834104313, on the route between Av. Santa Joana A and Av. Dr. Lourenço Peixinho - Capitania A; its OSM name is "R. Caçadores 10 - Sé" |
-| Capela da Alumieira A | 1 | OSM stop point node/2906200959, on the route between R. das Flores A and Escola de Mataduços A and part of this line's OSM route; its OSM name is "Capela d'Alumieira" |
-| Capela da Alumieira B | 1 | OSM stop point node/4873436918, on the route between Escola de Mataduços B and R. das Flores B and part of this line's OSM route; its OSM name is "Capela d'Alumieira" |
-| Conservatório B | 1, 11, 2, 3, 4, 5, 6, Verde | OSM stop point node/12463934474, on the route between Av. Santa Joana B and Hospital / Universidade A; its OSM name is "Baixa Santo António" |
-| EB23 S. Bernardo A | 7 | OSM stop point node/5403434425, on the route between Santa Eufémia A and R. do Brejo A; its OSM name is "Ernesto Paiva" |
-| EB23 S. Bernardo B | 7 | OSM stop point node/1699734128, on the route between R. do Brejo B and Santa Eufémia B; its OSM name is "EB 23 S. Bernardo" |
-| Eixo - Praça J. Magalhães Lima A | 4 | OSM stop point node/5402264478, on the route between Igreja de Eixo A and R. do Forno; its OSM name is "Praça J. Magalhães Lima A" |
-| Eixo - Praça J. Magalhães Lima B | 4 | OSM stop point node/5402264477, on the route between Eixo - Praça J. Magalhães Lima A and Igreja de Eixo B; its OSM name is "Praça J. Magalhães Lima B" |
-| Escola da Vera Cruz | Azul | OSM stop point node/14294137870, on the route between R. António Rocha Madaíl A and R. Clube dos Galitos A and part of this line's OSM route; its OSM name is empty |
-| Escolas de Nariz | 10, 12 | OSM stop point node/4874315941, on the route between Largo do Cruzeiro and Rotunda do Canto da Leira and part of this line's OSM route; its OSM name is empty |
-| Forca - Hospital A | Azul | OSM stop point node/14294036640, on the route between Forca - Túnel A and Terminal Rodoviário de Aveiro (Cais 2) and part of this line's OSM route; its OSM name is empty |
-| Forca - Hospital B | Verde | OSM stop point node/14294036639, on the route between Terminal Rodoviário de Aveiro (Cais 2) and Forca - Túnel B and part of this line's OSM route; its OSM name is empty |
-| Forum | 1, 10, 2, 3, 4, 5, 6, 7, 8 | OSM stop point node/2541193609, on the route between Av. Santa Joana A and Av. Dr. Lourenço Peixinho - Capitania A and part of this line's OSM route; its OSM name is "R. Caçadores 10 - Misericórdia" |
-| Loja do Cidadão A | Azul | OSM stop point node/14294036672, on the route between Forca - Túnel A and Terminal Rodoviário de Aveiro (Cais 2) and part of this line's OSM route; its OSM name is empty |
-| Loja do Cidadão B | Verde | OSM stop point node/14294036671, on the route between Terminal Rodoviário de Aveiro (Cais 2) and Forca - Túnel B and part of this line's OSM route; its OSM name is empty |
-| Parque da Cidade B | Verde | OSM stop point node/1699728724, on the route between Av. de Araújo e Silva B and Conservatório B; its OSM name is "Av. Araújo Silva / R. Castro Matoso" |
-| R. de Ovar - Urbanização Santiago | 1, 3, 4, 5, 6 | OSM stop point node/1364747314, on the route between Eucalipto A and Mercado de Santiago and part of this line's OSM route; its OSM name is "R. de Ovar" |
-| R. do Padrão A | 3 | OSM stop point node/5398472063, on the route between João Padeiro A and Largo Manuel Mateus Ventura A and part of this line's OSM route; its OSM name is "Escola Quinta do Loureiro" |
-| R. do Padrão B | 3 | OSM stop point node/5398472062, on the route between R. da Liberdade / R. da Paz B and João Padeiro B and part of this line's OSM route; its OSM name is "Escola Quinta do Loureiro" |
-| R. do Rossio | 10, 12 | OSM stop point node/4874315940, on the route between Largo do Cruzeiro and Rotunda do Canto da Leira and part of this line's OSM route; its OSM name is empty |
-| R. dos Campinhos Sul A | 6 | OSM stop point node/5395534125, on the route between Campinhos Misericórdia A and R. dos Campinhos Norte A and part of this line's OSM route; its OSM name is "R. dos Campinho Sul" |
-| R. dos Campinhos Sul B | 6 | OSM stop point node/5395534164, on the route between R. dos Campinhos Norte B and Campinhos Misericórdia B and part of this line's OSM route; its OSM name is "R. dos Campinho Sul" |
-| R Eng. Silvestre Cunha | 10, 12 | OSM stop point node/4874315938, on the route between Largo do Cruzeiro and Rotunda do Canto da Leira; its OSM name is empty |
-| R. J. F. Antiga Casal A | 3 | OSM stop point node/5398378873, on the route between Zona Industrial 1 A and Hipermercados 1 A and part of this line's OSM route; its OSM name is "R. João Francisco do Casal - Antiga Casal" |
-| R. J. F. Antiga Casal B | 3 | OSM stop point node/5398378872, on the route between Hipermercados 1 B and Zona Industrial 1 B and part of this line's OSM route; its OSM name is "R. João Francisco do Casal - Antiga Casal" |
-| R. J. F. Casal 1 A | 3 | OSM stop point node/5398378870, on the route between Zona Industrial 1 A and Hipermercados 1 A and part of this line's OSM route; its OSM name is "R. João Francisco do Casal" |
-| R. J. F. Casal 1 B | 3 | OSM stop point node/5398378871, on the route between Hipermercados 1 B and Zona Industrial 1 B and part of this line's OSM route; its OSM name is "R. João Francisco do Casal" |
-| R. J. F. Casal - Bombas A | 3 | OSM stop point node/5398378876, on the route between Zona Industrial 1 A and Hipermercados 1 A and part of this line's OSM route; its OSM name is "R. João Francisco do Casal - Bombas" |
-| R. J. F. Casal - Bombas B | 3 | OSM stop point node/5398378875, on the route between Hipermercados 1 B and Zona Industrial 1 B and part of this line's OSM route; its OSM name is "R. João Francisco do Casal - Bombas" |
-| R. Luís de Camões B | 1, 2 | OSM stop point node/14284741368, on the route between Esgueira - Luciano de Castro B and Ponte das Agras B; its OSM name is empty |
-| R. Molareira | 5 | OSM stop point node/5403333789, on the route between R. do Barreiro B and Colégio D. José I; its OSM name is "R. Moleira" |
-| Rego da Venda A | 6 | OSM stop point node/5395534131, on the route between R. Conselheiro Arnaldo Vidal A and R. Maritona 1 A and part of this line's OSM route; its OSM name is "Pego da Venda" |
-| Rego da Venda B | 6 | OSM stop point node/5395534178, on the route between R. Maritona 1 B and R. Conselheiro Arnaldo Vidal B and part of this line's OSM route; its OSM name is "Pego da Venda" |
-| Sarrazola - R. da Cruz A | 1 | OSM stop point node/5396679235, on the route between R. Dr. Marques da Costa / R. da Cruz A and R. da Igreja A and part of this line's OSM route; its OSM name is "R. da Cruz" |
-| Sarrazola - R. da Cruz B | 1 | OSM stop point node/5396679233, on the route between R. da Igreja B and R. Dr. Marques da Costa / R. da Cruz B and part of this line's OSM route; its OSM name is "R. da Cruz" |
-| Segurança Social | Verde | OSM stop point node/14294137869, on the route between Av. Dr. Lourenço Peixinho - Capitania A and Bombeiros Novos and part of this line's OSM route; its OSM name is empty |
-| Sra. das Febres A | Azul | OSM stop point node/13905936393, on the route between R. António Rocha Madaíl A and R. Clube dos Galitos A and part of this line's OSM route; its OSM name is empty |
-| Sra. das Febres B | Verde | OSM stop point node/14294137868, on the route between Bombeiros Novos and R. António Rocha Madaíl B and part of this line's OSM route; its OSM name is empty |
+None.
 
 ### 3.2 Placed by an approximation rule
 
@@ -240,141 +200,8 @@ Rules: **opposite** = across the road from the other side of the same stop. **st
 
 | Stop | Rule | Detail | Lines |
 |---|---|---|---|
-| Arco do Comércio | timing | placed along the route between Escola da Vera Cruz and R. Clube dos Galitos A in proportion to the printed times | Azul |
-| Av. 5 de Outubro A | opposite | across the road from Av. 5 de Outubro B, which is itself approximate | 11 |
-| Av. 5 de Outubro B | street | middle of the route's run along Av. 5 de Outubro (484 m) | 11 |
-| Bica | interpolated | evenly spaced along the route between R. do Chaimite and Gândara A | 8 |
-| Bico da Gândara A | interpolated | evenly spaced along the route between EB23 Castro Matoso B and Junta de Freguesia de São Bernardo A | 8 |
-| Bico da Gândara B | opposite | across the road from Bico da Gândara A, which is itself approximate | 8 |
-| Bombeiros da Celulose | interpolated | evenly spaced along the route between João Padeiro A and Junta de Freguesia de Cacia | 2 |
-| Cafelada 1 | interpolated | evenly spaced along the route between R. do Chaimite and Gândara A | 8 |
-| Cafelada 2 | interpolated | evenly spaced along the route between R. do Chaimite and Gândara A | 8 |
-| Cais da Fonte Nova A | street | on Cais da Fonte Nova, where the route runs along it (309 m); position along it from the printed times | Azul |
-| Cais da Fonte Nova B | opposite | across the road from Cais da Fonte Nova A, which is itself approximate | Verde |
-| Centro de Saúde A | timing | placed along the route between Av. de Araújo e Silva A and Forca - Túnel A in proportion to the printed times | Azul |
-| Centro de Saúde B | opposite | across the road from Centro de Saúde A, which is itself approximate | Verde |
-| Ciência Viva | timing | placed along the route between Conservatório B and R. Clube dos Galitos B in proportion to the printed times | Verde |
-| Costa do Valado 1 A | interpolated | evenly spaced along the route between R. do Chaimite and Gândara A | 8 |
-| Costa do Valado 1 B | opposite | across the road from Costa do Valado 1 A, which is itself approximate | 8 |
-| Costa do Valado 2 A | interpolated | evenly spaced along the route between R. do Chaimite and Gândara A | 8 |
-| Costa do Valado 2 B | opposite | across the road from Costa do Valado 2 A, which is itself approximate | 8 |
-| Cruz Alta A | timing | placed along the route between EB23 Castro Matoso B and Junta de Freguesia de São Bernardo A in proportion to the printed times | 8 |
-| Cruz Alta B | opposite | across the road from Cruz Alta A, which is itself approximate | 8 |
-| Cruz. S. Bernardo A | interpolated | evenly spaced along the route between R. do Caseiro A and R. Dr. Mário Sacramento A | 8 |
-| Cruz. S. Bernardo B | opposite | across the road from Cruz. S. Bernardo A, which is itself approximate | 8 |
-| EB1 de Eixo | interpolated | evenly spaced along the route between Eixo - Praça J. Magalhães Lima A and R. do Forno | 4 |
-| EB23 de Eixo | interpolated | evenly spaced along the route between Eixo - Praça J. Magalhães Lima A and R. do Forno | 4 |
+| Av. 5 de Outubro B | opposite | across the road from Av. 5 de Outubro A, whose position is the operator's stop "Av. 5 de Outubro" in the GTFS export of August 2026 | 11 |
 | Escola EB23 de Aradas | timing | placed along the route between Escola Primária Bom Sucesso A and Largo Acácio Rosa A in proportion to the printed times | 10 |
-| Escola nº1 - A | timing | placed along the route between Av. de Araújo e Silva A and Forca - Túnel A in proportion to the printed times | Azul |
-| Escola nº1 - B | opposite | across the road from Escola nº1 - A, which is itself approximate | Verde |
-| Estação da Luz | interpolated | evenly spaced along the route between Igreja Quintãs B and Igreja Quintãs A | 10 |
-| Estação de Aveiro - Arlindo Vincente | timing | placed along the route between Av. Dr. Lourenço Peixinho - CTT A and Forca - Túnel A in proportion to the printed times | 6 |
-| Igreja de S. Bernardo A | interpolated | evenly spaced along the route between Junta de Freguesia de São Bernardo A and Santa Eufémia A | 8 |
-| Igreja de S. Bernardo B | opposite | across the road from Igreja de S. Bernardo A, which is itself approximate | 8 |
-| Igreja Póvoa do Valado | timing | placed along the route between Gândara B and R. do Chaimite in proportion to the printed times | 8 |
-| Largo do Rossio | interpolated | evenly spaced along the route between R Eng. Silvestre Cunha and R. do Rossio | 10, 12 |
-| Mamodeiro Centro | interpolated | evenly spaced along the route between R. do Chaimite and Gândara A | 8 |
-| Navigator | interpolated | evenly spaced along the route between João Padeiro A and Junta de Freguesia de Cacia | 2 |
-| Nossa Senhora de Fátima | interpolated | evenly spaced along the route between R. do Chaimite and Gândara A | 8 |
-| Parque da Cidade A | opposite | across the road from Parque da Cidade B | Azul |
-| Póvoa do Valado de Cima | interpolated | evenly spaced along the route between Gândara B and R. do Chaimite | 8 |
-| Qtª. Cardadeiras | interpolated | evenly spaced along the route between R. de São Bartolomeu and Hipermercados 2 B | 3 |
-| Qtª do Meu Sonho A | interpolated | evenly spaced along the route between Junta de Freguesia de São Bernardo A and Santa Eufémia A | 8 |
-| Qtª do Meu Sonho B | opposite | across the road from Qtª do Meu Sonho A, which is itself approximate | 8 |
-| R. Calouste Gulbenkian A | street | on R. Calouste Gulbenkian, where the route runs along it (357 m); position along it from the printed times | Azul |
-| R. Calouste Gulbenkian B | opposite | across the road from R. Calouste Gulbenkian A, which is itself approximate | Verde |
-| R. Cega A | street | middle of the route's run along R. Cega (1609 m) | 8 |
-| R. Cega B | opposite | across the road from R. Cega A, which is itself approximate | 8 |
-| R. Cega / Travessa do Marco A | street | middle of the route's run along R. Cega (1609 m) | 8 |
-| R. Cega / Travessa do Marco B | opposite | across the road from R. Cega / Travessa do Marco A, which is itself approximate | 8 |
-| R. da Arrôta | interpolated | evenly spaced along the route between R. do Chaimite and Gândara A | 8 |
-| R. da Liberdade | street | middle of the route's run along R. da Liberdade (353 m) | 3 |
-| R. de Aveiro | interpolated | evenly spaced along the route between R. do Chaimite and Gândara A | 8 |
-| R. de José Rosas | timing | placed along the route between Igreja Quintãs B and Igreja Quintãs A in proportion to the printed times | 10 |
-| R. Direita 1 | interpolated | evenly spaced along the route between Igreja Quintãs B and Igreja Quintãs A | 10 |
-| R. Direita 2 | interpolated | evenly spaced along the route between Igreja Quintãs B and Igreja Quintãs A | 10 |
-| R. Direita Póvoa do Valado | street | middle of the route's run along R. Direita Póvoa do Valado (2309 m) | 8 |
-| R. Direita / R. dos Louros | street | middle of the route's run along R. Direita (787 m) | 10 |
-| R. do Lameirão A | interpolated | evenly spaced along the route between Verba B and R. da Charca A | 10, 12 |
-| R. do Lameirão B | opposite | across the road from R. do Lameirão A, which is itself approximate | 10, 12 |
-| R. Dr. Marques da Costa | street | middle of the route's run along R. Dr. Marques da Costa (400 m) | 1 |
-| R. Fontainhas / Serviços Urbanos CMA A | street | middle of the route's run along R. Fontainhas (672 m) | 3 |
-| R. Fontainhas / Serviços Urbanos CMA B | opposite | across the road from R. Fontainhas / Serviços Urbanos CMA A, which is itself approximate | 3 |
-| R. Luís de Camões A | opposite | across the road from R. Luís de Camões B | 1, 2 |
-| R. Neves Amado A | street | on R. Neves Amado, where the route runs along it (156 m); position along it from the printed times | Azul |
-| R. Neves Amado B | opposite | across the road from R. Neves Amado A, which is itself approximate | Verde |
-| São Bento - Póvoa do Valado A | opposite | across the road from São Bento - Póvoa do Valado B, which is itself approximate | 8 |
-| São Bento - Póvoa do Valado B | interpolated | evenly spaced along the route between R. do Chaimite and Gândara A | 8 |
-| São Tomé A | interpolated | evenly spaced along the route between R. do Chaimite and Gândara A | 8 |
-| São Tomé B | opposite | across the road from São Tomé A, which is itself approximate | 8 |
-| Sarrazola - Largo S. Bartolomeu | timing | placed along the route between Lavadouros de Sarrazola A and R. Dr. Marques da Costa / R. da Cruz A in proportion to the printed times | 1 |
-| Tanques de Aradas B | opposite | across the road from Tanques de Aradas A | 2 |
-| Trav. do Chaimite | interpolated | evenly spaced along the route between Gândara B and R. do Chaimite | 8 |
-| Travessa das Escolas / Canafa | interpolated | evenly spaced along the route between R. do Rossio and Escolas de Nariz | 10, 12 |
-| Travessa Eucalipto | interpolated | evenly spaced along the route between Escolas de Santiago and Eucalipto A | 3 |
-| Urbanização Nova de Cacia | interpolated | evenly spaced along the route between Campo de Futebol Estrela Azul and Vale Caseiro | 2 |
-| Vessada 1 | interpolated | evenly spaced along the route between Vessada and Fonte da Vessada | 10, 12 |
-
-No position at all (not shown on the map, not usable in the trip planner until placed):
-
-- R. Direita do Carregal A
-- R. Direita do Carregal B
-
-### 3.3 OpenStreetMap stop points with a similar name nearby
-
-Hints for checking the stops above. These points were not used, because the official stop list has the two names as separate stops or because the point is not on the line's route.
-
-| Stop | OpenStreetMap point | Its name | Distance |
-|---|---|---|---|
-| Av. Dr. Mário Sacramento - Centro Saúde A | node/1362965504 | Rua Doutor Mário Sacramento - Centro de Saúde B | 52 m |
-| Av. Dr. Mário Sacramento - Centro Saúde A | node/1362965506 | Rua Doutor Mário Sacramento | 281 m |
-| Av. Dr. Mário Sacramento - Centro Saúde A | node/1362965512 | R. Dr. Mário Sacramento | 357 m |
-| Av. Dr. Mário Sacramento - Centro Saúde B | node/1362965506 | Rua Doutor Mário Sacramento | 232 m |
-| Av. Dr. Mário Sacramento - Centro Saúde B | node/1362965512 | R. Dr. Mário Sacramento | 308 m |
-| Av. Dr. Mário Sacramento - Centro Saúde B | node/1362965517 | Rua Doutor Mário Sacramento - Centro de Saúde A | 52 m |
-| Bombeiros da Celulose | node/5398020254 | R. Bombeiros da Celulose | 280 m |
-| Bombeiros da Celulose | node/5398020255 | R. Bombeiros da Celulose | 351 m |
-| Capela da Alumieira A | node/4873436918 | Capela d'Alumieira | 9 m |
-| Capela da Alumieira B | node/2906200959 | Capela d'Alumieira | 9 m |
-| Caçadores 10 - Misericórdia | node/2541193609 | R. Caçadores 10 - Misericórdia | 12 m |
-| Caçadores 10 - Misericórdia | node/2834104313 | R. Caçadores 10 - Sé | 182 m |
-| Caçadores 10 - Sé | node/2541193609 | R. Caçadores 10 - Misericórdia | 184 m |
-| Caçadores 10 - Sé | node/2808808538 | Rua Caçadores 10 - Misericórdia | 182 m |
-| Centro de Saúde A | node/1362965504 | Rua Doutor Mário Sacramento - Centro de Saúde B | 78 m |
-| Centro de Saúde A | node/1362965517 | Rua Doutor Mário Sacramento - Centro de Saúde A | 43 m |
-| Centro de Saúde B | node/1362965504 | Rua Doutor Mário Sacramento - Centro de Saúde B | 93 m |
-| Centro de Saúde B | node/1362965517 | Rua Doutor Mário Sacramento - Centro de Saúde A | 48 m |
-| Conservatório B | node/12559359154 | Conservatório | 20 m |
-| EB23 S. Bernardo A | node/1699734128 | EB 23 S. Bernardo | 100 m |
-| EB23 S. Bernardo A | node/1699734143 | Rotunda São Bernardo | 172 m |
-| EB23 S. Bernardo A | node/1699734145 | Rotunda São Bernardo | 164 m |
-| EB23 S. Bernardo B | node/1699734143 | Rotunda São Bernardo | 221 m |
-| EB23 S. Bernardo B | node/1699734145 | Rotunda São Bernardo | 236 m |
-| Eixo - Praça J. Magalhães Lima A | node/5402264477 | Praça J. Magalhães Lima B | 7 m |
-| Eixo - Praça J. Magalhães Lima B | node/5402264478 | Praça J. Magalhães Lima A | 7 m |
-| Escola da Vera Cruz | node/5409286719 | Escola Básica da Vera Cruz | 132 m |
-| Estação de Aveiro - Arlindo Vincente | node/2711749211 | Estação - R. Arlindo Vicente | 265 m |
-| Estação de Aveiro - Arlindo Vincente | node/4857573219 | Estação de Aveiro | 298 m |
-| Igreja de S. Bernardo A | node/2906053934 | Junta Freguesia de São Bernardo | 399 m |
-| Igreja de S. Bernardo B | node/2906053934 | Junta Freguesia de São Bernardo | 395 m |
-| Loja do Cidadão A | node/5394204039 | Forca - Loja do Cidadão | 226 m |
-| Loja do Cidadão A | node/5394204040 | Forca - Loja do Cidadão | 238 m |
-| Loja do Cidadão B | node/5394204039 | Forca - Loja do Cidadão | 235 m |
-| Loja do Cidadão B | node/5394204040 | Forca - Loja do Cidadão | 247 m |
-| R. Dr. Marques da Costa | node/5396679238 | R. Dr. Marques da Costa / R. da Cruz | 214 m |
-| R. Dr. Marques da Costa | node/5396679239 | R. Dr. Marques da Costa / R. da Cruz | 196 m |
-| R. J. F. Antiga Casal A | node/5398378872 | R. João Francisco do Casal - Antiga Casal | 20 m |
-| R. J. F. Antiga Casal B | node/5398378873 | R. João Francisco do Casal - Antiga Casal | 20 m |
-| R. J. F. Casal - Bombas A | node/5398378875 | R. João Francisco do Casal - Bombas | 16 m |
-| R. J. F. Casal - Bombas B | node/5398378876 | R. João Francisco do Casal - Bombas | 16 m |
-| R. da Liberdade | node/5398472053 | R. da Liberdade / R. da Paz | 174 m |
-| R. da Liberdade | node/5398472054 | R. da Liberdade / R. da Paz | 156 m |
-| Sarrazola - Largo S. Bartolomeu | node/4873464185 | Largo São Bartolomeu | 183 m |
-| Tanques de Aradas B | node/5405107639 | Tanques Aradas | 30 m |
-| Travessa Eucalipto | node/5403604498 | Eucalipto | 163 m |
-| Travessa Eucalipto | node/5403604501 | Eucalipto | 97 m |
-| Urbanização Nova de Cacia | node/5398020248 | Urb. Nova de Cacia | 31 m |
-| Urbanização Nova de Cacia | node/5398020249 | Urb. Nova de Cacia | 34 m |
 
 ## 4. Things that did not match
 
@@ -382,29 +209,18 @@ Hints for checking the stops above. These points were not used, because the offi
 
 - **Av. 5 de Outubro A**: the official list has "Av. 5 de Outubro" with no A/B. The timetable prints both sides, so the site keeps the letter.
 - **Av. 5 de Outubro B**: the official list has "Av. 5 de Outubro" with no A/B. The timetable prints both sides, so the site keeps the letter.
-- **Campo de Futebol Estrela Azul A**: the official list has "Campo de Futebol Estrela Azul" with no A/B. The timetable prints both sides, so the site keeps the letter.
-- **Urbanização Nova de Cacia A**: the official list has "Urbanização Nova de Cacia" with no A/B. The timetable prints both sides, so the site keeps the letter.
 
 ### 4.2 A/B letters: OpenStreetMap against the timetable
 
-The A/B letter on the site comes from the timetable and the direction of travel (the stop is on the right-hand side of the road), never from OpenStreetMap. For these stops the OpenStreetMap `ref` tag carries the other letter:
+The A/B letter on the site comes from the timetable and, where the operator's GTFS export names the stop, from the export (6.2); never from OpenStreetMap. This list covers the 8 stops whose position still comes from OpenStreetMap.
+
+For these the OpenStreetMap `ref` tag carries the other letter:
 
 | Stop on the site | OpenStreetMap point | OSM ref |
 |---|---|---|
-| Av. Santa Joana B | node/1799579515 | A |
-| R. Bombeiros Velhos A | node/1699814703 | B |
-| R. Bombeiros Velhos B | node/5417734727 | A |
-| R. D. João Evangelista Lima Vidal A | node/5395534156 | B |
-| Pontão Nó Central B | node/1699826804 | A |
-| Forca - Túnel B | node/5394204043 | A |
-| Forca - Túnel A | node/5395534139 | B |
-| Pontão Nó Central A | node/1699826778 | B |
-| R. Conselheiro Arnaldo Vidal B | node/5395534180 | A |
 | Alameda / Igreja A | node/5405381395 | B |
-| Av. Adelino Amaro da Costa B | node/5394204039 | A |
-| Av. Adelino Amaro da Costa A | node/5394204040 | B |
 
-### 4.3 Stops with no printed time (times estimated, shown with ≈)
+### 4.3 Stops with no printed time (shown with ≈)
 
 - Line 1 to Escolas de Santiago: R. Bartolomeu Conde, Estrada da Refer / Casa do Povo A, Lavadouros de Sarrazola A, R. Dr. Marques da Costa / R. da Cruz A, Sarrazola - R. da Cruz A, R. da Igreja A, Vilarinho A, R. Chão dos Ralos A, R. 25 Abril A, R. José Dias Santos A, Largo da Fonte A, R. Dr. Manuel da Silva A, R. da Floresta A, Monte do Paço A, Vero A, R. das Flores A, Arrocheira A, Capela da Alumieira A, R. da Liberdade 3 A, R. da Liberdade 2 A, R. da Liberdade 1 A, Ponte das Agras A, R. Luís de Camões A, Esgueira - Luciano de Castro A, Viaduto de Esgueira A, Av. Dr. Lourenço Peixinho - Oita B, Av. Santa Joana B, Conservatório B, Av. da Universidade A, R. Nova de Santiago A
 - Line 1 to EB23 Rio Novo Príncipe: Mercado de Santiago, R. Nova de Santiago B, Av. da Universidade B, Conservatório A, Av. Santa Joana A, Forum, Av. Dr. Lourenço Peixinho - Oita A, R. de Viseu, Viaduto de Esgueira B, Esgueira - Luciano de Castro B, R. Luís de Camões B, Ponte das Agras B, R. da Liberdade 1 B, R. da Liberdade 2 B, R. da Liberdade 3 B, Capela da Alumieira B, Arrocheira B, R. das Flores B, Vero B, Monte do Paço B, R. da Floresta B, R. Dr. Manuel da Silva B, Largo da Fonte B, R. José Dias Santos B, R. 25 Abril B, R. Chão dos Ralos B, Vilarinho B, R. da Igreja B, Sarrazola - R. da Cruz B, R. Dr. Marques da Costa / R. da Cruz B, R. Dr. Marques da Costa, Estrada da Refer / Casa do Povo B, Campo de Futebol Estrela Azul A
@@ -417,41 +233,27 @@ The A/B letter on the site comes from the timetable and the direction of travel 
 - Line 5 to Escolas de Santiago: R. 8 de Dezembro, R. do Barreiro A, R. Solposto / Igreja A, R. do Viso 2 A, Caião A, Gen. Costa Cascais A, Fonte de Esgueira, Esgueira - Carramona, Esgueira - Luciano de Castro A, Viaduto de Esgueira A, Av. Dr. Lourenço Peixinho - Oita B, Av. Santa Joana B, Conservatório B, Av. da Universidade A, R. Nova de Santiago A
 - Line 5 to Colégio D. José I: Mercado de Santiago, R. Nova de Santiago B, Av. da Universidade B, Conservatório A, Av. Santa Joana A, Forum, Av. Dr. Lourenço Peixinho - Oita A, R. de Viseu, Viaduto de Esgueira B, Esgueira - Luciano de Castro B, Esgueira - Pelourinho, Gen. Costa Cascais B, Caião B, R. do Viso 2 B, R. Solposto / Igreja B, R. do Barreiro B, R. Molareira
 - Line 6 to Escolas de Santiago: R. Melões 1, R. Melões / Fonte, R. Melões / Granja de Cima, R. Picoto / Carrajoa, R. Picoto, Picoto / Urbanização, Largo da Feira A, R. Conselheiro Arnaldo Vidal A, Rego da Venda A, R. Maritona 1 A, R. Maritona 2 A, R. do Marco A, R. Anselmo Neto A, Campinhos Misericórdia A, R. dos Campinhos Sul A, R. dos Campinhos Norte A, R. Solposto A, R. Solposto / Igreja A, Santa Joana, R. D. João Evangelista Lima Vidal A, Patela A, Capela de São Geraldo A, Guarda Fiscal / ISCIA A, Pontão Nó Central B, Forca - Túnel B, Av. Dr. Lourenço Peixinho - Oita B, Av. Santa Joana B, Conservatório B, Av. da Universidade A, R. Nova de Santiago A
-- Line 6 to Escolas Velhas Oliveirinha A: Mercado de Santiago, R. Nova de Santiago A, Av. da Universidade B, Conservatório A, Av. Santa Joana A, Forum, Av. Dr. Lourenço Peixinho - Oita A, Forca - Túnel A, Pontão Nó Central A, Guarda Fiscal / ISCIA B, Capela de São Geraldo B, Patela B, R. D. João Evangelista Lima Vidal B, R. de São Brás, Capela de S. Brás, R. dos Campinhos Norte B, R. dos Campinhos Sul B, Campinhos Misericórdia B, R. Anselmo Neto B, R. do Marco B, R. Maritona 2 B, R. Maritona 1 B, Rego da Venda B, R. Conselheiro Arnaldo Vidal B, R. Melões 1, R. Melões / Fonte, R. Melões / Granja de Cima, R. Picoto / Carrajoa, R. Picoto, Picoto / Urbanização, Largo da Feira A
+- Line 6 to Escolas Velhas Oliveirinha A: Mercado de Santiago, R. Nova de Santiago A, Av. da Universidade B, Conservatório A, Av. Santa Joana A, Forum, Av. Dr. Lourenço Peixinho - Oita A, Forca - Túnel A, Pontão Nó Central A, Guarda Fiscal / ISCIA B, Capela de São Geraldo B, Patela B, R. D. João Evangelista Lima Vidal B, R. de São Brás, Capela de S. Brás, R. dos Campinhos Norte B, R. dos Campinhos Sul B, Campinhos Misericórdia B, R. Anselmo Neto B, R. do Marco B, R. Maritona 2 B, R. Maritona 1 B, Rego da Venda B, R. Conselheiro Arnaldo Vidal B, R. Melões 1, R. Melões / Fonte, R. Melões / Granja de Cima, R. Picoto / Carrajoa, R. Picoto, Picoto / Urbanização, Largo da Feira B, Largo da Feira A
 - Line 7 to Colégio D. José I: Esgueira - Carramona, Esgueira - Luciano de Castro A, Viaduto de Esgueira A, Av. Dr. Lourenço Peixinho - Oita B, Av. da Oita B, R. do Brejo B, Santa Eufémia B, Escola Areias de Vilar B, Areais B, R. Padre Américo B, Patela B, R. Forninhos 2 B, R. Forninhos 1 B, R. das Quintas B, R. da Qtª do Torto / R. Azenha da Moita B, Qtª do Torto / Chão do Além B, Qtª das Rosas B, Capela de S. Romão B, R. da Azenha 3 B
 - Line 7 to Fonte de Esgueira: R. da Azenha / R. de S. João, R. da Azenha 3 A, Capela de S. Romão A, Qtª das Rosas A, Qtª do Torto / Chão do Além A, R. da Qtª do Torto / R. Azenha da Moita A, R. das Quintas A, R. Forninhos 1 A, R. Forninhos 2 A, Patela A, R. Padre Américo A, Areais A, Escola Areias de Vilar A, Santa Eufémia A, R. do Brejo A, Av. da Oita A, Forum, Av. Dr. Lourenço Peixinho - Oita A, R. de Viseu, Viaduto de Esgueira B, Esgueira - Luciano de Castro B, Esgueira - Pelourinho
 - Line 8 to Fonte de Esgueira: Póvoa do Valado de Cima, R. Direita Póvoa do Valado, Trav. do Chaimite, R. do Chaimite, Cafelada 1, Cafelada 2, Bica, R. de Aveiro, Nossa Senhora de Fátima, R. da Arrôta, São Tomé A, Costa do Valado 1 A, Costa do Valado 2 A, Gândara A, Bico da Gândara A, R. Cega / Travessa do Marco A, R. Cega A, Igreja de S. Bernardo A, Qtª do Meu Sonho A, Santa Eufémia A, R. do Caseiro A, Cruz. S. Bernardo A, Av. da Oita A, Forum, Av. Dr. Lourenço Peixinho - Oita A, R. de Viseu, Viaduto de Esgueira B, Esgueira - Luciano de Castro B, Esgueira - Pelourinho
 - Line 8 to São Bento - Póvoa do Valado B: Esgueira - Carramona, Esgueira - Luciano de Castro A, Viaduto de Esgueira A, Av. Dr. Lourenço Peixinho - Oita B, Av. da Oita B, Av. Dr. Mário Sacramento - Centro Saúde B, Cruz. S. Bernardo B, R. do Caseiro B, Santa Eufémia B, Qtª do Meu Sonho B, Igreja de S. Bernardo B, R. Cega B, R. Cega / Travessa do Marco B, Bico da Gândara B, Gândara B, Costa do Valado 2 B, Costa do Valado 1 B, São Tomé B, Póvoa do Valado de Cima, R. Direita Póvoa do Valado, Trav. do Chaimite, R. do Chaimite, Cafelada 1, Cafelada 2, Bica, R. de Aveiro, Nossa Senhora de Fátima, R. da Arrôta
-- Line 10 to Fonte de Esgueira: R. das Quintas / Verba, Largo do Cruzeiro, R Eng. Silvestre Cunha, Largo do Rossio, Travessa das Escolas / Canafa, Rotunda do Canto da Leira, Fonte de Costeira, Vessada - Bairro, Vessada, Vessada 1, Vessada / Passagem de Nível, Verba / Póvoa do Valado, Antigas Escolas de Verba, Largo da Capela de Verba, R. Direita de Verba, R. do Lameirão A, R. da Charca A, Estação da Luz, R. Direita 2, R. Direita 1, R. de Aveiro - Quintãs A, Fonte Velha A, R. Direita / R. da Estação A, Capela Qtª do Picado A, Escolas Qtª do Picado A, Qtª do Picado, R. Direita / R. do Beato A, Centro de Saúde Aradas A, Arquivo Distrital A, Escola Primária Bom Sucesso A, Largo Acácio Rosa A, Senhora das Dores A, Capitão Lebre / Júlio Catarino A, Botafogo A, 109 / Verdemilho A, 109 / Sacobão A, Av. Dr. Mário Sacramento - Centro Saúde A, Av. da Oita A, Forum, Av. Dr. Lourenço Peixinho - Oita A, R. de Viseu, Viaduto de Esgueira B, Escola Jaime Magalhães Lima B, Esgueira - Luciano de Castro B, Esgueira - Pelourinho
+- Line 10 to Fonte de Esgueira: R. das Quintas / Verba, Largo do Cruzeiro, R Eng. Silvestre Cunha, Largo do Rossio, Travessa das Escolas / Canafa, Rotunda do Canto da Leira, Fonte de Costeira, Vessada - Bairro, Vessada, Vessada 1, Vessada / Passagem de Nível, Verba / Póvoa do Valado, Antigas Escolas de Verba, Largo da Capela de Verba, R. Direita de Verba, R. do Lameirão A, R. da Charca A, Cabeço Quintãs B, R. do Lamarão B, R. da Charca B, Estação da Luz, R. Direita 2, R. Direita 1, R. de Aveiro - Quintãs A, Fonte Velha A, R. Direita / R. da Estação A, Capela Qtª do Picado A, Escolas Qtª do Picado A, Qtª do Picado, R. Direita / R. do Beato A, Centro de Saúde Aradas A, Arquivo Distrital A, Escola Primária Bom Sucesso A, Largo Acácio Rosa A, Senhora das Dores A, Capitão Lebre / Júlio Catarino A, Botafogo A, 109 / Verdemilho A, 109 / Sacobão A, Av. Dr. Mário Sacramento - Centro Saúde A, Av. da Oita A, Forum, Av. Dr. Lourenço Peixinho - Oita A, R. de Viseu, Viaduto de Esgueira B, Escola Jaime Magalhães Lima B, Esgueira - Luciano de Castro B, Esgueira - Pelourinho
 - Line 10 to Verba B: Esgueira - Carramona, Esgueira - Luciano de Castro A, Escola Jaime Magalhães Lima A, Viaduto de Esgueira A, Av. Dr. Lourenço Peixinho - Oita B, Av. da Oita B, Av. Dr. Mário Sacramento - Centro Saúde B, 109 / Sacobão B, 109 / Verdemilho B, Botafogo B, Capitão Lebre / Júlio Catarino B, Senhora das Dores B, Largo Acácio Rosa B, Escola Primária Bom Sucesso B, Arquivo Distrital B, Centro de Saúde Aradas B, R. Direita / R. do Beato B, R. Direita / R. dos Louros, Escolas Qtª do Picado B, Capela Qtª do Picado B, R. Direita / R. da Estação B, Fonte Velha B, R. de Aveiro - Quintãs B, Cabeço Quintãs B, R. do Lamarão B, R. da Charca B, Estação da Luz, R. Direita 2, R. Direita 1, R. do Lameirão B, R. das Quintas / Verba, Largo do Cruzeiro, R Eng. Silvestre Cunha, Largo do Rossio, Travessa das Escolas / Canafa, Rotunda do Canto da Leira, Fonte de Costeira, Vessada - Bairro, Vessada, Vessada 1, Vessada / Passagem de Nível, Verba / Póvoa do Valado, Antigas Escolas de Verba, Largo da Capela de Verba, R. Direita de Verba
 - Line 11 to Universidade - Crasto: Av. 5 de Outubro B, Av. Santa Joana B, Universidade - Antiga Reitoria A, Universidade - Pavilhão A
 - Line 11 to Terminal Rodoviário de Aveiro (Cais 1): Universidade - Pavilhão B, Universidade - Antiga Reitoria B, Av. Santa Joana A, Av. 5 de Outubro A
 - Line 12 to EB23 Castro Matoso B: R. das Quintas / Verba, Largo do Cruzeiro, R Eng. Silvestre Cunha, Largo do Rossio, Travessa das Escolas / Canafa, Rotunda do Canto da Leira, Fonte de Costeira, Vessada - Bairro, Vessada 1, Vessada / Passagem de Nível, Verba / Póvoa do Valado, Antigas Escolas de Verba, R. Direita de Verba, R. do Lameirão A, R. da Charca A, R. do Lamarão A, Cabeço Quintãs A, Alameda / Igreja A, R. Direita / R. do Sol A, Gândara B
 - Line 12 to Verba B: Gândara A, R. Direita / R. do Sol B, Alameda / Igreja B, Cabeço Quintãs B, R. do Lamarão B, R. da Charca B, R. do Lameirão B, R. das Quintas / Verba, Largo do Cruzeiro, R Eng. Silvestre Cunha, Largo do Rossio, Travessa das Escolas / Canafa, Rotunda do Canto da Leira, Fonte de Costeira, Vessada - Bairro, Vessada 1, Vessada / Passagem de Nível, Verba / Póvoa do Valado, Antigas Escolas de Verba, R. Direita de Verba
 
-Their times are interpolated between the printed times before and after, in proportion to distance along the route, and rounded down to the minute. In `stop_times.txt` they have `timepoint=0`.
+In `stop_times.txt` they have `timepoint=0`, and `time_source` says where the minute comes from: `pdf` printed (6970), `feed` the operator's GTFS export (9445), `est` estimated (855). An export time is used only on a trip that exists in the export, between two printed times that the export has at the same minute, and only when the export's times fit between them in order. Estimates are interpolated between the nearest known times, in proportion to distance along the route, and rounded down to the minute.
 
 ### 4.4 Placement notes
 
-- Esgueira - Luciano de Castro A: more than one OpenStreetMap point fits; used node/12587793311 (others: node/5398378851)
-- ISCAUA A: more than one OpenStreetMap point fits; used node/4852045632 (others: node/1699814700)
-- R. Nova de Santiago A: more than one OpenStreetMap point fits; used node/4857334678 (others: node/1699716531)
-- Esgueira - Luciano de Castro B: more than one OpenStreetMap point fits; used node/5398378851 (others: node/12587793311, node/1482464016)
-- R. Dr. Mário Sacramento B: more than one OpenStreetMap point fits; used node/1362965512 (others: node/1362965506)
-- Capela de Aradas B: more than one OpenStreetMap point fits; used node/5403604505 (others: node/5403604506)
-- João Padeiro B: more than one OpenStreetMap point fits; used node/12714709941 (others: node/3575233906)
-- Escolas Velhas Oliveirinha A: more than one OpenStreetMap point fits; used node/5395534182 (others: node/5395534183)
-- Patela A: more than one OpenStreetMap point fits; used node/5395534155 (others: node/3294339212)
-- Patela B: more than one OpenStreetMap point fits; used node/5395534152 (others: node/5403414327)
-- Av. 25 de Abril - Escola José Estevão A: more than one OpenStreetMap point fits; used node/5368271758 (others: node/1699892416)
-- Gândara A: more than one OpenStreetMap point fits; used node/5405326920 (others: node/4874522244)
-- EB23 Castro Matoso A: more than one OpenStreetMap point fits; used node/4874195966 (others: node/5405326919)
-- Gândara B: more than one OpenStreetMap point fits; used node/4874522244 (others: node/5405326920)
-- Verba B: more than one OpenStreetMap point fits; used node/5410259986 (others: node/5410259987)
-- Igreja Quintãs B: more than one OpenStreetMap point fits; used node/5405381399 (others: node/5405381400)
-- Igreja Quintãs A: more than one OpenStreetMap point fits; used node/5405381399 (others: node/5405381400)
-- Line 4:0: not placed: R. Direita do Carregal A
-- Line 4:1: not placed: R. Direita do Carregal B
+About the stops that are still placed from OpenStreetMap or by an approximation rule, and about the routes traced on OpenStreetMap.
+
+- Line 11: Terminal Rodoviário de Aveiro (Cais 1) is not on the street network the route was traced on (53 m from the nearest street). The route is joined to the stop by a straight line.
+- Line 12 direction 0: the drawn route does not reach Gândara B; its point for that stop is 142 m from the stop. See the notes on that line in 4.5.
+- Line 12 direction 1: the drawn route does not reach Gândara A; its point for that stop is 56 m from the stop. See the notes on that line in 4.5.
 
 ### 4.5 Notes on individual lines
 
@@ -488,6 +290,7 @@ Their times are interpolated between the printed times before and after, in prop
 
 - Read from an image-only PDF. Every time was read by two independent methods (OCR of each row, and a nearest-neighbour reader trained on this page's own digits) and then compared cell by cell with the image.
 - Towards Escolas Velhas Oliveirinha A, three weekday trips have a dash at Granja - Bica and take 2 minutes from Escolas Velhas Oliveirinha B to Cruzeiro da Feira (the trips through Granja take 7). They cannot run the Granja loop in 2 minutes, so the loop stops (R. Melões 1, R. Melões / Fonte, R. Melões / Granja de Cima, R. Picoto / Carrajoa, R. Picoto, Picoto / Urbanização) are left out of those trips. This is a deduction from the printed times, not something the PDF states.
+- The operator's GTFS export of August 2026 confirms that deduction and shows those three trips calling at Largo da Feira B between Escolas Velhas Oliveirinha B and Cruzeiro da Feira. The stop diagram does not list that stop; it was added for those trips in version 0.1.0.
 - Weekday table towards Escolas Velhas Oliveirinha A, 2nd column: 08:52 at Escolas Solposto B and 09:05 at Escolas Velhas Oliveirinha B (13 minutes; other trips take 8 or 9). Kept exactly as printed.
 
 **Line 7**
@@ -505,6 +308,7 @@ Their times are interpolated between the printed times before and after, in prop
 - Read from an image-only PDF. Every time was read by two independent methods (OCR of each row, and a nearest-neighbour reader trained on this page's own digits) and then compared cell by cell with the image.
 - Direction 1, weekday block: the last column of the PDF grid has only dashes (no trips) and is not transcribed.
 - Towards Fonte de Esgueira the timetable has a row "Igreja Quintãs B" (first stop of the trips that start in Quintãs) that the stop diagram for this direction does not show. It was added to the stop list just before R. de José Rosas and is only served by the trips that print a time for it.
+- Towards Fonte de Esgueira, the trips that start at Igreja Quintãs B also call at Cabeço Quintãs B, R. do Lamarão B and R. da Charca B before R. de José Rosas (the same road as in the other direction). The stop diagram for this direction does not show them. They come from the operator's GTFS export of August 2026, in which all ten such trips (six on weekdays, four at weekends) call there; trips that come from Verba do not. Added in version 0.1.0.
 - Towards Verba B the timetable has a row "Escola EB23 de Aradas" (two school-day trips) that the stop diagram for this direction does not show. It was added between Largo Acácio Rosa B and Escola Primária Bom Sucesso B, mirroring its place in the other direction, and is only served by the trips that print a time for it.
 - Towards Verba B, trips that continue to Verba have dashes at R. de José Rosas and Igreja Quintãs A. The three stops printed between those two in the diagram (Estação da Luz, R. Direita 2, R. Direita 1) are left out of those trips; Cabeço Quintãs B, R. do Lamarão B, R. da Charca B and R. do Lameirão B are kept, because they lie on the only road between Quintãs and Verba. This is a deduction, not something the PDF states.
 - Weekday table towards Verba B, 12th column: 20:33 at Verba A, then 20:50 at R. do Rossio (17 minutes; other trips take 5 or 6). Kept exactly as printed.
@@ -512,6 +316,7 @@ Their times are interpolated between the printed times before and after, in prop
 **Line 12**
 
 - Read from an image-only PDF. Every time was read by two independent methods (OCR of each row, and a nearest-neighbour reader trained on this page's own digits) and then compared cell by cell with the image.
+- Gândara A and Gândara B, not settled: this line is not in the operator's GTFS export, so nothing official says where it stops. The site shows the stops of that name from the export. Those are the stops Line 8 calls at, on the road from Costa do Valado, and they are 56 and 73 m from this line's own road (R. da Gândara). OpenStreetMap has two stop points named Gândara at the junction of the two roads, 80 to 117 m from the official ones, mapped as stops of Line 12. Line 12 may therefore have its own pair of stops with the same name, as Patela has for Lines 6 and 7. The drawn route follows R. da Gândara and does not pass the two stop markers. To be checked on the ground or with the Câmara. Noted in version 0.1.0.
 
 **Line Ferry**
 
@@ -569,4 +374,215 @@ Assumptions (all can be changed in `data/source/calendar.json`):
 - School year 2026/2027 (Despacho n.º 8368/2024, de 25 de julho, alterado pelos Despachos n.º 9989/2025 e n.º 10430/2026): terms 2026-09-11 to 2026-12-15; 2027-01-04 to 2027-03-19; 2027-04-05 to 2027-06-11; breaks inside terms 2027-02-08 to 2027-02-10.
   - Classes started between 11 and 15 September 2026 (each school chose); 11 September is used. Secondary science-humanities courses started on 21 September 2026. Both dates are before the feed window, so they change nothing in the current data.
   - Classes end on 4 June 2027 (years 9, 11, 12), 11 June 2027 (years 5-8, 10) and 30 June 2027 (pre-school, years 1-4). 11 June is used for 'Escolar' trips.
+
+## 6. The operator's GTFS export
+
+The Câmara Municipal de Aveiro (Divisão de Mobilidade e Transportes) shared a GTFS export of the Aveirobus network with this project on 2026-12-10. It was made by the operator (AVEIRO TRANSDEV, version 1.0) and covers 2026-08-18 to 2026-09-02: 13 routes, 541 stops, 4114 trips on 16 days, all in the school holidays. It is therefore not used for the timetables: it has no school-day trips, no Line 12, Line 11 on its earlier route and Azul and Verde on their earlier timetable. The raw files are not in this repository; `scripts/import_feed.py` compared them with the transcriptions and kept what follows in `data/source/feed/`.
+
+### 6.1 Printed times checked against the export
+
+Every trip of the transcriptions that runs on a day type the export has (a weekday outside school term, a Saturday) was paired with the export trip sharing the most printed times. "Next trip" means the minute is in the export at the same stop, in the trip the same bus makes next (terminal loops, 6.4).
+
+| Line | In the export as | Trips compared | Paired | Printed times | Same trip, same minute | Same minute, next trip | Not in the export |
+|---|---|---|---|---|---|---|---|
+| 1 | L01 | 35 | 35 | 490 | 490 | 0 | 0 |
+| 2 | L02 | 41 | 41 | 637 | 584 | 50 | 3 |
+| 3 | L03 | 33 | 33 | 486 | 443 | 0 | 43 |
+| 4 | L04 | 50 | 50 | 707 | 707 | 0 | 0 |
+| 5 | L05 | 31 | 31 | 372 | 372 | 0 | 0 |
+| 6 | L06 | 28 | 28 | 380 | 350 | 30 | 0 |
+| 7 | L07 | 25 | 25 | 375 | 375 | 0 | 0 |
+| 8 | L08 | 42 | 42 | 735 | 663 | 72 | 0 |
+| 10 | L10 | 38 | 38 | 506 | 478 | 24 | 4 |
+| 11 | L11 | timetable changed since the export: stop order only | | | | | |
+| 12 |  | not in the export | | | | | |
+| Azul | L15 A | timetable changed since the export: stop order only | | | | | |
+| Verde | L15 B | timetable changed since the export: stop order only | | | | | |
+| Ferry | 00 | 52 | 52 | 104 | 104 | 0 | 0 |
+| **All** | | **375** | **375** | **4792** | **4566** | **176** | **50** |
+
+Printed times that are not in the export. Each was read again in the PDF page image: the site shows what is printed, and keeps it.
+
+| Line | Direction | Timetable column | Stop | PDF (on the site) | Export |
+|---|---|---|---|---|---|
+| 2 | 0 | WD:8 | Rotunda da Pedra Moura | 13:58 | no such call |
+| 2 | 0 | WD:8 | Escola das Leirinhas | 14:00 | no such call |
+| 2 | 0 | WD:8 | Capela de Aradas A | 14:05 | no such call |
+| 3 | 0 | WD:5 | Av. Dr. Lourenço Peixinho - CTT B | 13:02 | 13:03 |
+| 3 | 0 | WD:5 | Av. Dr. Lourenço Peixinho - Capitania B | 13:05 | 13:06 |
+| 3 | 0 | WD:5 | Caçadores 10 - Misericórdia | 13:08 | 13:09 |
+| 3 | 0 | WD:5 | Hospital / Universidade A | 13:11 | 13:12 |
+| 3 | 0 | WD:5 | ISCAUA A | 13:13 | 13:14 |
+| 3 | 0 | WD:5 | Travessa Eucalipto | 13:16 | 13:17 |
+| 3 | 0 | WD:8 | Av. Dr. Lourenço Peixinho - CTT B | 16:52 | 16:53 |
+| 3 | 0 | WD:8 | Av. Dr. Lourenço Peixinho - Capitania B | 16:55 | 16:56 |
+| 3 | 0 | WD:8 | Caçadores 10 - Misericórdia | 16:58 | 16:59 |
+| 3 | 0 | WD:8 | Hospital / Universidade A | 17:01 | 17:02 |
+| 3 | 0 | WD:8 | ISCAUA A | 17:03 | 17:04 |
+| 3 | 0 | WD:8 | Travessa Eucalipto | 17:06 | 17:07 |
+| 3 | 0 | WD:10 | Av. Dr. Lourenço Peixinho - CTT B | 18:38 | 18:40 |
+| 3 | 0 | WD:10 | Av. Dr. Lourenço Peixinho - Capitania B | 18:41 | 18:43 |
+| 3 | 0 | WD:10 | Caçadores 10 - Misericórdia | 18:43 | 18:45 |
+| 3 | 0 | WD:10 | Hospital / Universidade A | 18:47 | 18:49 |
+| 3 | 0 | WD:10 | ISCAUA A | 18:49 | 18:51 |
+| 3 | 0 | WD:10 | Travessa Eucalipto | 18:51 | 18:53 |
+| 3 | 1 | WD:1 | R. do Padrão B | 08:00 | 08:01 |
+| 3 | 1 | WD:2 | R. do Padrão B | 09:00 | 09:01 |
+| 3 | 1 | WD:4 | Escola Jaime Magalhães Lima B | 11:37 | 11:36 |
+| 3 | 1 | WD:4 | Tanques de Esgueira B | 11:41 | 11:40 |
+| 3 | 1 | WD:4 | Zona Industrial 4 B | 11:51 | 11:50 |
+| 3 | 1 | WD:4 | Taboeira B | 11:56 | 11:55 |
+| 3 | 1 | WD:4 | Igreja de Taboeira B | 11:58 | 11:57 |
+| 3 | 1 | WD:4 | R. da Liberdade / R. da Paz B | 12:03 | 12:02 |
+| 3 | 1 | WD:4 | R. do Padrão B | 12:05 | 12:04 |
+| 3 | 1 | WD:5 | R. do Padrão B | 13:18 | 13:19 |
+| 3 | 1 | WD:6 | Escola Jaime Magalhães Lima B | 13:43 | 13:42 |
+| 3 | 1 | WD:6 | Tanques de Esgueira B | 13:47 | 13:46 |
+| 3 | 1 | WD:6 | Zona Industrial 4 B | 13:57 | 13:56 |
+| 3 | 1 | WD:6 | Taboeira B | 14:02 | 14:01 |
+| 3 | 1 | WD:6 | Igreja de Taboeira B | 14:04 | 14:03 |
+| 3 | 1 | WD:6 | R. da Liberdade / R. da Paz B | 14:09 | 14:08 |
+| 3 | 1 | WD:6 | R. do Padrão B | 14:11 | 14:10 |
+| 3 | 1 | WD:7 | Escola Jaime Magalhães Lima B | 14:43 | 14:42 |
+| 3 | 1 | WD:7 | Tanques de Esgueira B | 14:47 | 14:46 |
+| 3 | 1 | WD:7 | Zona Industrial 4 B | 14:57 | 14:56 |
+| 3 | 1 | WD:7 | Taboeira B | 15:02 | 15:01 |
+| 3 | 1 | WD:7 | Igreja de Taboeira B | 15:04 | 15:03 |
+| 3 | 1 | WD:7 | R. da Liberdade / R. da Paz B | 15:09 | 15:08 |
+| 3 | 1 | WD:7 | R. do Padrão B | 15:11 | 15:10 |
+| 3 | 1 | WD:8 | R. do Padrão B | 16:59 | 17:00 |
+| 10 | 1 | WD:6 | R. do Rossio | 14:17 | no such call |
+| 10 | 1 | WD:6 | Escolas de Nariz | 14:18 | no such call |
+| 10 | 1 | WD:6 | Fonte da Vessada | 14:24 | no such call |
+| 10 | 1 | WD:6 | Verba B | 14:31 | no such call |
+
+Export trips with no trip of their own on the site:
+
+- Line 2, weekday 21:50 Estação de Aveiro -> 22:04 Monte Cacia. The PDF prints it as the second part of the column that starts earlier, so on the site it is the end of that trip.
+
+### 6.2 Stops: where the export and the PDF diagrams differ
+
+Stop by stop, the paired trips say which official stop (code) each stop of a line is: 869 stop positions were settled by paired trips, 57 by stop order, 57 by name alone, 1 under an older name, and 11 have no official stop.
+
+The export names the other stop of an A/B pair (or the stop without a letter) at these places. The export assigns stops trip by trip from the operator's own system, and its choice is consistent with the direction of travel, so the site uses the export's stop:
+
+| Line | Direction | Stop no. | PDF diagram prints | Export (used on the site) | Official code | Paired trips |
+|---|---|---|---|---|---|---|
+| 1 | 1 | 46 | Campo de Futebol Estrela Azul A | Campo de Futebol Estrela Azul | 019851 | 18 |
+| 2 | 0 | 8 | Urbanização Nova de Cacia A | Urbanização Nova de Cacia | 039854 | 18 |
+| 2 | 1 | 46 | João Padeiro B | João Padeiro A | 040606 | 5 |
+| 3 | 0 | 4 | Urbanização Nova de Cacia A | Urbanização Nova de Cacia | 039854 | 4 |
+| 6 | 1 | 3 | R. Nova de Santiago A | R. Nova de Santiago B | 039927 | 14 |
+| 8 | 0 | 18 | Gândara A | Gândara B | 078215 | 21 |
+| 8 | 1 | 28 | Gândara B | Gândara A | 078214 | 21 |
+
+- Line 6 direction 0, R. Solposto / Igreja A: the export is not consistent with itself (R. Solposto / Igreja A (078294) on 11 trips; R. Solposto / Igreja B (078062) on 3 trips). The site keeps R. Solposto / Igreja A, as the PDF prints.
+
+One official name, two different stops. The site shows them as two stops and adds the line to the name:
+
+| Name | Stop 1 | Stop 2 | Apart |
+|---|---|---|---|
+| Patela A | code 078191, Line 6 | code 040721, Line 7 | 556 m |
+| Patela B | code 040723, Line 6 | code 078087, Line 7 | 548 m |
+
+Stops added to a line because the export's trips call there and the PDF diagram for that direction does not show them (details in 4.5):
+
+- Line 6 to Escolas Velhas Oliveirinha A: Largo da Feira B
+- Line 10 to Fonte de Esgueira: Cabeço Quintãs B
+- Line 10 to Fonte de Esgueira: R. do Lamarão B
+- Line 10 to Fonte de Esgueira: R. da Charca B
+
+Stops with no official stop in the export (they keep their OpenStreetMap or approximate position): Alameda / Igreja A (Line 12); Alameda / Igreja B (Line 12); Av. 5 de Outubro B (Line 11); Cabeço Quintãs A (Line 12); Escola EB23 de Aradas (Line 10); Estação Quintãs A (Line 12); Estação Quintãs B (Line 12); R. Direita / R. do Sol A (Line 12); R. Direita / R. do Sol B (Line 12); R. do Lamarão A (Line 12).
+
+### 6.3 Times and route lines taken from the export
+
+- Times: of 9379 calls at stops with no printed time on the paired trips, 9150 take the export's minute; 229 keep the estimate because a printed time next to them differs from the export (6.1). Compared with the estimate the site makes without the export (in proportion to distance, rounded down), the export is the same minute at 4404, one minute later at 4244 and one minute earlier at 312; 11 differ by more than three minutes.
+- Route lines: on the lines the export has in their current form, the route between two consecutive calls comes from the export for 896 stretches; 4 stretches are not in it and are traced on OpenStreetMap.
+- Line 11 is in the export on an earlier route. 11 of its 18 stretches run between two stops that are the same official stops and follow each other directly in the export as well; those are drawn from the export. The other 7 are traced on OpenStreetMap.
+- Not in the export at all, so traced on OpenStreetMap: Line 12.
+- In the export every stop lies within 15.9 m of the route line of the trips that call there (median 5.0 m).
+
+Stretches not in the export: Line 10, Escola Primária Bom Sucesso A → Escola EB23 de Aradas (no official code); Line 10, Escola EB23 de Aradas → Largo Acácio Rosa A (no official code); Line 10, Largo Acácio Rosa B → Escola EB23 de Aradas (no official code); Line 10, Escola EB23 de Aradas → Escola Primária Bom Sucesso B (no official code).
+
+### 6.4 Terminal loops: one bus, printed in both directions
+
+On Lines 2, 6, 8 and 10 the PDF prints the loop at the end of the line twice: as the last rows of the outward table and as the first rows of the return table. In the export the outward trip ends before the loop and the loop belongs to the return trip. The site keeps both trips as printed, links them (`continues_as` and `block_id` in `trips.txt`), gives the shared stops the same minutes, and lists each bus once on a stop page.
+
+Linked trips: Line 2 15, Line 6 9, Line 8 18, Line 10 9.
+
+Loop runs that the PDF prints and the export does not have (kept as printed):
+
+- Line 10 direction 1: R. das Quintas / Verba … Verba B (19 stops), on one trip.
+- Line 2 direction 0: Escola Primária Aradas … Capela de Aradas A (11 stops), on one trip.
+
+### 6.5 Positions: the export against OpenStreetMap and the approximation rules
+
+Before version 0.1.0 every stop position came from OpenStreetMap or from an approximation rule. Those positions are still worked out (`data/source/stop_positions.json`) and are now only the fallback. For the stops that have an official position, this is how far the fallback is from it:
+
+| Fallback source | Stops | Median distance to the official position | More than 50 m | More than 100 m | Largest |
+|---|---|---|---|---|---|
+| approximation rule | 71 | 164 m | 57 | 48 | 1666 m |
+| OpenStreetMap | 466 | 9 m | 57 | 22 | 592 m |
+
+OpenStreetMap stop points more than 50 m from the official position of the stop with that name. The site now uses the official position; one of the two is wrong, the stop has moved, or two stops share the name (as at Patela). Worth a look on the ground, the university stops first:
+
+| Stop | Lines | OpenStreetMap is away by | Found in OpenStreetMap by |
+|---|---|---|---|
+| Patela A | 7 | 592 m | name |
+| Patela B | 7 | 566 m | name |
+| R. do Padrão A | 3 | 491 m | order |
+| R. do Padrão B | 3 | 461 m | order |
+| Zona Industrial 1 B | 3 | 231 m | name |
+| Junta de Freguesia de Santa Joana | 6 | 172 m | name |
+| Escolas de Nariz | 10, 12 | 164 m | order |
+| Campinhos Misericórdia B | 6 | 151 m | name |
+| Qtª do Simão | 2 | 149 m | name |
+| R. do Chaimite | 8 | 145 m | name |
+| Senhora das Dores A | 10 | 140 m | name |
+| Universidade - Crasto | 11 | 135 m | name |
+| Escolas Velhas Oliveirinha B | 6 | 128 m | name |
+| Vale Caseiro | 2 | 124 m | name |
+| Botafogo B | 10 | 123 m | name |
+| Escolas de Póvoa do Paço A | 1 | 121 m | name |
+| R. da Charca B | 10, 12 | 115 m | name |
+| R. Melões / Granja de Cima | 6 | 107 m | name |
+| R. do Brejo B | 7 | 106 m | name |
+| Carregal - Areosa B | 4 | 104 m | name |
+| Universidade - Reitoria A | 11 | 102 m | name |
+| Gândara A | 12, 8 | 101 m | name |
+| Capela de São Geraldo B | 6 | 99 m | name |
+| R. do Brejo A | 7 | 99 m | name |
+| Gândara B | 12, 8 | 95 m | name |
+| Sarrazola - R. da Cruz B | 1 | 94 m | order |
+| Verba B | 10, 12 | 92 m | name |
+| 109 / Verdemilho B | 10 | 90 m | name |
+| R. J. F. Casal - Bombas A | 3 | 88 m | order |
+| Universidade - Reitoria B | 11 | 87 m | name |
+| R. Direita / R. do Beato B | 10 | 75 m | name |
+| Sanguinheira A | 4 | 73 m | name |
+| Estrada da Refer / Casa do Povo B | 1 | 72 m | name |
+| Cemitério de Taboeira B | 3 | 70 m | name |
+| R. Maritona 1 B | 6 | 70 m | name |
+| Verba A | 10, 12 | 70 m | name |
+| Esgueira - Luciano de Castro A | 1, 10, 2, 3, 4, 5, 7, 8 | 67 m | name |
+| R. de São Bartolomeu | 3 | 65 m | name |
+| Esgueira - Luciano de Castro B | 1, 10, 2, 3, 4, 5, 7, 8 | 64 m | name |
+| R. do Marco B | 6 | 61 m | name |
+| R. da Floresta A | 1 | 60 m | name |
+| Campo das Poças A | 4 | 60 m | name |
+| Escola de Mataduços A | 1 | 59 m | name |
+| R. Dr. Marques da Costa / R. da Cruz B | 1 | 57 m | name |
+| Escolas Velhas Oliveirinha A | 6 | 57 m | name |
+| Qtª do Torto Nascente B | 7 | 57 m | name |
+| Estradas de Portugal A | 2 | 56 m | name |
+| R. da Liberdade / R. da Paz A | 3 | 56 m | name |
+| Requeixo B | 4 | 56 m | name |
+| R. Melões / Fonte | 6 | 56 m | name |
+| Escola Primária Bom Sucesso B | 10 | 53 m | name |
+| Universidade - Santiago A | 11 | 53 m | name |
+| Estação de Aveiro | 1, 10, 2, 3, 4, 5, 6, 7, 8 | 52 m | name |
+| Universidade - Pavilhão B | 11 | 52 m | name |
+| Cemitério de Taboeira A | 3 | 51 m | name |
+| R. J. F. Casal 1 B | 3 | 51 m | order |
+| Alaguela B | 4 | 51 m | name |
 

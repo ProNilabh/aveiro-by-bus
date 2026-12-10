@@ -1,5 +1,5 @@
 // The Leaflet map behind the panel: all stops, one line, or one planned trip.
-import { S, shapeBetween } from './store.js';
+import { S, shapeBetween, dirParts } from './store.js';
 import { t } from './i18n.js';
 import { icon } from './ui.js';
 
@@ -209,7 +209,7 @@ function stopDot(id, opts) {
   if (!s || s.lat === undefined) return null;
   const m = L.circleMarker([s.lat, s.lon], { radius: 5, color: INK, weight: 1.5, fillColor: '#fff', fillOpacity: 1, ...(opts || {}) });
   if (s.ap) m.setStyle({ dashArray: '2 3' });
-  m.bindTooltip(s.n + (s.ap ? ' (' + t(s.ap === 'order' ? 'line.unconfirmed' : 'line.approx') + ')' : ''), { direction: 'top', offset: [0, -4] });
+  m.bindTooltip(s.n + (s.ap ? ' (' + t(s.ap === 'order' || s.ap === 'alias' ? 'line.unconfirmed' : 'line.approx') + ')' : ''), { direction: 'top', offset: [0, -4] });
   m.on('click', () => { location.hash = '#/stop/' + s.g; });
   return m;
 }
@@ -248,9 +248,11 @@ export function showLine(lineData, meta, activeDir) {
   const dirs = [...lineData.dirs].sort((a, b) => (a.id === activeDir ? 1 : 0) - (b.id === activeDir ? 1 : 0));
   for (const dir of dirs) {
     const on = dir.id === activeDir;
-    if (dir.shape && dir.shape.length > 1) {
-      if (on) casing(dir.shape).addTo(overlay);
-      L.polyline(dir.shape, { color: meta.color, weight: on ? 5 : 4, opacity: on ? 1 : 0.55, lineCap: 'round', lineJoin: 'round', interactive: false }).addTo(overlay);
+    // one path element for the whole direction, so stretches that overlap do not look darker
+    const parts = dirParts(dir);
+    if (parts.length) {
+      if (on) casing(parts).addTo(overlay);
+      L.polyline(parts, { color: meta.color, weight: on ? 5 : 4, opacity: on ? 1 : 0.55, lineCap: 'round', lineJoin: 'round', interactive: false }).addTo(overlay);
     }
     for (const id of dir.stops) {
       const m = stopDot(id, { radius: on ? 6 : 4, color: meta.color, weight: on ? 3 : 2, opacity: on ? 1 : 0.7 });
@@ -281,7 +283,7 @@ export function showTrip(it, fromLL, toLL, fromLabel, toLabel) {
       else walkLine(ll(leg.fromStop), toLL);
     } else if (leg.type === 'ride') {
       const meta = S.lineMeta[leg.line];
-      const path = shapeBetween(leg.dir, leg.i, leg.j);
+      const path = shapeBetween(leg.dir, leg.i, leg.j, leg.t);
       if (path.length > 1) {
         casing(path).addTo(overlay);
         L.polyline(path, { color: meta.color, weight: 6, lineCap: 'round', lineJoin: 'round', interactive: false }).addTo(overlay);

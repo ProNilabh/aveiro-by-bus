@@ -33,11 +33,31 @@ SOFTWARE.
 2. Data
 -------
 
-a) Stop coordinates, building coordinates and route shapes
-   (data/gtfs/stops.txt, data/gtfs/shapes.txt, data/source/stop_positions.json,
-   data/source/shapes.json, data/source/placement_log.json,
-   data/source/places.json, and the copies of them in data/network.json,
-   data/lines/*.json and data/places.json)
+a) Stop positions, stop codes, route lines and times from the operator's
+   GTFS export
+   (data/source/feed/, and what the build copies from it: the rows of
+   data/gtfs/stops.txt whose position_source starts with "feed", the rows of
+   data/gtfs/stop_times.txt whose time_source is "feed", most of
+   data/gtfs/shapes.txt, and the same values in data/network.json and
+   data/lines/*.json)
+
+   Taken from a GTFS export of the Aveirobus network made by the operator
+   (publisher named in the export: AVEIRO TRANSDEV; version 1.0; valid from
+   18 August to 2 September 2026). The Camara Municipal de Aveiro, the
+   transport authority, sent the export to this project in December 2026,
+   in reply to a request for data for this site. No licence or terms of
+   reuse came with it. It is used here to run this site. The export itself
+   is not in this repository. Neither the MIT licence in section 1 nor the
+   ODbL below covers these data: to reuse them, ask the Camara Municipal de
+   Aveiro.
+
+b) Building coordinates, and the stop positions and route lines that do not
+   come from that export
+   (data/source/stop_positions.json, data/source/shapes.json,
+   data/source/placement_log.json, data/source/places.json, data/places.json,
+   the rows of data/gtfs/stops.txt whose position_source starts with "osm"
+   or "approx", the route lines of Line 12 and parts of Lines 10 and 11,
+   and the copies of them in data/network.json and data/lines/*.json)
 
    Derived from OpenStreetMap. (c) OpenStreetMap contributors.
    Published under the Open Database License (ODbL) 1.0:
@@ -46,21 +66,22 @@ a) Stop coordinates, building coordinates and route shapes
    "(c) OpenStreetMap contributors" and keep them under the ODbL.
    https://www.openstreetmap.org/copyright
 
-b) Timetable facts (lines, stop order, times, day types, validity dates)
+c) Timetable facts (lines, stop order, times, day types, validity dates)
 
    Transcribed from the timetable PDFs published by Aveirobus at
    https://www.aveirobus.pt/ . Stop names follow the stop list in the Aveirobus
    customer-support form. This project is unofficial and is not affiliated
-   with, endorsed by or run by Aveirobus, Transdev or the Camara Municipal de
-   Aveiro. No Aveirobus logo or artwork is included. The transcription may
-   contain mistakes; the official timetables always prevail.
+   with, endorsed by or run by Aveirobus, Transdev, the Camara Municipal de
+   Aveiro or the University of Aveiro. No Aveirobus logo or artwork is
+   included. The transcription may contain mistakes; the official timetables
+   always prevail.
 
-c) Campus building list
+d) Campus building list
 
    Taken from the legend of the University of Aveiro campus map.
    English names are this project's own translations.
 
-d) Map tiles shown in the browser
+e) Map tiles shown in the browser
 
    Loaded live from OpenStreetMap's tile servers.
    (c) OpenStreetMap contributors. Not redistributed in this repository.

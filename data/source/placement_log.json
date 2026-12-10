@@ -1751,6 +1751,26 @@
    "osm_name": "R. da Charca"
   },
   {
+   "stop": "Igreja Quintãs B",
+   "osm_id": "node/5405381400",
+   "osm_name": "Igreja Quintãs"
+  },
+  {
+   "stop": "Cabeço Quintãs B",
+   "osm_id": "node/5405381403",
+   "osm_name": "Cabeço - Quintãs"
+  },
+  {
+   "stop": "R. do Lamarão B",
+   "osm_id": "node/5405381404",
+   "osm_name": "R. Lamarão"
+  },
+  {
+   "stop": "R. da Charca B",
+   "osm_id": "node/5410259982",
+   "osm_name": "R. da Charca"
+  },
+  {
    "stop": "Igreja Quintãs A",
    "osm_id": "node/5405381399",
    "osm_name": "Igreja Quintãs"
@@ -1899,21 +1919,6 @@
    "stop": "R. de Aveiro - Quintãs B",
    "osm_id": "node/5412038937",
    "osm_name": "R. de Aveiro - Quintãs"
-  },
-  {
-   "stop": "Cabeço Quintãs B",
-   "osm_id": "node/5405381403",
-   "osm_name": "Cabeço - Quintãs"
-  },
-  {
-   "stop": "R. do Lamarão B",
-   "osm_id": "node/5405381404",
-   "osm_name": "R. Lamarão"
-  },
-  {
-   "stop": "R. da Charca B",
-   "osm_id": "node/5410259982",
-   "osm_name": "R. da Charca"
   },
   {
    "stop": "Terminal Rodoviário de Aveiro (Cais 1)",
@@ -2101,9 +2106,9 @@
    "osm_name": "Igreja de Eixo B"
   },
   {
-   "stop": "Igreja Quintãs B",
-   "osm_id": "node/5405381400",
-   "osm_name": "Igreja Quintãs"
+   "stop": "Largo da Feira B",
+   "osm_id": "node/5395634185",
+   "osm_name": "Largo da Feira"
   },
   {
    "stop": "Escola Primária Bom Sucesso A",
@@ -3192,18 +3197,6 @@
      ],
      [
       "12",
-      1
-     ]
-    ]
-   }
-  },
-  {
-   "stop": "Igreja Quintãs B",
-   "chosen": "node/5405381399",
-   "alternatives": {
-    "node/5405381400": [
-     [
-      "10",
       1
      ]
     ]

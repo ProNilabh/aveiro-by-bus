@@ -45,7 +45,15 @@ const when = { date: null, time: null, custom: false };
 
 export async function stopView(root, gid) {
   const g = S.net.groups[gid];
-  if (!g) { root.append(h('p', { class: 'empty' }, t('stop.notfound'))); return; }
+  if (!g) {
+    // A name that turned out to be two different stops (Patela): an older link or favourite still points at the single one.
+    const alike = Object.values(S.net.groups).filter((x) => x.id.startsWith(gid + '-linha'));
+    if (alike.length) {
+      root.append(h('div', { class: 'sec stack' }, h('a', { class: 'back', href: '#/stops' }, icon('back'), t('nav.stops')), h('p', null, t('stop.split'))),
+        h('ul', { class: 'list' }, alike.map(groupRow)));
+    } else root.append(h('p', { class: 'empty' }, t('stop.notfound')));
+    return;
+  }
   setTitle(g.n);
   const now = lisbonNow();
   if (!when.custom) { when.date = now.date; when.time = now.minutes; }
@@ -63,7 +71,8 @@ export async function stopView(root, gid) {
     g.stops.length > 1 ? h('p', { class: 'small muted', style: { marginTop: '6px' } }, t('stop.sides')) : null,
     g.stops.some((s) => S.net.stops[s].ap) ? h('p', { class: 'small', style: { marginTop: '6px' } }, h('span', { class: 'chip chip--warn' }, '≈'), ' ',
       t(g.stops.every((s) => S.net.stops[s].ap === 'missing') ? 'stop.nopos'
-        : (g.stops.every((s) => !S.net.stops[s].ap || S.net.stops[s].ap === 'order') ? 'stop.unconfirmed' : 'stop.approx'))) : null));
+        : (g.stops.every((s) => !S.net.stops[s].ap || S.net.stops[s].ap === 'alias') ? 'stop.alias'
+          : (g.stops.every((s) => !S.net.stops[s].ap || S.net.stops[s].ap === 'order') ? 'stop.unconfirmed' : 'stop.approx')))) : null));
   for (const a of alertsForGroup(gid, when.date)) root.append(alertBox(a));
 
   // when
@@ -137,7 +146,8 @@ export async function stopView(root, gid) {
         depBox.append(box); any = true; continue;
       }
       if (!pr.departs) { box.append(h('p', { class: 'small muted', style: { marginTop: '4px' } }, t('stop.lastStop'))); depBox.append(box); any = true; continue; }
-      const list = today.filter((d) => d.line === pr.line && d.dirId === pr.dir.id);
+      const all = today.filter((d) => d.line === pr.line && d.dirId === pr.dir.id);
+      const list = all.filter((d) => !d.dup);          // a bus that carries on is listed once, under the direction it goes on in
       if (list.length) {
         const times = h('div', { class: 'dep__times' });
         const shown = list.slice(0, 6);
@@ -156,13 +166,17 @@ export async function stopView(root, gid) {
         if (shown.some((d) => d.est)) box.append(h('p', { class: 'dep__note' }, '≈ ' + t('plan.est')));
       } else {
         // look ahead for the first departure on a later day
-        let found = null;
+        let found = null, loopOnly = all.length > 0;
         for (let k = 1; k <= 7 && !found; k++) {
           const day = addDays(when.date, k);
           if (!inFeed(day)) break;
-          const d = departures(sid, day, 0).filter((x) => x.line === pr.line && x.dirId === pr.dir.id);
+          const every = departures(sid, day, 0).filter((x) => x.line === pr.line && x.dirId === pr.dir.id);
+          const d = every.filter((x) => !x.dup);
+          if (every.length) loopOnly = true;
           if (d.length) found = { day, t: d[0].t, est: d[0].est };
         }
+        // nothing of its own in this direction: every bus here is already listed under the direction it carries on in
+        if (!found && loopOnly) continue;
         box.append(h('p', { class: 'small muted', style: { marginTop: '4px' } }, t('stop.none') + ' ' + (found ? t('stop.first', { date: fmtDate(found.day), t: (found.est ? '≈' : '') + hm(found.t) }) : t('stop.noservice'))));
       }
       depBox.append(box);

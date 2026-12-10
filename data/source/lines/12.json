@@ -13,7 +13,8 @@
  },
  "ocr_corrections": [],
  "report_notes": [
-  "Read from an image-only PDF. Every time was read by two independent methods (OCR of each row, and a nearest-neighbour reader trained on this page's own digits) and then compared cell by cell with the image."
+  "Read from an image-only PDF. Every time was read by two independent methods (OCR of each row, and a nearest-neighbour reader trained on this page's own digits) and then compared cell by cell with the image.",
+  "Gândara A and Gândara B, not settled: this line is not in the operator's GTFS export, so nothing official says where it stops. The site shows the stops of that name from the export. Those are the stops Line 8 calls at, on the road from Costa do Valado, and they are 56 and 73 m from this line's own road (R. da Gândara). OpenStreetMap has two stop points named Gândara at the junction of the two roads, 80 to 117 m from the official ones, mapped as stops of Line 12. Line 12 may therefore have its own pair of stops with the same name, as Patela has for Lines 6 and 7. The drawn route follows R. da Gândara and does not pass the two stop markers. To be checked on the ground or with the Câmara. Noted in version 0.1.0."
  ],
  "directions": [
   {

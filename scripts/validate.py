@@ -11,8 +11,13 @@ Checks:
   4. every stop has coordinates, or is flagged as approximate / missing
   5. no time is past 26:00
   6. each line's stop sequence, and every printed time, matches the transcription of the PDF
+     (a stop whose name was taken from the official export instead of the PDF diagram is listed)
   7. calendar: holidays match the computed national + municipal holidays; services have dates
   8. the website JSON agrees with the GTFS files; alerts.json names real lines and stops
+  9. what was taken from the official export: stop codes exist, its times sit between the printed
+     times around them, every trip has a route line, linked trips (same bus carrying on) agree
+ 10. the release number is the same in version.json, the data, sw.js and README.md
+ 11. every drawn route reaches the stops it calls at (a stop more than 25 m from its route is listed)
 
 Exit code 0 = no errors (warnings are listed). Standard library only.
 """
@@ -31,6 +36,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from lib_names import load_official, split_side, slug, strip_accents
 from lib_calendar import Calendar, expected_holidays, GROUPS
+from lib_feed import Overlay
+from lib_geo import stops_off_route
 import build_gtfs as B
 
 ROOT = os.path.dirname(HERE)
@@ -70,6 +77,8 @@ def main():
     official = set(load_official(os.path.join(SRC, 'official_stop_names.txt')))
     official_bases = {split_side(n)[0] for n in official}
     sources = B.load_sources()
+    overlay = Overlay()
+    resolved = B.resolve_stops(sources, overlay)
     stops = read('stops.txt')
     trips = read('trips.txt')
     stop_times = read('stop_times.txt')
@@ -121,7 +130,7 @@ def main():
         else:
             bad_names += 1
             err('stop name not in the official list: %r' % n)
-        if slug(n) != s['stop_id']:
+        if slug(n) != s['stop_id'] and not (s.get('stop_desc') and re.match(r'^%s-\d+$' % re.escape(slug(n)), s['stop_id'])):
             err('stop id %r does not match its name %r' % (s['stop_id'], n))
     if not bad_names:
         ok('3. every stop name is in the official list (%d stops)' % len(stops))
@@ -142,6 +151,8 @@ def main():
                 err('stop %r is outside the Aveiro area (%s, %s)' % (s['stop_name'], lat, lon))
         if src.startswith('approx'):
             warn('4. approximate position (%s): %s' % (src.split(':', 1)[-1], s['stop_name']))
+        elif src == 'feed:alias':
+            warn('4. position taken from the official export under an older stop name (to confirm): %s, %s' % (s['stop_name'], s.get('position_note', '')))
         elif src == 'osm:order':
             warn('4. position from an OpenStreetMap stop point found by order, not by name (to confirm): %s' % s['stop_name'])
         elif src == 'missing':
@@ -149,11 +160,13 @@ def main():
     if not no_pos:
         n_osm = sum(1 for s in stops if s.get('position_source') == 'osm')
         n_man = sum(1 for s in stops if s.get('position_source') == 'manual')
-        ok('4. every stop has coordinates or is flagged (%d from OpenStreetMap by name, %d from OpenStreetMap by order, %d set by hand, %d approximate, %d missing)' % (
+        ok('4. every stop has coordinates or is flagged (%d from the official export, %d from OpenStreetMap by name, %d from OpenStreetMap by order, %d set by hand, %d approximate, %d missing)' % (
+            sum(1 for s in stops if s.get('position_source', '').startswith('feed')),
             n_osm, sum(1 for s in stops if s.get('position_source') == 'osm:order'), n_man,
             sum(1 for s in stops if s.get('position_source', '').startswith('approx')), sum(1 for s in stops if s.get('position_source') == 'missing')))
 
     # 2 + 6
+    adopted = []
     col_errors = seq_errors = time_errors = 0
     n_tables = n_cells = 0
     for entry, src in sources:
@@ -163,7 +176,12 @@ def main():
             continue
         for direction in src['directions']:
             did = str(direction['direction_id'])
-            names = [s['name'] for s in direction['stops']]
+            # the name of each stop on the site: the PDF's, unless the official export names another stop of the pair there
+            res = resolved['%s:%s' % (rid, did)]
+            names = [r['name'] for r in res]
+            for i, r in enumerate(res):
+                if r['name'] != r['pdf']:
+                    adopted.append('line %s dir %s, stop %d: the PDF diagram prints %r, the official export has %r' % (rid, did, i + 1, r['pdf'], r['name']))
             dtrips = [t for t in trips_by_route[rid] if t['direction_id'] == did]
             # stop sequence: the GTFS order (by stop_sequence = position in the line) must reproduce the transcription
             seen = {}
@@ -212,7 +230,9 @@ def main():
     if not col_errors:
         ok('2. trip counts match the PDF columns (%d tables)' % n_tables)
     if not seq_errors:
-        ok('6a. every line\'s stop sequence matches the transcription')
+        ok('6a. every line\'s stop sequence matches the transcription (%d stop names taken from the official export instead of the PDF diagram)' % len(adopted))
+    for a in adopted:
+        warn('6. ' + a)
     if not time_errors:
         ok('6b. every printed time is in the GTFS files unchanged (%d cells)' % n_cells)
 
@@ -293,6 +313,16 @@ def main():
     except FileNotFoundError as e:
         err('website data missing: %s' % e)
 
+    check_export(overlay, stops, trips, st_by_trip)
+    check_version()
+
+    # ---- 11. drawn routes and stop positions agree
+    off = stops_off_route(stops, trips, [r for rows in st_by_trip.values() for r in rows], read('shapes.txt'))
+    for rid, did, name, metres in off:
+        warn('11. line %s direction %s: the drawn route does not reach %s; its point for that stop is %d m from the stop' % (rid, did, name, metres))
+    if not off:
+        ok('11. every drawn route reaches the stops it calls at, within 25 m')
+
     # optional: re-read the text PDFs
     check_image_readings(sources)
     if args.pdf_dir:
@@ -312,6 +342,118 @@ def main():
         return 1
     print('No errors.')
     return 0
+
+
+def check_export(overlay, stops, trips, st_by_trip):
+    """9. What the build took from the official GTFS export."""
+    bad = 0
+    if not overlay.present:
+        warn('9. data/source/feed/ is missing: the build used OpenStreetMap positions and estimated times only')
+        return
+    for s in stops:
+        code = s.get('stop_code', '')
+        if s.get('position_source', '').startswith('feed'):
+            ex = overlay.stop(code)
+            if not ex:
+                bad += 1
+                err('stop %r: its official code %r is not in data/source/feed/stops.json' % (s['stop_name'], code))
+            elif abs(ex[1] - float(s['stop_lat'])) > 1e-5 or abs(ex[2] - float(s['stop_lon'])) > 1e-5:
+                bad += 1
+                err('stop %r: its position is not the official one for code %s' % (s['stop_name'], code))
+    codes = [s['stop_code'] for s in stops if s.get('stop_code')]
+    dup = {c for c in codes if codes.count(c) > 1}
+    for c in sorted(dup):
+        bad += 1
+        err('official stop code %s is used by more than one stop: %s' % (c, [s['stop_name'] for s in stops if s.get('stop_code') == c]))
+    n_feed = n_est = 0
+    by_id = {t['trip_id']: t for t in trips}
+    for tid, sts in st_by_trip.items():
+        last_pdf = None
+        for k, st in enumerate(sts):
+            src = st.get('time_source', '')
+            if src == 'feed':
+                n_feed += 1
+            elif src == 'est':
+                n_est += 1
+            if (src == 'pdf') != (st.get('timepoint') == '1'):
+                bad += 1
+                err('trip %s at %s: timepoint and time_source disagree' % (tid, st['stop_id']))
+        if sts[0].get('time_source') != 'pdf' or sts[-1].get('time_source') != 'pdf':
+            bad += 1
+            err('trip %s does not start and end on a printed time' % tid)
+        ds = [float(st['shape_dist_traveled']) for st in sts if st.get('shape_dist_traveled', '') != '']
+        if any(a > b + 0.05 for a, b in zip(ds, ds[1:])):
+            bad += 1
+            err('trip %s: distance along its route line goes backwards' % tid)
+        if not by_id[tid].get('shape_id'):
+            warn('9. trip %s has no route line' % tid)
+    # trips that are the same bus carrying on: the shared stops must show the same minute in both
+    n_link = 0
+    for t in trips:
+        for part in (t.get('continues_as') or '').split():
+            n_link += 1
+            other, seq = part.split('@')
+            if other not in st_by_trip:
+                bad += 1
+                err('trip %s continues as %s, which does not exist' % (t['trip_id'], other))
+                continue
+            mine = [(st['stop_id'], st['departure_time']) for st in st_by_trip[t['trip_id']] if int(st['stop_sequence']) >= int(seq)]
+            theirs = [(st['stop_id'], st['departure_time']) for st in st_by_trip[other]]
+            if not any(theirs[k:k + len(mine)] == mine for k in range(0, 3)):
+                bad += 1
+                err('trip %s continues as %s, but the shared stops or their times differ' % (t['trip_id'], other))
+    if not bad:
+        ok('9. official export: %d stop positions and codes, %d times at stops without a printed time (%d more are estimated), %d trips carry on as another trip (%d links), all consistent' % (
+            sum(1 for s in stops if s.get('position_source', '').startswith('feed')), n_feed, n_est, sum(1 for t in trips if t.get('continues_as')), n_link))
+
+
+def check_version():
+    """10. One release number everywhere (semantic versioning: MAJOR.MINOR.PATCH)."""
+    path = os.path.join(ROOT, 'version.json')
+    if not os.path.exists(path):
+        err('version.json is missing')
+        return
+    v = json.load(open(path, encoding='utf-8'))
+    ver, date = v.get('version', ''), v.get('date', '')
+    if not re.match(r'^\d+\.\d+\.\d+$', ver):
+        err('version.json: %r is not MAJOR.MINOR.PATCH' % ver)
+        return
+    try:
+        dt.date.fromisoformat(date)
+    except ValueError:
+        err('version.json: date %r is not YYYY-MM-DD' % date)
+        return
+    bad = 0
+    feed = read('feed_info.txt')[0]
+    if feed.get('feed_version') != ver:
+        bad += 1
+        err('feed_info.txt has version %r, version.json has %r: run scripts/build.py' % (feed.get('feed_version'), ver))
+    try:
+        net = json.load(open(os.path.join(ROOT, 'data', 'network.json'), encoding='utf-8'))
+        if (net.get('app') or {}).get('version') != ver or (net.get('app') or {}).get('date') != date:
+            bad += 1
+            err('data/network.json has version %r, version.json has %r: run scripts/build.py' % ((net.get('app') or {}).get('version'), ver))
+    except FileNotFoundError:
+        pass
+    sw = open(os.path.join(ROOT, 'sw.js'), encoding='utf-8').read()
+    m = re.search(r"const CACHE = '([^']+)'", sw)
+    if not m or not m.group(1).endswith('-' + ver):
+        bad += 1
+        err('sw.js: the cache name %r does not end in the release number %s' % (m.group(1) if m else None, ver))
+    readme = open(os.path.join(ROOT, 'README.md'), encoding='utf-8').read()
+    months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+    d = dt.date.fromisoformat(date)
+    head = '## Patch notes — v%s (%d %s %d)' % (ver, d.day, months[d.month - 1], d.year)
+    if head not in readme:
+        bad += 1
+        err('README.md: the heading %r is missing (the latest patch notes must be for the release in version.json)' % head)
+    older = re.findall(r'^### v(\d+\.\d+\.\d+) ', readme, re.M)
+    key = lambda x: tuple(int(p) for p in x.split('.'))
+    if older != sorted(older, key=key, reverse=True) or any(key(o) >= key(ver) for o in older):
+        bad += 1
+        err('README.md: previous patch notes must be older than v%s and listed newest first (found %s)' % (ver, older))
+    if not bad:
+        ok('10. release %s (%s) is the same in version.json, the data, sw.js and README.md; %d earlier release(s) in the patch notes' % (ver, date, len(older)))
 
 
 TIME = re.compile(r'^\d{1,2}[:.]\d{2}$')

@@ -15,6 +15,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from lib_names import load_official, split_side
 from lib_calendar import Calendar, GROUPS, NOTES
+from lib_feed import Overlay
+from lib_geo import stops_off_route
 import build_gtfs as B
 
 ROOT = os.path.dirname(HERE)
@@ -44,8 +46,19 @@ def main():
     w('Generated %s by `scripts/make_report.py`. It lists every correction made while reading the official timetables, '
       'every cell that could not be read with certainty, every stop placed by an approximation rule, and everything that did not match.' % dt.date.today().isoformat())
     w('')
-    w('Source of truth: the Aveirobus timetable PDFs for lines, stop order, times, day types and validity dates; '
-      '`official_stop_names.txt` for spellings; OpenStreetMap only for positions and road shapes.')
+    overlay = Overlay()
+    ver = B.app_version()
+    if ver.get('version'):
+        w('Release %s (%s).' % (ver['version'], ver.get('date', '')))
+        w('')
+    if overlay.present:
+        w('Which source decides what: the Aveirobus timetable PDFs for lines, times, day types and validity dates, always; '
+          '`official_stop_names.txt` for spellings; the operator\'s GTFS export shared by the Câmara Municipal de Aveiro (section 6) for '
+          'which stop of a pair a line calls at, stop positions, route lines and times at stops with no printed time; '
+          'OpenStreetMap for the map, the campus, and the few stops and routes the export does not have.')
+    else:
+        w('Source of truth: the Aveirobus timetable PDFs for lines, stop order, times, day types and validity dates; '
+          '`official_stop_names.txt` for spellings; OpenStreetMap only for positions and road shapes.')
     w('')
 
     # ------------------------------------------------------------------ summary
@@ -157,12 +170,24 @@ def main():
     missing = [s for s in stops if s.get('position_source') == 'missing']
     n_osm = sum(1 for s in stops if s.get('position_source') == 'osm')
     n_man = sum(1 for s in stops if s.get('position_source') == 'manual')
-    w('%d stops in total: %d found in OpenStreetMap by name, %d taken from an OpenStreetMap stop point by order (3.1), %d set by hand, '
-      '%d placed by an approximation rule (3.2), %d without a position.' % (len(stops), n_osm, len(order), n_man, len(approx), len(missing)))
+    n_feed = sum(1 for s in stops if s.get('position_source') == 'feed')
+    alias = [s for s in stops if s.get('position_source') == 'feed:alias']
+    w('%d stops in total: %d with the official position from the operator\'s GTFS export (section 6), %d more from that export under an older stop name (3.0), '
+      '%d found in OpenStreetMap by name, %d taken from an OpenStreetMap stop point by order (3.1), %d set by hand, '
+      '%d placed by an approximation rule (3.2), %d without a position.' % (len(stops), n_feed, len(alias), n_osm, len(order), n_man, len(approx), len(missing)))
     w('')
-    w('Everything in 3.1 and 3.2 is drawn on the map with a dashed outline, marked on the stop page, and listed in `tools/place-stops.html`, '
+    w('Everything in 3.0, 3.1 and 3.2 is drawn on the map with a dashed outline, marked on the stop page, and listed in `tools/place-stops.html`, '
       'where each one can be confirmed or moved by tapping the map.')
     w('')
+    if alias:
+        w('### 3.0 From the export, under an older stop name')
+        w('')
+        w('| Stop | Official code | In the export | Why it is taken to be this stop |')
+        w('|---|---|---|---|')
+        for s in alias:
+            w('| %s | %s | %s | The timetable edition in force prints this stop with an A/B letter; the export (older) has one stop with this street name, '
+              'and it lies on the line\'s path on this side. To be confirmed on the ground. |' % (s['stop_name'], s.get('stop_code', ''), s.get('position_note', '')))
+        w('')
     lines_of = defaultdict(set)
     for entry, src in sources:
         for d in src['directions']:
@@ -206,11 +231,14 @@ def main():
         for s in missing:
             w('- %s' % s['stop_name'])
         w('')
-    similar = plog.get('similar', [])
+    # The placement log describes the OpenStreetMap matching. It only says something about the site for the stops
+    # whose position still comes from that matching, so everything taken from it is limited to those stops.
+    from_osm = {s['stop_name'] for s in stops if not s.get('position_source', '').startswith('feed') and s.get('position_source') != 'manual'}
+    similar = [x for x in plog.get('similar', []) if x['stop'] in from_osm]
     if similar:
         w('### 3.3 OpenStreetMap stop points with a similar name nearby')
         w('')
-        w('Hints for checking the stops above. These points were not used, because the official stop list has the two names as separate stops '
+        w('Hints for checking the stops that are not on an official position. These points were not used, because the official stop list has the two names as separate stops '
           'or because the point is not on the line\'s route.')
         w('')
         w('| Stop | OpenStreetMap point | Its name | Distance |')
@@ -233,10 +261,12 @@ def main():
     w('')
     w('### 4.2 A/B letters: OpenStreetMap against the timetable')
     w('')
-    diff = plog.get('osm_ref_differs', [])
+    diff = [x for x in plog.get('osm_ref_differs', []) if x['stop'] in from_osm]
+    w('The A/B letter on the site comes from the timetable and, where the operator\'s GTFS export names the stop, from the export (6.2); never from OpenStreetMap. '
+      'This list covers the %d stops whose position still comes from OpenStreetMap.' % sum(1 for s in stops if s.get('position_source', '').startswith('osm')))
+    w('')
     if diff:
-        w('The A/B letter on the site comes from the timetable and the direction of travel (the stop is on the right-hand side of the road), '
-          'never from OpenStreetMap. For these stops the OpenStreetMap `ref` tag carries the other letter:')
+        w('For these the OpenStreetMap `ref` tag carries the other letter:')
         w('')
         w('| Stop on the site | OpenStreetMap point | OSM ref |')
         w('|---|---|---|')
@@ -245,7 +275,7 @@ def main():
     else:
         w('No differences.')
     w('')
-    w('### 4.3 Stops with no printed time (times estimated, shown with ≈)')
+    w('### 4.3 Stops with no printed time (shown with ≈)')
     w('')
     for entry, src in sources:
         for d in src['directions']:
@@ -256,21 +286,45 @@ def main():
             if est:
                 w('- Line %s to %s: %s' % (entry['short_name'], d['headsign'], ', '.join(est)))
     w('')
-    w('Their times are interpolated between the printed times before and after, in proportion to distance along the route, and rounded down to the minute. '
-      'In `stop_times.txt` they have `timepoint=0`.')
+    src_count = defaultdict(int)
+    for st in stop_times:
+        src_count[st.get('time_source', '')] += 1
+    w('In `stop_times.txt` they have `timepoint=0`, and `time_source` says where the minute comes from: `pdf` printed (%d), '
+      '`feed` the operator\'s GTFS export (%d), `est` estimated (%d). An export time is used only on a trip that exists in the export, '
+      'between two printed times that the export has at the same minute, and only when the export\'s times fit between them in order. '
+      'Estimates are interpolated between the nearest known times, in proportion to distance along the route, and rounded down to the minute.'
+      % (src_count['pdf'], src_count['feed'], src_count['est']))
     w('')
     w('### 4.4 Placement notes')
     w('')
+    w('About the stops that are still placed from OpenStreetMap or by an approximation rule, and about the routes traced on OpenStreetMap.')
+    w('')
     notes = []
     for x in plog.get('conflicts', []):
+        if x['stop'] not in from_osm:
+            continue
         notes.append('- %s: more than one OpenStreetMap point fits; used %s (others: %s)' % (x['stop'], x['chosen'], ', '.join(x['alternatives'])))
     for x in plog.get('no_path', []):
         notes.append('- Line %s direction %s: no road path found in pass %s (straight lines used)' % (x['line'], x['dir'], x['pass']))
-    for key, shp in sorted(json.load(open(os.path.join(SRC, 'shapes.json'), encoding='utf-8')).items()) if os.path.exists(os.path.join(SRC, 'shapes.json')) else []:
-        if shp.get('left_side_stops'):
-            notes.append('- Line %s: these stops sit on the left of the traced path (check their side): %s' % (key, ', '.join(shp['left_side_stops'])))
-        if shp.get('unplaced'):
-            notes.append('- Line %s: not placed: %s' % (key, ', '.join(shp['unplaced'])))
+    osm_paths = json.load(open(os.path.join(SRC, 'shapes.json'), encoding='utf-8')) if os.path.exists(os.path.join(SRC, 'shapes.json')) else {}
+    for key, shp in sorted(osm_paths.items()):
+        left = [x for x in shp.get('left_side_stops', []) if x in from_osm]
+        if left:
+            notes.append('- Line %s: these stops sit on the left of the traced path (check their side): %s' % (key, ', '.join(left)))
+        unplaced = [x for x in shp.get('unplaced', []) if x in {s['stop_name'] for s in missing}]
+        if unplaced:
+            notes.append('- Line %s: not placed: %s' % (key, ', '.join(unplaced)))
+    short_name = {entry['id']: entry['short_name'] for entry, _ in sources}
+    spurs = {}
+    for key, shp in sorted(osm_paths.items()):
+        for name, metres in shp.get('spurs', []):
+            spurs.setdefault((key.split(':')[0], name), metres)
+    for (lid, name), metres in sorted(spurs.items()):
+        notes.append('- Line %s: %s is not on the street network the route was traced on (%d m from the nearest street). '
+                     'The route is joined to the stop by a straight line.' % (short_name.get(lid, lid), name, metres))
+    for rid, did, name, metres in stops_off_route(stops, trips, stop_times, read('shapes.txt')):
+        notes.append('- Line %s direction %s: the drawn route does not reach %s; its point for that stop is %d m from the stop. See the notes on that line in 4.5.' % (
+            short_name.get(rid, rid), did, name, metres))
     w('\n'.join(notes) if notes else 'None.')
     w('')
     bridged = plog.get('bridged', [])
@@ -347,10 +401,194 @@ def main():
             w('  - %s' % a)
     w('')
 
+    if overlay.present:
+        export_section(w, overlay, sources, stops, trips, stop_times)
+
     path = os.path.join(ROOT, 'data', 'REPORT.md')
     with open(path, 'w', encoding='utf-8') as f:
         f.write('\n'.join(out) + '\n')
     print('wrote data/REPORT.md (%d lines)' % len(out))
+
+
+def export_section(w, overlay, sources, stops, trips, stop_times):
+    """Section 6: what the operator's GTFS export is, what was taken from it and everything that differed."""
+    a, log = overlay.about, overlay.log
+    short = {e['id']: e['short_name'] for e, _ in sources}
+    ymd = lambda x: '%s-%s-%s' % (x[:4], x[4:6], x[6:8]) if len(x) == 8 else x
+    w('## 6. The operator\'s GTFS export')
+    w('')
+    w('The Câmara Municipal de Aveiro (Divisão de Mobilidade e Transportes) shared a GTFS export of the Aveirobus network with this project on %s. '
+      'It was made by the operator (%s, version %s) and covers %s to %s: %d routes, %d stops, %d trips on %d days, all in the school holidays. '
+      'It is therefore not used for the timetables: it has no school-day trips, no Line 12, Line 11 on its earlier route and Azul and Verde on their earlier timetable. '
+      'The raw files are not in this repository; `scripts/import_feed.py` compared them with the transcriptions and kept what follows in `data/source/feed/`.'
+      % (a.get('received', ''), a.get('publisher', ''), a.get('version', ''), ymd(a.get('start', '')), ymd(a.get('end', '')),
+         a['export']['routes'], a['export']['stops'], a['export']['trips'], a['export']['service_days']))
+    w('')
+
+    # ---- 6.1
+    w('### 6.1 Printed times checked against the export')
+    w('')
+    w('Every trip of the transcriptions that runs on a day type the export has (a weekday outside school term, a Saturday) was paired with the export trip '
+      'sharing the most printed times. "Next trip" means the minute is in the export at the same stop, in the trip the same bus makes next (terminal loops, 6.4).')
+    w('')
+    w('| Line | In the export as | Trips compared | Paired | Printed times | Same trip, same minute | Same minute, next trip | Not in the export |')
+    w('|---|---|---|---|---|---|---|---|')
+    tot = defaultdict(int)
+    for e, _ in sources:
+        r = log['lines'][e['id']]
+        if not r.get('same_edition'):
+            why = 'not in the export' if not r.get('route') else 'timetable changed since the export: stop order only'
+            w('| %s | %s | %s | | | | | |' % (e['short_name'], r.get('route', ''), why))
+            continue
+        w('| %s | %s | %d | %d | %d | %d | %d | %d |' % (e['short_name'], r['route'], r['compared'], r['paired'], r['printed'], r['same'], r['adjoining'], len(r['absent'])))
+        for k in ('compared', 'paired', 'printed', 'same', 'adjoining'):
+            tot[k] += r[k]
+        tot['absent'] += len(r['absent'])
+    w('| **All** | | **%d** | **%d** | **%d** | **%d** | **%d** | **%d** |' % (tot['compared'], tot['paired'], tot['printed'], tot['same'], tot['adjoining'], tot['absent']))
+    w('')
+    absent = [(short[e['id']], x) for e, _ in sources for x in log['lines'][e['id']].get('absent', [])]
+    if absent:
+        w('Printed times that are not in the export. Each was read again in the PDF page image: the site shows what is printed, and keeps it.')
+        w('')
+        w('| Line | Direction | Timetable column | Stop | PDF (on the site) | Export |')
+        w('|---|---|---|---|---|---|')
+        for line, x in absent:
+            w('| %s | %s | %s | %s | %s | %s |' % (line, x['direction'], x['column'], x['stop'], x['pdf'], x['export'] or 'no such call'))
+        w('')
+    extra = [(short[e['id']], x) for e, _ in sources for x in log['lines'][e['id']].get('export_only_trips', []) if log['lines'][e['id']].get('same_edition')]
+    if extra:
+        w('Export trips with no trip of their own on the site:')
+        w('')
+        for line, x in extra:
+            w('- Line %s, %s. The PDF prints it as the second part of the column that starts earlier, so on the site it is the end of that trip.' % (line, x))
+        w('')
+
+    # ---- 6.2
+    w('### 6.2 Stops: where the export and the PDF diagrams differ')
+    w('')
+    pos_how = log.get('positions_decided', {})
+    w('Stop by stop, the paired trips say which official stop (code) each stop of a line is: %d stop positions were settled by paired trips, %d by stop order, '
+      '%d by name alone, %d under an older name, and %d have no official stop.' % (pos_how.get('trip', 0), pos_how.get('order', 0), pos_how.get('name', 0), pos_how.get('alias', 0), pos_how.get('none', 0)))
+    w('')
+    if log.get('names_adopted'):
+        w('The export names the other stop of an A/B pair (or the stop without a letter) at these places. The export assigns stops trip by trip from the operator\'s '
+          'own system, and its choice is consistent with the direction of travel, so the site uses the export\'s stop:')
+        w('')
+        w('| Line | Direction | Stop no. | PDF diagram prints | Export (used on the site) | Official code | Paired trips |')
+        w('|---|---|---|---|---|---|---|')
+        for x in log['names_adopted']:
+            line, d = x['line'].split(':')
+            w('| %s | %s | %d | %s | %s | %s | %d |' % (short[line], d, x['position'], x['pdf'], x['export'], x['code'], x['trips']))
+        w('')
+    for x in log.get('ambiguous', []):
+        line, d = x['line'].split(':')
+        w('- Line %s direction %s, %s: the export is not consistent with itself (%s). The site keeps %s, as the PDF prints.' % (short[line], d, x['stop'], '; '.join(x['export']), x['used']))
+    if log.get('ambiguous'):
+        w('')
+    if log.get('splits'):
+        w('One official name, two different stops. The site shows them as two stops and adds the line to the name:')
+        w('')
+        w('| Name | Stop 1 | Stop 2 | Apart |')
+        w('|---|---|---|---|')
+        for x in log['splits']:
+            s1, s2 = x['stops'][0], x['stops'][1]
+            w('| %s | code %s, Line %s | code %s, Line %s | %d m |' % (x['stop'], s1['code'], ', '.join(s1['lines']), s2['code'], ', '.join(s2['lines']), x['apart_m']))
+        w('')
+    added = []
+    for e, src in sources:
+        for d in src['directions']:
+            for s in d['stops']:
+                if s.get('added_from'):
+                    added.append((e['short_name'], d['headsign'], s['name']))
+    if added:
+        w('Stops added to a line because the export\'s trips call there and the PDF diagram for that direction does not show them (details in 4.5):')
+        w('')
+        for line, head, name in added:
+            w('- Line %s to %s: %s' % (line, head, name))
+        w('')
+    nocode = log.get('stops_without_code', [])
+    if nocode:
+        w('Stops with no official stop in the export (they keep their OpenStreetMap or approximate position): %s.' % '; '.join('%s (Line %s)' % (x['stop'], x['line']) for x in nocode))
+        w('')
+
+    # ---- 6.3
+    w('### 6.3 Times and route lines taken from the export')
+    w('')
+    tm = log.get('times', {})
+    w('- Times: of %d calls at stops with no printed time on the paired trips, %d take the export\'s minute; %d keep the estimate because a printed time next to them '
+      'differs from the export (6.1). Compared with the estimate the site makes without the export (in proportion to distance, rounded down), '
+      'the export is the same minute at %d, one minute later at %d and one minute earlier at %d; '
+      '%d differ by more than three minutes.' % (tm.get('between', 0), tm.get('taken', 0), tm.get('kept: printed time differs from the export', 0),
+                                                  tm.get('estimate +0', 0), tm.get('estimate -1', 0), tm.get('estimate +1', 0), tm.get('estimate off by more than 3', 0)))
+    rl = log.get('route_lines', {})
+    n_exp = sum(v for k, v in rl.items() if k.startswith('from the export'))
+    w('- Route lines: on the lines the export has in their current form, the route between two consecutive calls comes from the export for %d stretches; '
+      '%d stretches are not in it and are traced on OpenStreetMap.' % (n_exp, rl.get('no route in the export', 0)))
+    for lid, er in sorted(log.get('route_lines_earlier_route', {}).items()):
+        w('- Line %s is in the export on an earlier route. %d of its %d stretches run between two stops that are the same official stops and follow each other '
+          'directly in the export as well; those are drawn from the export. The other %d are traced on OpenStreetMap.' % (
+              short[lid], er['from_export'], er['from_export'] + er['traced'], er['traced']))
+    none = [short[l] for l in log.get('lines_without_route', [])]
+    if none:
+        w('- Not in the export at all, so traced on OpenStreetMap: Line %s.' % ', '.join(none))
+    off = log.get('stop_offset_from_route_line_m', {})
+    if off.get('stops'):
+        w('- In the export every stop lies within %.1f m of the route line of the trips that call there (median %.1f m).' % (off['max'], off['median']))
+    w('')
+    miss = log.get('route_lines_missing', [])
+    if miss:
+        w('Stretches not in the export: ' + '; '.join('Line %s, %s → %s (%s)' % (short[x['line'].split(':')[0]], x['from'], x['to'], x['why']) for x in miss) + '.')
+        w('')
+
+    # ---- 6.4
+    w('### 6.4 Terminal loops: one bus, printed in both directions')
+    w('')
+    w('On Lines 2, 6, 8 and 10 the PDF prints the loop at the end of the line twice: as the last rows of the outward table and as the first rows of the return table. '
+      'In the export the outward trip ends before the loop and the loop belongs to the return trip. The site keeps both trips as printed, links them '
+      '(`continues_as` and `block_id` in `trips.txt`), gives the shared stops the same minutes, and lists each bus once on a stop page.')
+    w('')
+    linked = defaultdict(int)
+    for t in trips:
+        if t.get('continues_as'):
+            linked[t['route_id']] += 1
+    if linked:
+        w('Linked trips: ' + ', '.join('Line %s %d' % (short[k], v) for k, v in sorted(linked.items(), key=lambda kv: [e['id'] for e, _ in sources].index(kv[0]))) + '.')
+        w('')
+    lost = log.get('site_calls_missing_in_export', [])
+    if lost:
+        by = defaultdict(list)
+        for x in lost:
+            by[x['line']].append(x['stop'])
+        w('Loop runs that the PDF prints and the export does not have (kept as printed):')
+        w('')
+        for k, v in by.items():
+            line, d = k.split(':')
+            w('- Line %s direction %s: %s … %s (%d stops), on one trip.' % (short[line], d, v[0], v[-1], len(v)))
+        w('')
+
+    # ---- 6.5
+    w('### 6.5 Positions: the export against OpenStreetMap and the approximation rules')
+    w('')
+    w('Before version 0.1.0 every stop position came from OpenStreetMap or from an approximation rule. Those positions are still worked out '
+      '(`data/source/stop_positions.json`) and are now only the fallback. For the stops that have an official position, this is how far the fallback is from it:')
+    w('')
+    pc = log.get('position_check', {})
+    names = {'osm': 'OpenStreetMap', 'approx': 'approximation rule'}
+    w('| Fallback source | Stops | Median distance to the official position | More than 50 m | More than 100 m | Largest |')
+    w('|---|---|---|---|---|---|')
+    for k, v in sorted(pc.get('by_previous_source', {}).items()):
+        w('| %s | %d | %d m | %d | %d | %d m |' % (names.get(k, k), v['stops'], v['median_m'], v['over_50m'], v['over_100m'], v['max_m']))
+    w('')
+    far = [x for x in pc.get('further_than_50m', []) if (x.get('old_src') or '').startswith('osm')]
+    if far:
+        w('OpenStreetMap stop points more than 50 m from the official position of the stop with that name. The site now uses the official position; '
+          'one of the two is wrong, the stop has moved, or two stops share the name (as at Patela). Worth a look on the ground, the university stops first:')
+        w('')
+        w('| Stop | Lines | OpenStreetMap is away by | Found in OpenStreetMap by |')
+        w('|---|---|---|---|')
+        for x in far:
+            w('| %s | %s | %d m | %s |' % (x['name'], ', '.join(x['lines']), x['m'], 'order' if x['old_src'] == 'osm:order' else 'name'))
+        w('')
 
 
 if __name__ == '__main__':

@@ -80,6 +80,7 @@
   "Read from an image-only PDF. Every time was read by two independent methods (OCR of each row, and a nearest-neighbour reader trained on this page's own digits) and then compared cell by cell with the image.",
   "Direction 1, weekday block: the last column of the PDF grid has only dashes (no trips) and is not transcribed.",
   "Towards Fonte de Esgueira the timetable has a row \"Igreja Quintãs B\" (first stop of the trips that start in Quintãs) that the stop diagram for this direction does not show. It was added to the stop list just before R. de José Rosas and is only served by the trips that print a time for it.",
+  "Towards Fonte de Esgueira, the trips that start at Igreja Quintãs B also call at Cabeço Quintãs B, R. do Lamarão B and R. da Charca B before R. de José Rosas (the same road as in the other direction). The stop diagram for this direction does not show them. They come from the operator's GTFS export of August 2026, in which all ten such trips (six on weekdays, four at weekends) call there; trips that come from Verba do not. Added in version 0.1.0.",
   "Towards Verba B the timetable has a row \"Escola EB23 de Aradas\" (two school-day trips) that the stop diagram for this direction does not show. It was added between Largo Acácio Rosa B and Escola Primária Bom Sucesso B, mirroring its place in the other direction, and is only served by the trips that print a time for it.",
   "Towards Verba B, trips that continue to Verba have dashes at R. de José Rosas and Igreja Quintãs A. The three stops printed between those two in the diagram (Estação da Luz, R. Direita 2, R. Direita 1) are left out of those trips; Cabeço Quintãs B, R. do Lamarão B, R. da Charca B and R. do Lameirão B are kept, because they lie on the only road between Quintãs and Verba. This is a deduction, not something the PDF states.",
   "Weekday table towards Verba B, 12th column: 20:33 at Verba A, then 20:50 at R. do Rossio (17 minutes; other trips take 5 or 6). Kept exactly as printed."
@@ -116,6 +117,9 @@
      "zone": "Z2",
      "timed_only": true
     },
+    {"name": "Cabeço Quintãs B", "zone": "Z2", "added_from": "official GTFS export"},
+    {"name": "R. do Lamarão B", "zone": "Z2", "added_from": "official GTFS export"},
+    {"name": "R. da Charca B", "zone": "Z2", "added_from": "official GTFS export"},
     {"name": "R. de José Rosas", "zone": "Z2"},
     {"name": "Estação da Luz", "zone": "Z2"},
     {"name": "R. Direita 2", "zone": "Z2"},
@@ -206,6 +210,16 @@
       ["Av. Dr. Lourenço Peixinho - CTT A", "07:39 08:50 10:15 14:53 17:10 18:30"],
       ["Estação de Aveiro", "07:40 08:51 10:16 14:54 17:11 18:31"],
       ["Fonte de Esgueira", "07:46 08:57 10:22 15:00 17:17 18:37"]
+     ]
+    }
+   ],
+   "not_served": [
+    {
+     "when_trip_lacks": "Igreja Quintãs B",
+     "stops": [
+      "Cabeço Quintãs B",
+      "R. do Lamarão B",
+      "R. da Charca B"
      ]
     }
    ]

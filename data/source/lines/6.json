@@ -51,6 +51,7 @@
  "report_notes": [
   "Read from an image-only PDF. Every time was read by two independent methods (OCR of each row, and a nearest-neighbour reader trained on this page's own digits) and then compared cell by cell with the image.",
   "Towards Escolas Velhas Oliveirinha A, three weekday trips have a dash at Granja - Bica and take 2 minutes from Escolas Velhas Oliveirinha B to Cruzeiro da Feira (the trips through Granja take 7). They cannot run the Granja loop in 2 minutes, so the loop stops (R. Melões 1, R. Melões / Fonte, R. Melões / Granja de Cima, R. Picoto / Carrajoa, R. Picoto, Picoto / Urbanização) are left out of those trips. This is a deduction from the printed times, not something the PDF states.",
+  "The operator's GTFS export of August 2026 confirms that deduction and shows those three trips calling at Largo da Feira B between Escolas Velhas Oliveirinha B and Cruzeiro da Feira. The stop diagram does not list that stop; it was added for those trips in version 0.1.0.",
   "Weekday table towards Escolas Velhas Oliveirinha A, 2nd column: 08:52 at Escolas Solposto B and 09:05 at Escolas Velhas Oliveirinha B (13 minutes; other trips take 8 or 9). Kept exactly as printed."
  ],
  "directions": [
@@ -196,6 +197,7 @@
     {"name": "R. Picoto / Carrajoa", "zone": "Z2"},
     {"name": "R. Picoto", "zone": "Z2"},
     {"name": "Picoto / Urbanização", "zone": "Z2"},
+    {"name": "Largo da Feira B", "zone": "Z2", "added_from": "official GTFS export"},
     {"name": "Cruzeiro da Feira", "zone": "Z2"},
     {"name": "Largo da Feira A", "zone": "Z2"},
     {"name": "Escolas Velhas Oliveirinha A", "zone": "Z2"}
@@ -252,6 +254,12 @@
       "R. Picoto / Carrajoa",
       "R. Picoto",
       "Picoto / Urbanização"
+     ]
+    },
+    {
+     "when_trip_serves": "Granja - Bica",
+     "stops": [
+      "Largo da Feira B"
      ]
     }
    ]

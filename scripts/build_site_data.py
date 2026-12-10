@@ -2,12 +2,12 @@
 """Turn the GTFS files in data/gtfs/ into the compact JSON the website loads.
 
   data/network.json      lines, stops, day types (services) and footnotes
-  data/lines/<id>.json   one file per line: stop order, path, every trip's times
+  data/lines/<id>.json   one file per line: stop order, the route between stops, every trip's times
   data/places.json       campus buildings and key places with their nearest stops
 
 It reads only the GTFS files plus optional extras from data/source/ (timetable edition and
-"valid from" text, footnote wording, place list). If the official GTFS feed is ever published
-it can be dropped into data/gtfs/ and this script run again.
+"valid from" text, footnote wording, place list, where the official export came from) and
+version.json (the release number shown on the About page).
 
 Standard library only.   Usage: python3 scripts/build_site_data.py
 """
@@ -22,6 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from lib_names import slug, split_side
 from lib_calendar import GROUPS, NOTES
+from lib_feed import Overlay
 
 ROOT = os.path.dirname(HERE)
 GTFS = os.path.join(ROOT, 'data', 'gtfs')
@@ -105,16 +106,24 @@ def main():
         name = s['stop_name']
         base, side = split_side(name)
         side = s.get('platform_code') or side
+        # Two different stops can carry the same official name (Patela A on Line 6 and on Line 7).
+        # stop_desc tells them apart, and is shown after the name: "Patela A (Linha 7)".
+        desc = s.get('stop_desc', '')
+        if desc:
+            name = '%s (%s)' % (name, desc)
+            base = '%s (%s)' % (base, desc)
         gid = slug(base)
         has = s.get('stop_lat') not in (None, '') and s.get('stop_lon') not in (None, '')
         psrc = s.get('position_source', '')
         entry = {'n': name, 'g': gid, 'z': s.get('zone_id', ''), 'l': []}
         if side:
             entry['s'] = side
+        if s.get('stop_code'):
+            entry['c'] = s['stop_code']          # the operator's own code for this stop
         if has:
             entry['lat'] = round(float(s['stop_lat']), 6)
             entry['lon'] = round(float(s['stop_lon']), 6)
-        if psrc.startswith('approx') or psrc == 'osm:order' or not has:
+        if psrc.startswith('approx') or psrc in ('osm:order', 'feed:alias') or not has:
             entry['ap'] = 'missing' if not has else (psrc.split(':', 1)[1] if ':' in psrc else 'approx')
         stop_out[sid] = entry
         g = groups.setdefault(gid, {'n': base, 'stops': []})
@@ -151,7 +160,12 @@ def main():
         st_by_trip.setdefault(st['trip_id'], []).append(st)
     shape_pts = {}
     for sh in shapes:
-        shape_pts.setdefault(sh['shape_id'], []).append((int(sh['shape_pt_sequence']), round(float(sh['shape_pt_lat']), 5), round(float(sh['shape_pt_lon']), 5)))
+        shape_pts.setdefault(sh['shape_id'], []).append((int(sh['shape_pt_sequence']), round(float(sh['shape_pt_lat']), 5), round(float(sh['shape_pt_lon']), 5),
+                                                         float(sh['shape_dist_traveled']) if sh.get('shape_dist_traveled', '') != '' else None))
+    for v in shape_pts.values():
+        v.sort()
+    trip_ref = {}                              # trip id -> (line, direction index, trip index) in the JSON
+    pending = []                               # (trip dict, stop index, [continuation trip ids])
 
     os.makedirs(os.path.join(OUT, 'lines'), exist_ok=True)
     lines_out = []
@@ -182,22 +196,38 @@ def main():
                 index_of = None
             timed = [0] * len(order)
             tout = []
+            segs = {}
             for t in dtrips:
                 sts = sorted(st_by_trip.get(t['trip_id'], []), key=lambda x: int(x['stop_sequence']))
                 arr = [None] * len(order)
                 unc = []
                 pos = 0
+                idx = []
                 for st in sts:
                     if index_of is not None:
                         i = index_of[int(st['stop_sequence'])]
                     else:
                         i = order.index(st['stop_id'], pos)
                         pos = i + 1
+                    idx.append(i)
                     arr[i] = minutes(st['departure_time'] or st['arrival_time'])
                     if st.get('timepoint', '1') != '0':
                         timed[i] = 1
                     if st.get('uncertain'):
                         unc.append(i)
+                # the route between each two consecutive calls, cut from the trip's shape by distance (kept once per pair)
+                pts = shape_pts.get(t.get('shape_id') or '', [])
+                for (a, ia), (b2, ib) in zip(zip(sts, idx), zip(sts[1:], idx[1:])):
+                    key = '%d-%d' % (ia, ib)
+                    if key in segs or not pts or a.get('shape_dist_traveled', '') == '' or b2.get('shape_dist_traveled', '') == '':
+                        continue
+                    da, db = float(a['shape_dist_traveled']), float(b2['shape_dist_traveled'])
+                    piece = []
+                    for _, la, lo, d in pts:
+                        if d is not None and da - 0.06 <= d <= db + 0.06 and (not piece or piece[-1] != [la, lo]):
+                            piece.append([la, lo])
+                    if len(piece) > 1:
+                        segs[key] = piece
                 trip = {'s': t['service_id'], 't': arr}
                 col = t.get('timetable_column')
                 if col:
@@ -206,16 +236,18 @@ def main():
                     trip['k'] = t['connects_with']      # the PDF marks this departure as connecting with that line
                 if unc:
                     trip['u'] = unc
+                if t.get('continues_as'):
+                    # "tripid@stop_sequence ...": from that stop on, this trip is the same bus as the start of another trip
+                    parts = [p.split('@') for p in t['continues_as'].split()]
+                    first = min(int(p[1]) for p in parts)
+                    pending.append((trip, index_of[first] if index_of is not None else order.index(next(s['stop_id'] for s in sts if int(s['stop_sequence']) == first)), [p[0] for p in parts]))
                 tout.append((min(x for x in arr if x is not None), t['trip_id'], trip))
                 g = services.get(t['service_id'], {}).get('group', t['service_id'])
                 if g not in line_groups:
                     line_groups.append(g)
             tout.sort(key=lambda x: (x[0], x[1]))
-            shape_ids = {t.get('shape_id') for t in dtrips if t.get('shape_id')}
-            shape = []
-            if shape_ids:
-                sid = sorted(shape_ids)[0]
-                shape = [[la, lo] for _, la, lo in sorted(shape_pts.get(sid, []))]
+            for k, x in enumerate(tout):
+                trip_ref[x[1]] = (rid, len(dir_out), k)
             heads = {}
             for t in dtrips:
                 heads[t.get('trip_headsign', '')] = heads.get(t.get('trip_headsign', ''), 0) + 1
@@ -223,12 +255,18 @@ def main():
             sdir = next((d for d in src.get('directions', []) if str(d['direction_id']) == str(did)), None)
             if sdir:
                 headsign = sdir.get('headsign', headsign)
-            dir_out.append({'id': int(did), 'stops': order, 'timed': timed, 'shape': shape, 'trips': [x[2] for x in tout]})
+            dir_out.append({'id': int(did), 'stops': order, 'timed': timed, 'segs': segs, 'trips': [x[2] for x in tout]})
             dir_meta.append({'id': int(did), 'headsign': headsign, 'from': stop_out[order[0]]['n'] if order else '', 'stops': order})
             for sid in order:
                 if rid not in stop_out[sid]['l']:
                     stop_out[sid]['l'].append(rid)
         line_groups.sort(key=lambda g: (day_groups.get(g, {}).get('order', 9), g))
+        # x = [stop index, [direction index, trip index], ...]: from that stop on, the trip is the same bus as the start of those trips
+        for trip, first, tids in pending:
+            refs = [list(trip_ref[tid][1:]) for tid in tids if tid in trip_ref and trip_ref[tid][0] == rid]
+            if refs:
+                trip['x'] = [first] + refs
+        pending = []
         sizes[rid] = dump(os.path.join(OUT, 'lines', rid + '.json'), {'id': rid, 'dirs': dir_out})
         pdf = src.get('pdf', {})
         lines_out.append({
@@ -245,8 +283,16 @@ def main():
         for h in cal['holidays']:
             hol[h['date']] = {'pt': h['pt'], 'en': h['en']}
 
+    app = {'version': '', 'date': ''}
+    vpath = os.path.join(ROOT, 'version.json')
+    if os.path.exists(vpath):
+        app = json.load(open(vpath, encoding='utf-8'))
+    about = Overlay().about                     # where the official export came from (empty when it is not used)
+    export = {k: about.get(k, '') for k in ('publisher', 'start', 'end', 'provided_by')} if about else None
     network = {
         'generated': dt.date.today().isoformat(),
+        'app': {'version': app.get('version', ''), 'date': app.get('date', '')},
+        'export': export,
         'feed': {'start': feed.get('feed_start_date', ''), 'end': feed.get('feed_end_date', ''), 'version': feed.get('feed_version', '')},
         'agency': {'name': agency.get('agency_name', ''), 'url': agency.get('agency_url', ''), 'phone': agency.get('agency_phone', '')},
         'walk': {'factor': WALK_FACTOR, 'speed': WALK_SPEED},
