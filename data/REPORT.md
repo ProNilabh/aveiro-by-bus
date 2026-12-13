@@ -1,8 +1,8 @@
 # Data report
 
-Generated 2026-12-10 by `scripts/make_report.py`. It lists every correction made while reading the official timetables, every cell that could not be read with certainty, every stop placed by an approximation rule, and everything that did not match.
+Generated 2026-12-13 by `scripts/make_report.py`. It lists every correction made while reading the official timetables, every cell that could not be read with certainty, every stop placed by an approximation rule, and everything that did not match.
 
-Release 0.1.0 (2026-12-10).
+Release 0.2.0 (2026-12-13).
 
 Which source decides what: the Aveirobus timetable PDFs for lines, times, day types and validity dates, always; `official_stop_names.txt` for spellings; the operator's GTFS export shared by the Câmara Municipal de Aveiro (section 6) for which stop of a pair a line calls at, stop positions, route lines and times at stops with no printed time; OpenStreetMap for the map, the campus, and the few stops and routes the export does not have.
 
@@ -362,9 +362,12 @@ Feed window: 2026-12-01 to 2027-08-31. Outside it the site says it has no data.
 | WD_J | Dias úteis | Realiza-se apenas do início da época escolar até 30 de junho | 144 |
 | WD_NE | Dias úteis | Só fora do período escolar (nos dias escolares o serviço inclui mais paragens) | 80 |
 | WD_Q | Dias úteis | Escolar 4.ª e 6.ª feira – realiza-se à 4.ª e 6.ª feira no período coincidente com o calendário escolar em vigor | 44 |
+| WD_S1 | Dias úteis |  (trips that do not run on the special days of 5.1) | 186 |
 | WD_T | Dias úteis | Escolar 2.ª, 3.ª e 5.ª feira – realiza-se à 2.ª, 3.ª e 5.ª feira no período coincidente com o calendário escolar em vigor | 64 |
 | WD_XAUG | Dias úteis (exceto agosto) |  | 166 |
+| WD_XAUG_S1 | Dias úteis (exceto agosto) |  (trips that do not run on the special days of 5.1) | 164 |
 | WE | Fim de semana e feriados |  | 86 |
+| WE_S1 | Fim de semana e feriados |  (trips that do not run on the special days of 5.1) | 84 |
 
 Assumptions (all can be changed in `data/source/calendar.json`):
 
@@ -374,6 +377,48 @@ Assumptions (all can be changed in `data/source/calendar.json`):
 - School year 2026/2027 (Despacho n.º 8368/2024, de 25 de julho, alterado pelos Despachos n.º 9989/2025 e n.º 10430/2026): terms 2026-09-11 to 2026-12-15; 2027-01-04 to 2027-03-19; 2027-04-05 to 2027-06-11; breaks inside terms 2027-02-08 to 2027-02-10.
   - Classes started between 11 and 15 September 2026 (each school chose); 11 September is used. Secondary science-humanities courses started on 21 September 2026. Both dates are before the feed window, so they change nothing in the current data.
   - Classes end on 4 June 2027 (years 9, 11, 12), 11 June 2027 (years 5-8, 10) and 30 June 2027 (pre-school, years 1-4). 11 June is used for 'Escolar' trips.
+
+### 5.1 Days changed by a notice from Aveirobus
+
+Listed in `data/source/calendar.json` under `special_days`. A trip that does not run on such a day keeps its place in the line timetable; the trip planner and the stop pages leave it out on that day.
+
+**Aveirobus notice 'Horários de 24, 25, 31 de dezembro e 1 de janeiro', dated 3 December 2026**
+
+- 2026-12-25: 12 of the 136 trips of that day run (Line Ferry 12).
+- 2027-01-01: 12 of the 136 trips of that day run (Line Ferry 12).
+- 2026-12-24: 278 of the 342 trips of that day run.
+- 2026-12-31: 278 of the 342 trips of that day run.
+
+Last departures (the same on 2026-12-24 and 2026-12-31). Each time in the notice was matched to exactly one trip of the weekday timetable; the trips of the same line and direction that start later do not run.
+
+| Line | Direction | Last departure in the notice | Printed in the timetable | Trips that do not run (start time, from) |
+|---|---|---|---|---|
+| 1 | 0 | 18:30 EB23 Rio Novo Príncipe | yes | 19:20 EB23 Rio Novo Príncipe; 20:20 EB23 Rio Novo Príncipe; 21:20 EB23 Rio Novo Príncipe |
+| 1 | 1 | 18:25 R. de Ovar - Urbanização Santiago | yes | 19:20 R. de Ovar - Urbanização Santiago; 20:10 R. de Ovar - Urbanização Santiago; 21:10 R. de Ovar - Urbanização Santiago; 22:20 R. de Ovar - Urbanização Santiago |
+| 2 | 1 | 18:35 R. Dr. Mário Sacramento A | yes | 18:55 Capela de Aradas B; 19:50 Capela de Aradas B; 21:16 Capela de Aradas B; 22:45 R. Dr. Mário Sacramento A |
+| 2 | 0 | 18:20 Monte Cacia | yes | 19:14 Monte Cacia; 20:40 Monte Cacia; 22:05 Monte Cacia |
+| 3 | 0 | 18:14 R. do Padrão A | yes | 19:25 R. do Padrão A; 21:25 R. do Padrão A; 23:10 R. do Padrão A |
+| 3 | 1 | 18:33 Travessa Eucalipto (the notice calls it "Eucalipto B") | yes | 20:08 Travessa Eucalipto; 22:08 Travessa Eucalipto |
+| 4 | 0 | 18:35 EB1 de Eixo | yes | 19:20 EB1 de Eixo; 19:50 R. Direita do Carregal A; 21:40 EB1 de Eixo; 22:10 R. Direita do Carregal A |
+| 4 | 1 | 18:30 R. de Ovar - Urbanização Santiago | yes | 19:20 R. de Ovar - Urbanização Santiago; 20:10 R. de Ovar - Urbanização Santiago; 21:00 R. de Ovar - Urbanização Santiago; 22:30 R. de Ovar - Urbanização Santiago; 23:30 R. de Ovar - Urbanização Santiago |
+| 5 | 0 | 18:05 Colégio D. José I | yes | 19:05 Colégio D. José I; 20:30 Colégio D. José I |
+| 5 | 1 | 18:35 R. de Ovar - Urbanização Santiago | yes | 20:00 R. de Ovar - Urbanização Santiago |
+| 6 | 0 | 17:45 Escolas Velhas Oliveirinha B | yes | 19:15 Escolas Velhas Oliveirinha B |
+| 6 | 1 | 18:35 R. de Ovar - Urbanização Santiago | yes | 20:00 R. de Ovar - Urbanização Santiago |
+| 7 | 0 | 18:25 Fonte de Esgueira | yes | 20:00 Fonte de Esgueira |
+| 7 | 1 | 19:05 Colégio D. José I | yes | 20:45 Colégio D. José I |
+| 8 | 0 | 19:12 São Bento - Póvoa do Valado A | yes | 20:50 São Bento - Póvoa do Valado A; 22:20 São Bento - Póvoa do Valado A |
+| 8 | 1 | 18:35 Fonte de Esgueira | yes | 20:10 Fonte de Esgueira; 21:40 Fonte de Esgueira; 23:10 Fonte de Esgueira |
+| 10 | 0 | 18:02 Verba A | yes | 19:04 Verba A; 20:45 Verba A; 22:46 Igreja Quintãs B |
+| 10 | 1 | 18:20 Fonte de Esgueira | yes | 19:20 Fonte de Esgueira; 20:00 Fonte de Esgueira; 21:40 Fonte de Esgueira; 23:25 Fonte de Esgueira |
+| 11 | 0 | 17:23 Terminal Rodoviário de Aveiro (Cais 1) | yes | 18:00 Terminal Rodoviário de Aveiro (Cais 1); 18:40 Terminal Rodoviário de Aveiro (Cais 1) |
+| 11 | 1 | 17:41 Universidade - Crasto | yes | 18:18 Universidade - Crasto; 18:58 Universidade - Crasto |
+| Azul | 0 | 18:00 Terminal Rodoviário de Aveiro (Cais 2) | yes | 19:10 Terminal Rodoviário de Aveiro (Cais 2); 20:20 Terminal Rodoviário de Aveiro (Cais 2); 21:30 Terminal Rodoviário de Aveiro (Cais 2); 22:40 Terminal Rodoviário de Aveiro (Cais 2) |
+| Verde | 0 | 18:35 Terminal Rodoviário de Aveiro (Cais 2) | yes | 19:45 Terminal Rodoviário de Aveiro (Cais 2); 20:55 Terminal Rodoviário de Aveiro (Cais 2); 22:05 Terminal Rodoviário de Aveiro (Cais 2) |
+| Ferry | 0 | 18:05 S. Jacinto | yes | 18:45 S. Jacinto; 19:40 S. Jacinto; 22:30 S. Jacinto |
+| Ferry | 1 | 18:30 Forte da Barra | yes | 19:15 Forte da Barra; 20:10 Forte da Barra; 23:30 Forte da Barra |
+
+How the notice was read: "os serviços realizar-se-ão sendo que as últimas carreiras serão" is taken to mean that the normal timetable of the day applies up to and including the departure named for each line and direction. Line 12 has no trips on these days (school holidays) and is not in the notice.
 
 ## 6. The operator's GTFS export
 

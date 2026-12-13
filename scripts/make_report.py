@@ -382,9 +382,13 @@ def main():
     attr = {r['service_id']: r for r in read('calendar_attributes.txt')}
     w('| Service | Printed day type | Footnote | Days it runs in the window |')
     w('|---|---|---|---|')
+    sp_path = os.path.join(SRC, 'special_days_log.json')
+    special = json.load(open(sp_path, encoding='utf-8')) if os.path.exists(sp_path) else {'services': {}, 'days': []}
     for sid in used:
         g, n = attr[sid]['service_group'], attr[sid]['service_note']
-        w('| %s | %s | %s | %d |' % (sid, GROUPS[g]['pt'], NOTES[n]['pt'] if n else '', len(cal.dates(g, n))))
+        taken = [x for x in special['services'].get(sid, ['', '', []])[2] if dt.date.fromisoformat(x) in cal.dates(g, n)]
+        w('| %s | %s | %s | %d |' % (sid, GROUPS[g]['pt'], (NOTES[n]['pt'] if n else '') + (' (trips that do not run on the special days of 5.1)' if sid in special['services'] else ''),
+                                     len(cal.dates(g, n)) - len(taken)))
     w('')
     w('Assumptions (all can be changed in `data/source/calendar.json`):')
     w('')
@@ -400,6 +404,41 @@ def main():
         for a in sy.get('assumptions', []):
             w('  - %s' % a)
     w('')
+
+    w('### 5.1 Days changed by a notice from Aveirobus')
+    w('')
+    if not special['days']:
+        w('None.')
+        w('')
+    else:
+        w('Listed in `data/source/calendar.json` under `special_days`. A trip that does not run on such a day keeps its place in the line timetable; '
+          'the trip planner and the stop pages leave it out on that day.')
+        w('')
+        line_name = {entry['id']: entry['short_name'] for entry, _ in sources}
+        for src_text in sorted({e['source'] for e in special['days']}):
+            w('**%s**' % src_text)
+            w('')
+            for e in [x for x in special['days'] if x['source'] == src_text]:
+                w('- %s: %d of the %d trips of that day run%s.' % (e['date'], e['running_before'] - len(e['cancelled']), e['running_before'],
+                    '' if e['last'] else ' (' + ', '.join('Line %s %d' % (line_name.get(k, k), v) for k, v in sorted(e['kept'].items())) + ')'))
+            lasts = [e for e in special['days'] if e['source'] == src_text and e['last']]
+            if lasts:
+                e = lasts[0]
+                same = all([(x['line'], x['direction'], x['trip'], x['not_running']) for x in o['last']] == [(x['line'], x['direction'], x['trip'], x['not_running']) for x in e['last']] for o in lasts)
+                w('')
+                w('Last departures%s. Each time in the notice was matched to exactly one trip of the weekday timetable; the trips of the same line and direction that start later do not run.' % (
+                    ' (the same on %s)' % ' and '.join(o['date'] for o in lasts) if same else ' on ' + e['date']))
+                w('')
+                w('| Line | Direction | Last departure in the notice | Printed in the timetable | Trips that do not run (start time, from) |')
+                w('|---|---|---|---|---|')
+                for x in e['last']:
+                    w('| %s | %s | %s %s%s | %s | %s |' % (line_name.get(x['line'], x['line']), x['direction'], x['time'], x['stop'],
+                        ' (the notice calls it "%s")' % x['printed_as'] if x['printed_as'] else '', 'yes' if x['printed'] else 'no (≈ time)',
+                        '; '.join('%s %s' % (t[1], t[2]) for t in x['not_running']) or 'none'))
+                w('')
+        w('How the notice was read: "os serviços realizar-se-ão sendo que as últimas carreiras serão" is taken to mean that the normal timetable of the day applies '
+          'up to and including the departure named for each line and direction. Line 12 has no trips on these days (school holidays) and is not in the notice.')
+        w('')
 
     if overlay.present:
         export_section(w, overlay, sources, stops, trips, stop_times)

@@ -18,6 +18,8 @@ Checks:
      times around them, every trip has a route line, linked trips (same bus carrying on) agree
  10. the release number is the same in version.json, the data, sw.js and README.md
  11. every drawn route reaches the stops it calls at (a stop more than 25 m from its route is listed)
+ 12. special days (calendar.json): on each one the GTFS files run exactly what the notice says
+ 13. every language has every interface text, with the same {placeholders} as the English one
 
 Exit code 0 = no errors (warnings are listed). Standard library only.
 """
@@ -323,6 +325,51 @@ def main():
     if not off:
         ok('11. every drawn route reaches the stops it calls at, within 25 m')
 
+    # ---- 12. special days, checked from the GTFS files alone
+    import datetime as _dt
+    wk = ('monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday')
+    def runs(sid, day):
+        ymd = day.strftime('%Y%m%d')
+        for cd in cal_dates:
+            if cd['service_id'] == sid and cd['date'] == ymd:
+                return cd['exception_type'] == '1'
+        c = next((c for c in calendar if c['service_id'] == sid), None)
+        return bool(c) and c['start_date'] <= ymd <= c['end_date'] and c[wk[day.weekday()]] == '1'
+    ferry = {r['route_id'] for r in read('routes.txt') if r['route_type'] == '4'}
+    hmin = lambda x: int(x[:2]) * 60 + int(x[3:5])
+    n_days = bad = 0
+    for notice in cal.raw.get('special_days', []):
+        for rule in notice['rules']:
+            for ds in rule['dates']:
+                day = _dt.date.fromisoformat(ds)
+                n_days += 1
+                today = [t for t in trips if runs(t['service_id'], day)]
+                start = lambda t: hmin(st_by_trip[t['trip_id']][0]['departure_time'])
+                if 'bus' in rule.get('no_service', []):
+                    left = [t['trip_id'] for t in today if t['route_id'] not in ferry]
+                    if left:
+                        bad += 1
+                        err('12. %s: the notice says no buses run, but %d bus trips do (%s ...)' % (ds, len(left), left[0]))
+                for w_ in rule.get('only_between', []):
+                    a, b_ = hmin(w_["from"]), hmin(w_["to"])
+                    out = [t['trip_id'] for t in today if t['route_id'] in w_['lines'] and not a <= start(t) <= b_]
+                    inside = [t for t in today if t['route_id'] in w_['lines']]
+                    if out or not inside:
+                        bad += 1
+                        err('12. %s: lines %s should run only between %s and %s (%d trips outside, %d inside)' % (ds, w_['lines'], w_['from'], w_['to'], len(out), len(inside)))
+                for ld in rule.get('last_departures', []):
+                    mine = [t for t in today if t['route_id'] == ld['line'] and int(t['direction_id']) == ld['direction']]
+                    last = max(mine, key=start) if mine else None
+                    hit = last and any(stop_by_id[r['stop_id']]['stop_name'] == ld['stop'] and r['departure_time'][:5] == ld['time'] for r in st_by_trip[last['trip_id']])
+                    if not hit:
+                        bad += 1
+                        err('12. %s: line %s direction %s: the last trip of the day is not the %s from %s named in the notice' % (ds, ld['line'], ld['direction'], ld['time'], ld['stop']))
+    if n_days and not bad:
+        ok('12. special days: on %d days the GTFS files run exactly what the notices say' % n_days)
+
+    # ---- 13. interface texts
+    check_languages()
+
     # optional: re-read the text PDFs
     check_image_readings(sources)
     if args.pdf_dir:
@@ -405,6 +452,45 @@ def check_export(overlay, stops, trips, st_by_trip):
     if not bad:
         ok('9. official export: %d stop positions and codes, %d times at stops without a printed time (%d more are estimated), %d trips carry on as another trip (%d links), all consistent' % (
             sum(1 for s in stops if s.get('position_source', '').startswith('feed')), n_feed, n_est, sum(1 for t in trips if t.get('continues_as')), n_link))
+
+
+def check_languages():
+    """13. js/i18n.js (English, Portuguese) and js/lang/*.js: same keys, same {placeholders}."""
+    import glob
+    line = re.compile(r"""^\s*'([A-Za-z0-9_.\- ()çãéíáõúÇ/]+)':\s*(['"])(.*)\2,\s*$""")
+    def texts(lines):
+        out = {}
+        for l in lines:
+            m = line.match(l)
+            if m:
+                out[m.group(1)] = m.group(3)
+        return out
+    src = open(os.path.join(ROOT, 'js', 'i18n.js'), encoding='utf-8').read().split('\n')
+    a, b = src.index('  en: {'), src.index('  pt: {')
+    langs = {'en': texts(src[a:b]), 'pt': texts(src[b:])}
+    for f in sorted(glob.glob(os.path.join(ROOT, 'js', 'lang', '*.js'))):
+        langs[os.path.basename(f)[:-3]] = texts(open(f, encoding='utf-8').read().split('\n'))
+    holes = lambda x: sorted(re.findall(r'\{\w+\}', x))
+    en, bad = langs['en'], 0
+    for lg, d in sorted(langs.items()):
+        missing = sorted(k for k in en if k not in d)
+        extra = sorted(k for k in d if k not in en and not re.match(r'(g|n|hol)\.', k))
+        differ = sorted(k for k in en if k in d and holes(d[k]) != holes(en[k]))
+        for k in missing:
+            bad += 1; err('13. language %s has no text for %s' % (lg, k))
+        for k in extra:
+            bad += 1; err('13. language %s has a text the English list does not have: %s' % (lg, k))
+        for k in differ:
+            bad += 1; err('13. language %s, %s: the {placeholders} differ from the English text' % (lg, k))
+    listed = set(re.findall(r"\{ id: '(\w+)'", '\n'.join(src)))
+    if listed != set(langs):
+        bad += 1; err('13. the languages listed in js/i18n.js (%s) are not the ones that have texts (%s)' % (sorted(listed), sorted(langs)))
+    sw = open(os.path.join(ROOT, 'sw.js'), encoding='utf-8').read()
+    for lg in langs:
+        if lg not in ('en', 'pt') and ('js/lang/%s.js' % lg) not in sw:
+            bad += 1; err('13. js/lang/%s.js is not in the offline file list of sw.js' % lg)
+    if not bad:
+        ok('13. %d languages (%s), %d interface texts each, same placeholders' % (len(langs), ', '.join(sorted(langs)), len(en)))
 
 
 def check_version():

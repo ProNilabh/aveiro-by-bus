@@ -1,0 +1,1649 @@
+{
+ "_about": "Written by scripts/build_gtfs.py from \"special_days\" in calendar.json. Do not edit.",
+ "services": {
+  "WD_S1": [
+   "WD",
+   "",
+   [
+    "2026-12-24",
+    "2026-12-31"
+   ]
+  ],
+  "WD_XAUG_S1": [
+   "WD_XAUG",
+   "",
+   [
+    "2026-12-24",
+    "2026-12-31"
+   ]
+  ],
+  "WE_S1": [
+   "WE",
+   "",
+   [
+    "2026-12-25",
+    "2027-01-01"
+   ]
+  ]
+ },
+ "days": [
+  {
+   "notice": "natal-ano-novo-2026",
+   "source": "Aveirobus notice 'Horários de 24, 25, 31 de dezembro e 1 de janeiro', dated 3 December 2026",
+   "date": "2026-12-25",
+   "cancelled": [
+    "1-0-WE-01",
+    "1-0-WE-02",
+    "1-0-WE-03",
+    "1-0-WE-04",
+    "1-1-WE-01",
+    "1-1-WE-02",
+    "1-1-WE-03",
+    "1-1-WE-04",
+    "10-0-WE-01",
+    "10-0-WE-02",
+    "10-0-WE-03",
+    "10-0-WE-04",
+    "10-0-WE-05",
+    "10-0-WE-06",
+    "10-1-WE-01",
+    "10-1-WE-02",
+    "10-1-WE-03",
+    "10-1-WE-04",
+    "10-1-WE-05",
+    "10-1-WE-06",
+    "2-0-WE-01",
+    "2-0-WE-02",
+    "2-0-WE-03",
+    "2-0-WE-04",
+    "2-0-WE-05",
+    "2-0-WE-06",
+    "2-1-WE-01",
+    "2-1-WE-02",
+    "2-1-WE-03",
+    "2-1-WE-04",
+    "2-1-WE-05",
+    "2-1-WE-06",
+    "3-0-WE-01",
+    "3-0-WE-02",
+    "3-0-WE-03",
+    "3-0-WE-04",
+    "3-1-WE-01",
+    "3-1-WE-02",
+    "3-1-WE-03",
+    "3-1-WE-04",
+    "4-0-WE-01",
+    "4-0-WE-02",
+    "4-0-WE-03",
+    "4-0-WE-04",
+    "4-0-WE-05",
+    "4-0-WE-06",
+    "4-1-WE-01",
+    "4-1-WE-02",
+    "4-1-WE-03",
+    "4-1-WE-04",
+    "4-1-WE-05",
+    "4-1-WE-06",
+    "5-0-WE-01",
+    "5-0-WE-02",
+    "5-0-WE-03",
+    "5-0-WE-04",
+    "5-1-WE-01",
+    "5-1-WE-02",
+    "5-1-WE-03",
+    "5-1-WE-04",
+    "6-0-WE-01",
+    "6-0-WE-02",
+    "6-0-WE-03",
+    "6-0-WE-04",
+    "6-1-WE-01",
+    "6-1-WE-02",
+    "6-1-WE-03",
+    "6-1-WE-04",
+    "7-0-WE-01",
+    "7-0-WE-02",
+    "7-0-WE-03",
+    "7-0-WE-04",
+    "7-1-WE-01",
+    "7-1-WE-02",
+    "7-1-WE-03",
+    "7-1-WE-04",
+    "8-0-WE-01",
+    "8-0-WE-02",
+    "8-0-WE-03",
+    "8-0-WE-04",
+    "8-0-WE-05",
+    "8-0-WE-06",
+    "8-1-WE-01",
+    "8-1-WE-02",
+    "8-1-WE-03",
+    "8-1-WE-04",
+    "8-1-WE-05",
+    "8-1-WE-06",
+    "azul-0-WE-01",
+    "azul-0-WE-02",
+    "azul-0-WE-03",
+    "azul-0-WE-04",
+    "azul-0-WE-05",
+    "azul-0-WE-06",
+    "azul-0-WE-07",
+    "azul-0-WE-08",
+    "azul-0-WE-09",
+    "azul-0-WE-10",
+    "azul-0-WE-11",
+    "ferry-0-WE-01",
+    "ferry-0-WE-02",
+    "ferry-0-WE-09",
+    "ferry-0-WE-10",
+    "ferry-0-WE-11",
+    "ferry-0-WE-12",
+    "ferry-0-WE-13",
+    "ferry-1-WE-01",
+    "ferry-1-WE-02",
+    "ferry-1-WE-09",
+    "ferry-1-WE-10",
+    "ferry-1-WE-11",
+    "ferry-1-WE-12",
+    "ferry-1-WE-13",
+    "verde-0-WE-01",
+    "verde-0-WE-02",
+    "verde-0-WE-03",
+    "verde-0-WE-04",
+    "verde-0-WE-05",
+    "verde-0-WE-06",
+    "verde-0-WE-07",
+    "verde-0-WE-08",
+    "verde-0-WE-09",
+    "verde-0-WE-10",
+    "verde-0-WE-11"
+   ],
+   "last": [],
+   "kept": {
+    "ferry": 12
+   },
+   "running_before": 136
+  },
+  {
+   "notice": "natal-ano-novo-2026",
+   "source": "Aveirobus notice 'Horários de 24, 25, 31 de dezembro e 1 de janeiro', dated 3 December 2026",
+   "date": "2027-01-01",
+   "cancelled": [
+    "1-0-WE-01",
+    "1-0-WE-02",
+    "1-0-WE-03",
+    "1-0-WE-04",
+    "1-1-WE-01",
+    "1-1-WE-02",
+    "1-1-WE-03",
+    "1-1-WE-04",
+    "10-0-WE-01",
+    "10-0-WE-02",
+    "10-0-WE-03",
+    "10-0-WE-04",
+    "10-0-WE-05",
+    "10-0-WE-06",
+    "10-1-WE-01",
+    "10-1-WE-02",
+    "10-1-WE-03",
+    "10-1-WE-04",
+    "10-1-WE-05",
+    "10-1-WE-06",
+    "2-0-WE-01",
+    "2-0-WE-02",
+    "2-0-WE-03",
+    "2-0-WE-04",
+    "2-0-WE-05",
+    "2-0-WE-06",
+    "2-1-WE-01",
+    "2-1-WE-02",
+    "2-1-WE-03",
+    "2-1-WE-04",
+    "2-1-WE-05",
+    "2-1-WE-06",
+    "3-0-WE-01",
+    "3-0-WE-02",
+    "3-0-WE-03",
+    "3-0-WE-04",
+    "3-1-WE-01",
+    "3-1-WE-02",
+    "3-1-WE-03",
+    "3-1-WE-04",
+    "4-0-WE-01",
+    "4-0-WE-02",
+    "4-0-WE-03",
+    "4-0-WE-04",
+    "4-0-WE-05",
+    "4-0-WE-06",
+    "4-1-WE-01",
+    "4-1-WE-02",
+    "4-1-WE-03",
+    "4-1-WE-04",
+    "4-1-WE-05",
+    "4-1-WE-06",
+    "5-0-WE-01",
+    "5-0-WE-02",
+    "5-0-WE-03",
+    "5-0-WE-04",
+    "5-1-WE-01",
+    "5-1-WE-02",
+    "5-1-WE-03",
+    "5-1-WE-04",
+    "6-0-WE-01",
+    "6-0-WE-02",
+    "6-0-WE-03",
+    "6-0-WE-04",
+    "6-1-WE-01",
+    "6-1-WE-02",
+    "6-1-WE-03",
+    "6-1-WE-04",
+    "7-0-WE-01",
+    "7-0-WE-02",
+    "7-0-WE-03",
+    "7-0-WE-04",
+    "7-1-WE-01",
+    "7-1-WE-02",
+    "7-1-WE-03",
+    "7-1-WE-04",
+    "8-0-WE-01",
+    "8-0-WE-02",
+    "8-0-WE-03",
+    "8-0-WE-04",
+    "8-0-WE-05",
+    "8-0-WE-06",
+    "8-1-WE-01",
+    "8-1-WE-02",
+    "8-1-WE-03",
+    "8-1-WE-04",
+    "8-1-WE-05",
+    "8-1-WE-06",
+    "azul-0-WE-01",
+    "azul-0-WE-02",
+    "azul-0-WE-03",
+    "azul-0-WE-04",
+    "azul-0-WE-05",
+    "azul-0-WE-06",
+    "azul-0-WE-07",
+    "azul-0-WE-08",
+    "azul-0-WE-09",
+    "azul-0-WE-10",
+    "azul-0-WE-11",
+    "ferry-0-WE-01",
+    "ferry-0-WE-02",
+    "ferry-0-WE-09",
+    "ferry-0-WE-10",
+    "ferry-0-WE-11",
+    "ferry-0-WE-12",
+    "ferry-0-WE-13",
+    "ferry-1-WE-01",
+    "ferry-1-WE-02",
+    "ferry-1-WE-09",
+    "ferry-1-WE-10",
+    "ferry-1-WE-11",
+    "ferry-1-WE-12",
+    "ferry-1-WE-13",
+    "verde-0-WE-01",
+    "verde-0-WE-02",
+    "verde-0-WE-03",
+    "verde-0-WE-04",
+    "verde-0-WE-05",
+    "verde-0-WE-06",
+    "verde-0-WE-07",
+    "verde-0-WE-08",
+    "verde-0-WE-09",
+    "verde-0-WE-10",
+    "verde-0-WE-11"
+   ],
+   "last": [],
+   "kept": {
+    "ferry": 12
+   },
+   "running_before": 136
+  },
+  {
+   "notice": "natal-ano-novo-2026",
+   "source": "Aveirobus notice 'Horários de 24, 25, 31 de dezembro e 1 de janeiro', dated 3 December 2026",
+   "date": "2026-12-24",
+   "cancelled": [
+    "1-0-WD-12",
+    "1-0-WD-13",
+    "1-0-WD-14",
+    "1-1-WD-11",
+    "1-1-WD-12",
+    "1-1-WD-13",
+    "1-1-WD-14",
+    "10-0-WD-13",
+    "10-0-WD-14",
+    "10-0-WD-15",
+    "10-1-WD-11",
+    "10-1-WD-12",
+    "10-1-WD-13",
+    "10-1-WD-14",
+    "11-0-WD_XAUG-14",
+    "11-0-WD_XAUG-15",
+    "11-1-WD_XAUG-14",
+    "11-1-WD_XAUG-15",
+    "2-0-WD-12",
+    "2-0-WD-13",
+    "2-0-WD-14",
+    "2-1-WD-12",
+    "2-1-WD-13",
+    "2-1-WD-14",
+    "2-1-WD-15",
+    "3-0-WD-11",
+    "3-0-WD-12",
+    "3-0-WD-13",
+    "3-1-WD-11",
+    "3-1-WD-12",
+    "4-0-WD-18",
+    "4-0-WD-19",
+    "4-0-WD-20",
+    "4-0-WD-21",
+    "4-1-WD-16",
+    "4-1-WD-17",
+    "4-1-WD-18",
+    "4-1-WD-19",
+    "4-1-WD-20",
+    "5-0-WD-10",
+    "5-0-WD-11",
+    "5-1-WD-13",
+    "6-0-WD-10",
+    "6-1-WD-10",
+    "7-0-WD-08",
+    "7-1-WD-09",
+    "8-0-WD-15",
+    "8-0-WD-16",
+    "8-1-WD-15",
+    "8-1-WD-16",
+    "8-1-WD-17",
+    "azul-0-WD-20",
+    "azul-0-WD-21",
+    "azul-0-WD-22",
+    "azul-0-WD-23",
+    "ferry-0-WD-11",
+    "ferry-0-WD-12",
+    "ferry-0-WD-13",
+    "ferry-1-WD-11",
+    "ferry-1-WD-12",
+    "ferry-1-WD-13",
+    "verde-0-WD-21",
+    "verde-0-WD-22",
+    "verde-0-WD-23"
+   ],
+   "last": [
+    {
+     "line": "1",
+     "direction": 0,
+     "stop": "EB23 Rio Novo Príncipe",
+     "time": "18:30",
+     "printed_as": "",
+     "trip": "1-0-WD-11",
+     "printed": true,
+     "not_running": [
+      [
+       "1-0-WD-12",
+       "19:20",
+       "EB23 Rio Novo Príncipe"
+      ],
+      [
+       "1-0-WD-13",
+       "20:20",
+       "EB23 Rio Novo Príncipe"
+      ],
+      [
+       "1-0-WD-14",
+       "21:20",
+       "EB23 Rio Novo Príncipe"
+      ]
+     ]
+    },
+    {
+     "line": "1",
+     "direction": 1,
+     "stop": "R. de Ovar - Urbanização Santiago",
+     "time": "18:25",
+     "printed_as": "",
+     "trip": "1-1-WD-10",
+     "printed": true,
+     "not_running": [
+      [
+       "1-1-WD-11",
+       "19:20",
+       "R. de Ovar - Urbanização Santiago"
+      ],
+      [
+       "1-1-WD-12",
+       "20:10",
+       "R. de Ovar - Urbanização Santiago"
+      ],
+      [
+       "1-1-WD-13",
+       "21:10",
+       "R. de Ovar - Urbanização Santiago"
+      ],
+      [
+       "1-1-WD-14",
+       "22:20",
+       "R. de Ovar - Urbanização Santiago"
+      ]
+     ]
+    },
+    {
+     "line": "2",
+     "direction": 1,
+     "stop": "R. Dr. Mário Sacramento A",
+     "time": "18:35",
+     "printed_as": "",
+     "trip": "2-1-WD-11",
+     "printed": true,
+     "not_running": [
+      [
+       "2-1-WD-12",
+       "18:55",
+       "Capela de Aradas B"
+      ],
+      [
+       "2-1-WD-13",
+       "19:50",
+       "Capela de Aradas B"
+      ],
+      [
+       "2-1-WD-14",
+       "21:16",
+       "Capela de Aradas B"
+      ],
+      [
+       "2-1-WD-15",
+       "22:45",
+       "R. Dr. Mário Sacramento A"
+      ]
+     ]
+    },
+    {
+     "line": "2",
+     "direction": 0,
+     "stop": "Monte Cacia",
+     "time": "18:20",
+     "printed_as": "",
+     "trip": "2-0-WD-11",
+     "printed": true,
+     "not_running": [
+      [
+       "2-0-WD-12",
+       "19:14",
+       "Monte Cacia"
+      ],
+      [
+       "2-0-WD-13",
+       "20:40",
+       "Monte Cacia"
+      ],
+      [
+       "2-0-WD-14",
+       "22:05",
+       "Monte Cacia"
+      ]
+     ]
+    },
+    {
+     "line": "3",
+     "direction": 0,
+     "stop": "R. do Padrão A",
+     "time": "18:14",
+     "printed_as": "",
+     "trip": "3-0-WD_NE-10",
+     "printed": true,
+     "not_running": [
+      [
+       "3-0-WD-11",
+       "19:25",
+       "R. do Padrão A"
+      ],
+      [
+       "3-0-WD-12",
+       "21:25",
+       "R. do Padrão A"
+      ],
+      [
+       "3-0-WD-13",
+       "23:10",
+       "R. do Padrão A"
+      ]
+     ]
+    },
+    {
+     "line": "3",
+     "direction": 1,
+     "stop": "Travessa Eucalipto",
+     "time": "18:33",
+     "printed_as": "Eucalipto B",
+     "trip": "3-1-WD-10",
+     "printed": true,
+     "not_running": [
+      [
+       "3-1-WD-11",
+       "20:08",
+       "Travessa Eucalipto"
+      ],
+      [
+       "3-1-WD-12",
+       "22:08",
+       "Travessa Eucalipto"
+      ]
+     ]
+    },
+    {
+     "line": "4",
+     "direction": 0,
+     "stop": "EB1 de Eixo",
+     "time": "18:35",
+     "printed_as": "",
+     "trip": "4-0-WD-17",
+     "printed": true,
+     "not_running": [
+      [
+       "4-0-WD-18",
+       "19:20",
+       "EB1 de Eixo"
+      ],
+      [
+       "4-0-WD-19",
+       "19:50",
+       "R. Direita do Carregal A"
+      ],
+      [
+       "4-0-WD-20",
+       "21:40",
+       "EB1 de Eixo"
+      ],
+      [
+       "4-0-WD-21",
+       "22:10",
+       "R. Direita do Carregal A"
+      ]
+     ]
+    },
+    {
+     "line": "4",
+     "direction": 1,
+     "stop": "R. de Ovar - Urbanização Santiago",
+     "time": "18:30",
+     "printed_as": "",
+     "trip": "4-1-WD-15",
+     "printed": true,
+     "not_running": [
+      [
+       "4-1-WD-16",
+       "19:20",
+       "R. de Ovar - Urbanização Santiago"
+      ],
+      [
+       "4-1-WD-17",
+       "20:10",
+       "R. de Ovar - Urbanização Santiago"
+      ],
+      [
+       "4-1-WD-18",
+       "21:00",
+       "R. de Ovar - Urbanização Santiago"
+      ],
+      [
+       "4-1-WD-19",
+       "22:30",
+       "R. de Ovar - Urbanização Santiago"
+      ],
+      [
+       "4-1-WD-20",
+       "23:30",
+       "R. de Ovar - Urbanização Santiago"
+      ]
+     ]
+    },
+    {
+     "line": "5",
+     "direction": 0,
+     "stop": "Colégio D. José I",
+     "time": "18:05",
+     "printed_as": "",
+     "trip": "5-0-WD-09",
+     "printed": true,
+     "not_running": [
+      [
+       "5-0-WD-10",
+       "19:05",
+       "Colégio D. José I"
+      ],
+      [
+       "5-0-WD-11",
+       "20:30",
+       "Colégio D. José I"
+      ]
+     ]
+    },
+    {
+     "line": "5",
+     "direction": 1,
+     "stop": "R. de Ovar - Urbanização Santiago",
+     "time": "18:35",
+     "printed_as": "",
+     "trip": "5-1-WD-12",
+     "printed": true,
+     "not_running": [
+      [
+       "5-1-WD-13",
+       "20:00",
+       "R. de Ovar - Urbanização Santiago"
+      ]
+     ]
+    },
+    {
+     "line": "6",
+     "direction": 0,
+     "stop": "Escolas Velhas Oliveirinha B",
+     "time": "17:45",
+     "printed_as": "",
+     "trip": "6-0-WD-09",
+     "printed": true,
+     "not_running": [
+      [
+       "6-0-WD-10",
+       "19:15",
+       "Escolas Velhas Oliveirinha B"
+      ]
+     ]
+    },
+    {
+     "line": "6",
+     "direction": 1,
+     "stop": "R. de Ovar - Urbanização Santiago",
+     "time": "18:35",
+     "printed_as": "",
+     "trip": "6-1-WD-09",
+     "printed": true,
+     "not_running": [
+      [
+       "6-1-WD-10",
+       "20:00",
+       "R. de Ovar - Urbanização Santiago"
+      ]
+     ]
+    },
+    {
+     "line": "7",
+     "direction": 0,
+     "stop": "Fonte de Esgueira",
+     "time": "18:25",
+     "printed_as": "",
+     "trip": "7-0-WD-07",
+     "printed": true,
+     "not_running": [
+      [
+       "7-0-WD-08",
+       "20:00",
+       "Fonte de Esgueira"
+      ]
+     ]
+    },
+    {
+     "line": "7",
+     "direction": 1,
+     "stop": "Colégio D. José I",
+     "time": "19:05",
+     "printed_as": "",
+     "trip": "7-1-WD-08",
+     "printed": true,
+     "not_running": [
+      [
+       "7-1-WD-09",
+       "20:45",
+       "Colégio D. José I"
+      ]
+     ]
+    },
+    {
+     "line": "8",
+     "direction": 0,
+     "stop": "São Bento - Póvoa do Valado A",
+     "time": "19:12",
+     "printed_as": "",
+     "trip": "8-0-WD-14",
+     "printed": true,
+     "not_running": [
+      [
+       "8-0-WD-15",
+       "20:50",
+       "São Bento - Póvoa do Valado A"
+      ],
+      [
+       "8-0-WD-16",
+       "22:20",
+       "São Bento - Póvoa do Valado A"
+      ]
+     ]
+    },
+    {
+     "line": "8",
+     "direction": 1,
+     "stop": "Fonte de Esgueira",
+     "time": "18:35",
+     "printed_as": "",
+     "trip": "8-1-WD-14",
+     "printed": true,
+     "not_running": [
+      [
+       "8-1-WD-15",
+       "20:10",
+       "Fonte de Esgueira"
+      ],
+      [
+       "8-1-WD-16",
+       "21:40",
+       "Fonte de Esgueira"
+      ],
+      [
+       "8-1-WD-17",
+       "23:10",
+       "Fonte de Esgueira"
+      ]
+     ]
+    },
+    {
+     "line": "10",
+     "direction": 0,
+     "stop": "Verba A",
+     "time": "18:02",
+     "printed_as": "",
+     "trip": "10-0-WD-12",
+     "printed": true,
+     "not_running": [
+      [
+       "10-0-WD-13",
+       "19:04",
+       "Verba A"
+      ],
+      [
+       "10-0-WD-14",
+       "20:45",
+       "Verba A"
+      ],
+      [
+       "10-0-WD-15",
+       "22:46",
+       "Igreja Quintãs B"
+      ]
+     ]
+    },
+    {
+     "line": "10",
+     "direction": 1,
+     "stop": "Fonte de Esgueira",
+     "time": "18:20",
+     "printed_as": "",
+     "trip": "10-1-WD-10",
+     "printed": true,
+     "not_running": [
+      [
+       "10-1-WD-11",
+       "19:20",
+       "Fonte de Esgueira"
+      ],
+      [
+       "10-1-WD-12",
+       "20:00",
+       "Fonte de Esgueira"
+      ],
+      [
+       "10-1-WD-13",
+       "21:40",
+       "Fonte de Esgueira"
+      ],
+      [
+       "10-1-WD-14",
+       "23:25",
+       "Fonte de Esgueira"
+      ]
+     ]
+    },
+    {
+     "line": "11",
+     "direction": 0,
+     "stop": "Terminal Rodoviário de Aveiro (Cais 1)",
+     "time": "17:23",
+     "printed_as": "",
+     "trip": "11-0-WD_XAUG-13",
+     "printed": true,
+     "not_running": [
+      [
+       "11-0-WD_XAUG-14",
+       "18:00",
+       "Terminal Rodoviário de Aveiro (Cais 1)"
+      ],
+      [
+       "11-0-WD_XAUG-15",
+       "18:40",
+       "Terminal Rodoviário de Aveiro (Cais 1)"
+      ]
+     ]
+    },
+    {
+     "line": "11",
+     "direction": 1,
+     "stop": "Universidade - Crasto",
+     "time": "17:41",
+     "printed_as": "",
+     "trip": "11-1-WD_XAUG-13",
+     "printed": true,
+     "not_running": [
+      [
+       "11-1-WD_XAUG-14",
+       "18:18",
+       "Universidade - Crasto"
+      ],
+      [
+       "11-1-WD_XAUG-15",
+       "18:58",
+       "Universidade - Crasto"
+      ]
+     ]
+    },
+    {
+     "line": "azul",
+     "direction": 0,
+     "stop": "Terminal Rodoviário de Aveiro (Cais 2)",
+     "time": "18:00",
+     "printed_as": "",
+     "trip": "azul-0-WD-19",
+     "printed": true,
+     "not_running": [
+      [
+       "azul-0-WD-20",
+       "19:10",
+       "Terminal Rodoviário de Aveiro (Cais 2)"
+      ],
+      [
+       "azul-0-WD-21",
+       "20:20",
+       "Terminal Rodoviário de Aveiro (Cais 2)"
+      ],
+      [
+       "azul-0-WD-22",
+       "21:30",
+       "Terminal Rodoviário de Aveiro (Cais 2)"
+      ],
+      [
+       "azul-0-WD-23",
+       "22:40",
+       "Terminal Rodoviário de Aveiro (Cais 2)"
+      ]
+     ]
+    },
+    {
+     "line": "verde",
+     "direction": 0,
+     "stop": "Terminal Rodoviário de Aveiro (Cais 2)",
+     "time": "18:35",
+     "printed_as": "",
+     "trip": "verde-0-WD-20",
+     "printed": true,
+     "not_running": [
+      [
+       "verde-0-WD-21",
+       "19:45",
+       "Terminal Rodoviário de Aveiro (Cais 2)"
+      ],
+      [
+       "verde-0-WD-22",
+       "20:55",
+       "Terminal Rodoviário de Aveiro (Cais 2)"
+      ],
+      [
+       "verde-0-WD-23",
+       "22:05",
+       "Terminal Rodoviário de Aveiro (Cais 2)"
+      ]
+     ]
+    },
+    {
+     "line": "ferry",
+     "direction": 0,
+     "stop": "S. Jacinto",
+     "time": "18:05",
+     "printed_as": "",
+     "trip": "ferry-0-WD-10",
+     "printed": true,
+     "not_running": [
+      [
+       "ferry-0-WD-11",
+       "18:45",
+       "S. Jacinto"
+      ],
+      [
+       "ferry-0-WD-12",
+       "19:40",
+       "S. Jacinto"
+      ],
+      [
+       "ferry-0-WD-13",
+       "22:30",
+       "S. Jacinto"
+      ]
+     ]
+    },
+    {
+     "line": "ferry",
+     "direction": 1,
+     "stop": "Forte da Barra",
+     "time": "18:30",
+     "printed_as": "",
+     "trip": "ferry-1-WD-10",
+     "printed": true,
+     "not_running": [
+      [
+       "ferry-1-WD-11",
+       "19:15",
+       "Forte da Barra"
+      ],
+      [
+       "ferry-1-WD-12",
+       "20:10",
+       "Forte da Barra"
+      ],
+      [
+       "ferry-1-WD-13",
+       "23:30",
+       "Forte da Barra"
+      ]
+     ]
+    }
+   ],
+   "kept": {
+    "1": 21,
+    "2": 22,
+    "3": 20,
+    "4": 30,
+    "5": 21,
+    "6": 18,
+    "7": 15,
+    "8": 25,
+    "10": 21,
+    "11": 26,
+    "azul": 19,
+    "verde": 20,
+    "ferry": 20
+   },
+   "running_before": 342
+  },
+  {
+   "notice": "natal-ano-novo-2026",
+   "source": "Aveirobus notice 'Horários de 24, 25, 31 de dezembro e 1 de janeiro', dated 3 December 2026",
+   "date": "2026-12-31",
+   "cancelled": [
+    "1-0-WD-12",
+    "1-0-WD-13",
+    "1-0-WD-14",
+    "1-1-WD-11",
+    "1-1-WD-12",
+    "1-1-WD-13",
+    "1-1-WD-14",
+    "10-0-WD-13",
+    "10-0-WD-14",
+    "10-0-WD-15",
+    "10-1-WD-11",
+    "10-1-WD-12",
+    "10-1-WD-13",
+    "10-1-WD-14",
+    "11-0-WD_XAUG-14",
+    "11-0-WD_XAUG-15",
+    "11-1-WD_XAUG-14",
+    "11-1-WD_XAUG-15",
+    "2-0-WD-12",
+    "2-0-WD-13",
+    "2-0-WD-14",
+    "2-1-WD-12",
+    "2-1-WD-13",
+    "2-1-WD-14",
+    "2-1-WD-15",
+    "3-0-WD-11",
+    "3-0-WD-12",
+    "3-0-WD-13",
+    "3-1-WD-11",
+    "3-1-WD-12",
+    "4-0-WD-18",
+    "4-0-WD-19",
+    "4-0-WD-20",
+    "4-0-WD-21",
+    "4-1-WD-16",
+    "4-1-WD-17",
+    "4-1-WD-18",
+    "4-1-WD-19",
+    "4-1-WD-20",
+    "5-0-WD-10",
+    "5-0-WD-11",
+    "5-1-WD-13",
+    "6-0-WD-10",
+    "6-1-WD-10",
+    "7-0-WD-08",
+    "7-1-WD-09",
+    "8-0-WD-15",
+    "8-0-WD-16",
+    "8-1-WD-15",
+    "8-1-WD-16",
+    "8-1-WD-17",
+    "azul-0-WD-20",
+    "azul-0-WD-21",
+    "azul-0-WD-22",
+    "azul-0-WD-23",
+    "ferry-0-WD-11",
+    "ferry-0-WD-12",
+    "ferry-0-WD-13",
+    "ferry-1-WD-11",
+    "ferry-1-WD-12",
+    "ferry-1-WD-13",
+    "verde-0-WD-21",
+    "verde-0-WD-22",
+    "verde-0-WD-23"
+   ],
+   "last": [
+    {
+     "line": "1",
+     "direction": 0,
+     "stop": "EB23 Rio Novo Príncipe",
+     "time": "18:30",
+     "printed_as": "",
+     "trip": "1-0-WD-11",
+     "printed": true,
+     "not_running": [
+      [
+       "1-0-WD-12",
+       "19:20",
+       "EB23 Rio Novo Príncipe"
+      ],
+      [
+       "1-0-WD-13",
+       "20:20",
+       "EB23 Rio Novo Príncipe"
+      ],
+      [
+       "1-0-WD-14",
+       "21:20",
+       "EB23 Rio Novo Príncipe"
+      ]
+     ]
+    },
+    {
+     "line": "1",
+     "direction": 1,
+     "stop": "R. de Ovar - Urbanização Santiago",
+     "time": "18:25",
+     "printed_as": "",
+     "trip": "1-1-WD-10",
+     "printed": true,
+     "not_running": [
+      [
+       "1-1-WD-11",
+       "19:20",
+       "R. de Ovar - Urbanização Santiago"
+      ],
+      [
+       "1-1-WD-12",
+       "20:10",
+       "R. de Ovar - Urbanização Santiago"
+      ],
+      [
+       "1-1-WD-13",
+       "21:10",
+       "R. de Ovar - Urbanização Santiago"
+      ],
+      [
+       "1-1-WD-14",
+       "22:20",
+       "R. de Ovar - Urbanização Santiago"
+      ]
+     ]
+    },
+    {
+     "line": "2",
+     "direction": 1,
+     "stop": "R. Dr. Mário Sacramento A",
+     "time": "18:35",
+     "printed_as": "",
+     "trip": "2-1-WD-11",
+     "printed": true,
+     "not_running": [
+      [
+       "2-1-WD-12",
+       "18:55",
+       "Capela de Aradas B"
+      ],
+      [
+       "2-1-WD-13",
+       "19:50",
+       "Capela de Aradas B"
+      ],
+      [
+       "2-1-WD-14",
+       "21:16",
+       "Capela de Aradas B"
+      ],
+      [
+       "2-1-WD-15",
+       "22:45",
+       "R. Dr. Mário Sacramento A"
+      ]
+     ]
+    },
+    {
+     "line": "2",
+     "direction": 0,
+     "stop": "Monte Cacia",
+     "time": "18:20",
+     "printed_as": "",
+     "trip": "2-0-WD-11",
+     "printed": true,
+     "not_running": [
+      [
+       "2-0-WD-12",
+       "19:14",
+       "Monte Cacia"
+      ],
+      [
+       "2-0-WD-13",
+       "20:40",
+       "Monte Cacia"
+      ],
+      [
+       "2-0-WD-14",
+       "22:05",
+       "Monte Cacia"
+      ]
+     ]
+    },
+    {
+     "line": "3",
+     "direction": 0,
+     "stop": "R. do Padrão A",
+     "time": "18:14",
+     "printed_as": "",
+     "trip": "3-0-WD_NE-10",
+     "printed": true,
+     "not_running": [
+      [
+       "3-0-WD-11",
+       "19:25",
+       "R. do Padrão A"
+      ],
+      [
+       "3-0-WD-12",
+       "21:25",
+       "R. do Padrão A"
+      ],
+      [
+       "3-0-WD-13",
+       "23:10",
+       "R. do Padrão A"
+      ]
+     ]
+    },
+    {
+     "line": "3",
+     "direction": 1,
+     "stop": "Travessa Eucalipto",
+     "time": "18:33",
+     "printed_as": "Eucalipto B",
+     "trip": "3-1-WD-10",
+     "printed": true,
+     "not_running": [
+      [
+       "3-1-WD-11",
+       "20:08",
+       "Travessa Eucalipto"
+      ],
+      [
+       "3-1-WD-12",
+       "22:08",
+       "Travessa Eucalipto"
+      ]
+     ]
+    },
+    {
+     "line": "4",
+     "direction": 0,
+     "stop": "EB1 de Eixo",
+     "time": "18:35",
+     "printed_as": "",
+     "trip": "4-0-WD-17",
+     "printed": true,
+     "not_running": [
+      [
+       "4-0-WD-18",
+       "19:20",
+       "EB1 de Eixo"
+      ],
+      [
+       "4-0-WD-19",
+       "19:50",
+       "R. Direita do Carregal A"
+      ],
+      [
+       "4-0-WD-20",
+       "21:40",
+       "EB1 de Eixo"
+      ],
+      [
+       "4-0-WD-21",
+       "22:10",
+       "R. Direita do Carregal A"
+      ]
+     ]
+    },
+    {
+     "line": "4",
+     "direction": 1,
+     "stop": "R. de Ovar - Urbanização Santiago",
+     "time": "18:30",
+     "printed_as": "",
+     "trip": "4-1-WD-15",
+     "printed": true,
+     "not_running": [
+      [
+       "4-1-WD-16",
+       "19:20",
+       "R. de Ovar - Urbanização Santiago"
+      ],
+      [
+       "4-1-WD-17",
+       "20:10",
+       "R. de Ovar - Urbanização Santiago"
+      ],
+      [
+       "4-1-WD-18",
+       "21:00",
+       "R. de Ovar - Urbanização Santiago"
+      ],
+      [
+       "4-1-WD-19",
+       "22:30",
+       "R. de Ovar - Urbanização Santiago"
+      ],
+      [
+       "4-1-WD-20",
+       "23:30",
+       "R. de Ovar - Urbanização Santiago"
+      ]
+     ]
+    },
+    {
+     "line": "5",
+     "direction": 0,
+     "stop": "Colégio D. José I",
+     "time": "18:05",
+     "printed_as": "",
+     "trip": "5-0-WD-09",
+     "printed": true,
+     "not_running": [
+      [
+       "5-0-WD-10",
+       "19:05",
+       "Colégio D. José I"
+      ],
+      [
+       "5-0-WD-11",
+       "20:30",
+       "Colégio D. José I"
+      ]
+     ]
+    },
+    {
+     "line": "5",
+     "direction": 1,
+     "stop": "R. de Ovar - Urbanização Santiago",
+     "time": "18:35",
+     "printed_as": "",
+     "trip": "5-1-WD-12",
+     "printed": true,
+     "not_running": [
+      [
+       "5-1-WD-13",
+       "20:00",
+       "R. de Ovar - Urbanização Santiago"
+      ]
+     ]
+    },
+    {
+     "line": "6",
+     "direction": 0,
+     "stop": "Escolas Velhas Oliveirinha B",
+     "time": "17:45",
+     "printed_as": "",
+     "trip": "6-0-WD-09",
+     "printed": true,
+     "not_running": [
+      [
+       "6-0-WD-10",
+       "19:15",
+       "Escolas Velhas Oliveirinha B"
+      ]
+     ]
+    },
+    {
+     "line": "6",
+     "direction": 1,
+     "stop": "R. de Ovar - Urbanização Santiago",
+     "time": "18:35",
+     "printed_as": "",
+     "trip": "6-1-WD-09",
+     "printed": true,
+     "not_running": [
+      [
+       "6-1-WD-10",
+       "20:00",
+       "R. de Ovar - Urbanização Santiago"
+      ]
+     ]
+    },
+    {
+     "line": "7",
+     "direction": 0,
+     "stop": "Fonte de Esgueira",
+     "time": "18:25",
+     "printed_as": "",
+     "trip": "7-0-WD-07",
+     "printed": true,
+     "not_running": [
+      [
+       "7-0-WD-08",
+       "20:00",
+       "Fonte de Esgueira"
+      ]
+     ]
+    },
+    {
+     "line": "7",
+     "direction": 1,
+     "stop": "Colégio D. José I",
+     "time": "19:05",
+     "printed_as": "",
+     "trip": "7-1-WD-08",
+     "printed": true,
+     "not_running": [
+      [
+       "7-1-WD-09",
+       "20:45",
+       "Colégio D. José I"
+      ]
+     ]
+    },
+    {
+     "line": "8",
+     "direction": 0,
+     "stop": "São Bento - Póvoa do Valado A",
+     "time": "19:12",
+     "printed_as": "",
+     "trip": "8-0-WD-14",
+     "printed": true,
+     "not_running": [
+      [
+       "8-0-WD-15",
+       "20:50",
+       "São Bento - Póvoa do Valado A"
+      ],
+      [
+       "8-0-WD-16",
+       "22:20",
+       "São Bento - Póvoa do Valado A"
+      ]
+     ]
+    },
+    {
+     "line": "8",
+     "direction": 1,
+     "stop": "Fonte de Esgueira",
+     "time": "18:35",
+     "printed_as": "",
+     "trip": "8-1-WD-14",
+     "printed": true,
+     "not_running": [
+      [
+       "8-1-WD-15",
+       "20:10",
+       "Fonte de Esgueira"
+      ],
+      [
+       "8-1-WD-16",
+       "21:40",
+       "Fonte de Esgueira"
+      ],
+      [
+       "8-1-WD-17",
+       "23:10",
+       "Fonte de Esgueira"
+      ]
+     ]
+    },
+    {
+     "line": "10",
+     "direction": 0,
+     "stop": "Verba A",
+     "time": "18:02",
+     "printed_as": "",
+     "trip": "10-0-WD-12",
+     "printed": true,
+     "not_running": [
+      [
+       "10-0-WD-13",
+       "19:04",
+       "Verba A"
+      ],
+      [
+       "10-0-WD-14",
+       "20:45",
+       "Verba A"
+      ],
+      [
+       "10-0-WD-15",
+       "22:46",
+       "Igreja Quintãs B"
+      ]
+     ]
+    },
+    {
+     "line": "10",
+     "direction": 1,
+     "stop": "Fonte de Esgueira",
+     "time": "18:20",
+     "printed_as": "",
+     "trip": "10-1-WD-10",
+     "printed": true,
+     "not_running": [
+      [
+       "10-1-WD-11",
+       "19:20",
+       "Fonte de Esgueira"
+      ],
+      [
+       "10-1-WD-12",
+       "20:00",
+       "Fonte de Esgueira"
+      ],
+      [
+       "10-1-WD-13",
+       "21:40",
+       "Fonte de Esgueira"
+      ],
+      [
+       "10-1-WD-14",
+       "23:25",
+       "Fonte de Esgueira"
+      ]
+     ]
+    },
+    {
+     "line": "11",
+     "direction": 0,
+     "stop": "Terminal Rodoviário de Aveiro (Cais 1)",
+     "time": "17:23",
+     "printed_as": "",
+     "trip": "11-0-WD_XAUG-13",
+     "printed": true,
+     "not_running": [
+      [
+       "11-0-WD_XAUG-14",
+       "18:00",
+       "Terminal Rodoviário de Aveiro (Cais 1)"
+      ],
+      [
+       "11-0-WD_XAUG-15",
+       "18:40",
+       "Terminal Rodoviário de Aveiro (Cais 1)"
+      ]
+     ]
+    },
+    {
+     "line": "11",
+     "direction": 1,
+     "stop": "Universidade - Crasto",
+     "time": "17:41",
+     "printed_as": "",
+     "trip": "11-1-WD_XAUG-13",
+     "printed": true,
+     "not_running": [
+      [
+       "11-1-WD_XAUG-14",
+       "18:18",
+       "Universidade - Crasto"
+      ],
+      [
+       "11-1-WD_XAUG-15",
+       "18:58",
+       "Universidade - Crasto"
+      ]
+     ]
+    },
+    {
+     "line": "azul",
+     "direction": 0,
+     "stop": "Terminal Rodoviário de Aveiro (Cais 2)",
+     "time": "18:00",
+     "printed_as": "",
+     "trip": "azul-0-WD-19",
+     "printed": true,
+     "not_running": [
+      [
+       "azul-0-WD-20",
+       "19:10",
+       "Terminal Rodoviário de Aveiro (Cais 2)"
+      ],
+      [
+       "azul-0-WD-21",
+       "20:20",
+       "Terminal Rodoviário de Aveiro (Cais 2)"
+      ],
+      [
+       "azul-0-WD-22",
+       "21:30",
+       "Terminal Rodoviário de Aveiro (Cais 2)"
+      ],
+      [
+       "azul-0-WD-23",
+       "22:40",
+       "Terminal Rodoviário de Aveiro (Cais 2)"
+      ]
+     ]
+    },
+    {
+     "line": "verde",
+     "direction": 0,
+     "stop": "Terminal Rodoviário de Aveiro (Cais 2)",
+     "time": "18:35",
+     "printed_as": "",
+     "trip": "verde-0-WD-20",
+     "printed": true,
+     "not_running": [
+      [
+       "verde-0-WD-21",
+       "19:45",
+       "Terminal Rodoviário de Aveiro (Cais 2)"
+      ],
+      [
+       "verde-0-WD-22",
+       "20:55",
+       "Terminal Rodoviário de Aveiro (Cais 2)"
+      ],
+      [
+       "verde-0-WD-23",
+       "22:05",
+       "Terminal Rodoviário de Aveiro (Cais 2)"
+      ]
+     ]
+    },
+    {
+     "line": "ferry",
+     "direction": 0,
+     "stop": "S. Jacinto",
+     "time": "18:05",
+     "printed_as": "",
+     "trip": "ferry-0-WD-10",
+     "printed": true,
+     "not_running": [
+      [
+       "ferry-0-WD-11",
+       "18:45",
+       "S. Jacinto"
+      ],
+      [
+       "ferry-0-WD-12",
+       "19:40",
+       "S. Jacinto"
+      ],
+      [
+       "ferry-0-WD-13",
+       "22:30",
+       "S. Jacinto"
+      ]
+     ]
+    },
+    {
+     "line": "ferry",
+     "direction": 1,
+     "stop": "Forte da Barra",
+     "time": "18:30",
+     "printed_as": "",
+     "trip": "ferry-1-WD-10",
+     "printed": true,
+     "not_running": [
+      [
+       "ferry-1-WD-11",
+       "19:15",
+       "Forte da Barra"
+      ],
+      [
+       "ferry-1-WD-12",
+       "20:10",
+       "Forte da Barra"
+      ],
+      [
+       "ferry-1-WD-13",
+       "23:30",
+       "Forte da Barra"
+      ]
+     ]
+    }
+   ],
+   "kept": {
+    "1": 21,
+    "2": 22,
+    "3": 20,
+    "4": 30,
+    "5": 21,
+    "6": 18,
+    "7": 15,
+    "8": 25,
+    "10": 21,
+    "11": 26,
+    "azul": 19,
+    "verde": 20,
+    "ferry": 20
+   },
+   "running_before": 342
+  }
+ ]
+}

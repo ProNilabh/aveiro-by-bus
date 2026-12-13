@@ -481,6 +481,8 @@ def build(overlay=None, quiet=False):
                     problems.append('line %s: part of the path of %s has no traced route (straight line or gap)' % (key, pat['id']))
 
     link_continuations(trips, cal, problems)
+    special = apply_special_days(trips, cal, {entry['id']: src.get('mode', 'bus') for entry, src in sources},
+                                 {sid: st['name'] for sid, st in stops.items()}, problems)
 
     # ---- stop rows
     serving = {}
@@ -515,9 +517,11 @@ def build(overlay=None, quiet=False):
     # ---- calendar
     cal_rows, cal_dates, cal_attr = [], [], []
     ymd = lambda x: x.strftime('%Y%m%d')
+    for sid, (group, note, without) in special['services'].items():
+        used_services[sid] = (group, note)
     for sid in sorted(used_services):
         group, note = used_services[sid]
-        dates = cal.dates(group, note)
+        dates = cal.dates(group, note) - set(special['services'].get(sid, ('', '', ()))[2])
         flags, added, removed = encode_gtfs(dates, cal.start, cal.end)
         cal_rows.append([sid] + flags + [ymd(cal.start), ymd(cal.end)])
         for x in added:
@@ -536,8 +540,73 @@ def build(overlay=None, quiet=False):
     return {
         'cal': cal, 'sources': sources, 'overlay': overlay, 'resolved': resolved, 'stops': stops, 'trips': trips, 'problems': problems,
         'routes': routes, 'stop_rows': stop_rows, 'trip_rows': trip_rows, 'stop_time_rows': st_rows, 'shape_rows': shape_rows,
-        'calendar': cal_rows, 'calendar_dates': cal_dates, 'calendar_attributes': cal_attr,
+        'calendar': cal_rows, 'calendar_dates': cal_dates, 'calendar_attributes': cal_attr, 'special': special,
     }
+
+
+def apply_special_days(trips, cal, mode, stop_name, problems):
+    """Days on which a notice changes the service (calendar.json, "special_days").
+
+    A trip that does not run on such a day is moved to a service of its own kind without that day
+    (WD becomes WD_S1, and so on), so the GTFS files stay exact. The trip's id does not change.
+    -> {'services': {new id: (group, note, dates taken out)}, 'log': [...] for the report}"""
+    import datetime as dt
+    out = {'services': {}, 'log': []}
+    drop = {}                                   # trip id -> set of dates
+    by_id = {t['tid']: t for t in trips}
+    first = lambda t: t['calls'][0]['t']
+    clock = lambda s: int(s[:2]) * 60 + int(s[3:])
+    for notice in cal.raw.get('special_days', []):
+        for rule in notice['rules']:
+            for ds in rule['dates']:
+                day = dt.date.fromisoformat(ds)
+                running = [t for t in trips if day in cal.dates(t['group'], t['note'])]
+                entry = {'notice': notice['id'], 'source': notice['source'], 'date': ds, 'cancelled': [], 'last': [], 'kept': {}}
+                gone = set()
+                for t in running:
+                    if mode.get(t['rid'], 'bus') in rule.get('no_service', []):
+                        gone.add(t['tid'])
+                for w in rule.get('only_between', []):
+                    for t in running:
+                        if t['rid'] in w['lines'] and not (clock(w['from']) <= first(t) <= clock(w['to'])):
+                            gone.add(t['tid'])
+                named = set()
+                for ld in rule.get('last_departures', []):
+                    named.add((ld['line'], ld['direction']))
+                    mine = [t for t in running if t['rid'] == ld['line'] and int(t['did']) == ld['direction']]
+                    hit = [t for t in mine if any(stop_name[c['stop']] == ld['stop'] and c['t'] == clock(ld['time']) for c in t['calls'])]
+                    if len(hit) != 1:
+                        problems.append('special day %s: line %s direction %s has %d trips leaving %s at %s (the notice names exactly one); nothing was cancelled there'
+                                        % (ds, ld['line'], ld['direction'], len(hit), ld['stop'], ld['time']))
+                        continue
+                    last = hit[0]
+                    later = [t for t in mine if first(t) > first(last)]
+                    gone |= {t['tid'] for t in later}
+                    entry['last'].append({'line': ld['line'], 'direction': ld['direction'], 'stop': ld['stop'], 'time': ld['time'],
+                                          'printed_as': ld.get('printed_as', ''), 'trip': last['tid'],
+                                          'printed': any(stop_name[c['stop']] == ld['stop'] and c['t'] == clock(ld['time']) and c['how'] == 'pdf' for c in last['calls']),
+                                          'not_running': [[t['tid'], fmt(first(t))[:5], stop_name[t['calls'][0]['stop']]] for t in sorted(later, key=first)]})
+                if rule.get('last_departures'):
+                    for key in sorted({(t['rid'], int(t['did'])) for t in running} - named):
+                        problems.append('special day %s: line %s direction %s runs that day but the notice does not name it; left as in the timetable' % (ds, key[0], key[1]))
+                for tid in gone:
+                    drop.setdefault(tid, set()).add(day)
+                entry['cancelled'] = sorted(gone)
+                for t in running:
+                    if t['tid'] not in gone:
+                        entry['kept'][t['rid']] = entry['kept'].get(t['rid'], 0) + 1
+                entry['running_before'] = len(running)
+                out['log'].append(entry)
+    sets = {}
+    for tid in sorted(drop):
+        t = by_id[tid]
+        key = (t['sid'], tuple(sorted(drop[tid])))
+        if key not in sets:
+            n = 1 + sum(1 for k in sets if k[0] == t['sid'])
+            sets[key] = '%s_S%d' % (t['sid'], n)
+            out['services'][sets[key]] = (t['group'], t['note'], key[1])
+        t['sid'] = sets[key]
+    return out
 
 
 def link_continuations(trips, cal, problems):
@@ -675,6 +744,15 @@ def main():
     print('  times: %s | stop positions: %s | official export: %s' % (how, src, 'used' if overlay.present else 'not used'))
     for p in b['problems']:
         print('  ! ' + p)
+    # what the notices about special days changed, for the report
+    sp = b['special']
+    with open(os.path.join(SRC, 'special_days_log.json'), 'w', encoding='utf-8') as f:
+        json.dump({'_about': 'Written by scripts/build_gtfs.py from "special_days" in calendar.json. Do not edit.',
+                   'services': {sid: [g, n, [x.isoformat() for x in dates]] for sid, (g, n, dates) in sorted(sp['services'].items())},
+                   'days': sp['log']}, f, ensure_ascii=False, indent=1)
+        f.write('\n')
+    if sp['log']:
+        print('  special days: %s' % ', '.join('%s (%d of %d trips run)' % (e['date'], e['running_before'] - len(e['cancelled']), e['running_before']) for e in sp['log']))
     return 0
 
 

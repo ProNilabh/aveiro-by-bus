@@ -54,5 +54,50 @@
 
  "sunday_evening_seasons": [
   {"label": "2026/2027", "start": "2026-09-13", "end": "2027-06-30", "note": "2.º domingo de setembro até 30 de junho"}
+ ],
+
+ "special_days_note": "Days on which a notice from Aveirobus changes the service. 'no_service' lists the kinds of line that do not run at all. 'only_between' keeps, on the named lines, only the departures inside the times given. 'last_departures' names the last trip of each line and direction (the stop it leaves from and the time, as printed in the notice, with the stop spelled as on the site): trips of that line and direction that start later do not run. The build stops with an error when a time in the notice matches no trip.",
+ "special_days": [
+  {
+   "id": "natal-ano-novo-2026",
+   "source": "Aveirobus notice 'Horários de 24, 25, 31 de dezembro e 1 de janeiro', dated 3 December 2026",
+   "source_url": "https://www.aveirobus.pt/sites/default/files/2026-12/Aviso_natal_fim_de_ano_2026_A4.pdf",
+   "rules": [
+    {
+     "dates": ["2026-12-25", "2027-01-01"],
+     "no_service": ["bus"],
+     "only_between": [{"lines": ["ferry"], "from": "09:30", "to": "16:50"}]
+    },
+    {
+     "dates": ["2026-12-24", "2026-12-31"],
+     "last_departures": [
+      {"line": "1", "direction": 0, "stop": "EB23 Rio Novo Príncipe", "time": "18:30"},
+      {"line": "1", "direction": 1, "stop": "R. de Ovar - Urbanização Santiago", "time": "18:25"},
+      {"line": "2", "direction": 1, "stop": "R. Dr. Mário Sacramento A", "time": "18:35"},
+      {"line": "2", "direction": 0, "stop": "Monte Cacia", "time": "18:20"},
+      {"line": "3", "direction": 0, "stop": "R. do Padrão A", "time": "18:14"},
+      {"line": "3", "direction": 1, "stop": "Travessa Eucalipto", "time": "18:33", "printed_as": "Eucalipto B"},
+      {"line": "4", "direction": 0, "stop": "EB1 de Eixo", "time": "18:35"},
+      {"line": "4", "direction": 1, "stop": "R. de Ovar - Urbanização Santiago", "time": "18:30"},
+      {"line": "5", "direction": 0, "stop": "Colégio D. José I", "time": "18:05"},
+      {"line": "5", "direction": 1, "stop": "R. de Ovar - Urbanização Santiago", "time": "18:35"},
+      {"line": "6", "direction": 0, "stop": "Escolas Velhas Oliveirinha B", "time": "17:45"},
+      {"line": "6", "direction": 1, "stop": "R. de Ovar - Urbanização Santiago", "time": "18:35"},
+      {"line": "7", "direction": 0, "stop": "Fonte de Esgueira", "time": "18:25"},
+      {"line": "7", "direction": 1, "stop": "Colégio D. José I", "time": "19:05"},
+      {"line": "8", "direction": 0, "stop": "São Bento - Póvoa do Valado A", "time": "19:12"},
+      {"line": "8", "direction": 1, "stop": "Fonte de Esgueira", "time": "18:35"},
+      {"line": "10", "direction": 0, "stop": "Verba A", "time": "18:02"},
+      {"line": "10", "direction": 1, "stop": "Fonte de Esgueira", "time": "18:20"},
+      {"line": "11", "direction": 0, "stop": "Terminal Rodoviário de Aveiro (Cais 1)", "time": "17:23"},
+      {"line": "11", "direction": 1, "stop": "Universidade - Crasto", "time": "17:41"},
+      {"line": "azul", "direction": 0, "stop": "Terminal Rodoviário de Aveiro (Cais 2)", "time": "18:00"},
+      {"line": "verde", "direction": 0, "stop": "Terminal Rodoviário de Aveiro (Cais 2)", "time": "18:35"},
+      {"line": "ferry", "direction": 0, "stop": "S. Jacinto", "time": "18:05"},
+      {"line": "ferry", "direction": 1, "stop": "Forte da Barra", "time": "18:30"}
+     ]
+    }
+   ]
+  }
  ]
 }

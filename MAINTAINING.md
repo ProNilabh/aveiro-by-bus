@@ -110,17 +110,39 @@ Line 12, the city-centre part of Line 11 and the detour of Line 10 to Escola EB2
 - Without `--paths-only` the script does its full job: it looks every stop up in OpenStreetMap again, recomputes the fallback positions and traces every line (about five minutes). An entry of `data/source/stop_positions.json` marked `"keep": true` is left alone, and Line 11 is traced through the positions the site uses again at the end. Run it after stops were added to or removed from a line file, so the fallback stays in step.
 - Line 12 is deliberately **not** traced through the official Gândara stops: see the note on Line 12 in section 4.5 of `data/REPORT.md`.
 
+## Languages
+
+The site has six languages, in the order of the menu: English, Portuguese, Spanish, Italian, French and German.
+
+- English and Portuguese texts are in `js/i18n.js`. Each other language is one file in `js/lang/` with the same keys. A text missing in a language is shown in English.
+- A new text needs a line in `js/i18n.js` (English and Portuguese) and in each file of `js/lang/`.
+- To add a language: copy a file in `js/lang/`, translate it, then add it to the imports and to `LANGS` at the top of `js/i18n.js`, to the preload lines in `index.html` and to the file list in `sw.js`.
+- Day types, timetable footnotes and public holidays come from the data in Portuguese and English. The other languages have them in their own file (keys starting with `g.`, `n.` and `hol.`).
+- Stop names and line names are never translated. Campus buildings have a Portuguese and an English name only.
+- The translations were written without a native speaker. Anyone who spots odd wording can correct the file for their language.
+
+## Days changed by a notice (Christmas, New Year, strikes)
+
+When Aveirobus announces a day with a different service, add it to `special_days` in `data/source/calendar.json` and run `python3 scripts/build.py`. A notice has rules, each for one or more dates:
+
+- `no_service`: kinds of line that do not run at all (`"bus"`, `"ferry"`).
+- `only_between`: on the named lines, only departures between two times run.
+- `last_departures`: for each line and direction, the stop and time of the last trip as the notice prints it. Trips of that line and direction that start later do not run. The build reports a problem if a time matches no trip or more than one, or if a line that runs that day is not named.
+
+The cancelled trips stay in the line timetables. In the GTFS files they move to a service without those days (`WD_S1` and so on), so the trip planner and the stop pages leave them out on those days only. Section 5.1 of `data/REPORT.md` lists every trip concerned. Add an alert as well (next section), with `general` and `dates`, so that people are told why.
+
 ## Edit alerts
 
 `data/alerts.json` needs no script: edit it and publish it. Each alert has:
 
 - `from` and `until`: dates as `YYYY-MM-DD`. Use `null` for `until` when no end date is known. Outside these dates the alert hides itself.
 - `lines`: the line ids, as in the address bar (`"11"`, `"azul"`).
+- `general`: `true` for an alert about the whole network. It shows on the list of lines and on every line page while it is active. With `dates` (a list of days) it also shows on trip plans and stop pages, but only for those days.
 - `stops`: official stop names, exactly as on the stop pages, with the A or B.
 - `stops_not_served`: for each line, the stops it skips while the alert lasts. The planner and stop pages then stop offering that line at those stops.
-- `title` and `text` in both `en` and `pt`, and an optional `source` link.
+- `title` and `text` in `en` and `pt` at least; `es`, `it`, `fr` and `de` are optional and fall back to English. An optional `source` link.
 
-The alert appears as a yellow banner on those line and stop pages, as one line on the list of lines, and on trip plans that use those lines. The Line 11 detour (Aveirobus notice of 2 December 2026) is in the file.
+The alert appears as a yellow banner on those line and stop pages, as one line on the list of lines, and on trip plans that use those lines. The Line 11 detour (Aveirobus notice of 2 December 2026) and the Christmas and New Year service (notice of 3 December 2026) are in the file.
 
 ## Each summer: the calendar
 

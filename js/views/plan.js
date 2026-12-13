@@ -1,8 +1,8 @@
 // Plan a trip: the main screen.
 import { t, tr, getLang } from '../i18n.js';
-import { S, loadAllLines, lisbonNow, hm, parseHM, addDays, inFeed, feedDates, activeGroups, holidayOn, alertsForLine, favs, fold, groupsNear } from '../store.js';
+import { S, loadAllLines, lisbonNow, hm, parseHM, addDays, inFeed, feedDates, activeGroups, holidayOn, alertsForLine, dayAlerts, favs, fold, groupsNear } from '../store.js';
 import { plan, pointLatLon, FAR_LIMIT_M } from '../planner.js';
-import { h, icon, badge, dur, fmtDate, fmtDateLong, timeEl, stopName, groupName, gmapsUrl, alertBox, setTitle, lineLabel, madeBy, feedbackLink } from '../ui.js';
+import { h, icon, badge, dur, fmtDate, fmtDateLong, timeEl, stopName, groupName, gmapsUrl, alertBox, setTitle, lineLabel, madeBy, feedbackLink, groupText, noteText, noteShort, holidayText } from '../ui.js';
 import * as M from '../mapview.js';
 
 // What the user picked. {kind:'stop', gid} | {kind:'place', id} | {kind:'geo', lat, lon}
@@ -202,10 +202,11 @@ export async function planView(root, q) {
     out.textContent = '';
 
     // which timetable applies
-    const groups = activeGroups(st.date).map((g) => tr(S.net.day_groups[g]));
+    const groups = activeGroups(st.date).map((g) => groupText(g));
     const hol = holidayOn(st.date);
     const dayLine = groups.length ? t('plan.daytype', { date: fmtDate(st.date), types: groups.join(', ') }) : t('plan.daytype.none', { date: fmtDate(st.date) });
-    out.append(h('p', { class: 'sec small muted' }, dayLine + (hol ? ' (' + t('plan.holiday', { x: tr(hol) }) + ')' : '')));
+    out.append(h('p', { class: 'sec small muted' }, dayLine + (hol ? ' (' + t('plan.holiday', { x: holidayText(hol) }) + ')' : '')));
+    for (const a of dayAlerts(st.date)) out.append(h('div', { class: 'sec' }, alertBox(a)));
 
     if (st.from.kind === 'geo' && res.noAccess) { out.append(h('p', { class: 'empty' }, t('plan.loc.far', { km: FAR_LIMIT_M / 1000 }))); }
 
@@ -280,7 +281,7 @@ export async function planView(root, q) {
     sum.append(legs);
     const alerted = [...new Set(rides.map((r) => r.line))].filter((l) => alertsForLine(l, st.date).length);
     if (alerted.length) legs.append(h('span', { class: 'chip chip--alert' }, icon('warn'), t('alert.label')));
-    if (rides.some((r) => r.note && S.net.notes[r.note] && r.note !== 'a')) legs.append(h('span', { class: 'chip chip--warn' }, rides.map((r) => r.note && S.net.notes[r.note] ? tr({ pt: S.net.notes[r.note].short_pt, en: S.net.notes[r.note].short_en }) : '').filter(Boolean).join(', ')));
+    if (rides.some((r) => r.note && S.net.notes[r.note] && r.note !== 'a')) legs.append(h('span', { class: 'chip chip--warn' }, rides.map((r) => r.note && S.net.notes[r.note] ? noteShort(r.note) : '').filter(Boolean).join(', ')));
     if (rides.length) {
       const r = rides[0];
       sum.append(h('span', { class: 'trip__meta' }, t('plan.board', { x: stopName(r.from) }) + (it.kind === 'transfer' ? '. ' + t('plan.changeat', { x: groupName(S.net.stops[r.to].g) }) : '')));
@@ -329,7 +330,7 @@ export async function planView(root, q) {
           extra.append(ul);
         }
         const note = leg.note && S.net.notes[leg.note];
-        if (note) extra.append(h('p', { class: 'small', style: { marginTop: '6px' } }, h('span', { class: 'chip chip--warn' }, tr({ pt: note.short_pt, en: note.short_en })), ' ', tr(note)));
+        if (note) extra.append(h('p', { class: 'small', style: { marginTop: '6px' } }, h('span', { class: 'chip chip--warn' }, noteShort(leg.note)), ' ', noteText(leg.note)));
         for (const a of alertsForLine(leg.line, st.date)) {
           const ab = alertBox(a, true);
           ab.append(h('a', { href: '#/line/' + leg.line, style: { display: 'inline-block', marginTop: '4px' } }, t('plan.alert', { x: meta.short })));

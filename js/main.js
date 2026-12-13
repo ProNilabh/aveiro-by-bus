@@ -1,5 +1,5 @@
 // Start-up, routing, language, theme and the phone bottom sheet.
-import { t, setLang, getLang } from './i18n.js';
+import { t, setLang, getLang, pickLang, LANGS } from './i18n.js';
 import { S, prefs, loadCore } from './store.js';
 import { h, icon } from './ui.js';
 import * as M from './mapview.js';
@@ -16,18 +16,21 @@ const phone = window.matchMedia('(max-width: 859px)');
 // ---------------------------------------------------------------- language
 function initLang() {
   let l = prefs.get('lang', null);
-  if (l !== 'en' && l !== 'pt') {
-    const nav = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
-    l = /^pt\b/i.test(nav) ? 'pt' : 'en';
+  if (!LANGS.some((x) => x.id === l)) {
+    // the first of the browser's preferred languages that the site has; English otherwise
+    l = pickLang(navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en']);
   }
   setLang(l);
+  const sel = $('langSel');
+  for (const x of LANGS) sel.append(h('option', { value: x.id, lang: x.id }, x.name));
 }
 function applyLang() {
   document.documentElement.lang = getLang();
   $('skip').textContent = t('app.skip');
   $('brandTag').textContent = t('app.unofficial');
-  $('langGroup').setAttribute('aria-label', t('app.lang'));
-  $('langGroup').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === getLang())));
+  $('langSel').setAttribute('aria-label', t('app.lang'));
+  $('langSel').value = getLang();
+  $('langCode').textContent = getLang().toUpperCase();
   $('grip').setAttribute('aria-label', t('app.resize'));
   $('map').setAttribute('aria-label', t('app.map'));
   M.relabel();
@@ -169,10 +172,8 @@ async function start() {
   view.append(h('p', { class: 'empty' }, t('app.loading')));
   try { M.initMap(); } catch (e) { console.error(e); }
   initSheet();
-  $('langGroup').addEventListener('click', (e) => {
-    const b = e.target.closest('button[data-lang]');
-    if (!b) return;
-    setLang(b.dataset.lang); prefs.set('lang', b.dataset.lang); applyLang(); render();
+  $('langSel').addEventListener('change', (e) => {
+    setLang(e.target.value); prefs.set('lang', getLang()); applyLang(); render();
   });
   $('themeBtn').addEventListener('click', () => {
     const next = currentTheme() === 'dark' ? 'light' : 'dark';

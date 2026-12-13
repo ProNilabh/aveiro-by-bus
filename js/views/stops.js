@@ -1,8 +1,8 @@
 // Stop list and the stop page (next departures by line and direction).
 import { t, tr, getLang } from '../i18n.js';
-import { S, loadAllLines, lisbonNow, hm, parseHM, addDays, inFeed, feedDates, alertsForGroup, closedStops, favs, isFav, toggleFav, fold, distM, walkMin } from '../store.js';
+import { S, loadAllLines, lisbonNow, hm, parseHM, addDays, inFeed, feedDates, alertsForGroup, dayAlerts, closedStops, favs, isFav, toggleFav, fold, distM, walkMin } from '../store.js';
 import { departures } from '../planner.js';
-import { h, icon, badge, fmtDate, fmtDateLong, gmapsUrl, alertBox, setTitle } from '../ui.js';
+import { h, icon, badge, fmtDate, fmtDateLong, gmapsUrl, alertBox, setTitle, noteText, noteShort } from '../ui.js';
 import { planHash, placeLabel } from './plan.js';
 import { zoneLabel } from './lines.js';
 import * as M from '../mapview.js';
@@ -73,7 +73,7 @@ export async function stopView(root, gid) {
       t(g.stops.every((s) => S.net.stops[s].ap === 'missing') ? 'stop.nopos'
         : (g.stops.every((s) => !S.net.stops[s].ap || S.net.stops[s].ap === 'alias') ? 'stop.alias'
           : (g.stops.every((s) => !S.net.stops[s].ap || S.net.stops[s].ap === 'order') ? 'stop.unconfirmed' : 'stop.approx')))) : null));
-  for (const a of alertsForGroup(gid, when.date)) root.append(alertBox(a));
+  for (const a of alertsForGroup(gid, when.date).concat(dayAlerts(when.date))) root.append(alertBox(a));
 
   // when
   const dateIn = h('input', { class: 'input', type: 'date', value: when.date, min: feedDates().start, max: feedDates().end, 'aria-label': t('plan.date') });
@@ -155,14 +155,14 @@ export async function stopView(root, gid) {
         shown.forEach((d, k) => {
           const el = h('span', { class: 'dep__t' + (k === 0 ? ' is-first' : '') }, (d.est ? '≈' : '') + hm(d.t) + (d.unc ? '?' : ''));
           const note = d.note && S.net.notes[d.note];
-          if (note && shared === null) el.append(h('small', { title: tr(note) }, tr({ pt: note.short_pt, en: note.short_en })));
+          if (note && shared === null) el.append(h('small', { title: noteText(d.note) }, noteShort(d.note)));
           // a trip that ends before the usual last stop says so
           const end = S.net.stops[d.endStop];
           if (end && end.n !== dmeta.headsign) el.append(h('small', null, t('line.to', { x: end.n })));
           times.append(el);
         });
         box.append(times);
-        if (shared && S.net.notes[shared]) box.append(h('p', { class: 'dep__note' }, tr(S.net.notes[shared])));
+        if (shared && S.net.notes[shared]) box.append(h('p', { class: 'dep__note' }, noteText(shared)));
         if (shown.some((d) => d.est)) box.append(h('p', { class: 'dep__note' }, '≈ ' + t('plan.est')));
       } else {
         // look ahead for the first departure on a later day

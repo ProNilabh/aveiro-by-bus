@@ -1,4 +1,20 @@
-// Every piece of interface text, in English and Portuguese. Stop names are never translated.
+// Every piece of interface text. English and Portuguese are here; the other languages are one file each in lang/.
+// Stop names are never translated. A text missing in a language falls back to English.
+import es from './lang/es.js';
+import it from './lang/it.js';
+import fr from './lang/fr.js';
+import de from './lang/de.js';
+
+// The languages in the order of the menu. 'locale' is used for dates.
+export const LANGS = [
+  { id: 'en', name: 'English', locale: 'en-GB' },
+  { id: 'pt', name: 'Português', locale: 'pt-PT' },
+  { id: 'es', name: 'Español', locale: 'es-ES' },
+  { id: 'it', name: 'Italiano', locale: 'it-IT' },
+  { id: 'fr', name: 'Français', locale: 'fr-FR' },
+  { id: 'de', name: 'Deutsch', locale: 'de-DE' },
+];
+
 export const STR = {
   en: {
     'app.unofficial': 'unofficial',
@@ -88,6 +104,8 @@ export const STR = {
     'lines.title': 'Lines',
     'lines.sub': 'Aveiro city buses and the São Jacinto ferry',
     'lines.valid': 'Valid from {date}',
+    'line.label': 'line {n}',
+    'line.ferry': 'ferry',
     'line.to': 'To {x}',
     'line.direction': 'Direction',
     'line.daytype': 'Day type',
@@ -277,6 +295,8 @@ export const STR = {
     'lines.title': 'Linhas',
     'lines.sub': 'Autocarros urbanos de Aveiro e ferry de São Jacinto',
     'lines.valid': 'Em vigor a partir de {date}',
+    'line.label': 'linha {n}',
+    'line.ferry': 'ferry',
     'line.to': 'Para {x}',
     'line.direction': 'Sentido',
     'line.daytype': 'Tipo de dia',
@@ -378,6 +398,7 @@ export const STR = {
     'about.source': 'Código-fonte no GitHub',
     'about.fares': 'Tarifas e zonas',
   },
+  es, it, fr, de,
 };
 
 let lang = 'en';
@@ -391,6 +412,22 @@ export function t(key, vars) {
   if (s === undefined) return key;
   if (vars) s = s.replace(/\{(\w+)\}/g, (m, k) => (vars[k] !== undefined ? vars[k] : m));
   return s;
+}
+
+// Text that the data files carry in Portuguese and English only (day types, footnotes, public holidays):
+// the other languages have it in their own list under `key`.
+export function trKey(key, obj) {
+  const s = STR[lang][key];
+  return s !== undefined ? s : tr(obj);
+}
+
+// The best supported language for a browser's list of preferred languages.
+export function pickLang(wanted) {
+  for (const w of wanted || []) {
+    const id = String(w).slice(0, 2).toLowerCase();
+    if (STR[id]) return id;
+  }
+  return 'en';
 }
 
 // Pick the right language from an object like {pt: '…', en: '…'}.

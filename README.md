@@ -2,18 +2,16 @@
 
 A free, open-source website that helps students in Aveiro, Portugal, get around on Aveirobus: the city buses and the São Jacinto ferry.
 
-## Patch notes — v0.1.0 (10 December 2026)
+## Patch notes — v0.2.0 (13 December 2026)
 
-- Stops are now on their official positions (539 of 549), from the operator's own data, which the Câmara Municipal de Aveiro shared with the project. Before, 74 were approximate and 2 had no position.
-- Route lines on the map follow the operator's routes, except Line 12, the city-centre part of Line 11 and one school stop on Line 10.
-- Most times marked ≈ now come from the operator's schedule (9,445 of 10,300). No printed time was changed.
-- Corrections from that data: Patela is two stops (Lines 6 and 7, about 550 m apart); four stops were missing on Lines 6 and 10; seven stops switched to the other stop of their pair (A/B).
-- End-of-line loops on Lines 2, 6, 8 and 10: a bus that carries on into its return trip is listed once on a stop page, not twice.
-- The About page shows the version; releases now follow semantic versioning.
+- Four more languages: Spanish, Italian, French and German, next to English and Portuguese. The language menu is at the top right, and the site starts in your browser's language.
+- Christmas and New Year: on 24 and 31 December the last departures are the ones in the Aveirobus notice. On 25 December and 1 January no buses run and the ferry runs only from 09:30 to 16:50. The trip planner and the stop pages follow this.
+- A new kind of alert for the whole network explains those four days on every line page, and on trip plans and stop pages for those days.
+- Alerts, day types, timetable footnotes and public holidays are translated too. Stop names stay in Portuguese; campus buildings stay in Portuguese and English.
 
 ## About
 
-[Aveiro by Bus](https://pronilabh.github.io/aveiro-by-bus/) is a trip planner, line timetables, stop pages and a map of the University of Aveiro campus for Aveirobus, the city buses and ferry of Aveiro. It is made for students, above all those who are new to the city, and works in English and Portuguese on a phone. It is **unofficial**: it is not affiliated with Aveirobus, Transdev, the Câmara Municipal de Aveiro or the University of Aveiro, and the official source is always <https://www.aveirobus.pt/>. Every line, stop and time on it comes from the official Aveirobus timetables.
+[Aveiro by Bus](https://pronilabh.github.io/aveiro-by-bus/) is a trip planner, line timetables, stop pages and a map of the University of Aveiro campus for Aveirobus, the city buses and ferry of Aveiro. It is made for students, above all those who are new to the city, and works on a phone in English, Portuguese, Spanish, Italian, French and German. It is **unofficial**: it is not affiliated with Aveirobus, Transdev, the Câmara Municipal de Aveiro or the University of Aveiro, and the official source is always <https://www.aveirobus.pt/>. Every line, stop and time on it comes from the official Aveirobus timetables.
 
 ## How it works
 
@@ -33,6 +31,15 @@ A free, open-source website that helps students in Aveiro, Portugal, get around 
 - GitHub Pages for hosting
 
 ## Previous patch notes
+
+### v0.1.0 (10 December 2026)
+
+- Stops are now on their official positions (539 of 549), from the operator's own data, which the Câmara Municipal de Aveiro shared with the project. Before, 74 were approximate and 2 had no position.
+- Route lines on the map follow the operator's routes, except Line 12, the city-centre part of Line 11 and one school stop on Line 10.
+- Most times marked ≈ now come from the operator's schedule (9,445 of 10,300). No printed time was changed.
+- Corrections from that data: Patela is two stops (Lines 6 and 7, about 550 m apart); four stops were missing on Lines 6 and 10; seven stops switched to the other stop of their pair (A/B).
+- End-of-line loops on Lines 2, 6, 8 and 10: a bus that carries on into its return trip is listed once on a stop page, not twice.
+- The About page shows the version; releases now follow semantic versioning.
 
 ### v0.0.1 (9 December 2026)
 

@@ -15,6 +15,10 @@
 <link rel="modulepreload" href="js/main.js">
 <link rel="modulepreload" href="js/config.js">
 <link rel="modulepreload" href="js/i18n.js">
+<link rel="modulepreload" href="js/lang/es.js">
+<link rel="modulepreload" href="js/lang/it.js">
+<link rel="modulepreload" href="js/lang/fr.js">
+<link rel="modulepreload" href="js/lang/de.js">
 <link rel="modulepreload" href="js/store.js">
 <link rel="modulepreload" href="js/ui.js">
 <link rel="modulepreload" href="js/mapview.js">
@@ -35,10 +39,11 @@
     <span class="brand__tag" id="brandTag">unofficial</span>
   </a>
   <div class="top__tools">
-    <div class="seg seg--lang" role="group" id="langGroup" aria-label="Language">
-      <button type="button" data-lang="en" lang="en">EN</button>
-      <button type="button" data-lang="pt" lang="pt">PT</button>
-    </div>
+    <label class="langpick">
+      <span class="langpick__code" id="langCode" aria-hidden="true">EN</span>
+      <svg class="langpick__caret" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      <select id="langSel" aria-label="Language"></select>
+    </label>
     <button type="button" class="iconbtn" id="themeBtn" aria-label="Switch theme"></button>
   </div>
 </header>

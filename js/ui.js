@@ -1,5 +1,5 @@
 // Small DOM helpers, icons and formatters shared by the views.
-import { t, tr, getLang } from './i18n.js';
+import { t, tr, trKey, getLang, LANGS } from './i18n.js';
 import { S, hm } from './store.js';
 import { FEEDBACK_URL, AUTHOR_URL } from './config.js';
 
@@ -82,9 +82,16 @@ export function badge(lineId, large) {
 export function lineLabel(lineId) {
   const m = S.lineMeta[lineId];
   if (!m) return lineId;
-  if (m.mode === 'ferry') return getLang() === 'pt' ? 'ferry' : 'ferry';
-  return (getLang() === 'pt' ? 'linha ' : 'line ') + m.short;
+  if (m.mode === 'ferry') return t('line.ferry');
+  return t('line.label', { n: m.short });
 }
+
+// Day types, timetable footnotes and public holidays: the data has them in Portuguese and English,
+// the other languages keep their wording in their own text list.
+export function groupText(g) { return trKey('g.' + g, S.net.day_groups[g]); }
+export function noteText(id) { return trKey('n.' + id, S.net.notes[id]); }
+export function noteShort(id) { const n = S.net.notes[id]; return trKey('n.' + id + '.s', n ? { pt: n.short_pt, en: n.short_en } : ''); }
+export function holidayText(hol) { return hol ? trKey('hol.' + hol.pt, hol) : ''; }
 
 export function dur(min) {
   if (min < 60) return t('plan.min', { n: min });
@@ -101,14 +108,23 @@ function parts(dateStr) {
 }
 // "Mon 7 Dec" / "seg, 7 dez"
 export function fmtDate(dateStr) {
-  const p = parts(dateStr), l = getLang() === 'pt' ? 'pt' : 'en';
-  return l === 'pt' ? `${WD.pt[p.wd]}, ${p.day} ${MON.pt[p.mon]}` : `${WD.en[p.wd]} ${p.day} ${MON.en[p.mon]}`;
+  const p = parts(dateStr), l = getLang();
+  if (l === 'pt') return `${WD.pt[p.wd]}, ${p.day} ${MON.pt[p.mon]}`;
+  if (l === 'en') return `${WD.en[p.wd]} ${p.day} ${MON.en[p.mon]}`;
+  return intlDate(dateStr, { weekday: 'short', day: 'numeric', month: 'short' });
+}
+// The other languages use the browser's own date wording for that language.
+function intlDate(dateStr, opts) {
+  const locale = (LANGS.find((x) => x.id === getLang()) || LANGS[0]).locale;
+  return new Intl.DateTimeFormat(locale, Object.assign({ timeZone: 'UTC' }, opts)).format(new Date(dateStr + 'T12:00:00Z'));
 }
 // "13 September 2026" / "13 de setembro de 2026"
 export function fmtDateLong(dateStr) {
   if (!dateStr) return '';
   const p = parts(dateStr);
-  return getLang() === 'pt' ? `${p.day} de ${MONL.pt[p.mon]} de ${p.year}` : `${p.day} ${MONL.en[p.mon]} ${p.year}`;
+  if (getLang() === 'pt') return `${p.day} de ${MONL.pt[p.mon]} de ${p.year}`;
+  if (getLang() === 'en') return `${p.day} ${MONL.en[p.mon]} ${p.year}`;
+  return intlDate(dateStr, { day: 'numeric', month: 'long', year: 'numeric' });
 }
 
 export function timeEl(min, est, unc) {

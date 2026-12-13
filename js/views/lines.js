@@ -1,7 +1,7 @@
 // Line list and the line page (stop diagram + timetable in one table).
 import { t, tr } from '../i18n.js';
-import { S, loadLine, lisbonNow, hm, activeGroups, alertsOn, alertsForLine, closedStops, serviceRuns } from '../store.js';
-import { h, icon, badge, fmtDateLong, alertBox, setTitle } from '../ui.js';
+import { S, loadLine, lisbonNow, hm, activeGroups, alertsOn, alertsForLine, generalAlerts, closedStops, serviceRuns } from '../store.js';
+import { h, icon, badge, fmtDateLong, alertBox, setTitle, groupText, noteText } from '../ui.js';
 import * as M from '../mapview.js';
 
 export function linesView(root) {
@@ -44,7 +44,7 @@ export async function lineView(root, id, q) {
     h('div', { class: 'linehead__row' }, badge(id, true), h('div', null, h('h1', { class: 'linehead__name', lang: 'pt' }, meta.name),
       meta.valid_from ? h('p', { class: 'sub' }, t('lines.valid', { date: fmtDateLong(meta.valid_from) })) : null)));
   root.append(head);
-  for (const a of alertsForLine(id, now.date)) root.append(alertBox(a));
+  for (const a of alertsForLine(id, now.date).concat(generalAlerts(now.date))) root.append(alertBox(a));
 
   const controls = h('div', { class: 'sec stack' });
   const body = h('div');
@@ -66,7 +66,7 @@ export async function lineView(root, id, q) {
     for (const g of meta.groups) {
       const isToday = todays.includes(g);
       dayPick.append(h('button', { type: 'button', 'aria-pressed': String(g === group), onclick: () => { group = g; setHash(); draw(); } },
-        tr(S.net.day_groups[g]), isToday ? h('span', { class: 'small', style: { fontWeight: '500' } }, ' (' + t('line.today') + ')') : null));
+        groupText(g), isToday ? h('span', { class: 'small', style: { fontWeight: '500' } }, ' (' + t('line.today') + ')') : null));
     }
     controls.append(h('div', null, h('p', { class: 'field__label' }, t('line.daytype')), dayPick));
 
@@ -153,15 +153,15 @@ export async function lineView(root, id, q) {
       tbody.append(tr1);
     });
     table.append(thead, tbody);
-    const wrap = h('div', { class: 'tt-wrap', tabindex: '0', role: 'region', 'aria-label': meta.name + ', ' + tr(S.net.day_groups[grp]) }, table);
+    const wrap = h('div', { class: 'tt-wrap', tabindex: '0', role: 'region', 'aria-label': meta.name + ', ' + groupText(grp) }, table);
     frag.append(wrap);
     if (nextCol > 2) requestAnimationFrame(() => { const th = thead.querySelectorAll('th')[nextCol]; if (th) wrap.scrollLeft = Math.max(0, th.offsetLeft - 200); });
 
     const legend = h('ul', { class: 'legend' });
-    if (tableNote && S.net.notes[tableNote]) legend.append(h('li', null, tr(S.net.notes[tableNote])));
+    if (tableNote && S.net.notes[tableNote]) legend.append(h('li', null, noteText(tableNote)));
     for (const n of used) {
       const note = S.net.notes[n];
-      if (note) legend.append(h('li', null, h('b', null, noteMark[n] + ' '), tr(note)));
+      if (note) legend.append(h('li', null, h('b', null, noteMark[n] + ' '), noteText(n)));
     }
     if (dir.timed.includes(0)) legend.append(h('li', null, t('line.legend.est')));
     const on = cols.map((c) => c.trips.find((x) => x.x)).find(Boolean);
