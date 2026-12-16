@@ -4,7 +4,8 @@ import { t } from './i18n.js';
 import { icon } from './ui.js';
 
 const L = window.L;
-let map = null, stopsLayer = null, overlay = null, meMarker = null;
+let map = null, stopsLayer = null, overlay = null, meMarker = null, liveLayer = null;
+let liveList = [], liveFilter = null, liveLabel = null;
 let zoomCtl = null, turnBtn = null, northBtn = null;
 // Turning the map needs the leaflet-rotate plugin (vendor/leaflet-rotate, loaded in index.html).
 // Without it everything here still works and the map simply stays north-up.
@@ -32,6 +33,8 @@ export function initMap() {
   zoomCtl = L.control.zoom({ position: 'topright' }).addTo(map);
   stopsLayer = L.layerGroup().addTo(map);
   overlay = L.layerGroup().addTo(map);
+  liveLayer = L.layerGroup().addTo(map);
+  map.on('rotate', drawLive);
   map.setView(AVEIRO, 14);
   window.addEventListener('resize', () => map.invalidateSize());
   // On phones the panel is a sheet over the lower part of the map, so the credit goes to the top-left corner where it stays visible.
@@ -203,6 +206,41 @@ function tameTwoFingerTurn() {
 }
 
 export function clear() { if (overlay) overlay.clearLayers(); }
+
+// ---------------------------------------------------------------- live buses
+// list: [{line, lat, lon, bearing, label, ts}] from realtime.js. label(v) gives the tooltip text.
+export function setVehicles(list, label) { liveList = list || []; liveLabel = label || null; drawLive(); }
+// On a line page only that line's buses are shown; everywhere else, all of them.
+export function setVehicleFilter(lineId) { if (liveFilter !== (lineId || null)) { liveFilter = lineId || null; drawLive(); } }
+function drawLive() {
+  if (!map || !liveLayer) return;
+  liveLayer.clearLayers();
+  const turned = canTurn ? map.getBearing() : 0;
+  for (const v of liveList) {
+    if (liveFilter && v.line !== liveFilter) continue;
+    const meta = S.lineMeta[v.line];
+    if (!meta) continue;
+    const box = document.createElement('div');
+    box.className = 'mk-bus';
+    box.style.background = meta.color;
+    box.style.color = meta.text || '#fff';
+    box.textContent = meta.short;
+    if (typeof v.bearing === 'number' && isFinite(v.bearing)) {
+      const arrow = document.createElement('i');
+      arrow.className = 'mk-bus__dir';
+      arrow.style.transform = 'rotate(' + (v.bearing + turned).toFixed(0) + 'deg)';
+      arrow.style.setProperty('--c', meta.color);
+      box.append(arrow);
+    }
+    const hit = document.createElement('div');          // a 44 px area to tap, around the 30 px marker
+    hit.className = 'mk-bushit';
+    hit.append(box);
+    const m = L.marker([v.lat, v.lon], { icon: L.divIcon({ className: '', html: hit, iconSize: [44, 44], iconAnchor: [22, 22] }), keyboard: false, zIndexOffset: 600 });
+    if (liveLabel) m.bindTooltip(liveLabel(v), { direction: 'top', offset: [0, -16] });
+    m.on('click', () => { location.hash = '#/line/' + v.line; });
+    m.addTo(liveLayer);
+  }
+}
 
 function stopDot(id, opts) {
   const s = S.net.stops[id];

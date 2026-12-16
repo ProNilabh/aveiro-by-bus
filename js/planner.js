@@ -240,7 +240,8 @@ export function departures(stopId, dateStr, fromMin) {
       if (!later) continue;
       let last = st.length - 1;
       while (last > i && it.t[last] === null) last--;
-      out.push({ line: it.line, dirId: it.dir.id, t: it.t[i], est: !it.dir.timed[i], note: (S.net.services[it.trip.s] || {}).note || '', endStop: st[last], unc: !!(it.trip.u && it.trip.u.includes(i)),
+      const f0 = it.t.findIndex((x) => x !== null);
+      out.push({ line: it.line, dirId: it.dir.id, stop: stopId, start: it.t[f0], first: st[f0], t: it.t[i], est: !it.dir.timed[i], note: (S.net.services[it.trip.s] || {}).note || '', endStop: st[last], unc: !!(it.trip.u && it.trip.u.includes(i)),
         dup: sameBusGoesOn(it, i, dateStr) });
     }
   }

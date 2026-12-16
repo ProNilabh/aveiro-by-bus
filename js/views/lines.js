@@ -3,6 +3,7 @@ import { t, tr } from '../i18n.js';
 import { S, loadLine, lisbonNow, hm, activeGroups, alertsOn, alertsForLine, generalAlerts, closedStops, serviceRuns } from '../store.js';
 import { h, icon, badge, fmtDateLong, alertBox, setTitle, groupText, noteText } from '../ui.js';
 import * as M from '../mapview.js';
+import { RT, setViewLive, liveOn, clock } from '../realtime.js';
 
 export function linesView(root) {
   setTitle(t('lines.title'));
@@ -44,6 +45,18 @@ export async function lineView(root, id, q) {
     h('div', { class: 'linehead__row' }, badge(id, true), h('div', null, h('h1', { class: 'linehead__name', lang: 'pt' }, meta.name),
       meta.valid_from ? h('p', { class: 'sub' }, t('lines.valid', { date: fmtDateLong(meta.valid_from) })) : null)));
   root.append(head);
+  if (liveOn() && meta.mode !== 'ferry') {
+    const liveP = h('p', { class: 'livecount', hidden: true });
+    const showLive = () => {
+      const n = RT.vehicles.filter((v) => v.line === id).length;
+      liveP.hidden = !RT.vehiclesAt;
+      const text = RT.vehiclesAt ? t('rt.line.count', { n, t: clock(RT.vehiclesAt) }) : '';
+      if (liveP.textContent !== text) liveP.textContent = text;
+    };
+    showLive();
+    setViewLive(showLive, false);
+    root.append(liveP);
+  }
   for (const a of alertsForLine(id, now.date).concat(generalAlerts(now.date))) root.append(alertBox(a));
 
   const controls = h('div', { class: 'sec stack' });

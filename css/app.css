@@ -435,3 +435,14 @@ table { border-collapse: collapse; }
 }
 
 .tt__dot { font-size: 10px; line-height: 1; vertical-align: middle; color: var(--text-2); margin-left: 2px; }
+
+/* live buses */
+.mk-bushit { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.mk-bus { position: relative; width: 30px; height: 30px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(20, 32, 46, .55); font: 700 13px/26px var(--font-tight); text-align: center; font-variant-numeric: tabular-nums; cursor: pointer; }
+.mk-bus__dir { position: absolute; inset: -9px; pointer-events: none; }
+.mk-bus__dir::before { content: ''; position: absolute; left: 50%; top: 0; margin-left: -5px; border: 5px solid transparent; border-top: 0; border-bottom: 8px solid var(--c, #14202e); filter: drop-shadow(0 0 1px #fff); }
+.dep__t small.live { font-weight: 700; margin-left: 5px; }
+.dep__t small.live--late { color: var(--bad); }
+.dep__t.is-first small.live--late { color: inherit; text-decoration: underline; }
+.dep__note--live { margin-top: 10px; }
+.livecount { padding: 8px 16px; font-size: 14px; color: var(--text-2); border-bottom: 1px solid var(--rule); }

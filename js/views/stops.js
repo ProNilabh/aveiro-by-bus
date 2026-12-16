@@ -6,6 +6,7 @@ import { h, icon, badge, fmtDate, fmtDateLong, gmapsUrl, alertBox, setTitle, not
 import { planHash, placeLabel } from './plan.js';
 import { zoneLabel } from './lines.js';
 import * as M from '../mapview.js';
+import { RT, delayFor, setViewLive, liveOn, clock } from '../realtime.js';
 
 function groupRow(g) {
   const lines = new Set();
@@ -117,8 +118,14 @@ export async function stopView(root, gid) {
     return;
   }
   await loadAllLines();
-  depBox.textContent = '';
   const closedAll = closedStops(when.date);
+  // Live delays are shown only for "now": the printed time stays, with how late or early the bus is running beside it.
+  const live = liveOn() && !when.custom;
+  const LOOK_BACK = 30;            // minutes: a bus that should have left already but is running late is still listed
+  const delayMin = (d) => { const s = live ? delayFor(d, when.date) : null; return s === null ? null : Math.round(s / 60); };
+  const drawDeps = () => {
+  depBox.textContent = '';
+  let anyLive = false;
   for (const sid of g.stops) {
     const s = S.net.stops[sid];
     if (g.stops.length > 1 || s.s) depBox.append(h('h3', { class: 'sidehead' }, s.s ? h('span', { class: 'chip chip--side' }, s.s) : null, s.s ? t('stop.side', { s: s.s }) : s.n));
@@ -134,7 +141,11 @@ export async function stopView(root, gid) {
       }
     }
     if (!pairs.length) continue;
-    const today = departures(sid, when.date, when.time);
+    const today = departures(sid, when.date, live ? when.time - LOOK_BACK : when.time).filter((d) => {
+      if (d.t >= when.time) return true;
+      const late = delayMin(d);
+      return late !== null && d.t + late >= when.time;
+    });
     let any = false;
     for (const pr of pairs) {
       const meta = S.lineMeta[pr.line];
@@ -154,6 +165,11 @@ export async function stopView(root, gid) {
         const shared = shown.every((d) => d.note === shown[0].note) ? shown[0].note : null;
         shown.forEach((d, k) => {
           const el = h('span', { class: 'dep__t' + (k === 0 ? ' is-first' : '') }, (d.est ? '≈' : '') + hm(d.t) + (d.unc ? '?' : ''));
+          const late = delayMin(d);
+          if (late !== null) {
+            anyLive = true;
+            el.append(h('small', { class: 'live' + (late > 0 ? ' live--late' : '') }, late > 0 ? t('rt.late', { n: late }) : late < 0 ? t('rt.early', { n: -late }) : t('rt.ontime')));
+          }
           const note = d.note && S.net.notes[d.note];
           if (note && shared === null) el.append(h('small', { title: noteText(d.note) }, noteShort(d.note)));
           // a trip that ends before the usual last stop says so
@@ -183,5 +199,15 @@ export async function stopView(root, gid) {
       any = true;
     }
     if (!any) depBox.append(h('p', { class: 'empty' }, t('stop.noservice')));
+  }
+  if (anyLive) depBox.append(h('p', { class: 'dep__note dep__note--live' }, t('rt.stop.note', { t: clock(RT.tripsAt) })));
+  };
+  drawDeps();
+  if (live) {
+    // redraw only when a delay shown on this page changes by a minute, not at every reading of the feed
+    const codes = g.stops.map((sid) => S.net.stops[sid].c).filter(Boolean);
+    const sig = () => codes.map((c) => RT.trips.filter((u) => c in u.delays).map((u) => u.line + '/' + u.start + '/' + Math.round(u.delays[c] / 60)).join(',')).join('|');
+    let last = sig();
+    setViewLive(() => { const now2 = sig(); if (now2 !== last) { last = now2; drawDeps(); } }, true);
   }
 }

@@ -1,8 +1,9 @@
 // Start-up, routing, language, theme and the phone bottom sheet.
 import { t, setLang, getLang, pickLang, LANGS } from './i18n.js';
 import { S, prefs, loadCore } from './store.js';
-import { h, icon } from './ui.js';
+import { h, icon, lineLabel } from './ui.js';
 import * as M from './mapview.js';
+import { RT, startLive, onLive, setViewLive, clock } from './realtime.js';
 import { planView } from './views/plan.js';
 import { linesView, lineView } from './views/lines.js';
 import { stopsView, stopView } from './views/stops.js';
@@ -132,6 +133,8 @@ let token = 0, lastPath = null;
 async function render() {
   const mine = ++token;
   const { path, q } = parse();
+  setViewLive(null, false);                                  // the page being opened asks again if it shows live data
+  M.setVehicleFilter(path[0] === 'line' ? path[1] : null);
   const top = path[0] || 'plan';
   const tab = { plan: 'plan', lines: 'lines', line: 'lines', stops: 'stops', stop: 'stops', places: 'places', place: 'places', about: 'about' }[top] || 'plan';
   if (tab !== currentTab) { currentTab = tab; drawTabs(); }
@@ -193,7 +196,11 @@ async function start() {
   M.showNetwork(false);
   M.showHome();          // open on the campus, the centre and the station; a line or a trip then frames itself
   window.addEventListener('hashchange', render);
+  // live buses on the map, on every page
+  const busLabel = (v) => lineLabel(v.line) + (v.label ? ' · ' + t('rt.bus', { n: v.label }) : '') + ' · ' + clock(v.ts);
+  onLive(() => M.setVehicles(RT.vehicles, busLabel));
   await render();
+  startLive();
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
     navigator.serviceWorker.register('sw.js').catch(() => { /* offline support is optional */ });
   }

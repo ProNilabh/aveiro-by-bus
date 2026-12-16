@@ -47,6 +47,7 @@ All in one small file, `js/config.js`:
 | `FEEDBACK_URL` | The feedback form (a Google Form). Linked under the planner on the first screen and on the About page. Set it to `''` to hide both links. |
 | `AUTHOR_URL` | Optional. When set, the words "a master's student at the University of Aveiro" in the credit become a link to it. Empty by default: the credit is plain text and no name appears on any page. (The `LICENSE` file names the copyright holder of the code.) |
 | `REPO_URL` | Optional. The GitHub repository. When set, the About page shows "Source code on GitHub". Empty by default: no GitHub link is shown. |
+| `REALTIME` | The two addresses of the live feed (GTFS-Realtime: vehicle positions and trip updates) and how often they are read, in seconds. Set it to `null` to switch live buses off. |
 
 ## Which source decides what
 
@@ -109,6 +110,19 @@ Line 12, the city-centre part of Line 11 and the detour of Line 10 to Escola EB2
 - After a stop of Line 11 has moved, trace its path again through the positions the site uses: `python3 scripts/place_stops.py --stops osm_stops_routes.geojson --streets osm_buildings_places_streets.geojson --paths-only 11`, then `python3 scripts/build.py`.
 - Without `--paths-only` the script does its full job: it looks every stop up in OpenStreetMap again, recomputes the fallback positions and traces every line (about five minutes). An entry of `data/source/stop_positions.json` marked `"keep": true` is left alone, and Line 11 is traced through the positions the site uses again at the end. Run it after stops were added to or removed from a line file, so the fallback stays in step.
 - Line 12 is deliberately **not** traced through the official Gândara stops: see the note on Line 12 in section 4.5 of `data/REPORT.md`.
+
+## Live buses (GTFS-Realtime)
+
+Since version 0.3.0 the site shows where the buses are and how late they are running. All of it is in `js/realtime.js`; the addresses are in `js/config.js` (`REALTIME`).
+
+- Each visitor's browser reads the feed straight from the operator's data service (Optibus). There is no server of ours in between, and nothing is stored. The requests are made only while the page is open and visible: the positions about every 20 seconds, the delays only while a stop page is open.
+- The feed is in the protocol-buffer format. `js/realtime.js` has a small reader for the few fields the site uses, so no library is loaded.
+- Lines are matched by the operator's route names: `L01` to `L11` are lines 1 to 11, `L15 A` is Azul and `L15 B` is Verde. Line 12 and the ferry were not in the feed on 16 December 2026.
+- Stops are matched by the operator's stop code, which every stop taken from the operator's export carries in `data/network.json` (field `c`).
+- A delay is shown beside a departure only when exactly one trip in the feed has the same line, the same date and the same first departure time, calls at that stop, and (when the feed says where it starts) starts at the same stop. Otherwise nothing is shown, and the timetable time stands as before. The planner does not use delays.
+- A bus position older than 3 minutes is not drawn. A feed older than 15 minutes, or one that cannot be read, is treated as not available.
+- The trip planner, the line timetables and everything offline work without the feed.
+- Terms: the addresses were given to this project for the site. Whether there is a limit on how often they may be read, and whether the `uid` in them is meant to be public, has not been confirmed in writing; ask the Câmara. To stop using the feed, set `REALTIME` to `null`.
 
 ## Languages
 
@@ -219,7 +233,7 @@ The full terms are in `LICENSE`. In short:
 
 ## Not built yet
 
-- Live bus positions. They need GTFS-Realtime data, which has been requested from the Câmara Municipal de Aveiro as the transport authority.
+- Live delays in the trip planner, and live data for Line 12 and the ferry (not in the feed).
 - Line 12, the current Line 11 and school-day trips from official data. The export received so far does not have them.
 - BusWay lines. The operator is kept separate in the data (`agency_id`), so they can be added.
 - Street names that stay upright while the map is turned. That needs vector map tiles instead of pictures.

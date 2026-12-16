@@ -2,12 +2,12 @@
 
 A free, open-source website that helps students in Aveiro, Portugal, get around on Aveirobus: the city buses and the São Jacinto ferry.
 
-## Patch notes — v0.2.0 (13 December 2026)
+## Patch notes — v0.3.0 (16 December 2026)
 
-- Four more languages: Spanish, Italian, French and German, next to English and Portuguese. The language menu is at the top right, and the site starts in your browser's language.
-- Christmas and New Year: on 24 and 31 December the last departures are the ones in the Aveirobus notice. On 25 December and 1 January no buses run and the ferry runs only from 09:30 to 16:50. The trip planner and the stop pages follow this.
-- A new kind of alert for the whole network explains those four days on every line page, and on trip plans and stop pages for those days.
-- Alerts, day types, timetable footnotes and public holidays are translated too. Stop names stay in Portuguese; campus buildings stay in Portuguese and English.
+- Live buses on the map: every bus that is running shows as a round marker with its line number and an arrow for the way it is heading. Tap one to open its line.
+- Live delays on stop pages: beside each of the next departures, "+3 min", "−2 min" or "on time". The time shown stays the timetable time, and a bus that is running late stays in the list until it has really gone.
+- A line's page shows only that line's buses and says how many are out now.
+- The live data is the Aveirobus real-time feed (GTFS-Realtime), read by your browser about every 20 seconds while the site is open. When it cannot be reached, the site works from the timetable as before.
 
 ## About
 
@@ -18,19 +18,27 @@ A free, open-source website that helps students in Aveiro, Portugal, get around 
 - The official timetable PDFs (13 bus lines and the ferry) are transcribed into data files, and every time is checked against the PDF.
 - Python scripts turn those files into GTFS and into the small JSON files the site loads. The browser draws the map, the timetables and the trip planner: no server, no accounts, no tracking.
 - Stop positions and route lines come from the operator's GTFS data, shared by the Câmara Municipal de Aveiro. OpenStreetMap (© OpenStreetMap contributors) provides the map, the campus buildings and the few stops and routes that data does not cover.
-- There are no live bus positions: each trip and stop has an "Open in Google Maps (live times)" link instead.
+- Live bus positions and delays come from the operator's real-time feed (GTFS-Realtime), which the browser reads directly. They are shown next to the timetable and never replace it.
 - Corrections and open questions are listed in `data/REPORT.md`. Maintenance notes are in `MAINTAINING.md`, licences in `LICENSE`.
 
 ## Tech stack
 
 - HTML, CSS and JavaScript (ES modules): no framework, no build step
 - Leaflet 1.9.4 with OpenStreetMap tiles, and leaflet-rotate 0.6.2 for turning the map
+- GTFS-Realtime (protocol buffers), decoded in the browser by a small reader written for the site
 - Python 3, standard library only, for the data: timetable PDFs → GTFS → JSON
 - Service worker and web app manifest: works offline and can be installed on a phone
 - Barlow font, stored with the site
 - GitHub Pages for hosting
 
 ## Previous patch notes
+
+### v0.2.0 (13 December 2026)
+
+- Four more languages: Spanish, Italian, French and German, next to English and Portuguese. The language menu is at the top right, and the site starts in your browser's language.
+- Christmas and New Year: on 24 and 31 December the last departures are the ones in the Aveirobus notice. On 25 December and 1 January no buses run and the ferry runs only from 09:30 to 16:50. The trip planner and the stop pages follow this.
+- A new kind of alert for the whole network explains those four days on every line page, and on trip plans and stop pages for those days.
+- Alerts, day types, timetable footnotes and public holidays are translated too. Stop names stay in Portuguese; campus buildings stay in Portuguese and English.
 
 ### v0.1.0 (10 December 2026)
 
