@@ -124,6 +124,19 @@ Since version 0.3.0 the site shows where the buses are and how late they are run
 - The trip planner, the line timetables and everything offline work without the feed.
 - Terms: the addresses were given to this project for the site. Whether there is a limit on how often they may be read, and whether the `uid` in them is meant to be public, has not been confirmed in writing; ask the Câmara. To stop using the feed, set `REALTIME` to `null`.
 
+## Other names for places (search)
+
+Since version 0.4.0 a place can be found by more than its Portuguese and English names. Both lists are in `data/source/places.json`, on the place itself:
+
+- `names`: what the place is called in Spanish, Italian, French and German. These are shown on the page and searched. Only the four key places have them; campus buildings keep their Portuguese and English names.
+- `aka`: other words people type, in any language ("train station", "Bahnhof", "DETI"). They are searched and never shown.
+
+To add a word, add it to the place's `aka` list and run `python3 scripts/build.py`. Stop names are not translated: a stop is found by its Portuguese name, and on the Stops page also through a key place next to it.
+
+The short forms of departments and schools (DETI, DEMaC, DEGEIT and so on) are the ones the University of Aveiro uses for itself. DETI, DeCA, DMat, ESSUA, ESTGA, ESAN and ISCA-UA were checked against university documents on 17 December 2026; the others were entered from the university's usual abbreviations and are worth a look by someone on campus.
+
+All three search boxes use the same rule (`matchScore` in `js/store.js`): the whole name first, then names that start with what was typed, then every typed word starting a word of the name. "Aveiro" and small words such as "de" or "the" are ignored when something else was typed.
+
 ## Languages
 
 The site has six languages, in the order of the menu: English, Portuguese, Spanish, Italian, French and German.

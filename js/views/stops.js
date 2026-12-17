@@ -1,6 +1,6 @@
 // Stop list and the stop page (next departures by line and direction).
 import { t, tr, getLang } from '../i18n.js';
-import { S, loadAllLines, lisbonNow, hm, parseHM, addDays, inFeed, feedDates, alertsForGroup, dayAlerts, closedStops, favs, isFav, toggleFav, fold, distM, walkMin } from '../store.js';
+import { S, loadAllLines, lisbonNow, hm, parseHM, addDays, inFeed, feedDates, alertsForGroup, dayAlerts, closedStops, favs, isFav, toggleFav, fold, distM, walkMin, matchScore, placeScore } from '../store.js';
 import { departures } from '../planner.js';
 import { h, icon, badge, fmtDate, fmtDateLong, gmapsUrl, alertBox, setTitle, noteText, noteShort } from '../ui.js';
 import { planHash, placeLabel } from './plan.js';
@@ -31,7 +31,11 @@ export function stopsView(root) {
       const fv = favs().map((id) => S.net.groups[id]).filter(Boolean);
       if (fv.length) { out.append(h('h2', { class: 'listhead' }, t('stops.favs')), h('ul', { class: 'list' }, fv.map(groupRow))); }
     }
-    const hit = groups.filter((g) => !f || fold(g.n).includes(f));
+    // a stop is found by its name, and also by a place next to it ("train station" finds Estação de Aveiro)
+    const byPlace = new Set();
+    if (f) for (const p of S.places) { if (p.kind !== 'campus' && p.near && p.near.length && placeScore(input.value, p) >= 3) byPlace.add(p.near[0].g); }
+    const hit = !f ? groups : groups.map((g) => ({ g, s: Math.max(matchScore(input.value, [g.n]), byPlace.has(g.id) ? 4 : 0) })).filter((x) => x.s > 0)
+      .sort((a, b) => b.s - a.s || a.g.n.localeCompare(b.g.n, 'pt')).map((x) => x.g);
     out.append(h('h2', { class: 'listhead' }, t('stops.all') + ' (' + t('stops.count', { n: hit.length }) + ')'));
     if (!hit.length) out.append(h('p', { class: 'empty' }, t('plan.nomatch', { q: input.value })));
     out.append(h('ul', { class: 'list' }, hit.map(groupRow)));

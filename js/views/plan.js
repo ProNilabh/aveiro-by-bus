@@ -1,6 +1,6 @@
 // Plan a trip: the main screen.
 import { t, tr, getLang } from '../i18n.js';
-import { S, loadAllLines, lisbonNow, hm, parseHM, addDays, inFeed, feedDates, activeGroups, holidayOn, alertsForLine, dayAlerts, favs, fold, groupsNear } from '../store.js';
+import { S, loadAllLines, lisbonNow, hm, parseHM, addDays, inFeed, feedDates, activeGroups, holidayOn, alertsForLine, dayAlerts, favs, fold, matchScore, placeScore, placeName, groupsNear } from '../store.js';
 import { plan, pointLatLon, FAR_LIMIT_M } from '../planner.js';
 import { h, icon, badge, dur, fmtDate, fmtDateLong, timeEl, stopName, groupName, gmapsUrl, alertBox, setTitle, lineLabel, madeBy, feedbackLink, groupText, noteText, noteShort, holidayText } from '../ui.js';
 import * as M from '../mapview.js';
@@ -17,7 +17,7 @@ export function pointLabel(p) {
 // the same, for use inside a sentence ("Leave your location")
 function pointPhrase(p) { return p && p.kind === 'geo' ? t('plan.yourlocation') : pointLabel(p); }
 export function placeLabel(pl) {
-  const name = getLang() === 'pt' ? pl.name_pt : (pl.name_en || pl.name_pt);
+  const name = placeName(pl, getLang());
   return (pl.ref ? pl.ref + ' ' : '') + name;
 }
 function toPlannerPoint(p) {
@@ -61,20 +61,23 @@ function combo(label, value, withMe, onPick) {
     const out = [];
     if (withMe && (!f || fold(t('plan.mylocation')).includes(f))) out.push({ group: '', point: { kind: 'me' }, label: t('plan.mylocation'), sub: t('plan.mylocation.sub'), ic: 'locate' });
     const groups = Object.values(S.net.groups);
-    const score = (name) => { const n = fold(name); if (!f) return 1; if (n.startsWith(f)) return 3; if (n.split(/[\s\-/(]+/).some((w) => w.startsWith(f))) return 2; return n.includes(f) ? 1 : 0; };
     if (!f) {
       for (const gid of favs()) { const g = S.net.groups[gid]; if (g) out.push({ group: t('plan.g.favs'), point: { kind: 'stop', gid }, label: g.n, ic: 'star' }); }
     }
-    const pl = S.places.map((p) => ({ p, s: Math.max(score(p.name_pt), score(p.name_en || ''), p.ref && f && fold(String(p.ref)) === f ? 4 : 0) })).filter((x) => x.s > 0 && x.p.lat !== undefined);
+    const pl = S.places.map((p) => ({ p, s: f ? placeScore(q, p) : 1 })).filter((x) => x.s > 0 && x.p.lat !== undefined);
     pl.sort((a, b) => b.s - a.s);
-    const stops = groups.map((g) => ({ g, s: score(g.n) })).filter((x) => x.s > 0);
+    const stops = groups.map((g) => ({ g, s: f ? matchScore(q, [g.n]) : 1 })).filter((x) => x.s > 0);
     stops.sort((a, b) => b.s - a.s || a.g.n.localeCompare(b.g.n, 'pt'));
     const addStops = () => { for (const x of stops.slice(0, f ? 40 : 400)) out.push({ group: t('plan.g.stops'), point: { kind: 'stop', gid: x.g.id }, label: x.g.n, sub: x.g.stops.length > 1 ? 'A / B' : '', ic: 'stop' }); };
-    const addPlaces = () => {
-      for (const x of pl.filter((x) => x.p.kind === 'campus').slice(0, f ? 25 : 80)) out.push({ group: t('plan.g.campus'), point: { kind: 'place', id: x.p.id }, label: placeLabel(x.p), sub: getLang() === 'pt' ? '' : x.p.name_pt, ic: 'building' });
-      for (const x of pl.filter((x) => x.p.kind !== 'campus').slice(0, 20)) out.push({ group: t('plan.g.places'), point: { kind: 'place', id: x.p.id }, label: placeLabel(x.p), sub: getLang() === 'pt' ? '' : (x.p.name_en ? x.p.name_pt : ''), ic: 'pin' });
+    // under the name in the page's language, the Portuguese name as it is written on signs and timetables
+    const ptName = (p) => (getLang() === 'pt' || placeName(p, getLang()) === p.name_pt ? '' : p.name_pt);
+    const addPlaces = (list) => {
+      for (const x of list.filter((x) => x.p.kind === 'campus').slice(0, f ? 25 : 80)) out.push({ group: t('plan.g.campus'), point: { kind: 'place', id: x.p.id }, label: placeLabel(x.p), sub: ptName(x.p), ic: 'building' });
+      for (const x of list.filter((x) => x.p.kind !== 'campus').slice(0, 20)) out.push({ group: t('plan.g.places'), point: { kind: 'place', id: x.p.id }, label: placeLabel(x.p), sub: ptName(x.p), ic: 'pin' });
     };
-    if (f) { addStops(); addPlaces(); } else { addPlaces(); addStops(); }
+    // a place typed by its full name or short form ("DETI", "train station") comes before the stops
+    const exact = f ? pl.filter((x) => x.s === 5) : [];
+    if (f) { addPlaces(exact); addStops(); addPlaces(pl.filter((x) => x.s < 5)); } else { addPlaces(pl); addStops(); }
     return out;
   }
   function render() {

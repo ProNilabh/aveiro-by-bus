@@ -2,12 +2,13 @@
 
 A free, open-source website that helps students in Aveiro, Portugal, get around on Aveirobus: the city buses and the São Jacinto ferry.
 
-## Patch notes — v0.3.0 (16 December 2026)
+## Patch notes — v0.4.0 (17 December 2026)
 
-- Live buses on the map: every bus that is running shows as a round marker with its line number and an arrow for the way it is heading. Tap one to open its line.
-- Live delays on stop pages: beside each of the next departures, "+3 min", "−2 min" or "on time". The time shown stays the timetable time, and a bus that is running late stays in the list until it has really gone.
-- A line's page shows only that line's buses and says how many are out now.
-- The live data is the Aveirobus real-time feed (GTFS-Realtime), read by your browser about every 20 seconds while the site is open. When it cannot be reached, the site works from the timetable as before.
+- Search by the name you know: "Aveiro train station", "bus terminal", "Bahnhof", "gare", "stazione" or "estación" all find Estação de Aveiro and the bus terminal. The Portuguese names keep working in every language.
+- Short forms of the university's departments and schools: typing DETI, DMat, DeCA, ISCA and the like finds the building. "Library", "canteen", "Mensa" and "residences" work too.
+- A place found by its exact name or short form is listed first, with its Portuguese name underneath, as it is written on signs.
+- The station, the bus terminal and the two shopping centres are named in all six languages.
+- The search boxes on the Plan, Stops and Places pages now match the same way: several words in any order, with or without "Aveiro".
 
 ## About
 
@@ -32,6 +33,13 @@ A free, open-source website that helps students in Aveiro, Portugal, get around 
 - GitHub Pages for hosting
 
 ## Previous patch notes
+
+### v0.3.0 (16 December 2026)
+
+- Live buses on the map: every bus that is running shows as a round marker with its line number and an arrow for the way it is heading. Tap one to open its line.
+- Live delays on stop pages: beside each of the next departures, "+3 min", "−2 min" or "on time". The time shown stays the timetable time, and a bus that is running late stays in the list until it has really gone.
+- A line's page shows only that line's buses and says how many are out now.
+- The live data is the Aveirobus real-time feed (GTFS-Realtime), read by your browser about every 20 seconds while the site is open. When it cannot be reached, the site works from the timetable as before.
 
 ### v0.2.0 (13 December 2026)
 

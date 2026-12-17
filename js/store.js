@@ -181,6 +181,46 @@ export function fold(s) {
   return (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[ªº]/g, '').toLowerCase();
 }
 
+// How well typed text fits a name: 0 = not at all. Used by every search box, so they all behave the same.
+// 5 the whole text is the name (or one of its other names), 3 the name starts with it, 2 every typed word starts a word
+// of the name, 1 every typed word (3 letters or more) is somewhere in it. Small words and the city's name are left out
+// when something else was typed, so "Aveiro train station" finds what "train station" finds.
+const SMALL = new Set(['aveiro', 'de', 'da', 'do', 'das', 'dos', 'the', 'of', 'in', 'a', 'o', 'la', 'le', 'el', 'di', 'del', 'des', 'du', 'der', 'die', 'am', 'im', 'em', 'to', 'at']);
+const words = (s) => s.split(/[^a-z0-9]+/).filter(Boolean);
+function fit(query, qWords, name) {
+  if (name === query) return 5;
+  if (name.startsWith(query)) return 3;
+  const nWords = words(name);
+  if (qWords.every((w) => nWords.some((n) => n.startsWith(w)))) return 2;
+  if (qWords.every((w) => w.length >= 3 && name.includes(w))) return 1;
+  return 0;
+}
+export function matchScore(typed, names) {
+  const q = words(fold(typed)).join(' ');
+  if (!q) return 1;
+  const all = q.split(' '), kept = all.filter((w) => !SMALL.has(w));
+  const tries = [[q, all]];
+  if (kept.length && kept.length < all.length) tries.push([kept.join(' '), kept]);
+  let best = 0;
+  for (const raw of names) {
+    if (!raw) continue;
+    const name = words(fold(raw)).join(' ');
+    for (const [qq, qw] of tries) best = Math.max(best, fit(qq, qw, name));
+    if (best === 5) break;
+  }
+  return best;
+}
+// Everything a place can be found by: its names in every language, its other names and short forms, its number or letter.
+export function placeScore(typed, p) {
+  const s = matchScore(typed, [p.name_pt, p.name_en, ...Object.values(p.names || {}), ...(p.aka || [])]);
+  return p.ref && fold(typed.trim()) === fold(String(p.ref)) ? 5 : s;
+}
+// A place's name in the language of the page; campus buildings have Portuguese and English names only.
+export function placeName(p, lang) {
+  if (lang === 'pt') return p.name_pt;
+  return (p.names && p.names[lang]) || p.name_en || p.name_pt;
+}
+
 // ---------------------------------------------------------------- dates (always Aveiro local time)
 export function lisbonNow() {
   const f = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Lisbon', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });

@@ -313,7 +313,7 @@ def main():
                 p['lat'], p['lon'] = manual_places[p['id']]
                 p.pop('ap', None)
             item = {k: p[k] for k in ('id', 'kind', 'name_pt', 'name_en') if k in p}
-            for k in ('ref', 'note_pt', 'note_en', 'ap'):
+            for k in ('ref', 'note_pt', 'note_en', 'ap', 'names', 'aka'):
                 if p.get(k):
                     item[k] = p[k]
             if p.get('lat') is not None:
