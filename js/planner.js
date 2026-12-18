@@ -6,7 +6,7 @@ export const ACCESS_RADIUS_STOP_M = 350;   // straight line, other stops around 
 export const FAR_LIMIT_M = 3000;           // further than this from every stop: no plan
 export const WALK_ONLY_MAX_M = 2500;       // straight line; offer "walk all the way" below this
 export const TIGHT_MIN = 5;                // a change with less spare time than this is "tight"
-const MAX_DIRECT = 5, MAX_TRANSFER = 4, CONNECT_WINDOW = 120;
+const LIST_MAX = 8, CONNECT_WINDOW = 120;   // trips listed at a time ("Later trips" shows the next ones)
 
 // Stops you can walk to from a chosen point. point = {kind:'stop', gid} or {kind:'place'|'geo', lat, lon}
 export function accessFor(point) {
@@ -45,7 +45,7 @@ function lowerBound(arr, t) {
 
 export function plan(from, to, dateStr, startMin) {
   const acc = accessFor(from), egr = accessFor(to);
-  const res = { direct: [], transfer: [], walk: null, noAccess: acc.size === 0, noEgress: egr.size === 0 };
+  const res = { list: [], direct: [], transfer: [], walk: null, noAccess: acc.size === 0, noEgress: egr.size === 0 };
 
   const a = pointLatLon(from), b = pointLatLon(to);
   let walkOnlyMin = Infinity;
@@ -127,21 +127,28 @@ export function plan(from, to, dateStr, startMin) {
     if (bestT) transfers.push(bestT);
   }
 
-  // drop options that another option beats on both departure and arrival
-  const dominated = (c, others) => others.some((o) => o !== c && o.dep >= c.dep && o.arr <= c.arr && (o.dep > c.dep || o.arr < c.arr || sameRide(o, c)));
-  let D = directs.filter((c) => c.arr - c.dep < walkOnlyMin);
-  D = uniq(D).filter((c, _, all) => !dominated(c, all));
-  D.sort((p, q) => p.dep - q.dep || p.arr - q.arr);
-  let T = transfers.filter((c) => c.arr - c.dep < walkOnlyMin);
-  T = uniq(T).filter((c, _, all) => !dominated(c, all) && !D.some((o) => o.dep >= c.dep && o.arr <= c.arr));
-  // With three or more direct trips on offer, a change is only worth showing if it leaves in the same stretch of time.
-  if (D.length >= 3) { const horizon = D[Math.min(MAX_DIRECT, D.length) - 1].dep + 30; T = T.filter((c) => c.dep <= horizon); }
-  T.sort((p, q) => p.arr - q.arr || q.dep - p.dep);
-
-  res.moreDirect = D.length > MAX_DIRECT;
-  res.direct = D.slice(0, MAX_DIRECT).map((c) => buildDirect(c, inst, from, to));
-  res.transfer = T.slice(0, MAX_TRANSFER).map((c) => buildTransfer(c, inst, deps, eg));
-  res.transfer.sort((p, q) => p.dep - q.dep || p.arr - q.arr);
+  // Every bus is offered, in the order the buses leave: a slower bus, or one that takes longer than walking, is still
+  // a choice (rain, luggage, tired legs). Only three things are left out, because they add nothing:
+  //  - the same bus listed twice (the timetables print a terminal loop in both tables);
+  //  - a trip with a change when a direct bus leaves no earlier and arrives no later;
+  //  - of several first buses that all catch the same last bus, every one but the latest.
+  const key2 = (c) => [inst[c.x].line, c.dep, c.arr, inst[c.x].dir.stops[c.i], c.y === undefined ? inst[c.x].dir.stops[c.j] : c.y + '/' + c.n].join('|');
+  const once = (list) => { const seen = new Set(); return list.filter((c) => { const k = key2(c); if (seen.has(k)) return false; seen.add(k); return true; }); };
+  const D = once(uniq(directs));
+  let T = once(uniq(transfers)).filter((c) => !D.some((o) => o.dep >= c.dep && o.arr <= c.arr));
+  const byLast = new Map();
+  for (const c of T) {
+    const k = c.y + '|' + c.n, cur = byLast.get(k);
+    if (!cur || c.dep > cur.dep || (c.dep === cur.dep && betterTransfer(c, cur))) byLast.set(k, c);
+  }
+  T = [...byLast.values()];
+  const all = [...D, ...T].sort((p, q) => p.dep - q.dep || p.arr - q.arr || (p.y === undefined ? -1 : 1));
+  let n = Math.min(LIST_MAX, all.length);
+  while (n < all.length && all[n].dep === all[n - 1].dep) n++;          // never cut between trips that leave together
+  res.more = all.length > n;
+  res.list = all.slice(0, n).map((c) => (c.y === undefined ? buildDirect(c, inst, from, to) : buildTransfer(c, inst, deps, eg)));
+  res.direct = res.list.filter((x) => x.kind === 'direct');
+  res.transfer = res.list.filter((x) => x.kind === 'transfer');
   return res;
 }
 

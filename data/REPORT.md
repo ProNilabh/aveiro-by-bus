@@ -2,7 +2,7 @@
 
 Generated 2026-12-17 by `scripts/make_report.py`. It lists every correction made while reading the official timetables, every cell that could not be read with certainty, every stop placed by an approximation rule, and everything that did not match.
 
-Release 0.4.0 (2026-12-17).
+Release 0.5.0 (2026-12-18).
 
 Which source decides what: the Aveirobus timetable PDFs for lines, times, day types and validity dates, always; `official_stop_names.txt` for spellings; the operator's GTFS export shared by the Câmara Municipal de Aveiro (section 6) for which stop of a pair a line calls at, stop positions, route lines and times at stops with no printed time; OpenStreetMap for the map, the campus, and the few stops and routes the export does not have.
 

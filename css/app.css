@@ -446,3 +446,10 @@ table { border-collapse: collapse; }
 .dep__t.is-first small.live--late { color: inherit; text-decoration: underline; }
 .dep__note--live { margin-top: 10px; }
 .livecount { padding: 8px 16px; font-size: 14px; color: var(--text-2); border-bottom: 1px solid var(--rule); }
+
+/* planner: one list by departure time */
+.trip__flags { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 13.5px; color: var(--text-2); margin-top: 2px; }
+.tag { display: inline-block; padding: 1px 8px; border-radius: 3px; font-size: 12.5px; font-weight: 700; line-height: 1.5; }
+.tag--first { background: var(--bad); color: #fff; }
+.list--walk .trip__times { font-size: 17px; }
+.list--walk .trip__sum { padding-top: 8px; padding-bottom: 8px; }

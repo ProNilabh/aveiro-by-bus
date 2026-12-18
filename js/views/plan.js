@@ -213,18 +213,21 @@ export async function planView(root, q) {
 
     if (st.from.kind === 'geo' && res.noAccess) { out.append(h('p', { class: 'empty' }, t('plan.loc.far', { km: FAR_LIMIT_M / 1000 }))); }
 
-    const all = [...res.direct, ...res.transfer];
+    const all = res.list;
     let first = null;
-    const section = (title, items) => {
+    // One list, in the order the buses leave. The trip that gets there first carries a small tag, wherever it is in the list.
+    let firstIn = null;
+    if (all.length > 1) for (const it of all) { if (!firstIn || it.arr < firstIn.arr || (it.arr === firstIn.arr && (it.kind !== firstIn.kind ? it.kind === 'direct' : it.dep > firstIn.dep))) firstIn = it; }   // a tie: the direct bus, then the one that leaves later
+    const section = (title, items, cls) => {
       if (!items.length) return;
       out.append(h('h2', { class: 'res__head' }, h('span', null, title)));
-      const ul = h('ul', { class: 'list' });
-      for (const it of items) { const li = tripItem(it, aLL, bLL); ul.append(li); if (!first) first = { it, li }; }
+      const ul = h('ul', { class: 'list' + (cls ? ' ' + cls : '') });
+      for (const it of items) { const li = tripItem(it, aLL, bLL, it === firstIn); ul.append(li); if (!first) first = { it, li }; }
       out.append(ul);
     };
-    section(t('plan.directs'), res.direct);
-    section(t('plan.changes'), res.transfer);
-    if (res.walk) section(t('plan.onfoot'), [res.walk]);
+    section(t('plan.bytime'), all);
+    // Walking all the way: a small line under the buses, or the only answer when no bus fits.
+    if (res.walk) section(t(all.length ? 'plan.orwalk' : 'plan.onfoot'), [res.walk], all.length ? 'list--walk' : '');
     if (!all.length) {
       out.append(h('div', { class: 'empty' }, h('p', null, t('plan.none', { date: fmtDate(st.date), time: hm(start) })), h('p', { class: 'small', style: { marginTop: '6px' } }, t('plan.none.hint'))));
     }
@@ -265,7 +268,7 @@ export async function planView(root, q) {
     return h('div', { class: 'made' }, h('p', { class: 'made__by' }, madeBy()), fb);
   }
 
-  function tripItem(it, aLL, bLL) {
+  function tripItem(it, aLL, bLL, firstIn) {
     const li = h('li', { class: 'trip', dataset: { open: 'false' } });
     const sum = h('button', { type: 'button', class: 'trip__sum', 'aria-expanded': 'false' });
     const rides = (it.legs || []).filter((l) => l.type === 'ride');
@@ -273,6 +276,15 @@ export async function planView(root, q) {
     sum.append(
       h('span', { class: 'trip__times' }, timeEl(it.dep, estDep), h('span', { class: 'dash', 'aria-hidden': 'true' }), h('span', { class: 'vh' }, ' – '), timeEl(it.arr, estArr)),
       h('span', { class: 'trip__dur num' }, dur(it.dur)));
+    // when to set off (only for "now"), and the tag for the trip that arrives first
+    const flags = h('span', { class: 'trip__flags' });
+    if (firstIn) flags.append(h('span', { class: 'tag tag--first' }, t('plan.tag.first')));
+    if (!st.custom && it.kind !== 'walk') {
+      const wait = it.dep - lisbonNow().minutes;
+      if (wait <= 0) flags.append(h('span', { class: 'num' }, t('plan.leavenow')));
+      else if (wait <= 180) flags.append(h('span', { class: 'num' }, t('plan.leavein', { n: wait })));
+    }
+    if (flags.childElementCount) sum.append(flags);
     const legs = h('span', { class: 'trip__legs' });
     if (it.kind === 'walk') legs.append(h('span', { class: 'leg-walk' }, icon('walk'), t('plan.walkm', { n: it.dur, m: it.m })));
     (it.legs || []).forEach((leg, k) => {
