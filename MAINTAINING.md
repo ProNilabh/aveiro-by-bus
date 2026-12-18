@@ -169,7 +169,7 @@ The cancelled trips stay in the line timetables. In the GTFS files they move to 
 - `stops_not_served`: for each line, the stops it skips while the alert lasts. The planner and stop pages then stop offering that line at those stops.
 - `title` and `text` in `en` and `pt` at least; `es`, `it`, `fr` and `de` are optional and fall back to English. An optional `source` link.
 
-The alert appears as a yellow banner on those line and stop pages, as one line on the list of lines, and on trip plans that use those lines. The Line 11 detour (Aveirobus notice of 2 December 2026) and the Christmas and New Year service (notice of 3 December 2026) are in the file.
+The alert appears as a yellow banner on those line and stop pages, as one line on the list of lines, and on trip plans that use those lines. The Line 11 detour (Aveirobus notice of 2 December 2026, ended: `until` is 17 December 2026, so it no longer shows) and the Christmas and New Year service (notice of 3 December 2026) are in the file. An alert that has ended can stay in the file as a record; give it an `until` date instead of deleting it.
 
 ## Each summer: the calendar
 

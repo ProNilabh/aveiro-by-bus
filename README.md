@@ -2,13 +2,11 @@
 
 A free, open-source website that helps students in Aveiro, Portugal, get around on Aveirobus: the city buses and the São Jacinto ferry.
 
-## Patch notes — v0.5.0 (18 December 2026)
+## Patch notes — v0.5.1 (18 December 2026)
 
-- The trip planner now lists every bus in the order the buses leave, in one list, instead of direct trips first and changes after.
-- A bus is offered even when it is slower than another bus or than walking: sitting on a bus for 20 minutes can beat a 12-minute walk in the rain.
-- The trip that gets you there first carries a small "Arrives first" tag, wherever it is in the list.
-- For a search from now, each trip says when to set off ("Leave in 5 min").
-- Walking all the way is a small line under the buses; it is the main answer only when no bus fits.
+- Line 11 is back on its normal route: the detour alert that had been showing since 3 December has ended.
+- The stops Universidade - Santiago A and B are offered on Line 11 again, in the trip planner and on their stop pages.
+- Nothing else changed.
 
 ## About
 
@@ -33,6 +31,14 @@ A free, open-source website that helps students in Aveiro, Portugal, get around 
 - GitHub Pages for hosting
 
 ## Previous patch notes
+
+### v0.5.0 (18 December 2026)
+
+- The trip planner now lists every bus in the order the buses leave, in one list, instead of direct trips first and changes after.
+- A bus is offered even when it is slower than another bus or than walking: sitting on a bus for 20 minutes can beat a 12-minute walk in the rain.
+- The trip that gets you there first carries a small "Arrives first" tag, wherever it is in the list.
+- For a search from now, each trip says when to set off ("Leave in 5 min").
+- Walking all the way is a small line under the buses; it is the main answer only when no bus fits.
 
 ### v0.4.0 (17 December 2026)
 
