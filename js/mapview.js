@@ -1,12 +1,13 @@
 // The Leaflet map behind the panel: all stops, one line, or one planned trip.
 import { S, shapeBetween, dirParts } from './store.js';
 import { t } from './i18n.js';
-import { icon } from './ui.js';
+import { icon, zoneText } from './ui.js';
 
 const L = window.L;
-let map = null, stopsLayer = null, overlay = null, meMarker = null, liveLayer = null;
+let map = null, stopsLayer = null, zoneLayer = null, overlay = null, meMarker = null, liveLayer = null;
 let liveList = [], liveFilter = null, liveLabel = null;
-let zoomCtl = null, turnBtn = null, northBtn = null;
+let zoomCtl = null, turnBtn = null, northBtn = null, legendCtl = null, legendBox = null;
+let netOn = false, netDim = false, netZoom = null, theme = 'light';
 // Turning the map needs the leaflet-rotate plugin (vendor/leaflet-rotate, loaded in index.html).
 // Without it everything here still works and the map simply stays north-up.
 let canTurn = false;
@@ -16,6 +17,10 @@ const TURN_AFTER = 12;    // degrees two fingers must twist before the map start
 const SNAP_NORTH = 10;    // let go within this many degrees of north and the map straightens itself
 const TURN_STEP = 45;     // degrees per press of the "Turn the map" button
 const phoneQuery = window.matchMedia('(max-width: 859px)');
+// Fare zones. Each stop is drawn in the colour of its zone; grey where the official sources disagree (data/source/zones.json).
+export const ZONE_FILL = { Z1: '#f5b301', Z2: '#3d7bf0', ZF: '#ffffff' };
+export const ZONE_UNCLEAR = '#9aa7b5';
+const GROUPS_BELOW = 16;  // below this zoom the two sides of a stop (A and B) are drawn as one dot
 
 export function initMap() {
   if (!L) return;
@@ -31,20 +36,35 @@ export function initMap() {
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',
   }).addTo(map);
   zoomCtl = L.control.zoom({ position: 'topright' }).addTo(map);
-  stopsLayer = L.layerGroup().addTo(map);
+  zoneLayer = L.featureGroup().addTo(map);
+  stopsLayer = L.featureGroup().addTo(map);
   overlay = L.layerGroup().addTo(map);
   liveLayer = L.layerGroup().addTo(map);
   map.on('rotate', drawLive);
   map.setView(AVEIRO, 14);
   window.addEventListener('resize', () => map.invalidateSize());
   // On phones the panel is a sheet over the lower part of the map, so the credit goes to the top-left corner where it stays visible.
-  const place = () => map.attributionControl.setPosition(phoneQuery.matches ? 'topleft' : 'bottomright');
-  place();
-  if (phoneQuery.addEventListener) phoneQuery.addEventListener('change', place);
+  const place = () => {
+    map.attributionControl.setPosition(phoneQuery.matches ? 'topleft' : 'bottomright');
+    if (legendCtl) { legendCtl.setPosition(phoneQuery.matches ? 'topleft' : 'bottomleft'); legendBox.open = !phoneQuery.matches; }
+  };
   if (canTurn) {
     try { addTurnControl(); tameTwoFingerTurn(); } catch (e) { console.error(e); }
   }
+  addZoneLegend();
+  place();
+  if (phoneQuery.addEventListener) phoneQuery.addEventListener('change', place);
+  // the dots change with the zoom: one per stop pair when zoomed out, one per side of the road when zoomed in
+  map.on('zoomend', () => { if (netOn && !netDim) drawNetwork(); });
   relabel();
+}
+
+// Light or dark: the zone line and the dots are drawn on the map in colours that read on either.
+export function setTheme(th) {
+  theme = th === 'dark' ? 'dark' : 'light';
+  if (!map) return;
+  drawZoneEdge();
+  if (netOn) drawNetwork();
 }
 
 export function ready() { return !!map; }
@@ -57,6 +77,8 @@ export function relabel() {
   if (zoomCtl) { name(zoomCtl._zoomInButton, t('map.zoomin')); name(zoomCtl._zoomOutButton, t('map.zoomout')); }
   name(turnBtn, t('map.turn'));
   name(northBtn, t('map.north'));
+  fillLegend();
+  if (netOn) drawNetwork();          // the stop names on the dots say which zone, in the page's language
 }
 
 function pad() {
@@ -252,20 +274,114 @@ function stopDot(id, opts) {
   return m;
 }
 
-// Every stop as a small dot (the resting state of the map).
-export function showNetwork(fitAll) {
+function zoneFill(s) { return s.zq ? ZONE_UNCLEAR : (ZONE_FILL[s.z] || '#fff'); }
+function dotRadius(z) { return z <= 12 ? 3 : z === 13 ? 3.5 : z <= 16 ? 4.5 : 5.5; }
+
+// Every stop, coloured by fare zone (the resting state of the map). Zoomed out, the two sides of a stop are one dot.
+function drawNetwork() {
   if (!map) return;
   stopsLayer.clearLayers();
-  const pts = [];
-  for (const id in S.net.stops) {
-    const m = stopDot(id, { radius: 4 });
-    if (m) { m.addTo(stopsLayer); pts.push(m.getLatLng()); }
+  const z = map.getZoom(), r = dotRadius(z);
+  netZoom = z;
+  const style = (fill, ap) => ({ radius: r, color: INK, weight: z <= 12 ? 1 : 1.5, fillColor: fill, fillOpacity: 1, dashArray: ap ? '2 3' : null, net: true });   // net: one of the background dots
+  if (z < GROUPS_BELOW) {
+    for (const gid in S.net.groups) {
+      const g = S.net.groups[gid];
+      if (g.lat === undefined) continue;
+      const first = S.net.stops[g.stops[0]];
+      const ap = g.stops.some((id) => S.net.stops[id].ap);
+      const m = L.circleMarker([g.lat, g.lon], style(zoneFill(first), ap));
+      m.bindTooltip(g.n + ' · ' + zoneText(first), { direction: 'top', offset: [0, -4] });
+      m.on('click', () => { location.hash = '#/stop/' + gid; });
+      m.addTo(stopsLayer);
+    }
+  } else {
+    for (const id in S.net.stops) {
+      const s = S.net.stops[id];
+      if (s.lat === undefined) continue;
+      const m = L.circleMarker([s.lat, s.lon], style(zoneFill(s), s.ap));
+      const pos = s.ap ? ' (' + t(s.ap === 'order' || s.ap === 'alias' ? 'line.unconfirmed' : 'line.approx') + ')' : '';
+      m.bindTooltip(s.n + pos + ' · ' + zoneText(s), { direction: 'top', offset: [0, -4] });
+      m.on('click', () => { location.hash = '#/stop/' + s.g; });
+      m.addTo(stopsLayer);
+    }
   }
-  if (fitAll && pts.length) fit(pts, 15);
+  sendBack();
+}
+// The stops and the zone line stay under whatever a page draws on top (a stop, a place, a trip), however often they are redrawn.
+function sendBack() {
+  if (map.hasLayer(stopsLayer)) stopsLayer.bringToBack();
+  if (map.hasLayer(zoneLayer)) zoneLayer.bringToBack();
+}
+
+// The dotted line between Zone 1 and Zone 2. Worked out from the stops when the data is built: it is not an official boundary.
+function drawZoneEdge() {
+  if (!map || !zoneLayer) return;
+  zoneLayer.clearLayers();
+  const edge = S.net && S.net.zones ? S.net.zones.edge : null;
+  if (!edge) return;
+  const dark = theme === 'dark';
+  for (const line of edge) {
+    L.polyline(line, { color: dark ? '#0b1118' : '#ffffff', weight: 8, opacity: 0.7, lineCap: 'round', lineJoin: 'round', interactive: false }).addTo(zoneLayer);
+    L.polyline(line, { color: dark ? '#e9eef3' : INK, weight: 4, opacity: 0.9, dashArray: '0.1 8', lineCap: 'round', interactive: false }).addTo(zoneLayer);
+  }
+  sendBack();
+}
+
+// The key to the colours: open on a computer; on a phone a small button that opens it, so the map stays clear.
+function addZoneLegend() {
+  const Legend = L.Control.extend({
+    options: { position: 'bottomleft' },
+    onAdd() {
+      legendBox = L.DomUtil.create('details', 'mapzones');
+      legendBox.hidden = !netOn || netDim;
+      L.DomEvent.disableClickPropagation(legendBox);
+      L.DomEvent.disableScrollPropagation(legendBox);
+      fillLegend();
+      return legendBox;
+    },
+  });
+  legendCtl = new Legend().addTo(map);
+}
+function fillLegend() {
+  if (!legendBox) return;
+  const open = legendBox.open;
+  const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text) x.textContent = text; return x; };
+  const swatch = (fill) => { const i = el('i', 'mz'); i.style.background = fill; i.setAttribute('aria-hidden', 'true'); return i; };
+  const sum = el('summary', 'mapzones__sum');
+  sum.append(swatch(ZONE_FILL.Z1), swatch(ZONE_FILL.Z2), el('span', null, t('map.zones')));
+  const ul = el('ul', 'mapzones__list');
+  const item = (mark, text) => { const li = el('li'); li.append(mark, el('span', null, text)); ul.append(li); };
+  item(swatch(ZONE_FILL.Z1), zoneText({ z: 'Z1' }));
+  item(swatch(ZONE_FILL.Z2), zoneText({ z: 'Z2' }));
+  item(swatch(ZONE_FILL.ZF), t('map.zone.ferry'));
+  if (S.net && Object.values(S.net.stops).some((s) => s.zq)) item(swatch(ZONE_UNCLEAR), t('map.zone.unclear'));
+  if (S.net && S.net.zones && S.net.zones.edge && S.net.zones.edge.length) { const e = el('i', 'mz-edge'); e.setAttribute('aria-hidden', 'true'); item(e, t('map.zone.edge')); }
+  legendBox.textContent = '';
+  legendBox.append(sum, ul);
+  legendBox.open = open;
+}
+
+// Every stop as a small dot, with the zone line and its key (the resting state of the map).
+export function showNetwork(fitAll) {
+  if (!map) return;
+  netOn = true;
+  drawZoneEdge();
+  drawNetwork();
+  fillLegend();
+  if (legendBox) legendBox.hidden = netDim;
+  if (fitAll) {
+    const pts = [];
+    for (const id in S.net.stops) { const s = S.net.stops[id]; if (s.lat !== undefined) pts.push([s.lat, s.lon]); }
+    if (pts.length) fit(pts, 15);
+  }
 }
 export function dimNetwork(dim) {
   if (!map) return;
-  if (dim) map.removeLayer(stopsLayer); else stopsLayer.addTo(map);
+  netDim = !!dim;
+  for (const layer of [zoneLayer, stopsLayer]) { if (dim) map.removeLayer(layer); else if (!map.hasLayer(layer)) layer.addTo(map); }
+  if (!dim) { if (netOn && netZoom !== map.getZoom()) drawNetwork(); else sendBack(); }
+  if (legendBox) legendBox.hidden = !!dim || !netOn;
 }
 
 // Where the site opens: the campus, the centre and the station (the places list), not the whole region.
@@ -334,10 +450,13 @@ export function showTrip(it, fromLL, toLL, fromLabel, toLabel) {
       }
       cursor = ll(leg.to);
     } else if (leg.type === 'change') {
+      // where to get off and where to board the next bus: a ring around each, named on hover or tap
       const a = ll(leg.at), b = ll(leg.to);
+      const ring = (at, id, text) => L.circleMarker(at, { radius: 12, color: INK, weight: 3, fill: false })
+        .bindTooltip(text, { direction: 'top', offset: [0, -10] }).on('click', () => { location.hash = '#/stop/' + S.net.stops[id].g; }).addTo(overlay);
       if (a && b && leg.at !== leg.to) walkLine(a, b);
-      if (a) L.circleMarker(a, { radius: 12, color: INK, weight: 3, fill: false, interactive: false }).addTo(overlay);
-      if (b && leg.at !== leg.to) L.circleMarker(b, { radius: 12, color: INK, weight: 3, fill: false, interactive: false }).addTo(overlay);
+      if (a) ring(a, leg.at, leg.at === leg.to ? t('plan.changeat', { x: S.net.stops[leg.at].n }) : t('plan.alight', { x: S.net.stops[leg.at].n }));
+      if (b && leg.at !== leg.to) ring(b, leg.to, t('plan.board', { x: S.net.stops[leg.to].n }));
     }
   }
   if (it.kind === 'walk') walkLine(fromLL, toLL);

@@ -136,6 +136,21 @@ export function timeEl(min, est, unc) {
 }
 
 export function stopName(id) { const s = S.net.stops[id]; return s ? s.n : id; }
+
+// A stop's fare zone: "Zone 1", "Zone 2", "Zone F (ferry)", or "Zone 1 or 2" where the official sources disagree (see data/source/zones.json).
+// Takes a stop, or anything with a zone in z: zoneText({ z: 'Z2' }).
+export function zoneText(s) {
+  const n = (z) => String(z || '').replace(/^Z/, '');
+  if (s.zq) return t('stop.zone.or', { a: n(s.z), b: n(s.zq) });
+  if (s.z === 'ZF') return t('map.zone.ferry');
+  return t('line.zone', { z: n(s.z) });
+}
+// The month of an edition, "October 2026" / "outubro de 2026", from '2026-10'.
+export function fmtMonth(ym) {
+  if (!/^\d{4}-\d{2}$/.test(ym || '')) return ym || '';
+  const locale = (LANGS.find((x) => x.id === getLang()) || LANGS[0]).locale;
+  return new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(ym + '-15T12:00:00Z'));
+}
 export function groupName(gid) { const g = S.net.groups[gid]; return g ? g.n : gid; }
 
 export function gmapsUrl(dest, origin) {

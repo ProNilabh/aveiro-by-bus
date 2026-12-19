@@ -224,11 +224,6 @@ table { border-collapse: collapse; }
 .alert--compact { padding: 8px 12px; font-size: 14px; border: 0; margin-top: 8px; }
 
 .note { font-size: 14px; color: var(--text-2); border-left: 3px solid var(--rule-2); padding: 2px 0 2px 10px; }
-/* who made the site and the feedback form: first screen only */
-.made { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 16px; border-bottom: 1px solid var(--rule); background: var(--bg-2); }
-.made__by { font-size: 13.5px; line-height: 1.3; color: var(--text-2); }
-.made .btn { flex: none; white-space: nowrap; background: var(--bg); }
-.made .btn svg { width: 15px; height: 15px; }
 .empty { padding: 22px 16px; color: var(--text-2); }
 
 /* list rows */
@@ -453,3 +448,30 @@ table { border-collapse: collapse; }
 .tag--first { background: var(--bad); color: #fff; }
 .list--walk .trip__times { font-size: 17px; }
 .list--walk .trip__sum { padding-top: 8px; padding-bottom: 8px; }
+
+/* planner: a change between two buses is a step of its own (where to get off, how to reach the next stop, the wait) */
+.step--off .step__rail::before, .step--chg .step__rail::before { background: none; width: 0; border-left: 4px dotted var(--rule-2); }
+.step--off.is-stay .step__rail::before, .step--chg.is-stay .step__rail::before { border-left: 2px solid var(--rule-2); left: 8px; }
+.step--chg .step__dot { display: none; }
+.step--chg .step__main { padding-bottom: 14px; }
+.chg { padding: 8px 10px 9px; background: var(--bg-2); border: 1px solid var(--rule); border-radius: 2px; }
+.chg--tight { border-color: var(--bad); }
+.chg__title { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-weight: 700; }
+.chg__line { display: flex; align-items: flex-start; gap: 7px; margin-top: 5px; font-size: 14.5px; line-height: 1.35; }
+.chg__line svg { flex: none; width: 17px; height: 17px; margin-top: 1px; color: var(--text-2); }
+.chg__line.is-tight { color: var(--bad); }
+.chg__line.is-tight svg { color: var(--bad); }
+.trip__legs .tight { font-size: 13.5px; }
+
+/* fare zones on the map: the key. Open on a computer; on a phone a small button, so the map stays clear. */
+.mapzones { background: #fff; color: #14202e; border: 1px solid #9aa7b5; border-radius: 2px; font-size: 13px; line-height: 1.25; max-width: 230px; }
+.mapzones__sum { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px 0 10px; font-weight: 600; cursor: pointer; list-style: none; user-select: none; }
+.mapzones__sum::-webkit-details-marker { display: none; }
+.mapzones__sum::after { content: ""; width: 6px; height: 6px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); margin: -4px 0 0 4px; }
+.mapzones[open] .mapzones__sum::after { transform: rotate(-135deg); margin-top: 3px; }
+.mapzones__sum:focus-visible { outline: 3px solid #b8520a; outline-offset: 2px; }
+.mapzones__list { padding: 0 12px 10px 10px; }
+.mapzones__list li { display: flex; align-items: center; gap: 8px; margin-top: 5px; }
+.mz { flex: none; display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid #14202e; }
+.mapzones__sum .mz + .mz { margin-left: -3px; }
+.mz-edge { flex: none; display: inline-block; width: 16px; height: 0; margin: 0 -2px; border-top: 3px dotted #14202e; }

@@ -373,6 +373,8 @@ def main():
         w('All other campus entries match an OpenStreetMap building by its number, letter or name.')
         w('')
 
+    zones_section(w)
+
     # ------------------------------------------------------------------ 5 calendar
     w('## 5. Day types and the calendar')
     w('')
@@ -447,6 +449,60 @@ def main():
     with open(path, 'w', encoding='utf-8') as f:
         f.write('\n'.join(out) + '\n')
     print('wrote data/REPORT.md (%d lines)' % len(out))
+
+
+def zones_section(w):
+    """4.7: fare zones. The timetables against the network map, the stops whose zone is not clear, the dotted line."""
+    path = os.path.join(SRC, 'zones.json')
+    net_path = os.path.join(ROOT, 'data', 'network.json')
+    if not os.path.exists(path) or not os.path.exists(net_path):
+        return
+    notes = json.load(open(path, encoding='utf-8'))
+    net = json.load(open(net_path, encoding='utf-8'))
+    S = net['stops']
+    count = lambda z: sum(1 for x in S.values() if x['z'] == z)
+    nm = notes.get('network_map', {})
+    w('### 4.7 Fare zones')
+    w('')
+    w('Every stop has the zone printed on the stop diagram of its line timetable (the Z1/Z2 markers; ZF for the ferry): %d stops in Zone 1, '
+      '%d in Zone 2 and %d on the ferry. No stop has two different zones in two timetables.' % (count('Z1'), count('Z2'), count('ZF')))
+    w('')
+    w('The places where a line passes from one zone to the other were compared with the official network map (`%s`, "%s"), '
+      'which shades the Zone 1 area. Checked by eye on %s:' % (nm.get('file', ''), nm.get('edition', ''), nm.get('checked', '')))
+    w('')
+    w('| Line | Last Zone 2 stop | First Zone 1 stop | Network map |')
+    w('|---|---|---|---|')
+    for c in notes.get('crossings', []):
+        if c.get('network_map') == 'same':
+            res = 'same place'
+        else:
+            b = c.get('network_map_between', {})
+            res = '**differs**: between %s (Zone 2) and %s (Zone 1)' % (b.get('zone2', '?'), b.get('zone1', '?'))
+        w('| %s | %s | %s | %s |' % (c['line'], c['zone2'], c['zone1'], res))
+    w('')
+    for c in notes.get('crossings', []):
+        if c.get('note'):
+            w('Line %s: %s' % (c['line'], c['note']))
+            w('')
+    un = notes.get('unclear', [])
+    if un:
+        w('Stops whose zone is therefore **not clear**. The site keeps the timetable\'s zone in the data and in GTFS, '
+          'shows these stops as "Zone 1 or 2" with the reason, draws them in grey on the map and leaves them out of the dotted line below. '
+          'To be confirmed with Aveirobus:')
+        w('')
+        for u in un:
+            w('- %s: Zone %s in the line %s timetable, Zone %s on the network map.' % (', '.join(u['stops']), u['timetable'][1:], u['line'], u['network_map'][1:]))
+        w('')
+    z = net.get('zones') or {}
+    if z.get('edge'):
+        cfg = notes.get('edge', {})
+        w('**The dotted line on the map** between Zone 1 and Zone 2 is not an official boundary. Aveirobus publishes no map of the zones with real '
+          'coordinates (its network map is a diagram), so the line is worked out from the stops by `scripts/lib_zones.py`: it runs halfway between '
+          'the nearest Zone 1 stop and the nearest Zone 2 stop, so that every stop is on its own side. It is drawn only where both zones have a stop '
+          'within %d m, and its corners are rounded over %d m. Length: %.1f km in %d piece(s). `scripts/validate.py` (check 14) works it out again '
+          'and checks that it passes between every Zone 1 and Zone 2 stop less than 1 km apart.' % (
+              cfg.get('max_m', 0), cfg.get('round_m', 0), z.get('length_m', 0) / 1000.0, len(z['edge'])))
+        w('')
 
 
 def export_section(w, overlay, sources, stops, trips, stop_times):

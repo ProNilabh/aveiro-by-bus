@@ -1,7 +1,7 @@
 // Line list and the line page (stop diagram + timetable in one table).
 import { t, tr } from '../i18n.js';
 import { S, loadLine, lisbonNow, hm, activeGroups, alertsOn, alertsForLine, generalAlerts, closedStops, serviceRuns } from '../store.js';
-import { h, icon, badge, fmtDateLong, alertBox, setTitle, groupText, noteText } from '../ui.js';
+import { h, icon, badge, fmtDateLong, alertBox, setTitle, groupText, noteText, zoneText, fmtMonth } from '../ui.js';
 import * as M from '../mapview.js';
 import { RT, setViewLive, liveOn, clock } from '../realtime.js';
 
@@ -186,6 +186,11 @@ export async function lineView(root, id, q) {
     if (cols.some((c) => c.t.includes(null))) legend.append(h('li', null, t('line.legend.dash')));
     if (anyUnc) legend.append(h('li', null, t('line.legend.uncertain')));
     if (closed.size) legend.append(h('li', null, t('line.legend.closed')));
+    const unclear = [...new Set(dir.stops.filter((sid) => S.net.stops[sid].zq).map((sid) => S.net.groups[S.net.stops[sid].g].n))];
+    if (unclear.length) {
+      const one = S.net.stops[dir.stops.find((sid) => S.net.stops[sid].zq)];
+      legend.append(h('li', null, t('line.legend.zone', { x: unclear.join(', '), a: one.z.slice(1), b: one.zq.slice(1), date: fmtMonth(S.net.zones && S.net.zones.map) })));
+    }
     const links2 = [...new Set(cols.map((c) => c.k).filter(Boolean))];
     for (const ln of links2) legend.append(h('li', null, h('b', null, '● '), t('line.connects', { line: ln })));
     for (const info of (meta.info || []).filter((x) => !(links2.length && tr(x).startsWith('●')))) legend.append(h('li', null, tr(info)));
@@ -207,7 +212,4 @@ export async function lineView(root, id, q) {
 }
 
 function colOrder(key) { const m = /:(\d+)$/.exec(key); return m ? parseInt(m[1], 10) : 1e6; }
-export function zoneLabel(z) {
-  if (z === 'ZF') return t('line.zone', { z: 'F' });
-  return t('line.zone', { z: z.replace(/^Z/, '') });
-}
+export function zoneLabel(z) { return zoneText({ z }); }

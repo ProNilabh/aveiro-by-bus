@@ -2,11 +2,13 @@
 
 A free, open-source website that helps students in Aveiro, Portugal, get around on Aveirobus: the city buses and the São Jacinto ferry.
 
-## Patch notes — v0.5.1 (18 December 2026)
+## Patch notes — v0.6.0 (19 December 2026)
 
-- Line 11 is back on its normal route: the detour alert that had been showing since 3 December has ended.
-- The stops Universidade - Santiago A and B are offered on Line 11 again, in the trip planner and on their stop pages.
-- Nothing else changed.
+- Changing buses is clearer. A trip with a change now has a step of its own: where to get off, whether to stay at the stop, cross the road to the other side (A or B) or walk to another stop (minutes and metres), how long the wait is, and the next way on if the change is tight.
+- The trip list shows the walk between the two buses and where to change, for example "Change at Glicínias A, walk to Eucalipto A".
+- The first page shows only the planner. Who made the site, the feedback form and the note about scheduled times are on the About page.
+- Stops on the map are coloured by fare zone (Zone 1, Zone 2, ferry), with a key and a dotted line between the two zones. Zoomed out, the two sides of a stop are one dot.
+- R. Fontainhas / Serviços Urbanos CMA and R. Vale do Covo (Line 3) show as "Zone 1 or 2": the Line 3 timetable and the newer network map disagree.
 
 ## About
 
@@ -14,7 +16,7 @@ A free, open-source website that helps students in Aveiro, Portugal, get around 
 
 ## How it works
 
-- The official timetable PDFs (13 bus lines and the ferry) are transcribed into data files, and every time is checked against the PDF.
+- The official timetable PDFs (13 bus lines and the ferry) are transcribed into data files, with each stop's fare zone, and every time is checked against the PDF.
 - Python scripts turn those files into GTFS and into the small JSON files the site loads. The browser draws the map, the timetables and the trip planner: no server, no accounts, no tracking.
 - Stop positions and route lines come from the operator's GTFS data, shared by the Câmara Municipal de Aveiro. OpenStreetMap (© OpenStreetMap contributors) provides the map, the campus buildings and the few stops and routes that data does not cover.
 - Live bus positions and delays come from the operator's real-time feed (GTFS-Realtime), which the browser reads directly. They are shown next to the timetable and never replace it.
@@ -31,6 +33,12 @@ A free, open-source website that helps students in Aveiro, Portugal, get around 
 - GitHub Pages for hosting
 
 ## Previous patch notes
+
+### v0.5.1 (18 December 2026)
+
+- Line 11 is back on its normal route: the detour alert that had been showing since 3 December has ended.
+- The stops Universidade - Santiago A and B are offered on Line 11 again, in the trip planner and on their stop pages.
+- Nothing else changed.
 
 ### v0.5.0 (18 December 2026)
 

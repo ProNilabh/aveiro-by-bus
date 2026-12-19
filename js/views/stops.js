@@ -2,9 +2,8 @@
 import { t, tr, getLang } from '../i18n.js';
 import { S, loadAllLines, lisbonNow, hm, parseHM, addDays, inFeed, feedDates, alertsForGroup, dayAlerts, closedStops, favs, isFav, toggleFav, fold, distM, walkMin, matchScore, placeScore } from '../store.js';
 import { departures } from '../planner.js';
-import { h, icon, badge, fmtDate, fmtDateLong, gmapsUrl, alertBox, setTitle, noteText, noteShort } from '../ui.js';
+import { h, icon, badge, fmtDate, fmtDateLong, gmapsUrl, alertBox, setTitle, noteText, noteShort, zoneText, fmtMonth } from '../ui.js';
 import { planHash, placeLabel } from './plan.js';
-import { zoneLabel } from './lines.js';
 import * as M from '../mapview.js';
 import { RT, delayFor, setViewLive, liveOn, clock } from '../realtime.js';
 
@@ -66,13 +65,17 @@ export async function stopView(root, gid) {
   root.append(h('div', { class: 'sec', style: { paddingBottom: '0', borderBottom: '0' } }, h('a', { class: 'back', href: '#/stops' }, icon('back'), t('nav.stops'))));
   const favBtn = h('button', { type: 'button', class: 'fav', 'aria-pressed': String(isFav(gid)), 'aria-label': isFav(gid) ? t('stop.fav.remove') : t('stop.fav.add') }, icon('star'));
   favBtn.addEventListener('click', () => { const on = toggleFav(gid); favBtn.setAttribute('aria-pressed', String(on)); favBtn.setAttribute('aria-label', on ? t('stop.fav.remove') : t('stop.fav.add')); });
-  const zones = [...new Set(g.stops.map((s) => S.net.stops[s].z).filter(Boolean))];
+  const zones = [...new Set(g.stops.filter((s) => S.net.stops[s].z).map((s) => zoneText(S.net.stops[s])))];
+  const unclear = g.stops.map((s) => S.net.stops[s]).find((s) => s.zq);
   const lines = S.net.lines.map((l) => l.id).filter((id) => g.stops.some((s) => S.net.stops[s].l.includes(id)));
   root.append(h('div', { class: 'sec' },
     h('div', { class: 'row row--between', style: { alignItems: 'flex-start' } }, h('h1', { class: 'h1', lang: 'pt' }, g.n), favBtn),
     h('dl', { class: 'kv', style: { marginTop: '8px' } },
       h('dt', null, t('stop.lines')), h('dd', null, lines.map((id) => [h('a', { class: 'hit', href: '#/line/' + id, style: { textDecoration: 'none' } }, badge(id)), ' '])),
-      zones.length ? [h('dt', null, t('stop.zone')), h('dd', null, zones.map(zoneLabel).join(', '))] : null),
+      zones.length ? [h('dt', null, t('stop.zone')), h('dd', null, zones.join(', '))] : null),
+    // the official sources disagree on this stop's zone (data/source/zones.json): say so instead of picking one
+    unclear ? h('p', { class: 'small', style: { marginTop: '6px' } }, h('span', { class: 'chip chip--warn' }, '?'), ' ',
+      t('stop.zone.unclear', { a: unclear.z.slice(1), b: unclear.zq.slice(1), date: fmtMonth(S.net.zones && S.net.zones.map) })) : null,
     g.stops.length > 1 ? h('p', { class: 'small muted', style: { marginTop: '6px' } }, t('stop.sides')) : null,
     g.stops.some((s) => S.net.stops[s].ap) ? h('p', { class: 'small', style: { marginTop: '6px' } }, h('span', { class: 'chip chip--warn' }, '≈'), ' ',
       t(g.stops.every((s) => S.net.stops[s].ap === 'missing') ? 'stop.nopos'

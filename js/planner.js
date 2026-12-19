@@ -194,7 +194,10 @@ function buildTransfer(c, inst, deps, eg) {
   const legs = [];
   if (c.w1.walk > 0) legs.push({ type: 'walk', min: c.w1.walk, m: Math.round(walkDist(c.w1.m)), toStop: x.dir.stops[c.i], end: 'start' });
   legs.push(ride(x, c.i, c.j));
-  const tr = { type: 'change', at: x.dir.stops[c.j], to: y.dir.stops[c.m], walk: c.nb.walk, m: Math.round(walkDist(c.nb.m)), wait: c.t2 - x.t[c.j], margin: c.margin, tight: c.margin < TIGHT_MIN };
+  // at: where you get off; to: where you board the next bus (the same stop, the other side of the road, or a walk away);
+  // walk: minutes to get there; wait: minutes between the two buses; margin: minutes to spare after the walk
+  const tr = { type: 'change', at: x.dir.stops[c.j], to: y.dir.stops[c.m], walk: c.nb.walk, m: Math.round(walkDist(c.nb.m)), wait: c.t2 - x.t[c.j], margin: c.margin, tight: c.margin < TIGHT_MIN,
+    line: y.line, arr: x.t[c.j], dep: c.t2 };
   if (tr.tight) {
     // the next way onward from here if this connection is missed
     let best = null;

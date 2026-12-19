@@ -49,6 +49,7 @@ function applyTheme() {
   btn.textContent = '';
   btn.append(icon(th === 'dark' ? 'sun' : 'moon'));
   btn.setAttribute('aria-label', t(th === 'dark' ? 'app.theme.light' : 'app.theme.dark'));
+  M.setTheme(th);
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', th === 'dark' ? '#0a2242' : '#0f2d52');
 }

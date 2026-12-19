@@ -1,8 +1,8 @@
 # Data report
 
-Generated 2026-12-18 by `scripts/make_report.py`. It lists every correction made while reading the official timetables, every cell that could not be read with certainty, every stop placed by an approximation rule, and everything that did not match.
+Generated 2026-12-19 by `scripts/make_report.py`. It lists every correction made while reading the official timetables, every cell that could not be read with certainty, every stop placed by an approximation rule, and everything that did not match.
 
-Release 0.5.1 (2026-12-18).
+Release 0.6.0 (2026-12-19).
 
 Which source decides what: the Aveirobus timetable PDFs for lines, times, day types and validity dates, always; `official_stop_names.txt` for spellings; the operator's GTFS export shared by the Câmara Municipal de Aveiro (section 6) for which stop of a pair a line calls at, stop positions, route lines and times at stops with no printed time; OpenStreetMap for the map, the campus, and the few stops and routes the export does not have.
 
@@ -349,6 +349,30 @@ About the stops that are still placed from OpenStreetMap or by an approximation 
 | S | Marinha Santiago da Fonte | approximate | no OpenStreetMap building with this name or letter; position estimated from the campus map drawing (about 10 to 30 m off) |
 
 All other campus entries match an OpenStreetMap building by its number, letter or name.
+
+### 4.7 Fare zones
+
+Every stop has the zone printed on the stop diagram of its line timetable (the Z1/Z2 markers; ZF for the ferry): 294 stops in Zone 1, 253 in Zone 2 and 2 on the ferry. No stop has two different zones in two timetables.
+
+The places where a line passes from one zone to the other were compared with the official network map (`aveirobus_media_21.pdf`, "1.ª edição de outubro de 2026. Em vigor a partir de novembro de 2026."), which shades the Zone 1 area. Checked by eye on 2026-12-18:
+
+| Line | Last Zone 2 stop | First Zone 1 stop | Network map |
+|---|---|---|---|
+| 1 | Escolas de Póvoa do Paço | Largo da Fonte | same place |
+| 2 | 109 / Depósito de Cacia | Estradas de Portugal | same place |
+| 3 | Taboeira | R. Vale do Covo | **differs**: between R. Fontainhas / Serviços Urbanos CMA (Zone 2) and Zona Industrial 4 (Zone 1) |
+| 4 | Azurva (Pontão A17) | Urbi-Vouga / Alagoas | same place |
+| 6 | R. dos Campinhos Norte | Escolas Solposto | same place |
+| 8 | Cruz Alta | Junta de Freguesia de São Bernardo | same place |
+| 10 | Coimbrão | Centro de Saúde Aradas | same place |
+
+Line 3: The network map labels the Zona Industrial stops as one, 'Zona Industrial'. It draws R. Fontaínhas, R. Vale do Covo, Taboeira and Capela de S. Pedro outside the shaded Zone 1 area; the Line 3 timetable (1.ª edição de junho de 2025) puts the zone marker between Taboeira and R. Vale do Covo, in both directions.
+
+Stops whose zone is therefore **not clear**. The site keeps the timetable's zone in the data and in GTFS, shows these stops as "Zone 1 or 2" with the reason, draws them in grey on the map and leaves them out of the dotted line below. To be confirmed with Aveirobus:
+
+- R. Fontainhas / Serviços Urbanos CMA A, R. Fontainhas / Serviços Urbanos CMA B, R. Vale do Covo A, R. Vale do Covo B: Zone 1 in the line 3 timetable, Zone 2 on the network map.
+
+**The dotted line on the map** between Zone 1 and Zone 2 is not an official boundary. Aveirobus publishes no map of the zones with real coordinates (its network map is a diagram), so the line is worked out from the stops by `scripts/lib_zones.py`: it runs halfway between the nearest Zone 1 stop and the nearest Zone 2 stop, so that every stop is on its own side. It is drawn only where both zones have a stop within 1200 m, and its corners are rounded over 40 m. Length: 19.6 km in 1 piece(s). `scripts/validate.py` (check 14) works it out again and checks that it passes between every Zone 1 and Zone 2 stop less than 1 km apart.
 
 ## 5. Day types and the calendar
 

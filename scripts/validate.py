@@ -20,6 +20,8 @@ Checks:
  11. every drawn route reaches the stops it calls at (a stop more than 25 m from its route is listed)
  12. special days (calendar.json): on each one the GTFS files run exactly what the notice says
  13. every language has every interface text, with the same {placeholders} as the English one
+ 14. fare zones: every stop has one; every place where a line changes zone is listed in data/source/zones.json
+     with what the network map shows there; the dotted line between the zones keeps every stop on its own side
 
 Exit code 0 = no errors (warnings are listed). Standard library only.
 """
@@ -40,6 +42,7 @@ from lib_names import load_official, split_side, slug, strip_accents
 from lib_calendar import Calendar, expected_holidays, GROUPS
 from lib_feed import Overlay
 from lib_geo import stops_off_route
+import lib_zones
 import build_gtfs as B
 
 ROOT = os.path.dirname(HERE)
@@ -370,6 +373,9 @@ def main():
     # ---- 13. interface texts
     check_languages()
 
+    # ---- 14. fare zones
+    check_zones()
+
     # optional: re-read the text PDFs
     check_image_readings(sources)
     if args.pdf_dir:
@@ -491,6 +497,69 @@ def check_languages():
             bad += 1; err('13. js/lang/%s.js is not in the offline file list of sw.js' % lg)
     if not bad:
         ok('13. %d languages (%s), %d interface texts each, same placeholders' % (len(langs), ', '.join(sorted(langs)), len(en)))
+
+
+def check_zones():
+    """14. Fare zones: each stop's zone, the record of where lines change zone, and the dotted line between the zones."""
+    path = os.path.join(SRC, 'zones.json')
+    if not os.path.exists(path):
+        warn('14. data/source/zones.json is missing: the map shows no zone line')
+        return
+    notes = json.load(open(path, encoding='utf-8'))
+    net = json.load(open(os.path.join(ROOT, 'data', 'network.json'), encoding='utf-8'))
+    S, G = net['stops'], net['groups']
+    bad = 0
+    for sid, s in S.items():
+        if s.get('z') not in ('Z1', 'Z2', 'ZF'):
+            bad += 1; err('14. stop %s has no fare zone (or an unknown one: %r)' % (s['n'], s.get('z')))
+    # every change of zone between two consecutive stops of a line, by stop group, both directions together
+    seen = {}
+    for line in net['lines']:
+        data = json.load(open(os.path.join(ROOT, 'data', 'lines', line['id'] + '.json'), encoding='utf-8'))
+        for d in data['dirs']:
+            for a, b in zip(d['stops'], d['stops'][1:]):
+                za, zb = S[a]['z'], S[b]['z']
+                if {za, zb} == {'Z1', 'Z2'}:
+                    two, one = (a, b) if za == 'Z2' else (b, a)
+                    seen[(line['id'], G[S[two]['g']]['n'], G[S[one]['g']]['n'])] = True
+    listed = {(c['line'], c['zone2'], c['zone1']): c for c in notes.get('crossings', [])}
+    for k in sorted(seen):
+        if k not in listed:
+            bad += 1; err('14. line %s changes zone between %s (Zone 2) and %s (Zone 1): add it to the crossings in data/source/zones.json, with what the network map shows there' % k)
+    for k, c in sorted(listed.items()):
+        if k not in seen:
+            bad += 1; err('14. data/source/zones.json lists line %s changing zone between %s and %s, but the timetables do not' % k)
+        if c.get('network_map') not in ('same', 'differs'):
+            bad += 1; err('14. data/source/zones.json, line %s: network_map must be "same" or "differs"' % c['line'])
+    # stops whose zone the sources disagree on
+    unclear = {n: u for u in notes.get('unclear', []) for n in u['stops']}
+    marked = {s['n'] for s in S.values() if 'zq' in s}
+    if marked != set(unclear):
+        bad += 1; err('14. the stops marked "zone not clear" in network.json are not the ones in data/source/zones.json: run scripts/build_site_data.py')
+    # the dotted line
+    z = net.get('zones') or {}
+    edge = [[tuple(p) for p in line] for line in z.get('edge', [])]
+    certain = [(sid, s['z'], s.get('lat'), s.get('lon')) for sid, s in S.items() if 'zq' not in s and 'lat' in s]
+    cfg = notes.get('edge', {})
+    fresh, _ = lib_zones.zone_edge(certain, max_m=float(cfg.get('max_m', lib_zones.MAX_M)), round_m=float(cfg.get('round_m', lib_zones.ROUND_M)))
+    fresh = [[(round(la, 5), round(lo, 5)) for la, lo in line] for line in fresh]
+    if fresh != edge:
+        bad += 1; err('14. the zone line in network.json is not the one the stops give: run scripts/build_site_data.py')
+    res = lib_zones.check_edge(certain, edge, max_m=float(cfg.get('max_m', lib_zones.MAX_M)))
+    for a, b, n in res['unseparated']:
+        bad += 1; err('14. the zone line does not pass between %s (Zone 1) and %s (Zone 2)' % (S[a]['n'], S[b]['n']))
+    if res['farthest'] > float(cfg.get('max_m', lib_zones.MAX_M)) + 1:
+        bad += 1; err('14. the zone line runs %d m from the nearest stop, more than the %d m allowed' % (res['farthest'], cfg.get('max_m', lib_zones.MAX_M)))
+    if res['worst_gap'] > 2 * float(cfg.get('round_m', lib_zones.ROUND_M)) + 1:
+        bad += 1; err('14. the zone line is %d m off the halfway line somewhere' % res['worst_gap'])
+    if not bad:
+        n1 = sum(1 for s in S.values() if s['z'] == 'Z1')
+        n2 = sum(1 for s in S.values() if s['z'] == 'Z2')
+        nf = sum(1 for s in S.values() if s['z'] == 'ZF')
+        differ = sum(1 for c in listed.values() if c.get('network_map') == 'differs')
+        ok('14. fare zones: %d stops in Zone 1, %d in Zone 2, %d on the ferry; %d places where a line changes zone, %d of them drawn elsewhere on the network map (%d stops marked "not clear"); '
+           'the zone line (%.1f km) separates all %d pairs of stops in different zones less than %d m apart, comes no closer than %d m to a stop and is at most %d m off the halfway line'
+           % (n1, n2, nf, len(listed), differ, len(marked), z.get('length_m', 0) / 1000.0, res['pairs'], lib_zones.PAIR_M, res['nearest_stop'][1] if res['nearest_stop'] else 0, res['worst_gap']))
 
 
 def check_version():

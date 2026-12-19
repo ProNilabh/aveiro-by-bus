@@ -2,11 +2,12 @@
 import { t, tr, getLang } from '../i18n.js';
 import { S, loadAllLines, lisbonNow, hm, parseHM, addDays, inFeed, feedDates, activeGroups, holidayOn, alertsForLine, dayAlerts, favs, fold, matchScore, placeScore, placeName, groupsNear } from '../store.js';
 import { plan, pointLatLon, FAR_LIMIT_M } from '../planner.js';
-import { h, icon, badge, dur, fmtDate, fmtDateLong, timeEl, stopName, groupName, gmapsUrl, alertBox, setTitle, lineLabel, madeBy, feedbackLink, groupText, noteText, noteShort, holidayText } from '../ui.js';
+import { h, icon, badge, dur, fmtDate, fmtDateLong, timeEl, stopName, groupName, gmapsUrl, alertBox, setTitle, lineLabel, groupText, noteText, noteShort, holidayText } from '../ui.js';
 import * as M from '../mapview.js';
 
 // What the user picked. {kind:'stop', gid} | {kind:'place', id} | {kind:'geo', lat, lon}
-const st = { from: null, to: null, date: null, time: null, custom: false, geo: null, focus: null };
+// asked: "Find trips" was pressed, so an empty From or To gets a word of explanation (the first screen itself shows only the form).
+const st = { from: null, to: null, date: null, time: null, custom: false, geo: null, focus: null, asked: false };
 
 export function pointLabel(p) {
   if (!p) return '';
@@ -140,7 +141,13 @@ export async function planView(root, q) {
 
   const update = () => { location.hash = planHash(st.from, st.to, st.custom ? st.date : null, st.custom ? st.time : null); };
 
-  const form = h('form', { class: 'plan', 'aria-label': t('plan.title'), onsubmit: (e) => { e.preventDefault(); update(); run(); } });
+  const form = h('form', { class: 'plan', 'aria-label': t('plan.title'), onsubmit: (e) => {
+    e.preventDefault();
+    st.asked = true;
+    const before = location.hash;
+    update();
+    if (location.hash === before) run();
+  } });
   const od = h('div', { class: 'plan__od' });
   od.append(
     combo(t('plan.from'), st.from, true, (p) => pick('from', p)),
@@ -185,10 +192,13 @@ export async function planView(root, q) {
 
   async function run(fromMin) {
     out.textContent = '';
+    const asked = st.asked;
+    st.asked = false;
     const A = toPlannerPoint(st.from), B = toPlannerPoint(st.to);
     const aLL = A ? pointLatLon(A) : null, bLL = B ? pointLatLon(B) : null;
     if (!A || !B) {
-      out.append(madeBlock(), h('p', { class: 'empty' }, t('plan.pick')), noteBlock());
+      // The first screen is the form and the map, nothing else. The credit, the feedback form and the notes are on the About page.
+      if (asked) out.append(h('p', { class: 'empty' }, t('plan.pick')));
       if (aLL || bLL) M.showEnds(aLL, bLL, pointLabel(st.from), pointLabel(st.to)); else { M.resetView(); }
       return;
     }
@@ -261,13 +271,6 @@ export async function planView(root, q) {
 
   function noteBlock() { return h('p', { class: 'note' }, t('plan.note')); }
 
-  // First screen only: who made the site, and the feedback form.
-  function madeBlock() {
-    const fb = feedbackLink([t('feedback.give'), icon('ext')], 'btn btn--line btn--small');
-    if (fb) { const full = t('feedback.give') + ' (' + t('feedback.where') + ')'; fb.setAttribute('aria-label', full); fb.title = full; }
-    return h('div', { class: 'made' }, h('p', { class: 'made__by' }, madeBy()), fb);
-  }
-
   function tripItem(it, aLL, bLL, firstIn) {
     const li = h('li', { class: 'trip', dataset: { open: 'false' } });
     const sum = h('button', { type: 'button', class: 'trip__sum', 'aria-expanded': 'false' });
@@ -286,20 +289,26 @@ export async function planView(root, q) {
     }
     if (flags.childElementCount) sum.append(flags);
     const legs = h('span', { class: 'trip__legs' });
+    // walking, the buses, and between two buses the walk to the next stop (when there is one), in the order you do them
+    const walkChip = (n) => h('span', { class: 'leg-walk' }, icon('walk'), h('span', { class: 'num', 'aria-hidden': 'true' }, '~' + n + ' min'), h('span', { class: 'vh' }, t('plan.walk', { n })));
+    let parts = 0;
+    const add = (el) => { if (parts++) legs.append(h('span', { class: 'sep', 'aria-hidden': 'true' })); legs.append(el); };
     if (it.kind === 'walk') legs.append(h('span', { class: 'leg-walk' }, icon('walk'), t('plan.walkm', { n: it.dur, m: it.m })));
-    (it.legs || []).forEach((leg, k) => {
-      if (k) legs.append(h('span', { class: 'sep', 'aria-hidden': 'true' }));
-      if (leg.type === 'walk') legs.append(h('span', { class: 'leg-walk' }, icon('walk'), h('span', { class: 'num' }, '~' + leg.min + ' min')));
-      else if (leg.type === 'ride') legs.append(badge(leg.line));
-      else if (leg.type === 'change') legs.append(h('span', { class: leg.tight ? 'tight num' : 'num' }, (leg.tight ? t('plan.tight') + ', ' : '') + t('plan.wait', { n: leg.wait })));
-    });
+    for (const leg of it.legs || []) {
+      if (leg.type === 'walk') add(walkChip(leg.min));
+      else if (leg.type === 'ride') add(badge(leg.line));
+      else if (leg.type === 'change' && leg.at !== leg.to) add(walkChip(leg.walk));
+    }
+    const change = (it.legs || []).find((l) => l.type === 'change');
+    if (change && change.tight) legs.append(h('span', { class: 'tight' }, t('plan.tight')));
     sum.append(legs);
     const alerted = [...new Set(rides.map((r) => r.line))].filter((l) => alertsForLine(l, st.date).length);
     if (alerted.length) legs.append(h('span', { class: 'chip chip--alert' }, icon('warn'), t('alert.label')));
     if (rides.some((r) => r.note && S.net.notes[r.note] && r.note !== 'a')) legs.append(h('span', { class: 'chip chip--warn' }, rides.map((r) => r.note && S.net.notes[r.note] ? noteShort(r.note) : '').filter(Boolean).join(', ')));
     if (rides.length) {
-      const r = rides[0];
-      sum.append(h('span', { class: 'trip__meta' }, t('plan.board', { x: stopName(r.from) }) + (it.kind === 'transfer' ? '. ' + t('plan.changeat', { x: groupName(S.net.stops[r.to].g) }) : '')));
+      const where = [t('plan.board', { x: stopName(rides[0].from) })];
+      if (change) where.push(changeAt(change));
+      sum.append(h('span', { class: 'trip__meta' }, where.join('. ')));
     }
     const body = h('div', { class: 'trip__body', hidden: true });
     sum.addEventListener('click', () => {
@@ -321,7 +330,7 @@ export async function planView(root, q) {
       const el = h('div', { class: 'step ' + cls, style: color ? { '--c': color } : null },
         h('div', { class: 'step__time num' }, time || ''),
         h('div', { class: 'step__rail' }, h('span', { class: 'step__dot' })),
-        h('div', { class: 'step__main' }, h('div', { class: 'step__title' }, title), sub ? h('div', { class: 'step__sub' }, sub) : null, extra || null));
+        h('div', { class: 'step__main' }, title ? h('div', { class: 'step__title' }, title) : null, sub ? h('div', { class: 'step__sub' }, sub) : null, extra || null));
       box.append(el);
     };
     if (it.kind === 'walk') {
@@ -348,16 +357,17 @@ export async function planView(root, q) {
         if (note) extra.append(h('p', { class: 'small', style: { marginTop: '6px' } }, h('span', { class: 'chip chip--warn' }, noteShort(leg.note)), ' ', noteText(leg.note)));
         for (const a of alertsForLine(leg.line, st.date)) {
           const ab = alertBox(a, true);
-          ab.append(h('a', { href: '#/line/' + leg.line, style: { display: 'inline-block', marginTop: '4px' } }, t('plan.alert', { x: meta.short })));
+          ab.append(h('a', { class: 'solo', href: '#/line/' + leg.line, style: { display: 'inline-block', marginTop: '4px' } }, t('plan.alert', { x: meta.short })));
           extra.append(ab);
         }
         row('step--ride', meta.color, timeEl(leg.dep, leg.estDep), t('plan.board', { x: stopName(leg.from) }), sub, extra);
         const next = legs[k + 1];
-        const endRide = !next || next.type === 'walk';
-        row(!next ? 'step--end' : (next.type === 'walk' ? 'step--walk' : 'step--change'), null, timeEl(leg.arr, leg.estArr),
-          t('plan.alight', { x: stopName(leg.to) }),
-          next && next.type === 'walk' ? t('plan.walkm', { n: next.min, m: next.m }) : null,
-          next && next.type === 'change' ? changeInfo(next) : null);
+        // getting off: the end of the trip, the start of the last walk, or the start of a change
+        const cls = !next ? 'step--end' : next.type === 'walk' ? 'step--walk' : 'step--off' + (next.at === next.to ? ' is-stay' : '');
+        row(cls, meta.color, timeEl(leg.arr, leg.estArr), t('plan.alight', { x: stopName(leg.to) }),
+          next && next.type === 'walk' ? t('plan.walkm', { n: next.min, m: next.m }) : null);
+      } else if (leg.type === 'change') {
+        row('step--chg' + (leg.at === leg.to ? ' is-stay' : ''), null, null, null, null, changeBox(leg));
       } else if (leg.type === 'walk' && leg.end === 'finish') {
         row('step--end', null, timeEl(it.arr), t('plan.arrive', { x: pointPhrase(st.to) }));
       }
@@ -365,17 +375,33 @@ export async function planView(root, q) {
     return box;
   }
 
-  function changeInfo(c) {
-    const box = h('div', { class: 'step__sub' });
-    const parts = [];
-    if (c.at !== c.to && c.walk > 0) parts.push(t('plan.changewalk', { x: stopName(c.to) }) + ' (' + t('plan.walkm', { n: c.walk, m: c.m }) + ')');
-    else if (c.at !== c.to) parts.push(t('plan.changewalk', { x: stopName(c.to) }));
-    parts.push(t('plan.wait', { n: c.wait }));
-    box.append(parts.join('. ') + '.');
+  // Where to get off, how to reach the next stop, how long the wait is, and what to do if the bus is missed.
+  function changeKind(c) {
+    if (c.at === c.to) return 'stay';
+    const a = S.net.stops[c.at], b = S.net.stops[c.to];
+    return a && b && a.g === b.g && b.s ? 'cross' : 'walk';      // A and B are the two sides of the road at one stop
+  }
+  function changeAt(c) {
+    const kind = changeKind(c);
+    if (kind === 'stay') return t('plan.changeat', { x: stopName(c.at) });
+    if (kind === 'cross') return t('plan.changeat.cross', { x: groupName(S.net.stops[c.at].g), s: S.net.stops[c.to].s });
+    return t('plan.changeat.walk', { a: stopName(c.at), b: stopName(c.to) });
+  }
+  function changeBox(c) {
+    const kind = changeKind(c);
+    const line = (ic, text, cls) => h('p', { class: 'chg__line' + (cls ? ' ' + cls : '') }, icon(ic), h('span', null, ...[].concat(text)));
+    const box = h('div', { class: 'chg' + (c.tight ? ' chg--tight' : '') },
+      h('p', { class: 'chg__title' }, h('span', null, t('plan.chg.to')), badge(c.line)));
+    if (kind === 'stay') box.append(line('stop', t('plan.chg.stay')));
+    else if (kind === 'cross') box.append(line('swap', t('plan.chg.cross', { x: stopName(c.to), n: c.walk })));
+    else box.append(line('walk', t('plan.chg.walk', { x: stopName(c.to), n: c.walk, m: c.m })));
+    box.append(line('clock', c.margin > 0 ? t('plan.chg.wait', { n: c.margin }) : t('plan.chg.nowait')));
     if (c.tight) {
-      const p = h('p', { class: 'tight', style: { marginTop: '2px' } }, t('plan.tight') + '. ');
-      p.append(h('span', { style: { fontWeight: '500' } }, c.next ? t('plan.tight.next', { line: lineLabel(c.next.line), t: hm(c.next.t), a: hm(c.next.arr) }) : t('plan.tight.none')));
-      box.append(p);
+      const n = c.next;
+      const what = !n ? t('plan.tight.none')
+        : n.stop && n.stop !== c.to ? t('plan.tight.next.from', { line: lineLabel(n.line), stop: stopName(n.stop), t: hm(n.t), a: hm(n.arr) })
+          : t('plan.tight.next', { line: lineLabel(n.line), t: hm(n.t), a: hm(n.arr) });
+      box.append(line('warn', [h('b', null, t('plan.tight') + '.'), ' ' + what], 'is-tight'));
     }
     return box;
   }

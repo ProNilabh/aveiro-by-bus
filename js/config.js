@@ -1,7 +1,7 @@
 // The few addresses you may want to change. Everything else in the site reads them from here.
 
-// The feedback form. It is linked under the planner on the first screen and on the About page.
-// Set it to '' to hide both links.
+// The feedback form. It is linked on the About page ("Found a mistake?").
+// Set it to '' to hide the link.
 export const FEEDBACK_URL = 'https://forms.gle/yB7ZEDnM98LBEecS7';
 
 // Optional: your own page (portfolio or profile). When set, the words

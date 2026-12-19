@@ -1,0 +1,28 @@
+{
+ "_about": "Fare zones. The zone of every stop comes from the Z1/Z2 markers on the stop diagrams of the line timetables (the `zone` of each stop in data/source/lines/*.json). This file holds what those markers do not say: what the official network map shows at each place where a line passes from one zone to the other, the stops on which the two official sources disagree, and the settings of the dotted line the site draws between the zones. See MAINTAINING.md, 'Fare zones on the map'.",
+ "network_map": {
+  "file": "aveirobus_media_21.pdf",
+  "edition": "1.ª edição de outubro de 2026. Em vigor a partir de novembro de 2026.",
+  "month": "2026-10",
+  "checked": "2026-12-18"
+ },
+ "_crossings": "Every place where a line passes from Zone 2 to Zone 1 in the timetables, looked up on the network map (its shaded Zone 1 area). `zone2` and `zone1` are the two stops on either side, as named in the timetables. `network_map` is 'same' when the map puts the limit at the same place; otherwise `network_map_between` names the two stops the map puts it between.",
+ "crossings": [
+  {"line": "1", "zone2": "Escolas de Póvoa do Paço", "zone1": "Largo da Fonte", "network_map": "same"},
+  {"line": "2", "zone2": "109 / Depósito de Cacia", "zone1": "Estradas de Portugal", "network_map": "same"},
+  {"line": "3", "zone2": "Taboeira", "zone1": "R. Vale do Covo", "network_map": "differs",
+   "network_map_between": {"zone2": "R. Fontainhas / Serviços Urbanos CMA", "zone1": "Zona Industrial 4"},
+   "note": "The network map labels the Zona Industrial stops as one, 'Zona Industrial'. It draws R. Fontaínhas, R. Vale do Covo, Taboeira and Capela de S. Pedro outside the shaded Zone 1 area; the Line 3 timetable (1.ª edição de junho de 2025) puts the zone marker between Taboeira and R. Vale do Covo, in both directions."},
+  {"line": "4", "zone2": "Azurva (Pontão A17)", "zone1": "Urbi-Vouga / Alagoas", "network_map": "same"},
+  {"line": "6", "zone2": "R. dos Campinhos Norte", "zone1": "Escolas Solposto", "network_map": "same"},
+  {"line": "8", "zone2": "Cruz Alta", "zone1": "Junta de Freguesia de São Bernardo", "network_map": "same"},
+  {"line": "10", "zone2": "Coimbrão", "zone1": "Centro de Saúde Aradas", "network_map": "same"}
+ ],
+ "_unclear": "Stops whose zone the official sources do not agree on. The site keeps the timetable's zone in the data (and in GTFS), shows the stop as 'Zone 1 or 2' with an explanation, draws it in grey on the map, and leaves it out when it draws the dotted zone line. Remove an entry once Aveirobus has confirmed the zone, and correct the line file if the timetable was wrong.",
+ "unclear": [
+  {"stops": ["R. Fontainhas / Serviços Urbanos CMA A", "R. Fontainhas / Serviços Urbanos CMA B", "R. Vale do Covo A", "R. Vale do Covo B"],
+   "timetable": "Z1", "network_map": "Z2", "line": "3"}
+ ],
+ "_edge": "The dotted line between Zone 1 and Zone 2 is worked out from the stops (scripts/lib_zones.py): it runs halfway between the nearest Zone 1 stop and the nearest Zone 2 stop, so every stop is on its own side. It is drawn only where both zones have a stop within max_m metres, and its corners are rounded over round_m metres. It is not an official boundary.",
+ "edge": {"max_m": 1200, "round_m": 40}
+}

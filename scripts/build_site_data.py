@@ -5,6 +5,10 @@
   data/lines/<id>.json   one file per line: stop order, the route between stops, every trip's times
   data/places.json       campus buildings and key places with their nearest stops
 
+network.json also carries the fare zones: each stop's zone (from the timetables), the stops whose zone the
+official sources disagree on (data/source/zones.json) and the dotted line drawn between Zone 1 and Zone 2
+(worked out by lib_zones.py; not an official boundary).
+
 It reads only the GTFS files plus optional extras from data/source/ (timetable edition and
 "valid from" text, footnote wording, place list, where the official export came from) and
 version.json (the release number shown on the About page).
@@ -23,6 +27,7 @@ sys.path.insert(0, HERE)
 from lib_names import slug, split_side
 from lib_calendar import GROUPS, NOTES
 from lib_feed import Overlay
+import lib_zones
 
 ROOT = os.path.dirname(HERE)
 GTFS = os.path.join(ROOT, 'data', 'gtfs')
@@ -283,6 +288,8 @@ def main():
         for h in cal['holidays']:
             hol[h['date']] = {'pt': h['pt'], 'en': h['en']}
 
+    zones = build_zones(stop_out)
+
     app = {'version': '', 'date': ''}
     vpath = os.path.join(ROOT, 'version.json')
     if os.path.exists(vpath):
@@ -298,6 +305,7 @@ def main():
         'walk': {'factor': WALK_FACTOR, 'speed': WALK_SPEED},
         'lines': lines_out, 'stops': stop_out, 'groups': groups,
         'services': services, 'day_groups': day_groups, 'notes': notes, 'holidays': hol,
+        'zones': zones,
     }
     sizes['network'] = dump(os.path.join(OUT, 'network.json'), network)
 
@@ -335,8 +343,44 @@ def main():
             json.dump({'alerts': []}, f, indent=1)
 
     print('site data: %d lines, %d stops in %d groups, %d services, %d places' % (len(lines_out), len(stop_out), len(groups), len(services), len(places_out)))
+    if zones:
+        print('  fare zones: %d stops with a zone the sources disagree on; zone line %d piece(s), %.1f km' % (
+            sum(1 for s in stop_out.values() if 'zq' in s), len(zones['edge']), zones['length_m'] / 1000.0))
     print('  sizes (bytes): ' + ', '.join('%s %d' % kv for kv in sizes.items()))
     return 0
+
+
+def load_zone_notes():
+    path = os.path.join(SRC, 'zones.json')
+    return json.load(open(path, encoding='utf-8')) if os.path.exists(path) else {}
+
+
+def build_zones(stop_out):
+    """Mark the stops whose zone the official sources disagree on, and work out the dotted line between Zone 1 and Zone 2.
+
+    A marked stop gets 'zq': the zone the other source gives. It keeps its timetable zone in 'z' and is left out of the line.
+    Returns the 'zones' entry of network.json, or None without data/source/zones.json.
+    """
+    notes = load_zone_notes()
+    if not notes:
+        return None
+    by_name = {s['n']: sid for sid, s in stop_out.items()}
+    for u in notes.get('unclear', []):
+        for name in u['stops']:
+            sid = by_name.get(name)
+            if sid is None:
+                raise SystemExit('data/source/zones.json: no stop called %r' % name)
+            if stop_out[sid]['z'] != u['timetable']:
+                raise SystemExit('data/source/zones.json: %r is %s in the timetables, not %s' % (name, stop_out[sid]['z'], u['timetable']))
+            stop_out[sid]['zq'] = u['network_map']
+    cfg = notes.get('edge', {})
+    certain = [(sid, s['z'], s.get('lat'), s.get('lon')) for sid, s in stop_out.items() if 'zq' not in s and 'lat' in s]
+    lines, info = lib_zones.zone_edge(certain, max_m=float(cfg.get('max_m', lib_zones.MAX_M)), round_m=float(cfg.get('round_m', lib_zones.ROUND_M)))
+    return {
+        'edge': [[[round(la, 5), round(lo, 5)] for la, lo in line] for line in lines],
+        'map': notes.get('network_map', {}).get('month', ''),
+        'max_m': info['max_m'], 'length_m': info['length_m'],
+    }
 
 
 if __name__ == '__main__':
