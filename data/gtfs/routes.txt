@@ -13,3 +13,15 @@ route_id,agency_id,route_short_name,route_long_name,route_type,route_color,route
 azul,AVEIROBUS,Azul,Linha Centro Azul,3,1463C4,FFFFFF,12,https://www.aveirobus.pt/
 verde,AVEIROBUS,Verde,Linha Centro Verde,3,23833B,FFFFFF,13,https://www.aveirobus.pt/
 ferry,AVEIROBUS,Ferry,Ferry São Jacinto – Forte da Barra (Linha 13),4,3F4A54,FFFFFF,14,https://www.aveirobus.pt/
+bw16,BUSWAY,16,Aveiro - Oliveira de Azeméis,3,3D4852,FFFFFF,100,https://busway-cira.pt/
+bw17,BUSWAY,17,Aveiro - Vale de Cambra,3,3D4852,FFFFFF,101,https://busway-cira.pt/
+bw18,BUSWAY,18,Aveiro - Figueira da Foz,3,3D4852,FFFFFF,102,https://busway-cira.pt/
+bw19,BUSWAY,19,Aveiro - Cantanhede,3,3D4852,FFFFFF,103,https://busway-cira.pt/
+bw20,BUSWAY,20,Aveiro - Praia de Mira,3,3D4852,FFFFFF,104,https://busway-cira.pt/
+bw25,BUSWAY,25,Ovar - São Jacinto,3,3D4852,FFFFFF,105,https://busway-cira.pt/
+bw32,BUSWAY,32,Sever do Vouga - Aveiro,3,3D4852,FFFFFF,106,https://busway-cira.pt/
+bw33,BUSWAY,33,Aveiro - Ovar (p/ Válega),3,3D4852,FFFFFF,107,https://busway-cira.pt/
+bw34,BUSWAY,34,Aveiro - Ílhavo,3,3D4852,FFFFFF,108,https://busway-cira.pt/
+bw35,BUSWAY,35,Aveiro - Praia da Barra,3,3D4852,FFFFFF,109,https://busway-cira.pt/
+bw36,BUSWAY,36,Aveiro - Costa Nova,3,3D4852,FFFFFF,110,https://busway-cira.pt/
+bw37,BUSWAY,37,Sever do Vouga - Aveiro,3,3D4852,FFFFFF,111,https://busway-cira.pt/

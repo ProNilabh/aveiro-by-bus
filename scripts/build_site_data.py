@@ -4,6 +4,7 @@
   data/network.json      lines, stops, day types (services) and footnotes
   data/lines/<id>.json   one file per line: stop order, the route between stops, every trip's times
   data/places.json       campus buildings and key places with their nearest stops
+  data/fares.json        the two operators' fare tables (copied from data/source/fares.json)
 
 network.json also carries the fare zones: each stop's zone (from the timetables), the stops whose zone the
 official sources disagree on (data/source/zones.json) and the dotted line drawn between Zone 1 and Zone 2
@@ -27,6 +28,7 @@ sys.path.insert(0, HERE)
 from lib_names import slug, split_side
 from lib_calendar import GROUPS, NOTES
 from lib_feed import Overlay
+import lib_busway
 import lib_zones
 
 ROOT = os.path.dirname(HERE)
@@ -106,7 +108,8 @@ def main():
 
     # ---- stops
     stop_out, groups = {}, {}
-    for s in stops:
+    also = {x['stop']: x for x in lib_busway.overrides().get('also_called', [])}      # other names, by BusWay stop number
+    for s in sorted(stops, key=lambda s: 1 if s.get('stop_group') else 0):       # Aveirobus stops first: they name the pairs
         sid = s['stop_id']
         name = s['stop_name']
         base, side = split_side(name)
@@ -118,13 +121,31 @@ def main():
             name = '%s (%s)' % (name, desc)
             base = '%s (%s)' % (base, desc)
         gid = slug(base)
+        if s.get('stop_group'):
+            # a stop of another operator's list: lib_busway.py has already said which pair it belongs to
+            gid, base, side = s['stop_group'], s.get('group_name') or base, s.get('platform_code', '')
         has = s.get('stop_lat') not in (None, '') and s.get('stop_lon') not in (None, '')
         psrc = s.get('position_source', '')
         entry = {'n': name, 'g': gid, 'z': s.get('zone_id', ''), 'l': []}
         if side:
             entry['s'] = side
-        if s.get('stop_code'):
-            entry['c'] = s['stop_code']          # the operator's own code for this stop
+        if psrc == 'busway':
+            entry['bc'] = s['stop_code']         # BusWay's own number for this stop
+            if s.get('locality'):
+                entry['d'] = s['locality']       # street or municipality, as BusWay's data gives it
+        else:
+            if s.get('stop_code'):
+                entry['c'] = s['stop_code']      # the operator's own code for this stop
+            if s.get('alt_code'):
+                entry['bc'] = s['alt_code']      # BusWay calls at this stop too, under this number ...
+            if s.get('alt_name'):
+                entry['bn'] = s['alt_name']      # ... and under this name, where it differs
+            if s.get('zone_timetable'):
+                entry['zt'] = s['zone_timetable']    # the zone the line timetable prints, where the site follows the network map instead
+        if entry.get('bc') in also:
+            entry['ak'] = list(also[entry['bc']]['names'])          # shown under the name, and searched
+            if also[entry['bc']].get('find'):
+                entry['af'] = list(also[entry['bc']]['find'])       # searched only
         if has:
             entry['lat'] = round(float(s['stop_lat']), 6)
             entry['lon'] = round(float(s['stop_lon']), 6)
@@ -154,10 +175,20 @@ def main():
             services[sid] = {'days': [0] * 7, 'start': cd['date'], 'end': cd['date'], 'add': [], 'rem': [],
                              'group': cal_attr.get(sid, {}).get('service_group') or sid, 'note': cal_attr.get(sid, {}).get('service_note', '')}
         services[sid]['add' if cd['exception_type'] == '1' else 'rem'].append(cd['date'])
-    used_groups = sorted({s['group'] for s in services.values()}, key=lambda g: (GROUPS.get(g, {}).get('order', 9), g))
-    day_groups = {g: {'pt': GROUPS.get(g, {}).get('pt', g), 'en': GROUPS.get(g, {}).get('en', g), 'order': GROUPS.get(g, {}).get('order', 9)} for g in used_groups}
+    all_groups = dict(GROUPS)
+    all_groups.update(lib_busway.GROUPS)
+    used_groups = sorted({s['group'] for s in services.values()}, key=lambda g: (all_groups.get(g, {}).get('order', 9), g))
+    day_groups = {}
+    for g in used_groups:
+        meta = all_groups.get(g, {})
+        day_groups[g] = {'pt': meta.get('pt', g), 'en': meta.get('en', g), 'order': meta.get('order', 9)}
+        if meta.get('agency'):
+            day_groups[g]['ag'] = meta['agency']
     used_notes = sorted({s['note'] for s in services.values() if s['note']})
     notes = {n: NOTES[n] for n in used_notes if n in NOTES}
+    for n in used_notes:
+        if n not in notes and lib_busway.note_entry(n):
+            notes[n] = lib_busway.note_entry(n)      # BusWay's season codes and "Tuesdays only"
 
     # ---- trips per line
     st_by_trip = {}
@@ -260,8 +291,16 @@ def main():
             sdir = next((d for d in src.get('directions', []) if str(d['direction_id']) == str(did)), None)
             if sdir:
                 headsign = sdir.get('headsign', headsign)
+            first = order[0] if order else None
+            if (r.get('agency_id') or 'AVEIROBUS') != 'AVEIROBUS' and tout:
+                # a line whose trips end in several places: the direction is named after the two ends of its longest trip
+                # (each trip still shows where it ends itself)
+                longest = max(tout, key=lambda x: (sum(1 for v in x[2]['t'] if v is not None), heads.get(x[1], 0)))[2]['t']
+                served = [i for i, v in enumerate(longest) if v is not None]
+                first = order[served[0]]
+                headsign = groups[stop_out[order[served[-1]]]['g']]['n']
             dir_out.append({'id': int(did), 'stops': order, 'timed': timed, 'segs': segs, 'trips': [x[2] for x in tout]})
-            dir_meta.append({'id': int(did), 'headsign': headsign, 'from': stop_out[order[0]]['n'] if order else '', 'stops': order})
+            dir_meta.append({'id': int(did), 'headsign': headsign, 'from': stop_out[first]['n'] if first else '', 'stops': order})
             for sid in order:
                 if rid not in stop_out[sid]['l']:
                     stop_out[sid]['l'].append(rid)
@@ -275,7 +314,8 @@ def main():
         sizes[rid] = dump(os.path.join(OUT, 'lines', rid + '.json'), {'id': rid, 'dirs': dir_out})
         pdf = src.get('pdf', {})
         lines_out.append({
-            'id': rid, 'short': r['route_short_name'], 'name': r['route_long_name'], 'mode': 'ferry' if r['route_type'] == '4' else 'bus',
+            'id': rid, 'ag': r.get('agency_id') or 'AVEIROBUS', 'short': r['route_short_name'], 'name': r['route_long_name'],
+            'mode': 'ferry' if r['route_type'] == '4' else 'bus',
             'color': '#' + (r.get('route_color') or '333333'), 'text': '#' + (r.get('route_text_color') or 'FFFFFF'),
             'valid_from': pdf.get('valid_from', ''), 'validity': pdf.get('validity_text', ''), 'title': pdf.get('title', ''),
             'dirs': dir_meta, 'groups': line_groups, 'info': src.get('info', []),
@@ -290,6 +330,23 @@ def main():
 
     zones = build_zones(stop_out)
 
+    # ---- operators, in the order the site lists them: Aveirobus first
+    agencies = {}
+    for a in read('agency.txt'):
+        agencies[a['agency_id']] = {'name': a['agency_name'], 'url': a['agency_url']}
+    if 'AVEIROBUS' in agencies:
+        agencies['AVEIROBUS']['live'] = 1                 # live buses (GTFS-Realtime) exist for Aveirobus only
+    log_path = os.path.join(SRC, 'busway_log.json')
+    if lib_busway.AGENCY in agencies and os.path.exists(log_path):
+        log = json.load(open(log_path, encoding='utf-8'))
+        cfg = json.load(open(os.path.join(SRC, 'busway_lines.json'), encoding='utf-8'))
+        agencies[lib_busway.AGENCY].update({
+            'data': {'version': log['feed']['feed']['version'], 'imported': log['feed']['imported'], 'source': log['feed']['source']},
+            'school_to': log['calendar']['school_to'],             # the last day for which the data says which school-period trips run
+            'holiday_rule': log['calendar']['holiday_rule_days'],  # public holidays on which the site applies the booklet's rule
+            'booklet': cfg.get('booklet', {}).get('in_force', ''),
+        })
+
     app = {'version': '', 'date': ''}
     vpath = os.path.join(ROOT, 'version.json')
     if os.path.exists(vpath):
@@ -302,6 +359,7 @@ def main():
         'export': export,
         'feed': {'start': feed.get('feed_start_date', ''), 'end': feed.get('feed_end_date', ''), 'version': feed.get('feed_version', '')},
         'agency': {'name': agency.get('agency_name', ''), 'url': agency.get('agency_url', ''), 'phone': agency.get('agency_phone', '')},
+        'agencies': agencies,
         'walk': {'factor': WALK_FACTOR, 'speed': WALK_SPEED},
         'lines': lines_out, 'stops': stop_out, 'groups': groups,
         'services': services, 'day_groups': day_groups, 'notes': notes, 'holidays': hol,
@@ -333,9 +391,25 @@ def main():
                     best = min(haversine(p['lat'], p['lon'], stop_out[s]['lat'], stop_out[s]['lon']) for s in g['stops'] if 'lat' in stop_out[s])
                     near.append((best, gid))
                 near.sort()
-                item['near'] = [{'g': gid, 'm': int(round(d)), 'min': walk_minutes(d)} for d, gid in near[:2]]
+                # the two nearest stops of the city network, as before BusWay was added; a stop only BusWay uses is listed
+                # as well when it is nearer than the second of them (so nothing nearer is hidden, and nothing is pushed out)
+                city = [x for x in near if any(stop_out[s]['z'] for s in groups[x[1]]['stops'])][:2]
+                keep = sorted(set(city) | {x for x in near[:2] if city and x[0] < city[-1][0]}) if city else near[:2]
+                item['near'] = [{'g': gid, 'm': int(round(d)), 'min': walk_minutes(d)} for d, gid in keep[:3]]
             places_out.append(item)
     sizes['places'] = dump(os.path.join(OUT, 'places.json'), {'generated': dt.date.today().isoformat(), 'places': places_out})
+
+    # ---- fares: the hand-copied official tables, without the notes meant for whoever maintains the file
+    fares_src = os.path.join(SRC, 'fares.json')
+    if os.path.exists(fares_src):
+        def clean(x):
+            if isinstance(x, dict):
+                return {k: clean(v) for k, v in x.items() if not k.startswith('_') and k not in ('file', 'checked', 'model')}
+            if isinstance(x, list):
+                return [clean(v) for v in x]
+            return x
+        raw = json.load(open(fares_src, encoding='utf-8'))
+        sizes['fares'] = dump(os.path.join(OUT, 'fares.json'), {'AVEIROBUS': clean(raw['aveirobus']), 'BUSWAY': clean(raw['busway'])})
 
     alerts_path = os.path.join(OUT, 'alerts.json')
     if not os.path.exists(alerts_path):
@@ -374,7 +448,7 @@ def build_zones(stop_out):
                 raise SystemExit('data/source/zones.json: %r is %s in the timetables, not %s' % (name, stop_out[sid]['z'], u['timetable']))
             stop_out[sid]['zq'] = u['network_map']
     cfg = notes.get('edge', {})
-    certain = [(sid, s['z'], s.get('lat'), s.get('lon')) for sid, s in stop_out.items() if 'zq' not in s and 'lat' in s]
+    certain = [(sid, s['z'], s.get('lat'), s.get('lon')) for sid, s in stop_out.items() if 'zq' not in s and 'lat' in s and s['z']]
     lines, info = lib_zones.zone_edge(certain, max_m=float(cfg.get('max_m', lib_zones.MAX_M)), round_m=float(cfg.get('round_m', lib_zones.ROUND_M)))
     return {
         'edge': [[[round(la, 5), round(lo, 5)] for la, lo in line] for line in lines],

@@ -7,7 +7,9 @@ import { RT, startLive, onLive, setViewLive, clock } from './realtime.js';
 import { planView } from './views/plan.js';
 import { linesView, lineView } from './views/lines.js';
 import { stopsView, stopView } from './views/stops.js';
-import { placesView, placeView } from './views/places.js';
+import { placeView } from './views/places.js';
+import { faresView } from './views/fares.js';
+import { nearView, locate } from './views/near.js';
 import { aboutView } from './views/about.js';
 
 const $ = (id) => document.getElementById(id);
@@ -55,7 +57,7 @@ function applyTheme() {
 }
 
 // ---------------------------------------------------------------- tabs
-const TABS = [['plan', 'plan'], ['lines', 'lines'], ['stops', 'stop'], ['places', 'building'], ['about', 'info']];
+const TABS = [['plan', 'plan'], ['lines', 'lines'], ['stops', 'stop'], ['fares', 'ticket'], ['about', 'info']];
 let currentTab = 'plan';
 function drawTabs() {
   const nav = $('tabs');
@@ -137,7 +139,7 @@ async function render() {
   setViewLive(null, false);                                  // the page being opened asks again if it shows live data
   M.setVehicleFilter(path[0] === 'line' ? path[1] : null);
   const top = path[0] || 'plan';
-  const tab = { plan: 'plan', lines: 'lines', line: 'lines', stops: 'stops', stop: 'stops', places: 'places', place: 'places', about: 'about' }[top] || 'plan';
+  const tab = { plan: 'plan', lines: 'lines', line: 'lines', stops: 'stops', stop: 'stops', places: 'stops', place: 'stops', near: 'stops', fares: 'fares', about: 'about' }[top] || 'plan';
   if (tab !== currentTab) { currentTab = tab; drawTabs(); }
   const pathKey = path.join('/');
   const moved = lastPath !== null && lastPath !== pathKey;
@@ -146,10 +148,12 @@ async function render() {
   try {
     if (top === 'lines') linesView(box);
     else if (top === 'line') await lineView(box, path[1], q);
-    else if (top === 'stops') stopsView(box);
+    else if (top === 'stops') stopsView(box, q);
     else if (top === 'stop') await stopView(box, path[1]);
-    else if (top === 'places') placesView(box);
+    else if (top === 'places') stopsView(box, { v: 'places' });        // the old Places tab: now the second list of this page
     else if (top === 'place') placeView(box, path[1]);
+    else if (top === 'near') nearView(box);
+    else if (top === 'fares') faresView(box, q);
     else if (top === 'about') aboutView(box);
     else await planView(box, q);
   } catch (e) {
@@ -197,6 +201,8 @@ async function start() {
   M.showNetwork(false);
   M.showHome();          // open on the campus, the centre and the station; a line or a trip then frames itself
   window.addEventListener('hashchange', render);
+  document.addEventListener('abb:render', render);      // a page asks to be drawn again (a position has arrived)
+  M.onLocate(locate);                                   // the map's "where am I" button
   // live buses on the map, on every page
   const busLabel = (v) => lineLabel(v.line) + (v.label ? ' · ' + t('rt.bus', { n: v.label }) : '') + ' · ' + clock(v.ts);
   onLive(() => M.setVehicles(RT.vehicles, busLabel));

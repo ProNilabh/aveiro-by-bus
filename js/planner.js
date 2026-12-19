@@ -1,5 +1,5 @@
 // Trip planner: direct trips and trips with one change, on the scheduled timetables.
-import { S, tripsOn, transferNeighbours, stopsNear, distM, walkMin, walkDist, serviceRuns, addDays } from './store.js';
+import { S, tripsOn, transferNeighbours, stopsNear, distM, walkMin, walkDist, serviceRuns, addDays, agencyOf, HOME } from './store.js';
 
 export const ACCESS_RADIUS_M = 800;        // straight line, around a place or your location
 export const ACCESS_RADIUS_STOP_M = 350;   // straight line, other stops around a chosen stop
@@ -173,8 +173,17 @@ function ride(it, i, j) {
   const dmeta = meta.dirs.find((d) => d.id === it.dir.id) || {};
   const calls = [];
   for (let k = i; k <= j; k++) if (it.t[k] !== null) calls.push({ id: st[k], t: it.t[k], est: !it.dir.timed[k], unc: !!(it.trip.u && it.trip.u.includes(k)) });
+  const ag = agencyOf(it.line);
+  let headsign = dmeta.headsign || '';
+  if (ag !== HOME) {
+    // BusWay trips of one direction end in different places: say where this one ends
+    let last = st.length - 1;
+    while (last > j && it.t[last] === null) last--;
+    const end = S.net.stops[st[last]];
+    if (end) headsign = (S.net.groups[end.g] || {}).n || end.n;
+  }
   return {
-    type: 'ride', line: it.line, dir: it.dir, headsign: dmeta.headsign || '', from: st[i], to: st[j], i, j, t: it.t,
+    type: 'ride', line: it.line, ag, dir: it.dir, headsign, from: st[i], to: st[j], i, j, t: it.t,
     dep: it.t[i], arr: it.t[j], calls, service: it.trip.s, note: S.net.services[it.trip.s] ? S.net.services[it.trip.s].note : '',
     estDep: !it.dir.timed[i], estArr: !it.dir.timed[j],
   };

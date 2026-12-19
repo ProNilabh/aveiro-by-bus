@@ -385,7 +385,11 @@ table { border-collapse: collapse; }
 .mapturn__btn:hover { background: #f1f4f7; }
 .mapturn__btn[disabled] { color: #8a96a3; background: #fff; cursor: default; }
 .mk-end { background: #14202e; color: #fff; font: 700 13px/22px var(--font); width: 22px; height: 22px; text-align: center; border: 2px solid #fff; border-radius: 2px; }
-.mk-me { width: 16px; height: 16px; border-radius: 50%; background: #0d4f9e; border: 3px solid #fff; box-shadow: 0 0 0 1px #0d4f9e; }
+/* where the phone is: a ring with a plus, unlike any stop or bus on the map */
+.mk-me { position: relative; width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 3px solid #0d4f9e; box-shadow: 0 0 0 2px #fff; }
+.mk-me::before, .mk-me::after { content: ""; position: absolute; left: 50%; top: 50%; background: #0d4f9e; }
+.mk-me::before { width: 12px; height: 3px; margin: -1.5px 0 0 -6px; }
+.mk-me::after { width: 3px; height: 12px; margin: -6px 0 0 -1.5px; }
 .mk-place { width: 14px; height: 14px; background: #14202e; border: 2px solid #fff; transform: rotate(45deg); }
 
 /* ------------------------------------------------------------------ helpers */
@@ -408,7 +412,7 @@ table { border-collapse: collapse; }
   .tt tr:last-child .tt__stop a::before { bottom: 22px; }
   .tt__zone td { height: 24px; }
   /* a link that stands alone (not inside a sentence) and a line badge that is a link */
-  .solo { display: inline-flex; align-items: center; min-height: 44px; }
+  .solo { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
   .hit { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
   .solo-list > p + p { margin-top: 0; }
 }
@@ -475,3 +479,67 @@ table { border-collapse: collapse; }
 .mz { flex: none; display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid #14202e; }
 .mapzones__sum .mz + .mz { margin-left: -3px; }
 .mz-edge { flex: none; display: inline-block; width: 16px; height: 0; margin: 0 -2px; border-top: 3px dotted #14202e; }
+
+/* ------------------------------------------------------------------ two operators */
+/* BusWay publishes no line colours: its badges are outlined and carry a small BW, so the operators differ by shape, not only by colour */
+.badge--o { background: var(--bg); color: var(--text); box-shadow: inset 0 0 0 2px var(--text); padding: 0 6px 0 5px; gap: 3px; }
+.badge--o i { font: 700 9.5px/1 var(--font-tight); font-style: normal; letter-spacing: .3px; opacity: .8; }
+.badge--o.badge--lg i { font-size: 12px; }
+.listhead--op { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; font-size: 15px; color: var(--text); padding-top: 12px; padding-bottom: 8px; }
+.listhead__sub { font-size: 13px; font-weight: 500; color: var(--text-2); }
+.ophead { display: flex; align-items: baseline; gap: 8px; padding: 8px 16px 0; font-size: 13px; font-weight: 700; color: var(--text-2); }
+.ophead span { font-weight: 500; }
+.item--stop { align-items: flex-start; }
+.item--stop .item__end { align-self: center; }
+.item__badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.item__badges:empty { display: none; }
+.h3 { font-size: 15px; line-height: 1.25; font-weight: 700; margin-top: 14px; }
+.prose .h3 + p { margin-top: 4px; }
+/* a list that stays folded until asked for (the stops outside the city network) */
+.fold__sum { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
+.fold__sum::-webkit-details-marker { display: none; }
+.fold__sum::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); margin: -4px 4px 0 8px; flex: none; }
+.fold[open] .fold__sum::after { transform: rotate(-135deg); margin-top: 4px; }
+
+/* ------------------------------------------------------------------ fares */
+.ft-wrap { margin: 10px 0 8px; border-top: 2px solid var(--text); }
+.ft { width: 100%; font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+.ft th, .ft td { padding: 7px 0 7px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; text-align: right; font-size: 14.5px; }
+.ft th:first-child { text-align: left; padding-left: 0; font-weight: 400; }
+.ft thead th { font: 600 12.5px/1.2 var(--font-tight); color: var(--text-2); vertical-align: bottom; }
+.ft td { font-weight: 600; white-space: nowrap; }
+.ft--3 td, .ft--3 thead th:not(:first-child) { width: 68px; }
+.ft__name { display: block; font-weight: 600; }
+.ft__pt { display: block; font-size: 12.5px; color: var(--text-2); }
+.ft__no { color: var(--dim); font-weight: 400; }
+.ft__card { display: block; font-size: 12.5px; font-weight: 500; color: var(--text-2); }
+.ft td[colspan] { text-align: right; }
+/* the fare of one planned trip */
+.fare { margin-top: 6px; padding-top: 10px; border-top: 1px solid var(--rule-2); }
+.fare__h { display: flex; align-items: baseline; gap: 8px; font-size: 15px; font-weight: 700; }
+.fare__how { font-size: 13px; font-weight: 500; color: var(--text-2); }
+.fare__rows { margin-top: 4px; }
+.fare__row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--rule); }
+.fare__what { min-width: 0; }
+.fare__what .badge { margin-right: 2px; }
+.fare__sub { display: block; font-size: 13.5px; color: var(--text-2); margin-top: 2px; }
+.fare__price { flex: none; font-weight: 700; font-size: 16px; }
+.fare__row--total { border-bottom: 2px solid var(--text); }
+.fare__notes { margin-top: 8px; font-size: 13.5px; color: var(--text-2); list-style: disc; padding-left: 18px; }
+.fare__notes li + li { margin-top: 3px; }
+.fare__age { margin-top: 12px; padding: 9px 10px 8px; background: var(--bg-2); border: 1px solid var(--rule); border-radius: 2px; }
+.fare__q { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+.fare__age .pick button { flex: 1 1 22%; padding: 6px 4px; font-variant-numeric: tabular-nums; }
+.fare__ans { margin-top: 8px; font-size: 14.5px; }
+.fare__age .small { margin-top: 6px; }
+.fare__more { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; margin-top: 8px; }
+.fare > .small.muted { margin-top: 4px; }
+
+/* ------------------------------------------------------------------ map: where am I */
+.maplocate { background: #fff; }
+.maplocate__btn { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; background: #fff; color: #0d4f9e; cursor: pointer; }
+.maplocate__btn svg { width: 26px; height: 26px; stroke-width: 2; }
+.maplocate__btn:hover { background: #f1f4f7; }
+.maplocate__btn:focus-visible { outline: 3px solid #b8520a; outline-offset: 2px; }
+.maplocate__btn.is-busy svg { opacity: .45; }
+.mz--o { width: 10px; height: 10px; border-color: #5b6876; margin: 0 1px; }

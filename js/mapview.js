@@ -1,12 +1,12 @@
 // The Leaflet map behind the panel: all stops, one line, or one planned trip.
-import { S, shapeBetween, dirParts } from './store.js';
+import { S, shapeBetween, dirParts, otherOnly, agencyName, agencies, HOME } from './store.js';
 import { t } from './i18n.js';
 import { icon, zoneText } from './ui.js';
 
 const L = window.L;
 let map = null, stopsLayer = null, zoneLayer = null, overlay = null, meMarker = null, liveLayer = null;
 let liveList = [], liveFilter = null, liveLabel = null;
-let zoomCtl = null, turnBtn = null, northBtn = null, legendCtl = null, legendBox = null;
+let zoomCtl = null, turnBtn = null, northBtn = null, legendCtl = null, legendBox = null, locateBtn = null, locateFn = null, meRing = null;
 let netOn = false, netDim = false, netZoom = null, theme = 'light';
 // Turning the map needs the leaflet-rotate plugin (vendor/leaflet-rotate, loaded in index.html).
 // Without it everything here still works and the map simply stays north-up.
@@ -20,6 +20,7 @@ const phoneQuery = window.matchMedia('(max-width: 859px)');
 // Fare zones. Each stop is drawn in the colour of its zone; grey where the official sources disagree (data/source/zones.json).
 export const ZONE_FILL = { Z1: '#f5b301', Z2: '#3d7bf0', ZF: '#ffffff' };
 export const ZONE_UNCLEAR = '#9aa7b5';
+export const OTHER_FILL = '#dfe4ea';    // a stop that only BusWay uses: it has no Aveirobus fare zone
 const GROUPS_BELOW = 16;  // below this zoom the two sides of a stop (A and B) are drawn as one dot
 
 export function initMap() {
@@ -36,6 +37,7 @@ export function initMap() {
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',
   }).addTo(map);
   zoomCtl = L.control.zoom({ position: 'topright' }).addTo(map);
+  addLocateControl();
   zoneLayer = L.featureGroup().addTo(map);
   stopsLayer = L.featureGroup().addTo(map);
   overlay = L.layerGroup().addTo(map);
@@ -77,6 +79,7 @@ export function relabel() {
   if (zoomCtl) { name(zoomCtl._zoomInButton, t('map.zoomin')); name(zoomCtl._zoomOutButton, t('map.zoomout')); }
   name(turnBtn, t('map.turn'));
   name(northBtn, t('map.north'));
+  name(locateBtn, t('map.locate'));
   fillLegend();
   if (netOn) drawNetwork();          // the stop names on the dots say which zone, in the page's language
 }
@@ -227,6 +230,26 @@ function tameTwoFingerTurn() {
   if (was) g.enable();
 }
 
+// "Where am I": a button under the zoom buttons. It does nothing until it is pressed; then the page that handles it
+// (views/near.js) asks the phone for its position. The position never leaves the device.
+function addLocateControl() {
+  const Locate = L.Control.extend({
+    options: { position: 'topright' },
+    onAdd() {
+      const box = L.DomUtil.create('div', 'leaflet-bar maplocate');
+      locateBtn = L.DomUtil.create('button', 'maplocate__btn', box);
+      locateBtn.type = 'button';
+      locateBtn.append(icon('near'));
+      L.DomEvent.on(locateBtn, 'click', (e) => { L.DomEvent.stop(e); if (locateFn) locateFn(); });
+      L.DomEvent.disableClickPropagation(box);
+      return box;
+    },
+  });
+  new Locate().addTo(map);
+}
+export function onLocate(fn) { locateFn = fn; }
+export function setLocating(on) { if (locateBtn) locateBtn.classList.toggle('is-busy', !!on); }
+
 export function clear() { if (overlay) overlay.clearLayers(); }
 
 // ---------------------------------------------------------------- live buses
@@ -274,7 +297,9 @@ function stopDot(id, opts) {
   return m;
 }
 
-function zoneFill(s) { return s.zq ? ZONE_UNCLEAR : (ZONE_FILL[s.z] || '#fff'); }
+function zoneFill(s) { return s.zq ? ZONE_UNCLEAR : (s.z ? ZONE_FILL[s.z] || '#fff' : OTHER_FILL); }
+// What a stop's dot says after its name: its fare zone, or the operator when it is a stop without Aveirobus zones.
+function dotText(s) { return s.z ? zoneText(s) : agencyName(agencies().find((a) => a !== HOME) || HOME); }
 function dotRadius(z) { return z <= 12 ? 3 : z === 13 ? 3.5 : z <= 16 ? 4.5 : 5.5; }
 
 // Every stop, coloured by fare zone (the resting state of the map). Zoomed out, the two sides of a stop are one dot.
@@ -283,15 +308,16 @@ function drawNetwork() {
   stopsLayer.clearLayers();
   const z = map.getZoom(), r = dotRadius(z);
   netZoom = z;
-  const style = (fill, ap) => ({ radius: r, color: INK, weight: z <= 12 ? 1 : 1.5, fillColor: fill, fillOpacity: 1, dashArray: ap ? '2 3' : null, net: true });   // net: one of the background dots
+  // net: one of the background dots. A stop without a zone (BusWay only) is drawn a little smaller, in a quiet grey.
+  const style = (s, ap) => ({ radius: s.z ? r : Math.max(2.5, r - 1), color: s.z ? INK : '#5b6876', weight: z <= 12 ? 1 : 1.5, fillColor: zoneFill(s), fillOpacity: 1, dashArray: ap ? '2 3' : null, net: true });
   if (z < GROUPS_BELOW) {
     for (const gid in S.net.groups) {
       const g = S.net.groups[gid];
       if (g.lat === undefined) continue;
-      const first = S.net.stops[g.stops[0]];
+      const first = g.stops.map((id) => S.net.stops[id]).find((x) => x.z) || S.net.stops[g.stops[0]];     // the pair's Aveirobus stop, when it has one
       const ap = g.stops.some((id) => S.net.stops[id].ap);
-      const m = L.circleMarker([g.lat, g.lon], style(zoneFill(first), ap));
-      m.bindTooltip(g.n + ' · ' + zoneText(first), { direction: 'top', offset: [0, -4] });
+      const m = L.circleMarker([g.lat, g.lon], style(first, ap));
+      m.bindTooltip(g.n + ' · ' + dotText(first), { direction: 'top', offset: [0, -4] });
       m.on('click', () => { location.hash = '#/stop/' + gid; });
       m.addTo(stopsLayer);
     }
@@ -299,9 +325,9 @@ function drawNetwork() {
     for (const id in S.net.stops) {
       const s = S.net.stops[id];
       if (s.lat === undefined) continue;
-      const m = L.circleMarker([s.lat, s.lon], style(zoneFill(s), s.ap));
+      const m = L.circleMarker([s.lat, s.lon], style(s, s.ap));
       const pos = s.ap ? ' (' + t(s.ap === 'order' || s.ap === 'alias' ? 'line.unconfirmed' : 'line.approx') + ')' : '';
-      m.bindTooltip(s.n + pos + ' · ' + zoneText(s), { direction: 'top', offset: [0, -4] });
+      m.bindTooltip(s.n + pos + ' · ' + dotText(s), { direction: 'top', offset: [0, -4] });
       m.on('click', () => { location.hash = '#/stop/' + s.g; });
       m.addTo(stopsLayer);
     }
@@ -356,6 +382,7 @@ function fillLegend() {
   item(swatch(ZONE_FILL.Z2), zoneText({ z: 'Z2' }));
   item(swatch(ZONE_FILL.ZF), t('map.zone.ferry'));
   if (S.net && Object.values(S.net.stops).some((s) => s.zq)) item(swatch(ZONE_UNCLEAR), t('map.zone.unclear'));
+  if (S.net && Object.values(S.net.stops).some(otherOnly)) { const sw = swatch(OTHER_FILL); sw.classList.add('mz--o'); item(sw, t('map.zone.other', { x: agencyName(agencies().find((a) => a !== HOME) || '') })); }
   if (S.net && S.net.zones && S.net.zones.edge && S.net.zones.edge.length) { const e = el('i', 'mz-edge'); e.setAttribute('aria-hidden', 'true'); item(e, t('map.zone.edge')); }
   legendBox.textContent = '';
   legendBox.append(sum, ul);
@@ -371,8 +398,10 @@ export function showNetwork(fitAll) {
   fillLegend();
   if (legendBox) legendBox.hidden = netDim;
   if (fitAll) {
-    const pts = [];
-    for (const id in S.net.stops) { const s = S.net.stops[id]; if (s.lat !== undefined) pts.push([s.lat, s.lon]); }
+    // the city network (the stops with a fare zone): the regional lines reach 50 km out, which would shrink Aveiro to a dot
+    let pts = [];
+    for (const id in S.net.stops) { const s = S.net.stops[id]; if (s.lat !== undefined && s.z) pts.push([s.lat, s.lon]); }
+    if (!pts.length) for (const id in S.net.stops) { const s = S.net.stops[id]; if (s.lat !== undefined) pts.push([s.lat, s.lon]); }
     if (pts.length) fit(pts, 15);
   }
 }
@@ -510,10 +539,28 @@ export function showPlace(p, nearGroups) {
   fit(pts, 17);
 }
 
-export function showMe(lat, lon) {
+// Where the phone is: a ring with a plus, and a faint circle as wide as the position is uncertain. Kept until the page is reloaded.
+export function showMe(lat, lon, accuracy) {
   if (!map) return;
   if (meMarker) map.removeLayer(meMarker);
-  meMarker = L.marker([lat, lon], { icon: L.divIcon({ className: '', html: '<div class="mk-me"></div>', iconSize: [16, 16], iconAnchor: [8, 8] }), keyboard: false, interactive: false }).addTo(map);
+  if (meRing) { map.removeLayer(meRing); meRing = null; }
+  if (accuracy && accuracy > 15 && accuracy < 2000) meRing = L.circle([lat, lon], { radius: accuracy, color: '#0d4f9e', weight: 1, fillColor: '#0d4f9e', fillOpacity: 0.08, interactive: false }).addTo(map);
+  meMarker = L.marker([lat, lon], { icon: L.divIcon({ className: '', html: '<div class="mk-me"></div>', iconSize: [26, 26], iconAnchor: [13, 13] }), keyboard: false, interactive: false, zIndexOffset: 800 }).addTo(map);
+}
+
+// The stops nearest to the phone: each one marked, a dotted line to the two closest.
+export function showNear(lat, lon, near) {
+  if (!map) return;
+  clear();
+  dimNetwork(false);
+  const pts = [[lat, lon]];
+  (near || []).forEach((n, k) => {
+    const g = S.net.groups[n.g];
+    if (!g || g.lat === undefined) return;
+    if (k < 2) L.polyline([[lat, lon], [g.lat, g.lon]], { color: INK, weight: 3, dashArray: '1 8', lineCap: 'round', interactive: false }).addTo(overlay);
+    for (const id of g.stops) { const m = stopDot(id, { radius: 7, weight: 3 }); if (m) { m.addTo(overlay); pts.push(m.getLatLng()); } }
+  });
+  fit(pts, 17);
 }
 
 export function resetView() {

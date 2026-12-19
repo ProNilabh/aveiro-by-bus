@@ -1,0 +1,9 @@
+{
+ "about": "The BusWay lines this site carries, and where their timetable data comes from. Read by scripts/import_busway.py.",
+ "source": "https://gtfs.itbusway.eu/GTFS_CIRA.zip",
+ "source_note": "BusWay's public timetable data (GTFS) for the Região de Aveiro network. The Câmara Municipal de Aveiro gave this address on 19 December 2026 and asked for every BusWay line with origin or destination in Aveiro to be included.",
+ "lines": ["16", "17", "18", "19", "20", "25", "32", "33", "34", "35", "36", "37"],
+ "lines_note": "The twelve lines of BusWay's own 'Aveiro' timetable booklet (Linhas Intermunicipais e Inter-regionais). Checked against the data on 19 December 2026: they are exactly the BusWay lines with a stop in Aveiro; no other line in the file comes within 200 m of an Aveirobus stop.",
+ "booklet": {"file": "BusWay_Aveiro_2026.pdf", "model": "Mod. BusWay_Horarios_Aveiro_IR_IM", "in_force": "2026-01-29",
+  "times_note": "Tempos de passagem meramente indicativos e não vinculativos"}
+}

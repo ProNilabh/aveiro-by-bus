@@ -25,12 +25,14 @@ For every release:
 | `js/config.js` | The feedback form address and two optional links (see "Settings"). |
 | `version.json` | The release number and date. |
 | `vendor/` | Leaflet (the map library), the leaflet-rotate plugin (turning the map) and the Barlow font, all stored here so no other site is contacted except the map tiles. |
-| `data/network.json`, `data/lines/*.json`, `data/places.json` | What the website loads. Generated; do not edit by hand. |
+| `data/network.json`, `data/lines/*.json`, `data/places.json`, `data/fares.json` | What the website loads. Generated; do not edit by hand. Line files of BusWay start with `bw` (`bw36.json`). |
 | `data/alerts.json` | Service alerts. **Edited by hand** (see "Edit alerts"). |
 | `data/gtfs/` | GTFS-style files generated from the transcriptions: `agency`, `routes`, `stops`, `trips`, `stop_times`, `calendar`, `calendar_dates`, `shapes`, `feed_info`, plus `calendar_attributes` (which day type and footnote each service is). Extra columns say where a value comes from: `position_source` in `stops.txt`, `time_source` in `stop_times.txt`. |
 | `data/source/lines/` | One transcription per timetable PDF. The record of every printed time on the site. |
 | `data/source/feed/` | What the site takes from the operator's GTFS export: stop codes and positions, route lines, times between the printed ones, and a log of the comparison. The export itself is not in the repository. |
 | `data/source/` (other files) | `calendar.json`, the official stop list, `places.json`, the OpenStreetMap stop positions and traced paths (the fallback), the placement log, and `ocr_readings.json` (the two machine readings of every cell of the image timetables). `zones.json`: fare zones that the timetables do not settle (see "Fare zones on the map"). |
+| `data/source/busway/`, `busway_lines.json`, `busway_stops.json`, `busway_log.json` | BusWay, the second operator: what `import_busway.py` took from BusWay's public data, which lines the site carries, decisions about shared stops taken by hand, and the log of what the build decided (see "BusWay"). The raw file is not in the repository. |
+| `data/source/fares.json` | The two operators' fare tables, **copied by hand** (see "Fares"). |
 | `data/REPORT.md` | Every name correction, uncertain cell, approximate stop and mismatch, and the full comparison with the operator's export (section 6). |
 | `scripts/` | Python scripts (standard library only) that turn `data/source/` into `data/gtfs/` and the website JSON, and check the result. |
 | `tools/place-stops.html` | Map page for confirming or fixing stop and building positions. |
@@ -55,6 +57,8 @@ All in one small file, `js/config.js`:
 2. **`official_stop_names.txt`** decides how a stop name is spelled.
 3. **The operator's GTFS export**, shared by the Câmara Municipal de Aveiro, decides which stop of a pair a line calls at (A, B or no letter), where a stop is, the route between two stops, and the time at a stop for which the PDF prints none. It covers 18 August to 2 September 2026 only (school holidays), has no Line 12, and has Line 11, Azul and Verde as they were before their current timetables, so it cannot replace the PDFs.
 4. **OpenStreetMap** provides the map, the campus buildings, and the stops and routes the export does not have.
+5. **BusWay's public timetable data** (GTFS) decides everything about the BusWay lines: stops, names, positions, times, days and route lines. Nothing in it is changed or filled in.
+6. **The two fare tables** (Aveirobus "Gama Tarifária", BusWay "Tarifas") decide every price. The Aveirobus **network map** decides a stop's fare zone where it differs from the line timetable (two stop pairs on Line 3, see "Fare zones on the map").
 
 ## Update a timetable
 
@@ -91,15 +95,51 @@ Without `data/source/feed/` the build still works, from the PDFs and OpenStreetM
 
 Things to ask the Câmara for when there is a chance: an export that covers school days, Line 12, and the current Line 11, Azul and Verde; the terms for publishing data derived from it; GTFS-Realtime for live positions.
 
+## BusWay
+
+Since version 0.7.0 the site carries the BusWay lines that serve Aveiro (16, 17, 18, 19, 20, 25, 32, 33, 34, 35, 36, 37): the lines of BusWay's own "Aveiro" booklet, which are exactly the BusWay lines with a stop in the city. The Câmara Municipal de Aveiro asked for them on 19 December 2026 and gave the address of BusWay's public data.
+
+**To update** (do it at least before each school term, and whenever BusWay changes a timetable):
+
+1. Download <https://gtfs.itbusway.eu/GTFS_CIRA.zip> and unpack it into a new, empty folder **outside** the repository. The zip and the unpacked files are never committed.
+2. Run `python3 -I scripts/import_busway.py FOLDER` (the `-I` keeps Python from picking up anything in that folder as code). It rewrites `data/source/busway/`: the twelve lines only, every trip and time as BusWay has them, thinned route lines. It stops with a message if the file is not as expected (a time with seconds, a trip with no route line, an unknown season code).
+3. Run `python3 scripts/build.py`, read section 7 of `data/REPORT.md` (new shared stops, stops left on their own, the calendar) and the warnings of check 15, then publish as a new release.
+
+To add or drop a line, edit `data/source/busway_lines.json` and import again.
+
+What the build decides (`scripts/lib_busway.py`), and how to overrule it:
+
+- **Shared stops.** Inside Aveiro both operators use the same poles, with their own stop lists. A BusWay stop becomes the same stop as an Aveirobus one when they are within 35 m and buses of both pass in the same direction (so the two sides of a road are not mixed up), or within 70 m when they also have the same name and side letter. The site then shows the Aveirobus name, and BusWay's name on the stop page where it differs. `data/source/busway_stops.json` overrules this by hand: `same`, `different`, `group`. One entry so far: BusWay's single stop for the bus terminal is not merged into an Aveirobus quay (Cais 1, Cais 2), because BusWay's data does not say which quay its buses use.
+- **Places people look for.** BusWay's stop list gives a stop a name and a street, never a town, so nobody finds "Costa Nova" by typing it. `also_called` in `data/source/busway_stops.json` gives a stop the name its place is known by, with where that name is printed (so far the two beach ends of lines 35 and 36, named as in BusWay's timetable booklet). `names` are shown under the stop's name and searched; `find` are words such as "beach" that are searched and never shown. Check 15 fails if the stop has gone or changed its name.
+- **Stop pairs.** A BusWay stop that is not an Aveirobus stop joins the Aveirobus pair of the same name when one is within 150 m (often the other side of the road, where Aveirobus stops on one side only); otherwise stops with the same name within 300 m form a pair. BusWay's names are shown exactly as in its data, capitals included.
+- **Day types.** BusWay's services become three day types, the columns of its booklet. The season codes (PE, FE, C, D, E, EA) become footnotes; their wording is in `js/i18n.js` and `js/lang/*.js` (`bw.s.*`).
+- **Public holidays.** Where the data has a one-day timetable for a holiday, that is used. On a national public holiday it has no entry for, the Sunday and public-holiday timetable runs, as the booklet says and as the data itself does for the holidays it covers. Check 15 proves the second part on every build and lists the days the rule was applied to.
+- **School period.** The data has dates for school-period trips for the current term only. After its last day the site keeps the all-year trips and warns, on trip plans and stop pages, that some BusWay buses may be missing. Import again as soon as BusWay publishes the next term.
+- **No live positions.** The live feed is Aveirobus's. BusWay lines and stops say "timetable only".
+- **Look.** BusWay publishes no line colours. Its badges are outlined and carry a small "BW" (`.badge--o` in `css/app.css`), its lines are drawn in one neutral colour (`COLOR` in `lib_busway.py`), and stops only BusWay uses are small pale-grey dots with no fare zone. Aveirobus always comes first: in the list of lines, on stop pages and in the list of stops, where the stops outside the city network stay folded until opened.
+
+## Fares
+
+Since version 0.7.0: a Fares tab (tickets and passes of both operators) and a fare box under every planned trip.
+
+- **Where the prices are.** `data/source/fares.json`, copied by hand from the two official tables. Each product has an `id`, its official Portuguese name (`pt`, shown under the translated label) and its price in cents. When a table changes: replace the prices and the `in_force` date, read the file against the table twice, run `python3 scripts/build.py`. A new product also needs a label `fare.<id>` in all six languages; check 13 says which are missing.
+- **What the fare box works out**, and nothing more: one ticket from the driver for each bus or boat, added up; for an Aveirobus bus, the zone a pre-bought ticket or pass needs (Zone 2 when the ride starts or ends at a Zone 2 stop, otherwise Zone 1); for BusWay line 36 followed or preceded by the ferry, the combined ticket instead of two tickets.
+- **What it does not claim.** The Aveirobus table does not say that one ticket covers a change of bus, so two Aveirobus buses count as two tickets and the box says why. A trip on both operators needs a ticket from each, and the trip list marks it ("2 tickets").
+- **Age.** Reduced fares depend on age, so the fare box asks "How old is the traveller?" (four bands that fit both tables). The answer lives in a variable of the page: it is never written to `localStorage`, and reloading the page forgets it. The owner's rule (17 December 2026): nothing about the user is stored except language, theme and favourite stops.
+- **Left out for now** (owner's decision): the combined passes of the two operators (Passe Intermodal, Complemento Intermodal) and the vehicle fares of the ferry. The Fares page says that they exist and links to the official tables.
+- BusWay's GTFS file also has fares; they contradict its fare table and are not used (section 7.4 of the report).
+
 ## Fix stop and building positions
 
-Of the 549 stops, 539 are on the official position from the export. One of those (Av. 5 de Outubro A) is in the export under an older name and is flagged "to confirm". Eight stops that only Line 12 uses come from OpenStreetMap by name, and two are placed by an approximation rule (Av. 5 de Outubro B and Escola EB23 de Aradas). On the campus, 10 places have an approximate position and 1 has none. The site draws the flagged ones with a dashed outline and says so on their pages.
+Of the 549 Aveirobus stops, 539 are on the official position from the export. One of those (Av. 5 de Outubro A) is in the export under an older name and is flagged "to confirm". Eight stops that only Line 12 uses come from OpenStreetMap by name, and two are placed by an approximation rule (Av. 5 de Outubro B and Escola EB23 de Aradas). On the campus, 10 places have an approximate position and 1 has none. The site draws the flagged ones with a dashed outline and says so on their pages.
 
 To fix them:
 
 1. Open `tools/place-stops.html` on the published site (or locally). It lists everything that needs a position or a check. It works on a phone, so it can be used standing at the stop.
 2. Pick an item. Then do one of three things: tap the map where the stop pole or the building entrance is; press **Use my location** when you are standing there; or press **Position is right: confirm it**.
 3. Press **Download positions**. It saves a file called `manual_positions.json`. Save it as `data/source/manual_positions.json` and run `python3 scripts/build.py`. A position set by hand wins over every other source.
+
+The 681 stops that only BusWay uses are not in the tool: their positions are BusWay's own and are replaced by each import.
 
 **Load positions** reads a file you downloaded earlier, so you can continue where you stopped. The tool stores nothing in the browser and sends nothing anywhere; "Use my location" reads the phone's position only when pressed.
 
@@ -131,18 +171,19 @@ Since version 0.4.0 a place can be found by more than its Portuguese and English
 - `names`: what the place is called in Spanish, Italian, French and German. These are shown on the page and searched. Only the four key places have them; campus buildings keep their Portuguese and English names.
 - `aka`: other words people type, in any language ("train station", "Bahnhof", "DETI"). They are searched and never shown.
 
-To add a word, add it to the place's `aka` list and run `python3 scripts/build.py`. Stop names are not translated: a stop is found by its Portuguese name, and on the Stops page also through a key place next to it.
+To add a word, add it to the place's `aka` list and run `python3 scripts/build.py`. Stop names are not translated: a stop is found by its Portuguese name, and on the Stops page also through a key place next to it. A BusWay stop can be given the name of its place as well (see "BusWay", places people look for).
 
 The short forms of departments and schools (DETI, DEMaC, DEGEIT and so on) are the ones the University of Aveiro uses for itself. DETI, DeCA, DMat, ESSUA, ESTGA, ESAN and ISCA-UA were checked against university documents on 17 December 2026; the others were entered from the university's usual abbreviations and are worth a look by someone on campus.
 
-All three search boxes use the same rule (`matchScore` in `js/store.js`): the whole name first, then names that start with what was typed, then every typed word starting a word of the name. "Aveiro" and small words such as "de" or "the" are ignored when something else was typed.
+All three search boxes use the same rule (`matchScore` in `js/store.js`): the whole name first, then names that start with what was typed, then every typed word starting a word of the name. "Aveiro" and small words such as "de" or "the" are ignored when something else was typed. Since version 0.7.0 a whole word also finds the short form stop names use: "São Jacinto" finds "S. Jacinto", "Rua" finds "R.", "Avenida" finds "Av." (the list is `SHORT`, next to `matchScore`).
 
 ## Fare zones on the map
 
 Since version 0.6.0 every stop on the map has the colour of its fare zone, with a key in a corner of the map. The colours are at the top of `js/mapview.js` (`ZONE_FILL`).
 
 - **A stop's zone** is the one printed on the stop diagram of its line timetable: the `zone` of each stop in `data/source/lines/*.json` (Z1, Z2, or ZF for the ferry). The stop page and the line timetables show it too.
-- **Where the official sources disagree.** `data/source/zones.json` records, for every place where a line passes from one zone to the other, what the official network map (1st edition, October 2026) shows there. At six of the seven places they agree. On Line 3 the network map draws R. Fontainhas / Serviços Urbanos CMA and R. Vale do Covo in Zone 2; the Line 3 timetable (June 2025) has them in Zone 1. They are listed under `unclear`: the data and GTFS keep the timetable's zone, the site says "Zone 1 or 2" with the reason, and the map draws them grey. When Aveirobus confirms their zone, delete the entry (and correct `data/source/lines/3.json` if the timetable was wrong), then run `python3 scripts/build.py`.
+- **Where the official sources disagree.** `data/source/zones.json` records, for every place where a line passes from one zone to the other, what the official network map (1st edition, October 2026) shows there. On Line 3 the map draws R. Fontainhas / Serviços Urbanos CMA and R. Vale do Covo in Zone 2 while the Line 3 timetable (June 2025) prints Zone 1. Version 0.6.0 showed them as "Zone 1 or 2". Since version 0.7.0 they are **Zone 2**: the owner sent the map again on 19 December 2026 and decided that it settles the question. They are listed under `corrected`: the transcription of the timetable stays as printed, the build puts Zone 2 in the site data and in GTFS (`zone_id`) with the printed zone beside it (`zone_timetable`), and the stop page and the Line 3 legend say which document says what. `unclear` is the list for a future case where nothing has been decided: such a stop shows as "Zone 1 or 2" and is drawn grey.
+- **BusWay has no zones.** Stops that only BusWay uses have no zone, are drawn pale grey, and take no part in the dotted line.
 - **The dotted line** between Zone 1 and Zone 2 is drawn by this site, not by Aveirobus, which publishes no map of the zones with real coordinates. It runs halfway between the nearest Zone 1 stop and the nearest Zone 2 stop (`scripts/lib_zones.py`), so every stop is on its own side, and only where both zones have a stop within 1.2 km. Stops whose zone is not clear are left out of it. The key on the map calls it approximate and the About page explains it. The build works it out again from the stops each time.
 - **Checks.** Check 14 of `scripts/validate.py` fails when a line changes zone at a place not listed in `zones.json` (look it up on the network map and add it), when the line in `data/network.json` is not the one the stops give, or when the line does not pass between a Zone 1 stop and a Zone 2 stop less than 1 km apart. Section 4.7 of `data/REPORT.md` lists the comparison with the network map.
 - **Zoomed out** (below zoom 16), the two sides of a stop (A and B) are drawn as one dot; zoomed in, one dot per side.
@@ -155,7 +196,8 @@ The site has six languages, in the order of the menu: English, Portuguese, Spani
 - A new text needs a line in `js/i18n.js` (English and Portuguese) and in each file of `js/lang/`.
 - To add a language: copy a file in `js/lang/`, translate it, then add it to the imports and to `LANGS` at the top of `js/i18n.js`, to the preload lines in `index.html` and to the file list in `sw.js`.
 - Day types, timetable footnotes and public holidays come from the data in Portuguese and English. The other languages have them in their own file (keys starting with `g.`, `n.` and `hol.`).
-- Stop names and line names are never translated. Campus buildings have a Portuguese and an English name only.
+- BusWay's season footnotes (`bw.s.*`) and the labels of the fare products (`fare.*`) are ordinary texts in all six languages: the site puts a footnote together from the season and, where a trip runs on some weekdays only, the weekday names of the language. Check 13 of the build names any text the data needs and a language lacks.
+- Stop names and line names are never translated, BusWay's included. Fare products keep their official Portuguese name under the translated label. Campus buildings have a Portuguese and an English name only.
 - The translations were written without a native speaker. Anyone who spots odd wording can correct the file for their language.
 
 ## Days changed by a notice (Christmas, New Year, strikes)
@@ -231,7 +273,10 @@ Website:
 - **Line colours** are this site's own and deliberately differ from the official map. All pass WCAG AA with white text.
 - **Font.** Barlow (SIL Open Font License), stored in `vendor/fonts/`, with tabular figures for times.
 - **Timetable rows** are 44 px tall on touch screens so every stop is a full-size tap target; on a mouse they are 30 px to keep the table dense. Long stop names wrap onto a second line.
-- **Privacy.** No cookies, no analytics. `localStorage` holds only language, theme and favourite stops, always inside `try/catch`. Location is read only when "My location" is tapped and never leaves the device.
+- **Privacy.** No cookies, no analytics. `localStorage` holds only language, theme and favourite stops, always inside `try/catch`. Location is read only when "My location" or the map's location button is tapped, stays in the page's memory and never leaves the device. The age asked for the fares is not stored either. Nothing else about the user is kept: reloading the page forgets it.
+- **Two operators.** Since version 0.7.0. Aveirobus is always listed first and BusWay below. The planner mixes them freely, and a change from one to the other says that another ticket is needed. Notices (`data/alerts.json`) are Aveirobus's: a general one shows on Aveirobus lines and stops only, and its title should start with "Aveirobus".
+- **Stops and places** share one tab since version 0.7.0: one search box for both, and a switch between the two lists when nothing is typed. Old links to `#/places` open the places list.
+- **Stops near me.** The button under the zoom buttons on the map (a ring with a plus) asks the phone for its position, marks it with the same ring, and lists the five nearest stops with walking times; dotted lines lead to the two closest. Nothing happens until it is pressed.
 - **Favourites after the Patela split.** A favourite saved as "Patela" before version 0.1.0 no longer matches a stop and has to be saved again.
 - **Map tiles** come from OpenStreetMap's standard tile server with attribution, loaded only as the map is moved. The offline cache (`sw.js`) never stores tiles. On phones the "© OpenStreetMap contributors" credit sits in the top-left corner of the map, because the panel covers the bottom.
 - **Touch targets.** Everything tappable is at least 44 px in both directions on a touch screen, checked by script on every screen. Where a control looks smaller (the language switch, the panel grip), its touch area extends past its outline.
@@ -254,11 +299,15 @@ The full terms are in `LICENSE`. In short:
 - Map: © OpenStreetMap contributors. Map library: Leaflet (BSD-2-Clause). Font: Barlow (OFL 1.1).
 - Turning the map: leaflet-rotate 0.6.2, under the **GPL-3.0**, which is stricter than MIT. It is a separate, optional component: this site's own code stays MIT, but a copy of the site that includes the plugin has to follow the GPL for the plugin. To have a copy without it, delete `vendor/leaflet-rotate/` and its `<script>` line in `index.html`; the map then stays north-up and everything else works. See `vendor/leaflet-rotate/README.txt`.
 - Timetable facts: transcribed from the PDFs published by Aveirobus. Campus building list: University of Aveiro campus map.
+- BusWay lines, stops, times and route lines: from BusWay's public timetable data (GTFS), at the address the Câmara Municipal de Aveiro gave; no licence is stated in the file, so ask BusWay before reusing them. Fares: from the two operators' published fare tables.
 
 ## Not built yet
 
 - Live delays in the trip planner, and live data for Line 12 and the ferry (not in the feed).
 - Line 12, the current Line 11 and school-day trips from official data. The export received so far does not have them.
-- BusWay lines. The operator is kept separate in the data (`agency_id`), so they can be added.
+- The combined passes of Aveirobus and BusWay (Passe Intermodal) in the fare box and on the Fares page.
+- A colour-blind-friendly look for the map and the line badges (the two operators already differ by shape, not only by colour).
+- Trips with two changes (for example a city bus, then BusWay line 36, then the ferry). The planner offers direct trips and trips with one change.
+- Live positions for BusWay buses: the live feed is Aveirobus's.
 - Street names that stay upright while the map is turned. That needs vector map tiles instead of pictures.
 - Moving the site to `nilabhpandey.com/aveiro-by-bus` (it already works from any folder).

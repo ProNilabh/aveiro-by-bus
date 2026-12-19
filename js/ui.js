@@ -1,6 +1,6 @@
 // Small DOM helpers, icons and formatters shared by the views.
 import { t, tr, trKey, getLang, LANGS } from './i18n.js';
-import { S, hm } from './store.js';
+import { S, hm, agencyOf, agencyName, HOME } from './store.js';
 import { FEEDBACK_URL, AUTHOR_URL } from './config.js';
 
 export function h(tag, attrs, ...kids) {
@@ -50,6 +50,9 @@ const ICONS = {
   map: '<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14m6-12v14"/>',
   turn: '<path d="M4.6 9.2a7.5 7.5 0 0 1 14.45-1.27"/><path d="M20 4.5l-.95 3.45-2.95-2.1"/><path d="M7 12.5h10V20H7z"/>',
   north: '<path d="M12 3l4.2 9H7.8z" fill="currentColor"/><path d="M7.8 12L12 21l4.2-9"/>',
+  ticket: '<path d="M3 8a2 2 0 012-2h14a2 2 0 012 2v2a2 2 0 000 4v2a2 2 0 01-2 2H5a2 2 0 01-2-2v-2a2 2 0 000-4z"/><path d="M14 6.5v2m0 2.5v2m0 2.5v2"/>',
+  near: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M7.5 12h9"/>',
+  list: '<path d="M8 6h12M8 12h12M8 18h12"/><path d="M4 6h.5M4 12h.5M4 18h.5"/>',
 };
 export function icon(name, cls) {
   const s = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${cls ? ` class="${cls}"` : ''}>${ICONS[name] || ''}</svg>`;
@@ -70,9 +73,14 @@ export function feedbackLink(label, cls) {
   return h('a', { class: cls || null, href: FEEDBACK_URL, target: '_blank', rel: 'noopener noreferrer' }, label);
 }
 
+// A line's badge. Aveirobus lines are filled with their own colour. BusWay publishes no line colours: its badges are
+// outlined and carry a small "BW", so the two operators can be told apart without relying on colour.
 export function badge(lineId, large) {
   const m = S.lineMeta[lineId];
   if (!m) return h('span', { class: 'badge', style: { background: '#555' } }, lineId);
+  if (agencyOf(lineId) !== HOME) {
+    return h('span', { class: 'badge badge--o' + (large ? ' badge--lg' : '') }, h('i', { 'aria-hidden': 'true' }, 'BW'), h('span', { class: 'vh' }, agencyName(agencyOf(lineId)) + ' '), m.short);
+  }
   const el = h('span', { class: 'badge' + (large ? ' badge--lg' : ''), style: { background: m.color, color: m.text } });
   if (m.mode === 'ferry') el.append(icon('ferry'));
   el.append(m.short);
@@ -83,14 +91,36 @@ export function lineLabel(lineId) {
   const m = S.lineMeta[lineId];
   if (!m) return lineId;
   if (m.mode === 'ferry') return t('line.ferry');
+  if (agencyOf(lineId) !== HOME) return agencyName(agencyOf(lineId)) + ' ' + t('line.label', { n: m.short });
   return t('line.label', { n: m.short });
 }
 
 // Day types, timetable footnotes and public holidays: the data has them in Portuguese and English,
 // the other languages keep their wording in their own text list.
 export function groupText(g) { return trKey('g.' + g, S.net.day_groups[g]); }
-export function noteText(id) { return trKey('n.' + id, S.net.notes[id]); }
-export function noteShort(id) { const n = S.net.notes[id]; return trKey('n.' + id + '.s', n ? { pt: n.short_pt, en: n.short_en } : ''); }
+export function noteText(id) { const n = S.net.notes[id]; return n && n.bw ? seasonNote(n, false) : trKey('n.' + id, n); }
+export function noteShort(id) { const n = S.net.notes[id]; return n && n.bw ? seasonNote(n, true) : trKey('n.' + id + '.s', n ? { pt: n.short_pt, en: n.short_en } : ''); }
+// BusWay's footnotes are a season code of its timetable booklet (bw: 'PE' = school period ...) and sometimes the weekdays a
+// trip is limited to (days: [1] = Tuesdays). They are put together here, so that every language has them without a text
+// for each combination.
+function seasonNote(n, short) {
+  const season = n.bw && n.bw !== 'A' ? t('bw.s.' + n.bw + (short ? '.s' : '')) : '';
+  if (!n.days) return season;
+  const names = n.days.map((d) => weekdayName(d, short));
+  const days = short ? names.join('/') : t('bw.only', { days: names.join(', ') });
+  return [season, days].filter(Boolean).join(short ? ' ' : ', ');
+}
+// "Tuesday" / "terça-feira" (0 = Monday), in the language of the page.
+export function weekdayName(d, short) {
+  const locale = (LANGS.find((x) => x.id === getLang()) || LANGS[0]).locale;
+  return new Intl.DateTimeFormat(locale, { weekday: short ? 'short' : 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(2024, 0, 1 + d, 12)));
+}
+// A price in euro from cents, written the way the page's language writes it: "€2.00" / "2,00 €". 0 = free.
+export function eur(cents) {
+  if (cents === 0) return t('fare.free');
+  const locale = (LANGS.find((x) => x.id === getLang()) || LANGS[0]).locale;
+  return new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR' }).format(cents / 100);
+}
 export function holidayText(hol) { return hol ? trKey('hol.' + hol.pt, hol) : ''; }
 
 export function dur(min) {

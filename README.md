@@ -1,25 +1,26 @@
 # Aveiro by Bus (unofficial)
 
-A free, open-source website that helps students in Aveiro, Portugal, get around on Aveirobus: the city buses and the São Jacinto ferry.
+A free, open-source website that helps students in Aveiro, Portugal, get around by bus: the Aveirobus city buses and ferry, and the BusWay regional buses.
 
-## Patch notes — v0.6.0 (19 December 2026)
+## Patch notes — v0.7.0 (19 December 2026)
 
-- Changing buses is clearer. A trip with a change now has a step of its own: where to get off, whether to stay at the stop, cross the road to the other side (A or B) or walk to another stop (minutes and metres), how long the wait is, and the next way on if the change is tight.
-- The trip list shows the walk between the two buses and where to change, for example "Change at Glicínias A, walk to Eucalipto A".
-- The first page shows only the planner. Who made the site, the feedback form and the note about scheduled times are on the About page.
-- Stops on the map are coloured by fare zone (Zone 1, Zone 2, ferry), with a key and a dotted line between the two zones. Zoomed out, the two sides of a stop are one dot.
-- R. Fontainhas / Serviços Urbanos CMA and R. Vale do Covo (Line 3) show as "Zone 1 or 2": the Line 3 timetable and the newer network map disagree.
+- BusWay is on the site: the 12 regional lines that serve Aveiro, from BusWay's public timetable data. Lines and stops list Aveirobus first and BusWay below; BusWay badges are outlined and marked "BW". Live positions are Aveirobus only, and the pages say so.
+- The planner uses both operators, and says when a change is onto the other operator and needs another ticket.
+- Fares: a new Fares tab with the tickets and passes of both operators, and a fare box under every planned trip (the zone needed, the price from the driver, cheaper tickets, the combined ticket for line 36 with the ferry). The age for reduced fares is asked each time and never stored.
+- Stops and Places are one tab with one search box. Search also finds a stop by the whole word its name shortens ("São Jacinto" finds "S. Jacinto"), and Costa Nova and Praia da Barra by name.
+- A new button on the map shows where you are and the five nearest stops. The position stays on the device.
+- R. Fontainhas / Serviços Urbanos CMA and R. Vale do Covo (Line 3) are now Zone 2, as on the Aveirobus network map.
 
 ## About
 
-[Aveiro by Bus](https://pronilabh.github.io/aveiro-by-bus/) is a trip planner, line timetables, stop pages and a map of the University of Aveiro campus for Aveirobus, the city buses and ferry of Aveiro. It is made for students, above all those who are new to the city, and works on a phone in English, Portuguese, Spanish, Italian, French and German. It is **unofficial**: it is not affiliated with Aveirobus, Transdev, the Câmara Municipal de Aveiro or the University of Aveiro, and the official source is always <https://www.aveirobus.pt/>. Every line, stop and time on it comes from the official Aveirobus timetables.
+[Aveiro by Bus](https://pronilabh.github.io/aveiro-by-bus/) is a trip planner, line timetables, fares, stop pages and a map of the University of Aveiro campus for the buses of Aveiro: Aveirobus (city buses and ferry) and the BusWay regional lines that serve the city. It is made for students, above all those who are new to the city, and works on a phone in English, Portuguese, Spanish, Italian, French and German. It is **unofficial**: it is not affiliated with Aveirobus, BusWay, Transdev, the Câmara Municipal de Aveiro or the University of Aveiro, and the official sources are always <https://www.aveirobus.pt/> and <https://busway-cira.pt/>. Every line, stop, time and price on it comes from the operators' own timetables, data and fare tables.
 
 ## How it works
 
-- The official timetable PDFs (13 bus lines and the ferry) are transcribed into data files, with each stop's fare zone, and every time is checked against the PDF.
+- The official Aveirobus timetable PDFs (13 bus lines and the ferry) are transcribed into data files, with each stop's fare zone, and every time is checked against the PDF. The 12 BusWay lines come unchanged from BusWay's public GTFS data; fares are copied from the two operators' fare tables.
 - Python scripts turn those files into GTFS and into the small JSON files the site loads. The browser draws the map, the timetables and the trip planner: no server, no accounts, no tracking.
-- Stop positions and route lines come from the operator's GTFS data, shared by the Câmara Municipal de Aveiro. OpenStreetMap (© OpenStreetMap contributors) provides the map, the campus buildings and the few stops and routes that data does not cover.
-- Live bus positions and delays come from the operator's real-time feed (GTFS-Realtime), which the browser reads directly. They are shown next to the timetable and never replace it.
+- Stop positions and route lines come from the operators' GTFS data (Aveirobus's was shared by the Câmara Municipal de Aveiro). OpenStreetMap (© OpenStreetMap contributors) provides the map, the campus buildings and the few stops and routes that data does not cover.
+- Live bus positions and delays come from the Aveirobus real-time feed (GTFS-Realtime), which the browser reads directly. They are shown next to the timetable and never replace it.
 - Corrections and open questions are listed in `data/REPORT.md`. Maintenance notes are in `MAINTAINING.md`, licences in `LICENSE`.
 
 ## Tech stack
@@ -27,12 +28,20 @@ A free, open-source website that helps students in Aveiro, Portugal, get around 
 - HTML, CSS and JavaScript (ES modules): no framework, no build step
 - Leaflet 1.9.4 with OpenStreetMap tiles, and leaflet-rotate 0.6.2 for turning the map
 - GTFS-Realtime (protocol buffers), decoded in the browser by a small reader written for the site
-- Python 3, standard library only, for the data: timetable PDFs → GTFS → JSON
+- Python 3, standard library only, for the data: timetable PDFs and BusWay GTFS → GTFS → JSON
 - Service worker and web app manifest: works offline and can be installed on a phone
 - Barlow font, stored with the site
 - GitHub Pages for hosting
 
 ## Previous patch notes
+
+### v0.6.0 (19 December 2026)
+
+- Changing buses is clearer. A trip with a change now has a step of its own: where to get off, whether to stay at the stop, cross the road to the other side (A or B) or walk to another stop (minutes and metres), how long the wait is, and the next way on if the change is tight.
+- The trip list shows the walk between the two buses and where to change, for example "Change at Glicínias A, walk to Eucalipto A".
+- The first page shows only the planner. Who made the site, the feedback form and the note about scheduled times are on the About page.
+- Stops on the map are coloured by fare zone (Zone 1, Zone 2, ferry), with a key and a dotted line between the two zones. Zoomed out, the two sides of a stop are one dot.
+- R. Fontainhas / Serviços Urbanos CMA and R. Vale do Covo (Line 3) show as "Zone 1 or 2": the Line 3 timetable and the newer network map disagree.
 
 ### v0.5.1 (18 December 2026)
 

@@ -1,13 +1,18 @@
 // Plan a trip: the main screen.
 import { t, tr, getLang } from '../i18n.js';
-import { S, loadAllLines, lisbonNow, hm, parseHM, addDays, inFeed, feedDates, activeGroups, holidayOn, alertsForLine, dayAlerts, favs, fold, matchScore, placeScore, placeName, groupsNear } from '../store.js';
+import { S, loadAllLines, lisbonNow, hm, parseHM, addDays, inFeed, feedDates, activeGroups, holidayOn, alertsForLine, dayAlerts, favs, fold, matchScore, placeScore, placeName,
+  agencies, agencyName, agencyOf, HOME, dataCaveat, groupNames, groupWhere } from '../store.js';
 import { plan, pointLatLon, FAR_LIMIT_M } from '../planner.js';
 import { h, icon, badge, dur, fmtDate, fmtDateLong, timeEl, stopName, groupName, gmapsUrl, alertBox, setTitle, lineLabel, groupText, noteText, noteShort, holidayText } from '../ui.js';
+import { fareBox, tripFare } from './fares.js';
 import * as M from '../mapview.js';
 
 // What the user picked. {kind:'stop', gid} | {kind:'place', id} | {kind:'geo', lat, lon}
 // asked: "Find trips" was pressed, so an empty From or To gets a word of explanation (the first screen itself shows only the form).
 const st = { from: null, to: null, date: null, time: null, custom: false, geo: null, focus: null, asked: false };
+
+// A position read by the map's "where am I" button (views/near.js) can be used as "My location" here. Memory only.
+export function setGeo(lat, lon) { st.geo = { lat, lon }; }
 
 export function pointLabel(p) {
   if (!p) return '';
@@ -67,9 +72,12 @@ function combo(label, value, withMe, onPick) {
     }
     const pl = S.places.map((p) => ({ p, s: f ? placeScore(q, p) : 1 })).filter((x) => x.s > 0 && x.p.lat !== undefined);
     pl.sort((a, b) => b.s - a.s);
-    const stops = groups.map((g) => ({ g, s: f ? matchScore(q, [g.n]) : 1 })).filter((x) => x.s > 0);
-    stops.sort((a, b) => b.s - a.s || a.g.n.localeCompare(b.g.n, 'pt'));
-    const addStops = () => { for (const x of stops.slice(0, f ? 40 : 400)) out.push({ group: t('plan.g.stops'), point: { kind: 'stop', gid: x.g.id }, label: x.g.n, sub: x.g.stops.length > 1 ? 'A / B' : '', ic: 'stop' }); };
+    const city = (g) => (g.stops.some((sid) => S.net.stops[sid].z) ? 1 : 0);
+    const stops = groups.map((g) => ({ g, s: f ? matchScore(q, groupNames(g)) : 1 })).filter((x) => x.s > 0);
+    stops.sort((a, b) => b.s - a.s || city(b.g) - city(a.g) || a.g.n.localeCompare(b.g.n, 'pt'));
+    // under the name: the two sides, or for a stop outside the city network the street or town BusWay's data gives
+    const under = (g) => groupWhere(g) || (g.stops.length > 1 ? 'A / B' : '');
+    const addStops = () => { for (const x of stops.slice(0, f ? 40 : 400)) out.push({ group: t('plan.g.stops'), point: { kind: 'stop', gid: x.g.id }, label: x.g.n, sub: under(x.g), ic: 'stop' }); };
     // under the name in the page's language, the Portuguese name as it is written on signs and timetables
     const ptName = (p) => (getLang() === 'pt' || placeName(p, getLang()) === p.name_pt ? '' : p.name_pt);
     const addPlaces = (list) => {
@@ -215,10 +223,19 @@ export async function planView(root, q) {
     out.textContent = '';
 
     // which timetable applies
-    const groups = activeGroups(st.date).map((g) => groupText(g));
+    const active = activeGroups(st.date);
+    const ops = agencies();
+    const types = ops.map((ag) => {
+      const mine = active.filter((g) => ((S.net.day_groups[g] || {}).ag || HOME) === ag).map((g) => groupText(g));
+      return mine.length ? (ops.length > 1 ? agencyName(ag) + ': ' : '') + mine.join(', ') : '';
+    }).filter(Boolean);
     const hol = holidayOn(st.date);
-    const dayLine = groups.length ? t('plan.daytype', { date: fmtDate(st.date), types: groups.join(', ') }) : t('plan.daytype.none', { date: fmtDate(st.date) });
-    out.append(h('p', { class: 'sec small muted' }, dayLine + (hol ? ' (' + t('plan.holiday', { x: holidayText(hol) }) + ')' : '')));
+    const dayLine = types.length ? t('plan.daytype', { date: fmtDate(st.date), types: types.join('. ') }) : t('plan.daytype.none', { date: fmtDate(st.date) });
+    const dayP = h('p', { class: 'sec small muted' }, dayLine + (hol ? ' (' + t('plan.holiday', { x: holidayText(hol) }) + ')' : ''));
+    for (const ag of ops) {
+      if (dataCaveat(ag, st.date) === 'school') dayP.append(h('span', { style: { display: 'block', marginTop: '4px' } }, t('data.school', { op: agencyName(ag), date: fmtDateLong(S.net.agencies[ag].school_to.replace(/^(\d{4})(\d{2})(\d{2})$/, '$1-$2-$3')) })));
+    }
+    out.append(dayP);
     for (const a of dayAlerts(st.date)) out.append(h('div', { class: 'sec' }, alertBox(a)));
 
     if (st.from.kind === 'geo' && res.noAccess) { out.append(h('p', { class: 'empty' }, t('plan.loc.far', { km: FAR_LIMIT_M / 1000 }))); }
@@ -304,6 +321,8 @@ export async function planView(root, q) {
     sum.append(legs);
     const alerted = [...new Set(rides.map((r) => r.line))].filter((l) => alertsForLine(l, st.date).length);
     if (alerted.length) legs.append(h('span', { class: 'chip chip--alert' }, icon('warn'), t('alert.label')));
+    const fare = tripFare(it);
+    if (fare && fare.sep) legs.append(h('span', { class: 'chip' }, t('plan.tickets', { n: fare.units.length })));
     if (rides.some((r) => r.note && S.net.notes[r.note] && r.note !== 'a')) legs.append(h('span', { class: 'chip chip--warn' }, rides.map((r) => r.note && S.net.notes[r.note] ? noteShort(r.note) : '').filter(Boolean).join(', ')));
     if (rides.length) {
       const where = [t('plan.board', { x: stopName(rides[0].from) })];
@@ -317,7 +336,7 @@ export async function planView(root, q) {
       li.dataset.open = String(open);
       sum.setAttribute('aria-expanded', String(open));
       body.hidden = !open;
-      if (open && !body.childElementCount) body.append(steps(it));
+      if (open && !body.childElementCount) { body.append(steps(it)); const fb = fareBox(it); if (fb) body.append(fb); }
       M.showTrip(it, aLL, bLL, pointLabel(st.from), pointLabel(st.to));
     });
     li.append(sum, body);
@@ -339,6 +358,7 @@ export async function planView(root, q) {
       return box;
     }
     const legs = it.legs;
+    const fare = tripFare(it);
     legs.forEach((leg, k) => {
       if (leg.type === 'walk' && leg.end === 'start') {
         row('step--walk', null, timeEl(it.dep), t('plan.depart', { x: pointPhrase(st.from) }), t('plan.walkto', { x: stopName(leg.toStop) }) + ': ' + t('plan.walkm', { n: leg.min, m: leg.m }));
@@ -367,7 +387,9 @@ export async function planView(root, q) {
         row(cls, meta.color, timeEl(leg.arr, leg.estArr), t('plan.alight', { x: stopName(leg.to) }),
           next && next.type === 'walk' ? t('plan.walkm', { n: next.min, m: next.m }) : null);
       } else if (leg.type === 'change') {
-        row('step--chg' + (leg.at === leg.to ? ' is-stay' : ''), null, null, null, null, changeBox(leg));
+        const before = legs[k - 1], after = legs[k + 1];
+        const combo = !!(fare && before && after && fare.units.some((u) => u.kind === 'combo' && u.lines.includes(before.line) && u.lines.includes(after.line)));
+        row('step--chg' + (leg.at === leg.to ? ' is-stay' : ''), null, null, null, null, changeBox(leg, before, after, combo));
       } else if (leg.type === 'walk' && leg.end === 'finish') {
         row('step--end', null, timeEl(it.arr), t('plan.arrive', { x: pointPhrase(st.to) }));
       }
@@ -387,7 +409,7 @@ export async function planView(root, q) {
     if (kind === 'cross') return t('plan.changeat.cross', { x: groupName(S.net.stops[c.at].g), s: S.net.stops[c.to].s });
     return t('plan.changeat.walk', { a: stopName(c.at), b: stopName(c.to) });
   }
-  function changeBox(c) {
+  function changeBox(c, before, after, combo) {
     const kind = changeKind(c);
     const line = (ic, text, cls) => h('p', { class: 'chg__line' + (cls ? ' ' + cls : '') }, icon(ic), h('span', null, ...[].concat(text)));
     const box = h('div', { class: 'chg' + (c.tight ? ' chg--tight' : '') },
@@ -396,6 +418,9 @@ export async function planView(root, q) {
     else if (kind === 'cross') box.append(line('swap', t('plan.chg.cross', { x: stopName(c.to), n: c.walk })));
     else box.append(line('walk', t('plan.chg.walk', { x: stopName(c.to), n: c.walk, m: c.m })));
     box.append(line('clock', c.margin > 0 ? t('plan.chg.wait', { n: c.margin }) : t('plan.chg.nowait')));
+    // from one operator's bus to the other's: say so, because the ticket does not carry over
+    if (combo) box.append(line('ticket', t('plan.chg.combo')));
+    else if (before && after && before.ag && after.ag && before.ag !== after.ag) box.append(line('ticket', t('plan.chg.op', { a: agencyName(before.ag), b: agencyName(after.ag) })));
     if (c.tight) {
       const n = c.next;
       const what = !n ? t('plan.tight.none')

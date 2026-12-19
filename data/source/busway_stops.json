@@ -1,0 +1,49 @@
+{
+ "about": "Decisions taken by hand about which BusWay stops are the same stop as an Aveirobus stop. Without an entry here, scripts/lib_busway.py decides from position and direction of travel (see its first lines) and data/REPORT.md lists the result. `same`: BusWay stop id -> site stop id, to force two stops together. `different`: BusWay stops that must stay stops of their own. `group`: BusWay stop id -> stop pair (group) id of the site, to file a BusWay stop under an existing pair. `also_called`: other names a BusWay stop is known by, each with where the name is printed. `names` are shown under the stop's name and searched; `find` are words people type for the place in the site's languages, searched and never shown.",
+ "same": {},
+ "different": [
+  {
+   "stop": "10285",
+   "name": "Terminal Rodoviário Aveiro",
+   "why": "BusWay's data has one stop for the whole bus terminal. Aveirobus has one stop for each quay it uses (Cais 1, Cais 2). Which quay a BusWay bus leaves from is not in BusWay's data, so its terminal stop is not merged into either quay: it stays a stop of its own, 13 m and 19 m from them."
+  }
+ ],
+ "group": {},
+ "also_called": [
+  {
+   "stop": "10317",
+   "name": "Largo Arrais Ançã",
+   "names": [
+    "Costa Nova"
+   ],
+   "find": [
+    "beach",
+    "praia",
+    "playa",
+    "plage",
+    "spiaggia",
+    "Strand"
+   ],
+   "why": "BusWay's timetable booklet for Aveiro (in force 29 January 2026) prints this stop as \"Largo Arrais Ançã - Costa Nova\" on lines 35 and 36, and calls line 36 \"Aveiro - Costa Nova\"."
+  },
+  {
+   "stop": "10299",
+   "name": "Farol",
+   "names": [
+    "Praia da Barra"
+   ],
+   "find": [
+    "beach",
+    "playa",
+    "plage",
+    "spiaggia",
+    "Strand",
+    "lighthouse",
+    "faro",
+    "phare",
+    "Leuchtturm"
+   ],
+   "why": "BusWay's timetable booklet for Aveiro (in force 29 January 2026) prints this stop as \"Farol - Praia da Barra\" on line 35, and calls line 35 \"Aveiro - Praia da Barra\". Farol is Portuguese for lighthouse."
+  }
+ ]
+}

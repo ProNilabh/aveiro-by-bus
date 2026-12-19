@@ -1,0 +1,39 @@
+{
+ "source": "https://gtfs.itbusway.eu/GTFS_CIRA.zip",
+ "agency": {
+  "id": "91",
+  "name": "Busway-CirAveiro S.A",
+  "url": "http://busway-cira.pt"
+ },
+ "feed": {
+  "start": "20230815",
+  "end": "20270930",
+  "version": "20261020",
+  "publisher": "Busway-CirAveiro S.A"
+ },
+ "imported": "2026-12-19",
+ "lines": [
+  "16",
+  "17",
+  "18",
+  "19",
+  "20",
+  "25",
+  "32",
+  "33",
+  "34",
+  "35",
+  "36",
+  "37"
+ ],
+ "counts": {
+  "lines": 12,
+  "trips": 689,
+  "calls": 23286,
+  "stops": 807,
+  "services": 18,
+  "route_lines": 90,
+  "route_points_in_the_file": 272369,
+  "route_points_kept": 25556
+ }
+}

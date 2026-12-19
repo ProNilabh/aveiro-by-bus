@@ -1,0 +1,1299 @@
+{
+ "_about": "Written by scripts/build_gtfs.py (lib_busway.py). Do not edit: change data/source/busway_stops.json instead.",
+ "feed": {
+  "source": "https://gtfs.itbusway.eu/GTFS_CIRA.zip",
+  "agency": {
+   "id": "91",
+   "name": "Busway-CirAveiro S.A",
+   "url": "http://busway-cira.pt"
+  },
+  "feed": {
+   "start": "20230815",
+   "end": "20270930",
+   "version": "20261020",
+   "publisher": "Busway-CirAveiro S.A"
+  },
+  "imported": "2026-12-19",
+  "lines": [
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "25",
+   "32",
+   "33",
+   "34",
+   "35",
+   "36",
+   "37"
+  ],
+  "counts": {
+   "lines": 12,
+   "trips": 689,
+   "calls": 23286,
+   "stops": 807,
+   "services": 18,
+   "route_lines": 90,
+   "route_points_in_the_file": 272369,
+   "route_points_kept": 25556
+  }
+ },
+ "same": [
+  {
+   "bw": "10247",
+   "bw_name": "109 / Atalaia A",
+   "stop": "109-atalaia-a",
+   "name": "109 / Atalaia A",
+   "m": 8.1,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "10223",
+   "bw_name": "109 /Atalaia B",
+   "stop": "109-atalaia-b",
+   "name": "109 / Atalaia B",
+   "m": 12.2,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "10248",
+   "bw_name": "109 / Depósito de Cacia A",
+   "stop": "109-deposito-de-cacia-a",
+   "name": "109 / Depósito de Cacia A",
+   "m": 7.2,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "10222",
+   "bw_name": "109 / Depósito de Cacia B",
+   "stop": "109-deposito-de-cacia-b",
+   "name": "109 / Depósito de Cacia B",
+   "m": 13.1,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "15027",
+   "bw_name": "109 - Sacobão A",
+   "stop": "109-sacobao-a",
+   "name": "109 / Sacobão A",
+   "m": 26.5,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "10284",
+   "bw_name": "109 - Sacobão B",
+   "stop": "109-sacobao-b",
+   "name": "109 / Sacobão B",
+   "m": 38.3,
+   "how": "same direction",
+   "turn": 1
+  },
+  {
+   "bw": "10283",
+   "bw_name": "109 - Verdemilho A",
+   "stop": "109-verdemilho-a",
+   "name": "109 / Verdemilho A",
+   "m": 4.7,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "10287",
+   "bw_name": "109 - Verdemilho B",
+   "stop": "109-verdemilho-b",
+   "name": "109 / Verdemilho B",
+   "m": 6.7,
+   "how": "same direction",
+   "turn": 1
+  },
+  {
+   "bw": "15445",
+   "bw_name": "Alaguela A",
+   "stop": "alaguela-a",
+   "name": "Alaguela A",
+   "m": 6.7,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "10412",
+   "bw_name": "Alaguela B",
+   "stop": "alaguela-b",
+   "name": "Alaguela B",
+   "m": 3.6,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "11018",
+   "bw_name": "Antiga Casa do Povo",
+   "stop": "antiga-casa-do-povo",
+   "name": "Antiga Casa do Povo",
+   "m": 2.3,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "15457",
+   "bw_name": "Areosa 1 A",
+   "stop": "areosa-1-a",
+   "name": "Areosa 1 A",
+   "m": 7.0,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "15446",
+   "bw_name": "Areosa A",
+   "stop": "areosa-a",
+   "name": "Areosa A",
+   "m": 6.4,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "10413",
+   "bw_name": "Areosa B",
+   "stop": "areosa-b",
+   "name": "Areosa B",
+   "m": 0.7,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "10429",
+   "bw_name": "Av. 25 de Abril - Escola José Estevão A",
+   "stop": "av-25-de-abril-escola-jose-estevao-a",
+   "name": "Av. 25 de Abril - Escola José Estevão A",
+   "m": 6.5,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "10422",
+   "bw_name": "Av. 25 de Abril - Escola José Estevão B",
+   "stop": "av-25-de-abril-escola-jose-estevao-b",
+   "name": "Av. 25 de Abril - Escola José Estevão B",
+   "m": 12.8,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "10428",
+   "bw_name": "Av. 25 de Abril - Escola Mário Sacramento A",
+   "stop": "av-25-de-abril-escola-mario-sacramento-a",
+   "name": "Av. 25 de Abril - Escola Mário Sacramento A",
+   "m": 9.6,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "10423",
+   "bw_name": "Av. 25 de Abril - Escola Mário Sacramento B",
+   "stop": "av-25-de-abril-escola-mario-sacramento-b",
+   "name": "Av. 25 de Abril - Escola Mário Sacramento B",
+   "m": 13.4,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "10212",
+   "bw_name": "Av. Dr. Lourenço Peixinho - CTT A",
+   "stop": "av-dr-lourenco-peixinho-ctt-a",
+   "name": "Av. Dr. Lourenço Peixinho - CTT A",
+   "m": 37.8,
+   "how": "same direction",
+   "turn": 2
+  },
+  {
+   "bw": "10258",
+   "bw_name": "Av. Dr. Lourenço Peixinho - CTT B",
+   "stop": "av-dr-lourenco-peixinho-ctt-b",
+   "name": "Av. Dr. Lourenço Peixinho - CTT B",
+   "m": 14.1,
+   "how": "same direction",
+   "turn": 1
+  },
+  {
+   "bw": "10210",
+   "bw_name": "Av. Dr. Lourenço Peixinho - Capitania A",
+   "stop": "av-dr-lourenco-peixinho-capitania-a",
+   "name": "Av. Dr. Lourenço Peixinho - Capitania A",
+   "m": 18.3,
+   "how": "same direction",
+   "turn": 1
+  },
+  {
+   "bw": "10260",
+   "bw_name": "Av. Dr. Lourenço Peixinho - Capitania B",
+   "stop": "av-dr-lourenco-peixinho-capitania-b",
+   "name": "Av. Dr. Lourenço Peixinho - Capitania B",
+   "m": 5.7,
+   "how": "same direction",
+   "turn": 1
+  },
+  {
+   "bw": "10211",
+   "bw_name": "Av. Dr. Lourenço Peixinho - Oita A",
+   "stop": "av-dr-lourenco-peixinho-oita-a",
+   "name": "Av. Dr. Lourenço Peixinho - Oita A",
+   "m": 23.6,
+   "how": "same direction",
+   "turn": 1
+  },
+  {
+   "bw": "10259",
+   "bw_name": "Av. Dr. Lourenço Peixinho - Oita B",
+   "stop": "av-dr-lourenco-peixinho-oita-b",
+   "name": "Av. Dr. Lourenço Peixinho - Oita B",
+   "m": 23.9,
+   "how": "same direction",
+   "turn": 1
+  },
+  {
+   "bw": "11099",
+   "bw_name": "Av. Dr. Mário Sacramento - Centro Saude A",
+   "stop": "av-dr-mario-sacramento-centro-saude-a",
+   "name": "Av. Dr. Mário Sacramento - Centro Saúde A",
+   "m": 13.5,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "11010",
+   "bw_name": "Av. Dr. Mário Sacramento - Centro Saude B",
+   "stop": "av-dr-mario-sacramento-centro-saude-b",
+   "name": "Av. Dr. Mário Sacramento - Centro Saúde B",
+   "m": 26.8,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "10208",
+   "bw_name": "Av. de Santa Joana A",
+   "stop": "av-santa-joana-a",
+   "name": "Av. Santa Joana A",
+   "m": 1.8,
+   "how": "same direction",
+   "turn": 3
+  },
+  {
+   "bw": "10262",
+   "bw_name": "Av. de Santa Joana B",
+   "stop": "av-santa-joana-b",
+   "name": "Av. Santa Joana B",
+   "m": 25.4,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "10427",
+   "bw_name": "Av. da Oita A",
+   "stop": "av-da-oita-a",
+   "name": "Av. da Oita A",
+   "m": 9.8,
+   "how": "same direction",
+   "turn": 1
+  },
+  {
+   "bw": "10424",
+   "bw_name": "Av. da Oita B",
+   "stop": "av-da-oita-b",
+   "name": "Av. da Oita B",
+   "m": 21.2,
+   "how": "same direction",
+   "turn": 2
+  },
+  {
+   "bw": "10264",
+   "bw_name": "Av. da Universidade A",
+   "stop": "av-da-universidade-a",
+   "name": "Av. da Universidade A",
+   "m": 19.6,
+   "how": "same direction",
+   "turn": 1
+  },
+  {
+   "bw": "10206",
+   "bw_name": "Av. da Universidade B",
+   "stop": "av-da-universidade-b",
+   "name": "Av. da Universidade B",
+   "m": 9.2,
+   "how": "same direction",
+   "turn": 2
+  },
+  {
+   "bw": "10418",
+   "bw_name": "Azurva (Pontão A17) A",
+   "stop": "azurva-pontao-a17-a",
+   "name": "Azurva (Pontão A17) A",
+   "m": 7.7,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "10433",
+   "bw_name": "Azurva (Pontão A17) B",
+   "stop": "azurva-pontao-a17-b",
+   "name": "Azurva (Pontão A17) B",
+   "m": 10.7,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "10415",
+   "bw_name": "Azurva /Cacieira A",
+   "stop": "azurva-cacieira-a",
+   "name": "Azurva / Cacieira A",
+   "m": 10.5,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "10436",
+   "bw_name": "Azurva /Cacieira B",
+   "stop": "azurva-cacieira-b",
+   "name": "Azurva / Cacieira B",
+   "m": 5.8,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "10411",
+   "bw_name": "Benfeitas A",
+   "stop": "benfeitas-a",
+   "name": "Benfeitas A",
+   "m": 3.0,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "15313",
+   "bw_name": "Benfeitas B",
+   "stop": "benfeitas-b",
+   "name": "Benfeitas B",
+   "m": 25.6,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "11023",
+   "bw_name": "Capela Quinta Picado A",
+   "stop": "capela-qta-do-picado-a",
+   "name": "Capela Qtª do Picado A",
+   "m": 0.1,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "15819",
+   "bw_name": "Capela Quinta Picado B",
+   "stop": "capela-qta-do-picado-b",
+   "name": "Capela Qtª do Picado B",
+   "m": 11.5,
+   "how": "same direction",
+   "turn": 1
+  },
+  {
+   "bw": "11095",
+   "bw_name": "Capela de Aradas A",
+   "stop": "capela-de-aradas-a",
+   "name": "Capela de Aradas A",
+   "m": 3.3,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "11014",
+   "bw_name": "Capela de Aradas B",
+   "stop": "capela-de-aradas-b",
+   "name": "Capela de Aradas B",
+   "m": 3.1,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "10209",
+   "bw_name": "Caçadores 10 - Misericórdia",
+   "stop": "cacadores-10-misericordia",
+   "name": "Caçadores 10 - Misericórdia",
+   "m": 9.3,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "10261",
+   "bw_name": "Caçadores 10 - Sé",
+   "stop": "cacadores-10-se",
+   "name": "Caçadores 10 - Sé",
+   "m": 15.0,
+   "how": "same direction",
+   "turn": 2
+  },
+  {
+   "bw": "11089",
+   "bw_name": "Coimbrão A",
+   "stop": "coimbrao-a",
+   "name": "Coimbrão A",
+   "m": 0.6,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "11019",
+   "bw_name": "Coimbrão B",
+   "stop": "coimbrao-b",
+   "name": "Coimbrão B",
+   "m": 9.2,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "15025",
+   "bw_name": "Av. de Artur Ravarra",
+   "stop": "conservatorio-b",
+   "name": "Conservatório B",
+   "m": 1.7,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "10225",
+   "bw_name": "Correguinha B",
+   "stop": "correguinha",
+   "name": "Correguinha",
+   "m": 14.3,
+   "how": "same direction",
+   "turn": 1
+  },
+  {
+   "bw": "11093",
+   "bw_name": "Correio de Aradas",
+   "stop": "correio-de-aradas",
+   "name": "Correio de Aradas",
+   "m": 1.2,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "15413",
+   "bw_name": "Eixo - Praça J. Magalhães Lima A",
+   "stop": "eixo-praca-j-magalhaes-lima-a",
+   "name": "Eixo - Praça J. Magalhães Lima A",
+   "m": 3.8,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "10410",
+   "bw_name": "Eixo - Praça J. Magalhães Lima B",
+   "stop": "eixo-praca-j-magalhaes-lima-b",
+   "name": "Eixo - Praça J. Magalhães Lima B",
+   "m": 3.9,
+   "how": "same direction",
+   "turn": 1
+  },
+  {
+   "bw": "10255",
+   "bw_name": "Escola Jaime Maglhães Lima A",
+   "stop": "escola-jaime-magalhaes-lima-a",
+   "name": "Escola Jaime Magalhães Lima A",
+   "m": 25.3,
+   "how": "same direction",
+   "turn": 5
+  },
+  {
+   "bw": "10216",
+   "bw_name": "Escola Jaime Maglhães Lima B",
+   "stop": "escola-jaime-magalhaes-lima-b",
+   "name": "Escola Jaime Magalhães Lima B",
+   "m": 12.7,
+   "how": "same direction",
+   "turn": 2
+  },
+  {
+   "bw": "11091",
+   "bw_name": "Escola das Leirinhas",
+   "stop": "escola-das-leirinhas",
+   "name": "Escola das Leirinhas",
+   "m": 0.5,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "16184",
+   "bw_name": "Escolas Quinta do Picado A",
+   "stop": "escolas-qta-do-picado-a",
+   "name": "Escolas Qtª do Picado A",
+   "m": 6.0,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "11022",
+   "bw_name": "Escolas Quinta do Picado B",
+   "stop": "escolas-qta-do-picado-b",
+   "name": "Escolas Qtª do Picado B",
+   "m": 2.9,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "10435",
+   "bw_name": "Escolas Velhas Azurva A",
+   "stop": "escolas-velhas-azurva-a",
+   "name": "Escolas Velhas Azurva A",
+   "m": 10.5,
+   "how": "same direction",
+   "turn": 1
+  },
+  {
+   "bw": "10416",
+   "bw_name": "Escolas Velhas Azurva B",
+   "stop": "escolas-velhas-azurva-b",
+   "name": "Escolas Velhas Azurva B",
+   "m": 11.5,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "10253",
+   "bw_name": "Esgueira - Carramona",
+   "stop": "esgueira-carramona",
+   "name": "Esgueira - Carramona",
+   "m": 7.0,
+   "how": "same direction",
+   "turn": 1
+  },
+  {
+   "bw": "10217",
+   "bw_name": "Esgueira - Luciano de Castro B",
+   "stop": "esgueira-luciano-de-castro-a",
+   "name": "Esgueira - Luciano de Castro A",
+   "m": 9.1,
+   "how": "same direction",
+   "turn": 2
+  },
+  {
+   "bw": "10254",
+   "bw_name": "Esgueira - Luciano de Castro A",
+   "stop": "esgueira-luciano-de-castro-b",
+   "name": "Esgueira - Luciano de Castro B",
+   "m": 8.3,
+   "how": "same direction",
+   "turn": 1
+  },
+  {
+   "bw": "10218",
+   "bw_name": "Esgueira - Pelourinho",
+   "stop": "esgueira-pelourinho",
+   "name": "Esgueira - Pelourinho",
+   "m": 6.1,
+   "how": "same direction",
+   "turn": 1
+  },
+  {
+   "bw": "11082",
+   "bw_name": "Estação da Luz",
+   "stop": "estacao-da-luz",
+   "name": "Estação da Luz",
+   "m": 15.9,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "10213",
+   "bw_name": "Estação de Aveiro",
+   "stop": "estacao-de-aveiro",
+   "name": "Estação de Aveiro",
+   "m": 8.8,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "10249",
+   "bw_name": "Estradas de Portugal A",
+   "stop": "estradas-de-portugal-a",
+   "name": "Estradas de Portugal A",
+   "m": 6.0,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "10221",
+   "bw_name": "Estradas de Portugal B",
+   "stop": "estradas-de-portugal-b",
+   "name": "Estradas de Portugal B",
+   "m": 3.2,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "11097",
+   "bw_name": "Eucalipto A",
+   "stop": "eucalipto-a",
+   "name": "Eucalipto A",
+   "m": 7.1,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "11012",
+   "bw_name": "Eucalipto B",
+   "stop": "eucalipto-b",
+   "name": "Eucalipto B",
+   "m": 4.1,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "11085",
+   "bw_name": "Fonte Velha A",
+   "stop": "fonte-velha-a",
+   "name": "Fonte Velha A",
+   "m": 1.6,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "11025",
+   "bw_name": "Fonte Velha B",
+   "stop": "fonte-velha-b",
+   "name": "Fonte Velha B",
+   "m": 12.0,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "10252",
+   "bw_name": "Fonte de Esgueira",
+   "stop": "fonte-de-esgueira",
+   "name": "Fonte de Esgueira",
+   "m": 10.1,
+   "how": "same direction",
+   "turn": 1
+  },
+  {
+   "bw": "10421",
+   "bw_name": "Gen. Costa Cascais A",
+   "stop": "gen-costa-cascais-a",
+   "name": "Gen. Costa Cascais A",
+   "m": 4.0,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "10430",
+   "bw_name": "Gen. Costa Cascais B",
+   "stop": "gen-costa-cascais-b",
+   "name": "Gen. Costa Cascais B",
+   "m": 16.0,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "10263",
+   "bw_name": "Hospital / Universidade A",
+   "stop": "hospital-universidade-a",
+   "name": "Hospital / Universidade A",
+   "m": 8.7,
+   "how": "same direction",
+   "turn": 1
+  },
+  {
+   "bw": "10207",
+   "bw_name": "Hospital / Universidade B",
+   "stop": "hospital-universidade-b",
+   "name": "Hospital / Universidade B",
+   "m": 15.8,
+   "how": "same direction",
+   "turn": 3
+  },
+  {
+   "bw": "10265",
+   "bw_name": "ISCAUA A",
+   "stop": "iscaua-a",
+   "name": "ISCAUA A",
+   "m": 18.8,
+   "how": "same direction",
+   "turn": 2
+  },
+  {
+   "bw": "10205",
+   "bw_name": "ISCAUA B",
+   "stop": "iscaua-b",
+   "name": "ISCAUA B",
+   "m": 7.9,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "16186",
+   "bw_name": "Igreja Quintãs A",
+   "stop": "igreja-quintas-a",
+   "name": "Igreja Quintãs A",
+   "m": 11.1,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "11027",
+   "bw_name": "Igreja Quintãs B",
+   "stop": "igreja-quintas-b",
+   "name": "Igreja Quintãs B",
+   "m": 6.8,
+   "how": "same direction",
+   "turn": 1
+  },
+  {
+   "bw": "15052",
+   "bw_name": "Igreja de Eixo A",
+   "stop": "igreja-de-eixo-a",
+   "name": "Igreja de Eixo A",
+   "m": 5.7,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "10409",
+   "bw_name": "Igreja de Eixo B",
+   "stop": "igreja-de-eixo-b",
+   "name": "Igreja de Eixo B",
+   "m": 2.2,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "10251",
+   "bw_name": "Igreja de Esgueira A",
+   "stop": "igreja-de-esgueira-a",
+   "name": "Igreja de Esgueira A",
+   "m": 5.4,
+   "how": "same direction",
+   "turn": 1
+  },
+  {
+   "bw": "10219",
+   "bw_name": "Igreja de Esgueira B",
+   "stop": "igreja-de-esgueira-b",
+   "name": "Igreja de Esgueira B",
+   "m": 7.0,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "10226",
+   "bw_name": "João Padeiro B",
+   "stop": "joao-padeiro-a",
+   "name": "João Padeiro A",
+   "m": 8.4,
+   "how": "same direction",
+   "turn": 1
+  },
+  {
+   "bw": "10244",
+   "bw_name": "João Padeiro A",
+   "stop": "joao-padeiro-b",
+   "name": "João Padeiro B",
+   "m": 4.4,
+   "how": "same direction",
+   "turn": 19
+  },
+  {
+   "bw": "15367",
+   "bw_name": "Junta da Freguesia A",
+   "stop": "junta-de-freguesia-de-gloria-a",
+   "name": "Junta de Freguesia de Glória A",
+   "m": 11.4,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "10425",
+   "bw_name": "Junta da Freguesia B",
+   "stop": "junta-de-freguesia-de-gloria-b",
+   "name": "Junta de Freguesia de Glória B",
+   "m": 8.7,
+   "how": "same direction",
+   "turn": 1
+  },
+  {
+   "bw": "10224",
+   "bw_name": "Monte Cacia B",
+   "stop": "monte-cacia",
+   "name": "Monte Cacia",
+   "m": 10.6,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "11096",
+   "bw_name": "Quinta do Canha A",
+   "stop": "qta-do-canha-a",
+   "name": "Qtª do Canha A",
+   "m": 14.6,
+   "how": "same direction",
+   "turn": 1
+  },
+  {
+   "bw": "11013",
+   "bw_name": "Quinta do Canha B",
+   "stop": "qta-do-canha-b",
+   "name": "Qtª do Canha B",
+   "m": 5.0,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "11087",
+   "bw_name": "Quinta do Picado A",
+   "stop": "qta-do-picado",
+   "name": "Qtª do Picado",
+   "m": 9.8,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "10220",
+   "bw_name": "Quinta Simão B",
+   "stop": "qta-do-simao",
+   "name": "Qtª do Simão",
+   "m": 12.2,
+   "how": "same direction",
+   "turn": 1
+  },
+  {
+   "bw": "15366",
+   "bw_name": "Rua Bombeiros Velhos A",
+   "stop": "r-bombeiros-velhos-a",
+   "name": "R. Bombeiros Velhos A",
+   "m": 9.3,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "10426",
+   "bw_name": "Rua Bombeiros Velhos B",
+   "stop": "r-bombeiros-velhos-b",
+   "name": "R. Bombeiros Velhos B",
+   "m": 11.4,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "10293",
+   "bw_name": "R. Clube dos Galitos A",
+   "stop": "r-clube-dos-galitos-a",
+   "name": "R. Clube dos Galitos A",
+   "m": 10.7,
+   "how": "same direction",
+   "turn": 6
+  },
+  {
+   "bw": "10302",
+   "bw_name": "R. Clube dos Galitos B",
+   "stop": "r-clube-dos-galitos-b",
+   "name": "R. Clube dos Galitos B",
+   "m": 1.9,
+   "how": "same direction",
+   "turn": 1
+  },
+  {
+   "bw": "11086",
+   "bw_name": "R. Direita/ Rua da Estação A",
+   "stop": "r-direita-r-da-estacao-a",
+   "name": "R. Direita / R. da Estação A",
+   "m": 7.8,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "11024",
+   "bw_name": "R. Direita/ Rua da Estação B",
+   "stop": "r-direita-r-da-estacao-b",
+   "name": "R. Direita / R. da Estação B",
+   "m": 8.0,
+   "how": "same direction",
+   "turn": 1
+  },
+  {
+   "bw": "11092",
+   "bw_name": "R. Direita / R. do Abreu",
+   "stop": "r-direita-r-do-abreu",
+   "name": "R. Direita / R. do Abreu",
+   "m": 5.0,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "11088",
+   "bw_name": "R. Direita / R. do Beato A",
+   "stop": "r-direita-r-do-beato-a",
+   "name": "R. Direita / R. do Beato A",
+   "m": 4.9,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "11020",
+   "bw_name": "R. Direita / R. do Beato B",
+   "stop": "r-direita-r-do-beato-b",
+   "name": "R. Direita / R. do Beato B",
+   "m": 3.5,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "11021",
+   "bw_name": "R. Direita / R. dos Louros",
+   "stop": "r-direita-r-dos-louros",
+   "name": "R. Direita / R. dos Louros",
+   "m": 6.1,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "11084",
+   "bw_name": "R. Direita 1",
+   "stop": "r-direita-1",
+   "name": "R. Direita 1",
+   "m": 2.2,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "11083",
+   "bw_name": "R. Direita 2",
+   "stop": "r-direita-2",
+   "name": "R. Direita 2",
+   "m": 1.0,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "11098",
+   "bw_name": "R. Dr. Mário Sacramento A",
+   "stop": "r-dr-mario-sacramento-a",
+   "name": "R. Dr. Mário Sacramento A",
+   "m": 11.6,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "11011",
+   "bw_name": "R. Dr. Mário Sacramento B",
+   "stop": "r-dr-mario-sacramento-b",
+   "name": "R. Dr. Mário Sacramento B",
+   "m": 9.2,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "10257",
+   "bw_name": "R. Luis G. Carvalho",
+   "stop": "r-luis-g-carvalho",
+   "name": "R. Luís G. Carvalho",
+   "m": 4.9,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "15534",
+   "bw_name": "R. Nova de Santiago A",
+   "stop": "r-nova-de-santiago-a",
+   "name": "R. Nova de Santiago A",
+   "m": 5.7,
+   "how": "same direction",
+   "turn": 6
+  },
+  {
+   "bw": "10204",
+   "bw_name": "R. Nova de Santiago",
+   "stop": "r-nova-de-santiago-b",
+   "name": "R. Nova de Santiago B",
+   "m": 11.9,
+   "how": "same direction",
+   "turn": 1
+  },
+  {
+   "bw": "10414",
+   "bw_name": "R. da Ribeira A",
+   "stop": "r-da-ribeira-a",
+   "name": "R. da Ribeira A",
+   "m": 14.2,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "10437",
+   "bw_name": "R. da Ribeira B",
+   "stop": "r-da-ribeira-b",
+   "name": "R. da Ribeira B",
+   "m": 7.6,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "16187",
+   "bw_name": "R. de Aveiro - Quintãs A",
+   "stop": "r-de-aveiro-quintas-a",
+   "name": "R. de Aveiro - Quintãs A",
+   "m": 7.5,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "11026",
+   "bw_name": "R. de Aveiro - Quintãs B",
+   "stop": "r-de-aveiro-quintas-b",
+   "name": "R. de Aveiro - Quintãs B",
+   "m": 5.5,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "10214",
+   "bw_name": "R. de Viseu",
+   "stop": "r-de-viseu",
+   "name": "R. de Viseu",
+   "m": 1.4,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "15440",
+   "bw_name": "São Sebastião A",
+   "stop": "sao-sebastiao-a",
+   "name": "São Sebastião A",
+   "m": 9.6,
+   "how": "same direction",
+   "turn": 1
+  },
+  {
+   "bw": "10408",
+   "bw_name": "São Sebastião B",
+   "stop": "sao-sebastiao-b",
+   "name": "São Sebastião B",
+   "m": 4.6,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "11094",
+   "bw_name": "Tanques Aradas",
+   "stop": "tanques-de-aradas-a",
+   "name": "Tanques de Aradas A",
+   "m": 5.2,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "17429",
+   "bw_name": "Tanques Aradas B",
+   "stop": "tanques-de-aradas-b",
+   "name": "Tanques de Aradas B",
+   "m": 0.6,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "10420",
+   "bw_name": "Tanques de Esgueira A",
+   "stop": "tanques-de-esgueira-a",
+   "name": "Tanques de Esgueira A",
+   "m": 3.6,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "10431",
+   "bw_name": "Tanques de Esgueira B",
+   "stop": "tanques-de-esgueira-b",
+   "name": "Tanques de Esgueira B",
+   "m": 17.0,
+   "how": "same direction",
+   "turn": 1
+  },
+  {
+   "bw": "10417",
+   "bw_name": "Urb. Azurva A",
+   "stop": "urb-azurva-a",
+   "name": "Urb. Azurva A",
+   "m": 15.4,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "10434",
+   "bw_name": "Urb. Azurva B",
+   "stop": "urb-azurva-b",
+   "name": "Urb. Azurva B",
+   "m": 9.0,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "10419",
+   "bw_name": "Urbi-Vouga / Alagoas A",
+   "stop": "urbi-vouga-alagoas-a",
+   "name": "Urbi-Vouga / Alagoas A",
+   "m": 9.1,
+   "how": "same direction",
+   "turn": 1
+  },
+  {
+   "bw": "10432",
+   "bw_name": "Urbi-Vouga /Alagoas B",
+   "stop": "urbi-vouga-alagoas-b",
+   "name": "Urbi-Vouga / Alagoas B",
+   "m": 12.0,
+   "how": "same direction",
+   "turn": 1
+  },
+  {
+   "bw": "10256",
+   "bw_name": "Viaduto de Esgueira A",
+   "stop": "viaduto-de-esgueira-a",
+   "name": "Viaduto de Esgueira A",
+   "m": 7.3,
+   "how": "same direction",
+   "turn": 0
+  },
+  {
+   "bw": "10215",
+   "bw_name": "Viaduto de Esgueira B",
+   "stop": "viaduto-de-esgueira-b",
+   "name": "Viaduto de Esgueira B",
+   "m": 33.4,
+   "how": "same direction",
+   "turn": 1
+  }
+ ],
+ "near": [
+  {
+   "bw": "11090",
+   "bw_name": "Antiga Casa do Povo B",
+   "stop": "antiga-casa-do-povo",
+   "name": "Antiga Casa do Povo",
+   "m": 13.9,
+   "why": "other direction of travel"
+  },
+  {
+   "bw": "10134",
+   "bw_name": "Cais de S. Jacinto (ferry)",
+   "stop": "s-jacinto",
+   "name": "S. Jacinto",
+   "m": 58.3,
+   "why": "other direction of travel"
+  },
+  {
+   "bw": "10245",
+   "bw_name": "Correguinha A",
+   "stop": "correguinha",
+   "name": "Correguinha",
+   "m": 9.2,
+   "why": "other direction of travel"
+  },
+  {
+   "bw": "11015",
+   "bw_name": "Correio de Aradas B",
+   "stop": "correio-de-aradas",
+   "name": "Correio de Aradas",
+   "m": 12.5,
+   "why": "other direction of travel"
+  },
+  {
+   "bw": "11017",
+   "bw_name": "Escola das Leirinhas B",
+   "stop": "escola-das-leirinhas",
+   "name": "Escola das Leirinhas",
+   "m": 11.4,
+   "why": "other direction of travel"
+  },
+  {
+   "bw": "17426",
+   "bw_name": "Estação da Luz B",
+   "stop": "estacao-da-luz",
+   "name": "Estação da Luz",
+   "m": 50.3,
+   "why": "other direction of travel"
+  },
+  {
+   "bw": "10311",
+   "bw_name": "Forte da Barra - Ferry",
+   "stop": "forte-da-barra",
+   "name": "Forte da Barra",
+   "m": 43.5,
+   "why": "other direction of travel"
+  },
+  {
+   "bw": "10246",
+   "bw_name": "Monte Cacia A",
+   "stop": "monte-cacia",
+   "name": "Monte Cacia",
+   "m": 30.6,
+   "why": "other direction of travel"
+  },
+  {
+   "bw": "17428",
+   "bw_name": "R. Direita 1 B",
+   "stop": "r-direita-1",
+   "name": "R. Direita 1",
+   "m": 28.3,
+   "why": "other direction of travel"
+  },
+  {
+   "bw": "17427",
+   "bw_name": "R. Direita 2 B",
+   "stop": "r-direita-2",
+   "name": "R. Direita 2",
+   "m": 20.2,
+   "why": "other direction of travel"
+  },
+  {
+   "bw": "11016",
+   "bw_name": "R.Direita /R. do Abreu B",
+   "stop": "r-direita-r-do-abreu",
+   "name": "R. Direita / R. do Abreu",
+   "m": 28.8,
+   "why": "other direction of travel"
+  },
+  {
+   "bw": "10285",
+   "bw_name": "Terminal Rodoviário Aveiro",
+   "stop": "terminal-rodoviario-de-aveiro-cais-2",
+   "name": "Terminal Rodoviário de Aveiro (Cais 2)",
+   "m": 13.4,
+   "why": "set apart by hand"
+  }
+ ],
+ "calendar": {
+  "holiday_rule_days": [
+   "20270101",
+   "20270326",
+   "20270501",
+   "20270527",
+   "20270610"
+  ],
+  "covered_days": [
+   "20261101",
+   "20261111",
+   "20261201",
+   "20261208",
+   "20261225"
+  ],
+  "dropped_services": [
+   "F20261101",
+   "F20261111"
+  ],
+  "school_to": "20270103"
+ },
+ "own_stops": 681,
+ "shared_stops": 126
+}

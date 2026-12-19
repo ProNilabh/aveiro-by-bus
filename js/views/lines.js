@@ -1,7 +1,7 @@
 // Line list and the line page (stop diagram + timetable in one table).
 import { t, tr } from '../i18n.js';
-import { S, loadLine, lisbonNow, hm, activeGroups, alertsOn, alertsForLine, generalAlerts, closedStops, serviceRuns } from '../store.js';
-import { h, icon, badge, fmtDateLong, alertBox, setTitle, groupText, noteText, zoneText, fmtMonth } from '../ui.js';
+import { S, loadLine, lisbonNow, hm, activeGroups, alertsOn, alertsForLine, generalAlerts, closedStops, serviceRuns, agencies, agencyName, agencyOf, HOME } from '../store.js';
+import { h, icon, badge, fmtDate, fmtDateLong, alertBox, setTitle, groupText, noteText, zoneText, fmtMonth } from '../ui.js';
 import * as M from '../mapview.js';
 import { RT, setViewLive, liveOn, clock } from '../realtime.js';
 
@@ -17,15 +17,22 @@ export function linesView(root) {
     if (first) box.append(h('p', { class: 'alert__meta' }, h('a', { class: 'solo', href: '#/line/' + encodeURIComponent(first) }, t('alert.details'))));
     root.append(box);
   }
-  const ul = h('ul', { class: 'list' });
-  for (const l of S.net.lines) {
-    const has = alerts.some((a) => (a.lines || []).includes(l.id));
-    ul.append(h('li', null, h('a', { class: 'item', href: '#/line/' + l.id },
-      badge(l.id),
-      h('span', { class: 'item__main' }, h('span', { class: 'item__title', lang: 'pt' }, l.name), l.valid_from ? h('span', { class: 'item__sub', style: { display: 'block' } }, t('lines.valid', { date: fmtDateLong(l.valid_from) })) : null),
-      h('span', { class: 'item__end' }, has ? h('span', { class: 'chip chip--warn' }, t('alert.label')) : null, icon('chev')))));
+  // one list for each operator: Aveirobus first, BusWay below
+  for (const ag of agencies()) {
+    const lines = S.net.lines.filter((l) => (l.ag || HOME) === ag);
+    if (!lines.length) continue;
+    root.append(h('h2', { class: 'listhead listhead--op' }, h('span', null, agencyName(ag)), h('span', { class: 'listhead__sub' }, t(ag === HOME ? 'lines.sub.home' : 'lines.sub.other'))));
+    const ul = h('ul', { class: 'list' });
+    for (const l of lines) {
+      const has = alerts.some((a) => (a.lines || []).includes(l.id));
+      ul.append(h('li', null, h('a', { class: 'item', href: '#/line/' + l.id },
+        badge(l.id),
+        h('span', { class: 'item__main' }, h('span', { class: 'item__title', lang: 'pt' }, l.name), l.valid_from ? h('span', { class: 'item__sub', style: { display: 'block' } }, t('lines.valid', { date: fmtDateLong(l.valid_from) })) : null),
+        h('span', { class: 'item__end' }, has ? h('span', { class: 'chip chip--warn' }, t('alert.label')) : null, icon('chev')))));
+    }
+    root.append(ul);
+    if (ag !== HOME) root.append(h('p', { class: 'sec small muted' }, t('lines.other.note', { op: agencyName(ag) })));
   }
-  root.append(ul);
   M.resetView();
   M.showNetwork(true);
 }
@@ -33,7 +40,8 @@ export function linesView(root) {
 export async function lineView(root, id, q) {
   const meta = S.lineMeta[id];
   if (!meta) { root.append(h('p', { class: 'empty' }, t('line.notfound'))); return; }
-  setTitle((meta.mode === 'ferry' ? '' : (t('nav.lines') + ' ')) + meta.short);
+  const ag = agencyOf(id), own = ag === HOME, op = S.net.agencies[ag] || {};
+  setTitle((meta.mode === 'ferry' ? '' : ((own ? '' : agencyName(ag) + ' ') + t('nav.lines') + ' ')) + meta.short);
   const data = await loadLine(id);
   const now = lisbonNow();
   let dirId = q.dir !== undefined && data.dirs.some((d) => String(d.id) === q.dir) ? parseInt(q.dir, 10) : data.dirs[0].id;
@@ -43,9 +51,11 @@ export async function lineView(root, id, q) {
   root.append(h('div', { class: 'sec', style: { paddingBottom: '0', borderBottom: '0' } }, h('a', { class: 'back', href: '#/lines' }, icon('back'), t('nav.lines'))));
   const head = h('div', { class: 'linehead', style: { '--c': meta.color } },
     h('div', { class: 'linehead__row' }, badge(id, true), h('div', null, h('h1', { class: 'linehead__name', lang: 'pt' }, meta.name),
+      own ? null : h('p', { class: 'sub' }, agencyName(ag)),
       meta.valid_from ? h('p', { class: 'sub' }, t('lines.valid', { date: fmtDateLong(meta.valid_from) })) : null)));
   root.append(head);
-  if (liveOn() && meta.mode !== 'ferry') {
+  if (!op.live) root.append(h('p', { class: 'livecount' }, t('line.nolive', { op: agencyName(ag) })));
+  if (liveOn() && op.live && meta.mode !== 'ferry') {
     const liveP = h('p', { class: 'livecount', hidden: true });
     const showLive = () => {
       const n = RT.vehicles.filter((v) => v.line === id).length;
@@ -57,7 +67,7 @@ export async function lineView(root, id, q) {
     setViewLive(showLive, false);
     root.append(liveP);
   }
-  for (const a of alertsForLine(id, now.date).concat(generalAlerts(now.date))) root.append(alertBox(a));
+  for (const a of alertsForLine(id, now.date).concat(own ? generalAlerts(now.date) : [])) root.append(alertBox(a));      // the notices are Aveirobus's
 
   const controls = h('div', { class: 'sec stack' });
   const body = h('div');
@@ -95,7 +105,7 @@ export async function lineView(root, id, q) {
     const byKey = new Map();
     for (const trip of dir.trips) {
       const svc = S.net.services[trip.s];
-      if (!svc || svc.group !== grp) continue;
+      if (!svc || svc.group !== grp || svc.start === svc.end) continue;      // a one-day timetable is shown by the planner and the stop pages, not here
       const key = trip.c || ('#' + cols.length);
       let col = byKey.get(key);
       if (!col) { col = { trips: [], key }; byKey.set(key, col); cols.push(col); }
@@ -145,7 +155,7 @@ export async function lineView(root, id, q) {
     dir.stops.forEach((sid, i) => {
       const s = S.net.stops[sid];
       if (!cols.some((c) => c.t[i] !== null)) return;         // never served on this day type
-      if (s.z && s.z !== zone) {
+      if (own && s.z && s.z !== zone) {
         zone = s.z;
         tbody.append(h('tr', { class: 'tt__zone' }, h('td', { class: 'tt__stop' }, zoneLabel(s.z)), h('td', { colspan: cols.length })));
       }
@@ -177,6 +187,15 @@ export async function lineView(root, id, q) {
       if (note) legend.append(h('li', null, h('b', null, noteMark[n] + ' '), noteText(n)));
     }
     if (dir.timed.includes(0)) legend.append(h('li', null, t('line.legend.est')));
+    if (!own) {
+      // what the other operator's data is, how far it goes, and the days with a timetable of their own
+      const ymd = (x) => (x && x.length === 8 ? x.slice(0, 4) + '-' + x.slice(4, 6) + '-' + x.slice(6, 8) : x);
+      legend.append(h('li', null, t('line.legend.other', { op: agencyName(ag), date: fmtDateLong(ymd((op.data || {}).version)) })));
+      const seasonal = [...used].concat(tableNote ? [tableNote] : []).some((n) => S.net.notes[n] && ['PE', 'FE'].includes(S.net.notes[n].bw));
+      if (seasonal && op.school_to) legend.append(h('li', null, t('line.legend.school', { op: agencyName(ag), date: fmtDateLong(ymd(op.school_to)) })));
+      const oneDay = [...new Set(dir.trips.map((x) => S.net.services[x.s]).filter((v) => v && v.start === v.end && ymd(v.start) >= now.date).map((v) => v.start))].sort();
+      if (oneDay.length) legend.append(h('li', null, t('line.legend.oneday', { dates: oneDay.map((d) => fmtDate(ymd(d))).join(', ') })));
+    }
     const on = cols.map((c) => c.trips.find((x) => x.x)).find(Boolean);
     if (on) {
       const next = data.dirs[on.x[1][0]];
@@ -186,7 +205,12 @@ export async function lineView(root, id, q) {
     if (cols.some((c) => c.t.includes(null))) legend.append(h('li', null, t('line.legend.dash')));
     if (anyUnc) legend.append(h('li', null, t('line.legend.uncertain')));
     if (closed.size) legend.append(h('li', null, t('line.legend.closed')));
-    const unclear = [...new Set(dir.stops.filter((sid) => S.net.stops[sid].zq).map((sid) => S.net.groups[S.net.stops[sid].g].n))];
+    const mapped = own ? [...new Set(dir.stops.filter((sid) => S.net.stops[sid].zt).map((sid) => S.net.groups[S.net.stops[sid].g].n))] : [];
+    if (mapped.length) {
+      const one = S.net.stops[dir.stops.find((sid) => S.net.stops[sid].zt)];
+      legend.append(h('li', null, t('line.legend.zonemap', { x: mapped.join(', '), a: one.z.slice(1), b: one.zt.slice(1), date: fmtMonth(S.net.zones && S.net.zones.map) })));
+    }
+    const unclear = !own ? [] : [...new Set(dir.stops.filter((sid) => S.net.stops[sid].zq).map((sid) => S.net.groups[S.net.stops[sid].g].n))];
     if (unclear.length) {
       const one = S.net.stops[dir.stops.find((sid) => S.net.stops[sid].zq)];
       legend.append(h('li', null, t('line.legend.zone', { x: unclear.join(', '), a: one.z.slice(1), b: one.zq.slice(1), date: fmtMonth(S.net.zones && S.net.zones.map) })));
@@ -198,12 +222,14 @@ export async function lineView(root, id, q) {
 
     const links = h('div', { class: 'sec stack small' });
     if (meta.mode === 'ferry') {
-      links.append(h('p', null, t('line.ferry.note') + ' ', h('a', { href: 'https://busway-cira.pt/', target: '_blank', rel: 'noopener' }, t('line.ferry.link'))));
+      const bus = S.net.lines.find((l) => l.ag && l.ag !== HOME && l.short === '36');
+      links.append(h('p', null, t('line.ferry.note') + ' ', bus ? h('a', { href: '#/line/' + bus.id }, t('line.ferry.link')) : h('a', { href: 'https://busway-cira.pt/', target: '_blank', rel: 'noopener' }, 'busway-cira.pt')));
       links.append(h('p', null, t('line.ferry.weather')));
     }
     if (meta.validity) links.append(h('p', { class: 'muted', lang: 'pt' }, meta.validity));
-    links.append(h('p', null, h('a', { class: 'solo', href: 'https://www.aveirobus.pt/', target: '_blank', rel: 'noopener' }, t('line.official'))));
-    links.append(h('p', null, h('a', { class: 'solo', href: 'https://www.aveirobus.pt/gama-tarifaria', target: '_blank', rel: 'noopener' }, t('line.fares'))));
+    links.append(h('p', null, h('a', { class: 'solo', href: '#/fares' }, t('line.fares'))));
+    if (own) links.append(h('p', null, h('a', { class: 'solo', href: 'https://www.aveirobus.pt/', target: '_blank', rel: 'noopener' }, t('line.official'))));
+    else links.append(h('p', null, h('a', { class: 'solo', href: op.url || 'https://busway-cira.pt/', target: '_blank', rel: 'noopener' }, t('line.official.other', { site: (op.url || '').replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, '') }))));
     frag.append(links);
     return frag;
   }

@@ -4,6 +4,7 @@ export const S = {
   net: null,        // data/network.json
   places: [],       // data/places.json
   alerts: [],       // data/alerts.json
+  fares: null,      // data/fares.json: the two operators' fare tables (null when the file is missing)
   lines: {},        // id -> data/lines/<id>.json (loaded on demand)
   lineMeta: {},     // id -> entry of net.lines
   stopByName: {},   // official name -> stop id
@@ -37,12 +38,15 @@ async function getJSON(url) {
 }
 
 export async function loadCore() {
-  const [net, places, alerts] = await Promise.all([
+  const [net, places, alerts, fares] = await Promise.all([
     getJSON('data/network.json'),
     getJSON('data/places.json').catch(() => ({ places: [] })),
     getJSON('data/alerts.json').catch(() => ({ alerts: [] })),
+    getJSON('data/fares.json').catch(() => null),
   ]);
   S.net = net;
+  S.fares = fares;
+  if (!net.agencies) net.agencies = { AVEIROBUS: { name: (net.agency || {}).name || 'Aveirobus', url: (net.agency || {}).url || '', live: 1 } };
   S.places = places.places || [];
   S.alerts = (alerts.alerts || []).filter((a) => a && a.id);
   for (const l of net.lines) S.lineMeta[l.id] = l;
@@ -65,6 +69,33 @@ export async function loadLine(id) {
 
 export async function loadAllLines() {
   await Promise.all(S.net.lines.map((l) => loadLine(l.id)));
+}
+
+// ---------------------------------------------------------------- operators
+// The site carries two operators. Aveirobus (city buses and the ferry) always comes first; BusWay (regional buses) second.
+// Each has its own tickets, and only Aveirobus has live bus positions.
+export const HOME = 'AVEIROBUS';
+export function agencyOf(lineId) { const m = S.lineMeta[lineId]; return (m && m.ag) || HOME; }
+export function agencies() { return Object.keys(S.net.agencies); }
+export function agencyName(id) { const a = S.net.agencies[id]; return a ? a.name : id; }
+// A stop's lines, grouped by operator in the site's order: [{ag, lines: [ids]}]. Takes one stop id or a list of them.
+export function linesByAgency(stopIds) {
+  const ids = [].concat(stopIds);
+  const out = [];
+  for (const ag of agencies()) {
+    const lines = S.net.lines.filter((l) => (l.ag || HOME) === ag && ids.some((sid) => S.net.stops[sid] && S.net.stops[sid].l.includes(l.id))).map((l) => l.id);
+    if (lines.length) out.push({ ag, lines });
+  }
+  return out;
+}
+// Is this a stop that only the second operator uses (no Aveirobus line, so no Aveirobus fare zone)?
+export function otherOnly(stop) { return !stop.z && !stop.l.some((id) => agencyOf(id) === HOME); }
+// What the planner and the stop pages should say about another operator's data on a date, or null:
+//  'school'  the data no longer says which school-period trips run on that date (some buses may be missing)
+export function dataCaveat(ag, dateStr) {
+  const a = S.net.agencies[ag];
+  if (!a || !a.school_to) return null;
+  return dateStr.replace(/-/g, '') > a.school_to ? 'school' : null;
 }
 
 // ---------------------------------------------------------------- geometry
@@ -187,11 +218,15 @@ export function fold(s) {
 // when something else was typed, so "Aveiro train station" finds what "train station" finds.
 const SMALL = new Set(['aveiro', 'de', 'da', 'do', 'das', 'dos', 'the', 'of', 'in', 'a', 'o', 'la', 'le', 'el', 'di', 'del', 'des', 'du', 'der', 'die', 'am', 'im', 'em', 'to', 'at']);
 const words = (s) => s.split(/[^a-z0-9]+/).filter(Boolean);
+// Words that stop names shorten. Typing the whole word still finds the stop: "São Jacinto" finds "S. Jacinto".
+const SHORT = { s: ['sao', 'santo', 'santa'], r: ['rua'], av: ['avenida'], dr: ['doutor'], qt: ['quinta'], sr: ['senhora', 'senhor'], n: ['nossa'], d: ['dom', 'dona'],
+  gen: ['general'], eng: ['engenheiro'], esc: ['escola'], cruz: ['cruzamento'], trav: ['travessa'], urb: ['urbanizacao'], rot: ['rotunda'] };
+const wordFits = (n, w) => n.startsWith(w) || (SHORT[n] !== undefined && SHORT[n].includes(w));
 function fit(query, qWords, name) {
   if (name === query) return 5;
   if (name.startsWith(query)) return 3;
   const nWords = words(name);
-  if (qWords.every((w) => nWords.some((n) => n.startsWith(w)))) return 2;
+  if (qWords.every((w) => nWords.some((n) => wordFits(n, w)))) return 2;
   if (qWords.every((w) => w.length >= 3 && name.includes(w))) return 1;
   return 0;
 }
@@ -209,6 +244,21 @@ export function matchScore(typed, names) {
     if (best === 5) break;
   }
   return best;
+}
+// Everything a stop pair can be found by: its name, the other name BusWay gives one of its stops, and the names and
+// search words filed for it in data/source/busway_stops.json ("Costa Nova" for Largo Arrais Ançã).
+export function groupNames(g) {
+  const out = [g.n];
+  for (const sid of g.stops) { const x = S.net.stops[sid]; if (x.bn) out.push(x.bn); if (x.ak) out.push(...x.ak); if (x.af) out.push(...x.af); }
+  return out;
+}
+// What a list shows under a stop outside the city network: the name it is better known by, then the street BusWay's data gives.
+export function groupWhere(g) {
+  const out = [];
+  for (const sid of g.stops) { const x = S.net.stops[sid]; for (const a of x.ak || []) if (!out.includes(a)) out.push(a); }
+  const d = g.stops.map((sid) => S.net.stops[sid].d).find(Boolean);
+  if (d) out.push(d);
+  return out.join(', ');
 }
 // Everything a place can be found by: its names in every language, its other names and short forms, its number or letter.
 export function placeScore(typed, p) {

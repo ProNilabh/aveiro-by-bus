@@ -5,6 +5,8 @@ Inputs (all in data/source/):
   lines.json            list of lines, colours
   lines/<id>.json       one transcription per timetable PDF (stops, tables, footnotes)
   calendar.json         feed window, public holidays, school terms
+  busway/               the BusWay lines that serve Aveiro, taken from BusWay's public data by import_busway.py;
+                        added by lib_busway.py as a second operator (optional)
   feed/                 what the site takes from the official GTFS export shared by the Câmara
                         (stop codes and positions, route lines, times at stops with no printed time);
                         written by import_feed.py, optional
@@ -21,7 +23,7 @@ Cell syntax in the tables:  "07:45"  a time;  "-"  no call;  a lower-case letter
 footnote (e = school days, j = until 30 June, q = school Wed/Fri, t = school Mon/Tue/Thu);
 a trailing "?" marks a cell that could not be read with certainty.
 
-Standard library only.   Usage: python3 scripts/build_gtfs.py [--no-feed]
+Standard library only.   Usage: python3 scripts/build_gtfs.py [--no-feed] [--no-busway]
 """
 import csv
 import datetime as dt
@@ -36,6 +38,7 @@ sys.path.insert(0, HERE)
 from lib_names import slug, split_side
 from lib_calendar import Calendar, GROUPS, NOTES, GROUP_NOTE, DAY_TYPES, service_id, encode_gtfs
 from lib_feed import Overlay
+import lib_busway
 
 ROOT = os.path.dirname(HERE)
 SRC = os.path.join(ROOT, 'data', 'source')
@@ -494,6 +497,12 @@ def build(overlay=None, quiet=False):
     by_name = {}
     for sid, st in stops.items():
         by_name.setdefault(st['name'], []).append(sid)
+    corrected = {}
+    zpath = os.path.join(SRC, 'zones.json')
+    if os.path.exists(zpath):
+        for c in json.load(open(zpath, encoding='utf-8')).get('corrected', []):
+            for nm in c['stops']:
+                corrected[nm] = c
     short = {entry['id']: entry['short_name'] for entry, _ in sources}
     stop_rows = []
     for sid in sorted(stops):
@@ -502,6 +511,13 @@ def build(overlay=None, quiet=False):
         zones = sorted(z for z in st['zones'] if z)
         if len(zones) > 1:
             problems.append('stop %r has more than one zone in the timetables: %s' % (name, zones))
+        printed = ''
+        if name in corrected:                                # the site's owner decided to follow the network map here (zones.json)
+            c = corrected.pop(name)
+            if zones != [c['timetable']]:
+                problems.append('data/source/zones.json corrects the zone of %r from %s, but the timetables give %s' % (name, c['timetable'], zones))
+            else:
+                printed, zones = c['timetable'], [c['zone']]
         base, side = split_side(name)
         # two different stops that carry the same official name are told apart by the lines that call there
         desc = ''
@@ -510,9 +526,11 @@ def build(overlay=None, quiet=False):
             desc = ('Linha ' if len(ls) == 1 else 'Linhas ') + ', '.join(short[l] for l in ls)
         p = st['pos']
         if p:
-            stop_rows.append([sid, st['code'], name, desc, round(p['lat'], 6), round(p['lon'], 6), '/'.join(zones), 0, side, p['src'], p['note']])
+            stop_rows.append([sid, st['code'], name, desc, round(p['lat'], 6), round(p['lon'], 6), '/'.join(zones), 0, side, p['src'], p['note'], printed])
         else:
-            stop_rows.append([sid, st['code'], name, desc, '', '', '/'.join(zones), 0, side, 'missing', ''])
+            stop_rows.append([sid, st['code'], name, desc, '', '', '/'.join(zones), 0, side, 'missing', '', printed])
+    for name in corrected:
+        problems.append('data/source/zones.json corrects the zone of %r, which is not a stop' % name)
 
     # ---- calendar
     cal_rows, cal_dates, cal_attr = [], [], []
@@ -698,6 +716,44 @@ def link_continuations(trips, cal, problems):
                 m['block'] = bid
 
 
+def add_busway(b):
+    """Add the BusWay lines (data/source/busway/) to the tables. -> what lib_busway decided, for the log."""
+    cal = b['cal']
+    av_stops, group_of, members = {}, {}, {}
+    for row in b['stop_rows']:
+        sid, name, desc, lat, lon = row[0], row[2], row[3], row[4], row[5]
+        pos = (float(lat), float(lon)) if lat != '' else None
+        av_stops[sid] = {'name': name, 'pos': pos}
+        base = split_side(name)[0] + (' (%s)' % desc if desc else '')        # the same pairing as build_site_data.py
+        gid = slug(base)
+        group_of[sid] = gid
+        members.setdefault(gid, [base, []])[1].append(pos)
+    groups = {}
+    for gid, (base, pts) in members.items():
+        pts = [q for q in pts if q]
+        groups[gid] = (base, (sum(q[0] for q in pts) / len(pts), sum(q[1] for q in pts) / len(pts)) if pts else None)
+    seqs = [[c['stop'] for c in t['calls']] for t in b['trips']]
+    national = {x: h for x, h in cal.holidays.items() if 'unicipal' not in h['pt']}     # BusWay is a regional operator: Aveiro's own holiday does not count
+    bw = lib_busway.build(av_stops, seqs, group_of, groups, (cal.start, cal.end), national)
+    clash = set(av_stops) & {r['stop_id'] for r in bw['stops']}
+    if clash:
+        b['problems'].append('BusWay stop ids clash with Aveirobus stop ids: %s' % sorted(clash))
+    for row in b['stop_rows']:
+        sh = bw['shared'].get(row[0])
+        row.extend(['', '', '', sh['code'] if sh else '', sh['name'] if sh else ''])
+    for r in bw['stops']:
+        b['stop_rows'].append([r['stop_id'], r['stop_code'], r['stop_name'], '', r['lat'], r['lon'], '', 0, r['side'], 'busway', '', '',
+                               r['group'], r['group_name'], r['locality'], '', ''])
+    b['routes'].extend(bw['routes'])
+    b['trip_rows'].extend(bw['trips'])
+    b['stop_time_rows'].extend(bw['stop_times'])
+    b['shape_rows'].extend(bw['shapes'])
+    b['calendar'].extend(bw['calendar'])
+    b['calendar_dates'].extend(bw['calendar_dates'])
+    b['calendar_attributes'].extend(bw['calendar_attributes'])
+    return bw
+
+
 def write_csv(name, header, rows):
     path = os.path.join(OUT, name)
     with open(path, 'w', newline='', encoding='utf-8') as f:
@@ -713,14 +769,20 @@ def main():
     overlay = Overlay(use='--no-feed' not in sys.argv[1:])
     b = build(overlay)
     cal = b['cal']
+    bw = add_busway(b) if lib_busway.present() and '--no-busway' not in sys.argv[1:] else None
+    if bw is None:
+        for row in b['stop_rows']:
+            row.extend(['', '', '', '', ''])
     ymd = lambda x: x.strftime('%Y%m%d')
     n = {}
     n['agency'] = write_csv('agency.txt', ['agency_id', 'agency_name', 'agency_url', 'agency_timezone', 'agency_lang', 'agency_phone'],
-                            [['AVEIROBUS', 'Aveirobus', 'https://www.aveirobus.pt/', 'Europe/Lisbon', 'pt', '+351 234 322 322']])
+                            [['AVEIROBUS', 'Aveirobus', 'https://www.aveirobus.pt/', 'Europe/Lisbon', 'pt', '+351 234 322 322']]
+                            + ([[lib_busway.AGENCY, lib_busway.AGENCY_NAME, lib_busway.AGENCY_URL, 'Europe/Lisbon', 'pt', '']] if bw else []))
     n['routes'] = write_csv('routes.txt', ['route_id', 'agency_id', 'route_short_name', 'route_long_name', 'route_type', 'route_color',
                                            'route_text_color', 'route_sort_order', 'route_url'], b['routes'])
     n['stops'] = write_csv('stops.txt', ['stop_id', 'stop_code', 'stop_name', 'stop_desc', 'stop_lat', 'stop_lon', 'zone_id', 'location_type',
-                                         'platform_code', 'position_source', 'position_note'], b['stop_rows'])
+                                         'platform_code', 'position_source', 'position_note', 'zone_timetable',
+                                         'stop_group', 'group_name', 'locality', 'alt_code', 'alt_name'], b['stop_rows'])
     n['trips'] = write_csv('trips.txt', ['route_id', 'service_id', 'trip_id', 'trip_headsign', 'direction_id', 'block_id', 'shape_id',
                                          'timetable_column', 'connects_with', 'continues_as'], b['trip_rows'])
     n['stop_times'] = write_csv('stop_times.txt', ['trip_id', 'arrival_time', 'departure_time', 'stop_id', 'stop_sequence', 'timepoint',
@@ -744,6 +806,17 @@ def main():
     print('  times: %s | stop positions: %s | official export: %s' % (how, src, 'used' if overlay.present else 'not used'))
     for p in b['problems']:
         print('  ! ' + p)
+    log_path = os.path.join(SRC, 'busway_log.json')
+    if bw:
+        with open(log_path, 'w', encoding='utf-8') as f:
+            json.dump(bw['log'], f, ensure_ascii=False, indent=1)
+            f.write('\n')
+        c = bw['log']['calendar']
+        print('  BusWay: %d lines, %d trips as %d day-type trips; %d of its %d stops are Aveirobus stops, %d are its own; public-holiday rule on %s'
+              % (len(bw['bw']['lines']), sum(len(l['trips']) for l in bw['bw']['lines']), len(bw['trips']), len(bw['same']), len(bw['bw']['stops']),
+                 len(bw['stops']), ', '.join(c['holiday_rule_days']) or 'no day'))
+    elif os.path.exists(log_path):
+        os.remove(log_path)
     # what the notices about special days changed, for the report
     sp = b['special']
     with open(os.path.join(SRC, 'special_days_log.json'), 'w', encoding='utf-8') as f:

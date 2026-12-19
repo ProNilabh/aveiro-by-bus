@@ -17,6 +17,7 @@ from lib_names import load_official, split_side
 from lib_calendar import Calendar, GROUPS, NOTES
 from lib_feed import Overlay
 from lib_geo import stops_off_route
+import lib_busway
 import build_gtfs as B
 
 ROOT = os.path.dirname(HERE)
@@ -32,9 +33,13 @@ def read(name):
 def main():
     sources = B.load_sources()
     official = set(load_official(os.path.join(SRC, 'official_stop_names.txt')))
-    stops = read('stops.txt')
-    trips = read('trips.txt')
-    stop_times = read('stop_times.txt')
+    all_stops, all_trips, all_stop_times = read('stops.txt'), read('trips.txt'), read('stop_times.txt')
+    # Sections 1 to 6 are about the Aveirobus timetables. BusWay, the second operator, has section 7.
+    own_routes = {r['route_id'] for r in read('routes.txt') if (r.get('agency_id') or 'AVEIROBUS') == 'AVEIROBUS'}
+    stops = [x for x in all_stops if x.get('position_source') != 'busway']
+    trips = [x for x in all_trips if x['route_id'] in own_routes]
+    own_ids = {x['trip_id'] for x in trips}
+    stop_times = [x for x in all_stop_times if x['trip_id'] in own_ids]
     log_path = os.path.join(SRC, 'placement_log.json')
     plog = json.load(open(log_path, encoding='utf-8')) if os.path.exists(log_path) else {}
     cal = Calendar()
@@ -60,9 +65,15 @@ def main():
         w('Source of truth: the Aveirobus timetable PDFs for lines, stop order, times, day types and validity dates; '
           '`official_stop_names.txt` for spellings; OpenStreetMap only for positions and road shapes.')
     w('')
+    if lib_busway.present():
+        w('The site also carries the BusWay lines that serve Aveiro. They are not read from PDFs: every BusWay stop and time comes unchanged from '
+          'BusWay\'s own public timetable data (section 7). Fares come from the two operators\' fare tables (section 8).')
+        w('')
 
     # ------------------------------------------------------------------ summary
     w('## Lines on the site')
+    w('')
+    w('Aveirobus (the BusWay lines are listed in section 7):')
     w('')
     w('| Line | PDF | Read from | Valid from (as printed) | Directions | Stops | Tables | Columns | Trips in GTFS | Uncertain cells |')
     w('|---|---|---|---|---|---|---|---|---|---|')
@@ -444,6 +455,8 @@ def main():
 
     if overlay.present:
         export_section(w, overlay, sources, stops, trips, stop_times)
+    busway_section(w, cal, all_stops, all_trips, all_stop_times)
+    fares_section(w)
 
     path = os.path.join(ROOT, 'data', 'REPORT.md')
     with open(path, 'w', encoding='utf-8') as f:
@@ -464,8 +477,9 @@ def zones_section(w):
     nm = notes.get('network_map', {})
     w('### 4.7 Fare zones')
     w('')
-    w('Every stop has the zone printed on the stop diagram of its line timetable (the Z1/Z2 markers; ZF for the ferry): %d stops in Zone 1, '
-      '%d in Zone 2 and %d on the ferry. No stop has two different zones in two timetables.' % (count('Z1'), count('Z2'), count('ZF')))
+    w('Every Aveirobus stop has a zone, taken from the stop diagram of its line timetable (the Z1/Z2 markers; ZF for the ferry): %d stops in Zone 1, '
+      '%d in Zone 2 and %d on the ferry. No stop has two different zones in two timetables. The %d stops that only BusWay uses have no zone: '
+      'BusWay\'s fare table has none.' % (count('Z1'), count('Z2'), count('ZF'), count('')))
     w('')
     w('The places where a line passes from one zone to the other were compared with the official network map (`%s`, "%s"), '
       'which shades the Zone 1 area. Checked by eye on %s:' % (nm.get('file', ''), nm.get('edition', ''), nm.get('checked', '')))
@@ -484,6 +498,16 @@ def zones_section(w):
         if c.get('note'):
             w('Line %s: %s' % (c['line'], c['note']))
             w('')
+    co = notes.get('corrected', [])
+    if co:
+        w('Stops whose zone the site takes **from the network map instead of the timetable**. The transcription of the timetable is left as printed; '
+          'the build puts the map\'s zone in the site data and in GTFS (`zone_id`) and keeps the printed one beside it (`zone_timetable`). '
+          'The stop page and the legend of the line say which document says what.')
+        w('')
+        for c in co:
+            w('- %s: Zone %s in the line %s timetable, Zone %s on the network map, which the site follows since %s. %s' % (
+                ', '.join(c['stops']), c['timetable'][1:], c['line'], c['zone'][1:], c.get('decided', ''), c.get('why', '')))
+        w('')
     un = notes.get('unclear', [])
     if un:
         w('Stops whose zone is therefore **not clear**. The site keeps the timetable\'s zone in the data and in GTFS, '
@@ -684,6 +708,179 @@ def export_section(w, overlay, sources, stops, trips, stop_times):
         for x in far:
             w('| %s | %s | %d m | %s |' % (x['name'], ', '.join(x['lines']), x['m'], 'order' if x['old_src'] == 'osm:order' else 'name'))
         w('')
+
+
+
+def busway_section(w, cal, stops, trips, stop_times):
+    """Section 7: the second operator. What its data is, what was decided when adding it, and everything that did not match."""
+    log_path = os.path.join(SRC, 'busway_log.json')
+    if not lib_busway.present() or not os.path.exists(log_path):
+        return
+    bw = lib_busway.load()
+    log = json.load(open(log_path, encoding='utf-8'))
+    cfg = json.load(open(os.path.join(SRC, 'busway_lines.json'), encoding='utf-8'))
+    ymd = lambda x: '%s-%s-%s' % (x[:4], x[4:6], x[6:8]) if len(x) == 8 else x
+    feed, c = log['feed'], log['feed']['counts']
+    w('## 7. BusWay')
+    w('')
+    w('BusWay (Busway-CirAveiro, S.A.) runs the regional buses of the Região de Aveiro. On 19 December 2026 the Câmara Municipal de Aveiro asked for every '
+      'BusWay line with origin or destination in Aveiro to be on the site, and gave the address of BusWay\'s public timetable data: `%s`.' % feed['source'])
+    w('')
+    w('- The data: GTFS, version %s (its own `feed_version`), valid %s to %s as a whole. Read on %s by `scripts/import_busway.py`.' % (
+        ymd(feed['feed']['version']), ymd(feed['feed']['start']), ymd(feed['feed']['end']), feed['imported']))
+    w('- What is kept: the %d lines of BusWay\'s own "Aveiro" timetable booklet. %s' % (c['lines'], cfg.get('lines_note', '')))
+    w('- %d trips, %d calls at %d stops, %d services, %d route lines. Nothing is filled in or worked out: where a trip has a time in the data, the site has that time.' % (
+        c['trips'], c['calls'], c['stops'], c['services'], c['route_lines']))
+    w('- Route lines are thinned from %d points to %d (a point within 2.5 m of the line between its neighbours is dropped). No stop and no time depends on them.' % (
+        c['route_points_in_the_file'], c['route_points_kept']))
+    w('- The raw file is not in the repository; `data/source/busway/` holds what the import took from it.')
+    w('')
+    w('### 7.1 Lines')
+    w('')
+    w('| Line | Name in the data | Trips in the data | Stop orders | Stops | Day types on the site |')
+    w('|---|---|---|---|---|---|')
+    attr = {r['service_id']: r for r in read('calendar_attributes.txt')}
+    for line in bw['lines']:
+        rid = 'bw' + line['id']
+        groups = sorted({attr[t['service_id']]['service_group'] for t in trips if t['route_id'] == rid})
+        w('| %s | %s | %d | %d | %d | %s |' % (line['short'], line['name'], len(line['trips']), len(line['patterns']), len({x for p in line['patterns'] for x in p['stops']}),
+                                             ', '.join(lib_busway.GROUPS[g]['en'] for g in groups)))
+    w('')
+    w('A direction of a BusWay line can have several stop orders (short workings, school trips, branches). The line page shows one table per direction and day type '
+      'that contains every order; a trip that does not call somewhere shows "–". Each direction is named after the two ends of its longest trip; '
+      'the planner and the stop pages say where each trip itself ends. BusWay\'s own destination texts (`trip_headsign`) are abbreviations for the bus display '
+      '("P CIÊNCIA INOV", "G NZRÉ SECUN") and are not used.')
+    w('')
+    w('### 7.2 Stops shared with Aveirobus')
+    w('')
+    same, near = log['same'], log['near']
+    w('BusWay and Aveirobus buses use the same poles inside Aveiro, but each operator has its own list of stops. %d of the %d BusWay stops were made the same stop '
+      'as an Aveirobus stop; the other %d are stops of their own. The rule (`scripts/lib_busway.py`): two stops are the same when they lie within %d m of each other '
+      'and buses of both operators pass them in the same direction, so that the two sides of a road are never mixed up; up to %d m when they also have the same name '
+      'and the same side letter. Each stop is used once. `data/source/busway_stops.json` holds decisions taken by hand.' % (
+          len(same), c['stops'], log['own_stops'], lib_busway.SAME_M, lib_busway.NAME_M))
+    w('')
+    far = [r for r in same if r['m'] > 20]
+    named = [r for r in same if lib_busway.names_differ(r['bw_name'], r['name'])]
+    w('Of the %d shared stops, %d are within 10 m, %d within 20 m. Farther apart than 20 m:' % (len(same), sum(1 for r in same if r['m'] <= 10), sum(1 for r in same if r['m'] <= 20)))
+    w('')
+    w('| BusWay stop | Aveirobus stop | Apart | Direction of travel |')
+    w('|---|---|---|---|')
+    for r in sorted(far, key=lambda r: -r['m']):
+        w('| %s (%s) | %s | %d m | %s |' % (r['bw_name'], r['bw'], r['name'], r['m'], r['how'] + (', %d° apart' % r['turn'] if r.get('turn') is not None else '')))
+    w('')
+    w('Shared stops that the two operators **name differently** (the site shows the Aveirobus name and, on the stop page, BusWay\'s):')
+    w('')
+    for r in named:
+        w('- BusWay "%s" (%s) is Aveirobus "%s": %.0f m apart, %s.' % (r['bw_name'], r['bw'], r['name'], r['m'], r['how']))
+    w('')
+    w('In two places (João Padeiro, Esgueira - Luciano de Castro) the operators use the letters A and B the other way round: the BusWay stop on one side of the road '
+      'is the Aveirobus stop on that same side, with the other letter.')
+    w('')
+    if near:
+        w('BusWay stops **left on their own** although an Aveirobus stop is within 60 m:')
+        w('')
+        w('| BusWay stop | Nearest Aveirobus stop | Apart | Why not the same |')
+        w('|---|---|---|---|')
+        for r in near:
+            w('| %s (%s) | %s | %d m | %s |' % (r['bw_name'], r['bw'], r['name'], r['m'], r['why']))
+        w('')
+        w('Most of these are the other side of the road at a place where Aveirobus stops on one side only; they are filed under the same stop pair, so the stop page shows both.')
+        w('')
+    ov = lib_busway.overrides()
+    for x in ov.get('different', []):
+        if isinstance(x, dict):
+            w('By hand: %s (%s) stays a stop of its own. %s' % (x.get('name', ''), x['stop'], x.get('why', '')))
+            w('')
+    if ov.get('also_called'):
+        w('Other names, added by hand so that people find the stop by the name of the place. They are shown under the stop\'s name and searched; BusWay\'s stop list itself has no town or place for a stop, only a street.')
+        w('')
+        for x in ov['also_called']:
+            w('- **%s** (%s): also %s. %s%s' % (x.get('name', ''), x['stop'], ', '.join('"%s"' % n for n in x['names']), x.get('why', ''),
+                                              (' Words that find it without being shown: %s.' % ', '.join(x['find'])) if x.get('find') else ''))
+        w('')
+    w('### 7.3 Days')
+    w('')
+    w('BusWay\'s services become three day types, the columns of its timetable booklet: weekdays except public holidays, Saturdays, Sundays and public holidays. '
+      'A service that runs on several of them is entered once under each. The season codes of the booklet\'s legend become footnotes: '
+      + '; '.join('%s = %s' % (k, v['pt']) for k, v in lib_busway.SEASONS.items() if v and k != 'F') + '. A = all year.')
+    w('')
+    w('| Service in the data | Days (Mon to Sun) | From | To | Dates removed | On the site |')
+    w('|---|---|---|---|---|---|')
+    dropped = set(log['calendar'].get('dropped_services', []))
+    for sid in sorted(bw['calendar']):
+        v = bw['calendar'][sid]
+        site = 'not used: a one-day timetable before the site\'s data starts' if sid in dropped else ', '.join(sorted(k for k in attr if k.startswith('BW.%s.' % sid)))
+        w('| %s | %s | %s | %s | %d | %s |' % (sid, ''.join(str(x) for x in v['days']), ymd(v['start']), ymd(v['end']), len(v['removed']), site))
+    w('')
+    cinfo = log['calendar']
+    hol = {x.strftime('%Y%m%d'): h['pt'] for x, h in cal.holidays.items()}
+    w('**Public holidays.** The booklet runs the column "Domingos e Feriados" on public holidays, and the data does the same: it has a one-day service for each holiday it covers '
+      '(%s), and on each line that service is exactly the Sunday timetable (`scripts/validate.py`, check 15). For the national public holidays inside the site\'s dates that the data has no entry for, '
+      'the site applies the same rule: the Sunday and public-holiday services run, weekday and Saturday services do not. Those days: %s. '
+      'Aveiro\'s municipal holiday (12 May) is not treated as a BusWay holiday: BusWay is a regional operator and its data says nothing about it.' % (
+          ', '.join(ymd(d) for d in cinfo['covered_days'] if d in hol) or 'none',
+          ', '.join('%s (%s)' % (ymd(d), hol.get(d, '')) for d in cinfo['holiday_rule_days']) or 'none'))
+    w('')
+    w('**School period.** The services of the school period (PE) and of the school holidays (FE) have dates in the data until %s only. After that day the site still shows the all-year trips '
+      'and says, on trip plans and stop pages, that school-period buses may be missing. Download the current file and run `scripts/import_busway.py` before then.' % ymd(cinfo['school_to']))
+    w('')
+    w('### 7.4 Things to know')
+    w('')
+    w('- **Times are indicative.** BusWay\'s booklet (%s, in force %s) says: "%s". The line pages say so.' % (
+        cfg.get('booklet', {}).get('model', ''), cfg.get('booklet', {}).get('in_force', ''), cfg.get('booklet', {}).get('times_note', '')))
+    w('- **The data is newer than the booklet** (version %s against %s). The site follows the data; the booklet was used to choose the lines and to read the legend.' % (
+        ymd(feed['feed']['version']), cfg.get('booklet', {}).get('in_force', '')))
+    empty = [line['short'] for line in bw['lines'] if not any(cal.start.strftime('%Y%m%d') <= bw['calendar'][t['s']]['end'] for t in line['trips'])]
+    if empty:
+        w('- **Line %s has no trip inside the site\'s dates**: all its services ended before %s (a summer line). Its page shows the timetable the data has, with the season as a footnote; the planner does not use it.' % (
+            ', '.join(empty), cal.start))
+    w('- **No live positions.** The live feed the site reads is Aveirobus\'s. BusWay buses are shown by timetable only, and the pages say so.')
+    w('- **Fares in the data.** The file also has fares (`fare_attributes.txt`: ten prices from 1,50 € to 5,00 €, by pairs of stops). They do not agree with BusWay\'s fare table of 1 July 2026, '
+      'which prints one on-board fare of 2,00 €. The site uses the fare table only (section 8).')
+    off = stops_off_route(stops, trips, stop_times, read('shapes.txt'))
+    seen = {}
+    for rid, did, name, metres in off:
+        if rid.startswith('bw'):
+            seen.setdefault((name, metres), set()).add(rid[2:])
+    if seen:
+        w('- **Stops more than 25 m from the route line** of a BusWay line that calls there (the stop is drawn where the stop list puts it): '
+          + '; '.join('%s, %d m (line %s)' % (k[0], k[1], ', '.join(sorted(v, key=int))) for k, v in sorted(seen.items(), key=lambda kv: -kv[0][1])) + '.')
+    w('')
+
+
+def fares_section(w):
+    """Section 8: where the fares come from and what was left out."""
+    path = os.path.join(SRC, 'fares.json')
+    if not os.path.exists(path):
+        return
+    F = json.load(open(path, encoding='utf-8'))
+    w('## 8. Fares')
+    w('')
+    w('Copied by hand into `data/source/fares.json` from the two operators\' fare tables, and read against them twice:')
+    w('')
+    for op, name in (('aveirobus', 'Aveirobus'), ('busway', 'BusWay')):
+        d = F[op]['doc']
+        n = len(F[op].get('tickets', [])) + len(F[op].get('passes', [])) + len((F[op].get('combined') or {}).get('tickets', []))
+        w('- **%s**: "%s", %s (`%s`, %s). %d products copied, checked on %s.' % (name, d['title'], d['in_force_text'], d['file'], d['url'], n, d['checked']))
+    w('')
+    w('What the site does with them: the Fares page shows the tables; under a planned trip, the fare box adds up the tickets bought from the driver, says which Aveirobus zone a pre-bought ticket or a pass '
+      'needs (Zone 2 when the ride starts or ends at a Zone 2 stop, Zone 1 otherwise), and names the combined ticket for BusWay line 36 with the ferry. Nothing else is worked out.')
+    w('')
+    w('What the tables do not say, and the site therefore does not say either:')
+    w('')
+    w('- Whether one Aveirobus ticket covers a change of bus. The table says the driver\'s ticket is "válido para uma viagem em qualquer percurso da rede". The fare box counts one ticket for each bus and says why.')
+    w('- A fare for children under 4 on Aveirobus, or under 5 on BusWay.')
+    w('- That a Zone 2 return or 10-trip ticket is valid on the whole city network. The table says it of the monthly pass ("Se escolher a zona 2 pode viajar em toda a rede urbana") and prices those tickets by zone without saying more. The site reads the tickets the same way as the pass, and says so on the Fares page.')
+    w('- Whether the reduced return ticket for line 36 with the ferry is for residents only: BusWay\'s table says so, the Aveirobus table does not. The fare box quotes BusWay\'s wording.')
+    w('')
+    w('Left out on purpose:')
+    w('')
+    w('- %s' % F['aveirobus'].get('_not_copied', ''))
+    w('- %s' % F['busway'].get('_not_copied', ''))
+    w('')
+    w('The traveller\'s age, asked in the fare box for the reduced fares, is kept in the page\'s memory only. It is not stored on the device and is gone when the page is reloaded.')
+    w('')
 
 
 if __name__ == '__main__':

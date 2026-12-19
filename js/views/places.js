@@ -1,13 +1,13 @@
-// Campus buildings and key places, each with its nearest stops and walking times.
+// Campus buildings and key places: one row of the combined list (views/stops.js) and the place page with its nearest stops.
 import { t, getLang } from '../i18n.js';
-import { S, fold, groupsNear, placeScore, placeName } from '../store.js';
+import { S, groupsNear, placeName } from '../store.js';
 import { h, icon, gmapsUrl, setTitle } from '../ui.js';
 import { planHash, placeLabel } from './plan.js';
 import * as M from '../mapview.js';
 
 function nearOf(p) { return p.near && p.near.length ? p.near : (p.lat !== undefined ? groupsNear(p.lat, p.lon, 2) : []); }
 
-function row(p) {
+export function placeRow(p) {
   const near = nearOf(p)[0];
   const lang = getLang() === 'pt' ? 'en' : getLang();            // the second line: this page's language, or English on the Portuguese page
   const other = placeName(p, lang);
@@ -22,34 +22,11 @@ function row(p) {
     h('span', { class: 'item__end' }, icon('chev'))));
 }
 
-export function placesView(root) {
-  setTitle(t('places.title'));
-  const input = h('input', { class: 'input', type: 'search', placeholder: t('places.search'), autocomplete: 'off', 'aria-label': t('places.search') });
-  root.append(h('div', { class: 'sec stack' }, h('h1', { class: 'h1' }, t('places.title')), input));
-  const out = h('div');
-  root.append(out);
-  function draw() {
-    out.textContent = '';
-    const f = fold(input.value.trim());
-    const hit = S.places.map((p) => ({ p, s: !f ? 1 : Math.max(placeScore(input.value, p), fold(p.note_pt || '').includes(f) || fold(p.note_en || '').includes(f) ? 1 : 0) })).filter((x) => x.s > 0)
-      .sort((a, b) => b.s - a.s).map((x) => x.p);
-    const key = hit.filter((p) => p.kind !== 'campus'), campus = hit.filter((p) => p.kind === 'campus');
-    if (key.length) out.append(h('h2', { class: 'listhead' }, t('places.key')), h('ul', { class: 'list' }, key.map(row)));
-    if (campus.length) out.append(h('h2', { class: 'listhead' }, t('places.campus')), h('ul', { class: 'list' }, campus.map(row)));
-    if (!hit.length) out.append(h('p', { class: 'empty' }, t('places.none')));
-    if (!f && !S.places.some((p) => p.kind === 'campus')) out.append(h('p', { class: 'empty' }, t('places.soon')));
-  }
-  input.addEventListener('input', draw);
-  draw();
-  M.resetView();
-  M.showNetwork(true);
-}
-
 export function placeView(root, id) {
   const p = S.places.find((x) => x.id === id);
   if (!p) { root.append(h('p', { class: 'empty' }, t('places.notfound'))); return; }
   setTitle(placeLabel(p));
-  root.append(h('div', { class: 'sec', style: { paddingBottom: '0', borderBottom: '0' } }, h('a', { class: 'back', href: '#/places' }, icon('back'), t('places.title'))));
+  root.append(h('div', { class: 'sec', style: { paddingBottom: '0', borderBottom: '0' } }, h('a', { class: 'back', href: '#/stops?v=places' }, icon('back'), t('stops.title'))));
   const lang2 = getLang() === 'pt' ? 'en' : getLang();
   const other = placeName(p, lang2);
   const en = other && other !== p.name_pt;

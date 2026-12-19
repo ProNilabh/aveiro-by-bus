@@ -2,11 +2,15 @@
 
 Generated 2026-12-19 by `scripts/make_report.py`. It lists every correction made while reading the official timetables, every cell that could not be read with certainty, every stop placed by an approximation rule, and everything that did not match.
 
-Release 0.6.0 (2026-12-19).
+Release 0.7.0 (2026-12-19).
 
 Which source decides what: the Aveirobus timetable PDFs for lines, times, day types and validity dates, always; `official_stop_names.txt` for spellings; the operator's GTFS export shared by the Câmara Municipal de Aveiro (section 6) for which stop of a pair a line calls at, stop positions, route lines and times at stops with no printed time; OpenStreetMap for the map, the campus, and the few stops and routes the export does not have.
 
+The site also carries the BusWay lines that serve Aveiro. They are not read from PDFs: every BusWay stop and time comes unchanged from BusWay's own public timetable data (section 7). Fares come from the two operators' fare tables (section 8).
+
 ## Lines on the site
+
+Aveirobus (the BusWay lines are listed in section 7):
 
 | Line | PDF | Read from | Valid from (as printed) | Directions | Stops | Tables | Columns | Trips in GTFS | Uncertain cells |
 |---|---|---|---|---|---|---|---|---|---|
@@ -352,7 +356,7 @@ All other campus entries match an OpenStreetMap building by its number, letter o
 
 ### 4.7 Fare zones
 
-Every stop has the zone printed on the stop diagram of its line timetable (the Z1/Z2 markers; ZF for the ferry): 294 stops in Zone 1, 253 in Zone 2 and 2 on the ferry. No stop has two different zones in two timetables.
+Every Aveirobus stop has a zone, taken from the stop diagram of its line timetable (the Z1/Z2 markers; ZF for the ferry): 290 stops in Zone 1, 257 in Zone 2 and 2 on the ferry. No stop has two different zones in two timetables. The 681 stops that only BusWay uses have no zone: BusWay's fare table has none.
 
 The places where a line passes from one zone to the other were compared with the official network map (`aveirobus_media_21.pdf`, "1.ª edição de outubro de 2026. Em vigor a partir de novembro de 2026."), which shades the Zone 1 area. Checked by eye on 2026-12-18:
 
@@ -360,19 +364,19 @@ The places where a line passes from one zone to the other were compared with the
 |---|---|---|---|
 | 1 | Escolas de Póvoa do Paço | Largo da Fonte | same place |
 | 2 | 109 / Depósito de Cacia | Estradas de Portugal | same place |
-| 3 | Taboeira | R. Vale do Covo | **differs**: between R. Fontainhas / Serviços Urbanos CMA (Zone 2) and Zona Industrial 4 (Zone 1) |
+| 3 | R. Fontainhas / Serviços Urbanos CMA | Zona Industrial 4 | same place |
 | 4 | Azurva (Pontão A17) | Urbi-Vouga / Alagoas | same place |
 | 6 | R. dos Campinhos Norte | Escolas Solposto | same place |
 | 8 | Cruz Alta | Junta de Freguesia de São Bernardo | same place |
 | 10 | Coimbrão | Centro de Saúde Aradas | same place |
 
-Line 3: The network map labels the Zona Industrial stops as one, 'Zona Industrial'. It draws R. Fontaínhas, R. Vale do Covo, Taboeira and Capela de S. Pedro outside the shaded Zone 1 area; the Line 3 timetable (1.ª edição de junho de 2025) puts the zone marker between Taboeira and R. Vale do Covo, in both directions.
+Line 3: The network map labels the Zona Industrial stops as one, 'Zona Industrial', inside the shaded Zone 1 area, and draws R. Fontaínhas / Serv. Urb. CMA, R. Vale do Covo, Taboeira and Capela de S. Pedro outside it, next to its 'ZONA 2 / ZONA 1' label. The Line 3 timetable (1.ª edição de junho de 2025) puts the zone marker one stop pair further out, between Taboeira and R. Vale do Covo, in both directions. The site follows the map here: see `corrected`.
 
-Stops whose zone is therefore **not clear**. The site keeps the timetable's zone in the data and in GTFS, shows these stops as "Zone 1 or 2" with the reason, draws them in grey on the map and leaves them out of the dotted line below. To be confirmed with Aveirobus:
+Stops whose zone the site takes **from the network map instead of the timetable**. The transcription of the timetable is left as printed; the build puts the map's zone in the site data and in GTFS (`zone_id`) and keeps the printed one beside it (`zone_timetable`). The stop page and the legend of the line say which document says what.
 
-- R. Fontainhas / Serviços Urbanos CMA A, R. Fontainhas / Serviços Urbanos CMA B, R. Vale do Covo A, R. Vale do Covo B: Zone 1 in the line 3 timetable, Zone 2 on the network map.
+- R. Fontainhas / Serviços Urbanos CMA A, R. Fontainhas / Serviços Urbanos CMA B, R. Vale do Covo A, R. Vale do Covo B: Zone 1 in the line 3 timetable, Zone 2 on the network map, which the site follows since 2026-12-19. The network map (the newer of the two documents, in force from November 2026) draws both stops in Zone 2. Decided by the site's owner on 19 December 2026 after sending the map again; the two stops were shown as 'Zone 1 or 2' in version 0.6.0.
 
-**The dotted line on the map** between Zone 1 and Zone 2 is not an official boundary. Aveirobus publishes no map of the zones with real coordinates (its network map is a diagram), so the line is worked out from the stops by `scripts/lib_zones.py`: it runs halfway between the nearest Zone 1 stop and the nearest Zone 2 stop, so that every stop is on its own side. It is drawn only where both zones have a stop within 1200 m, and its corners are rounded over 40 m. Length: 19.6 km in 1 piece(s). `scripts/validate.py` (check 14) works it out again and checks that it passes between every Zone 1 and Zone 2 stop less than 1 km apart.
+**The dotted line on the map** between Zone 1 and Zone 2 is not an official boundary. Aveirobus publishes no map of the zones with real coordinates (its network map is a diagram), so the line is worked out from the stops by `scripts/lib_zones.py`: it runs halfway between the nearest Zone 1 stop and the nearest Zone 2 stop, so that every stop is on its own side. It is drawn only where both zones have a stop within 1200 m, and its corners are rounded over 40 m. Length: 19.4 km in 1 piece(s). `scripts/validate.py` (check 14) works it out again and checks that it passes between every Zone 1 and Zone 2 stop less than 1 km apart.
 
 ## 5. Day types and the calendar
 
@@ -654,4 +658,156 @@ OpenStreetMap stop points more than 50 m from the official position of the stop 
 | Cemitério de Taboeira A | 3 | 51 m | name |
 | R. J. F. Casal 1 B | 3 | 51 m | order |
 | Alaguela B | 4 | 51 m | name |
+
+## 7. BusWay
+
+BusWay (Busway-CirAveiro, S.A.) runs the regional buses of the Região de Aveiro. On 19 December 2026 the Câmara Municipal de Aveiro asked for every BusWay line with origin or destination in Aveiro to be on the site, and gave the address of BusWay's public timetable data: `https://gtfs.itbusway.eu/GTFS_CIRA.zip`.
+
+- The data: GTFS, version 2026-10-20 (its own `feed_version`), valid 2023-08-15 to 2027-09-30 as a whole. Read on 2026-12-19 by `scripts/import_busway.py`.
+- What is kept: the 12 lines of BusWay's own "Aveiro" timetable booklet. The twelve lines of BusWay's own 'Aveiro' timetable booklet (Linhas Intermunicipais e Inter-regionais). Checked against the data on 19 December 2026: they are exactly the BusWay lines with a stop in Aveiro; no other line in the file comes within 200 m of an Aveirobus stop.
+- 689 trips, 23286 calls at 807 stops, 18 services, 90 route lines. Nothing is filled in or worked out: where a trip has a time in the data, the site has that time.
+- Route lines are thinned from 272369 points to 25556 (a point within 2.5 m of the line between its neighbours is dropped). No stop and no time depends on them.
+- The raw file is not in the repository; `data/source/busway/` holds what the import took from it.
+
+### 7.1 Lines
+
+| Line | Name in the data | Trips in the data | Stop orders | Stops | Day types on the site |
+|---|---|---|---|---|---|
+| 16 | Aveiro - Oliveira de Azeméis | 86 | 11 | 115 | Saturdays, Sundays and public holidays, Weekdays (except public holidays) |
+| 17 | Aveiro - Vale de Cambra | 31 | 10 | 150 | Weekdays (except public holidays) |
+| 18 | Aveiro - Figueira da Foz | 156 | 11 | 108 | Saturdays, Sundays and public holidays, Weekdays (except public holidays) |
+| 19 | Aveiro - Cantanhede | 55 | 4 | 129 | Saturdays, Weekdays (except public holidays) |
+| 20 | Aveiro - Praia de Mira | 23 | 7 | 115 | Weekdays (except public holidays) |
+| 25 | Ovar - São Jacinto | 20 | 3 | 82 | Saturdays, Sundays and public holidays, Weekdays (except public holidays) |
+| 32 | Sever do Vouga - Aveiro | 8 | 2 | 37 | Weekdays (except public holidays) |
+| 33 | Aveiro - Ovar (p/ Válega) | 41 | 16 | 132 | Weekdays (except public holidays) |
+| 34 | Aveiro - Ílhavo | 14 | 5 | 37 | Weekdays (except public holidays) |
+| 35 | Aveiro - Praia da Barra | 34 | 4 | 24 | Saturdays, Sundays and public holidays, Weekdays (except public holidays) |
+| 36 | Aveiro - Costa Nova | 207 | 11 | 68 | Saturdays, Sundays and public holidays, Weekdays (except public holidays) |
+| 37 | Sever do Vouga - Aveiro | 14 | 6 | 145 | Weekdays (except public holidays) |
+
+A direction of a BusWay line can have several stop orders (short workings, school trips, branches). The line page shows one table per direction and day type that contains every order; a trip that does not call somewhere shows "–". Each direction is named after the two ends of its longest trip; the planner and the stop pages say where each trip itself ends. BusWay's own destination texts (`trip_headsign`) are abbreviations for the bus display ("P CIÊNCIA INOV", "G NZRÉ SECUN") and are not used.
+
+### 7.2 Stops shared with Aveirobus
+
+BusWay and Aveirobus buses use the same poles inside Aveiro, but each operator has its own list of stops. 126 of the 807 BusWay stops were made the same stop as an Aveirobus stop; the other 681 are stops of their own. The rule (`scripts/lib_busway.py`): two stops are the same when they lie within 35 m of each other and buses of both operators pass them in the same direction, so that the two sides of a road are never mixed up; up to 70 m when they also have the same name and the same side letter. Each stop is used once. `data/source/busway_stops.json` holds decisions taken by hand.
+
+Of the 126 shared stops, 80 are within 10 m, 115 within 20 m. Farther apart than 20 m:
+
+| BusWay stop | Aveirobus stop | Apart | Direction of travel |
+|---|---|---|---|
+| 109 - Sacobão B (10284) | 109 / Sacobão B | 38 m | same direction, 1° apart |
+| Av. Dr. Lourenço Peixinho - CTT A (10212) | Av. Dr. Lourenço Peixinho - CTT A | 37 m | same direction, 2° apart |
+| Viaduto de Esgueira B (10215) | Viaduto de Esgueira B | 33 m | same direction, 1° apart |
+| Av. Dr. Mário Sacramento - Centro Saude B (11010) | Av. Dr. Mário Sacramento - Centro Saúde B | 26 m | same direction, 0° apart |
+| 109 - Sacobão A (15027) | 109 / Sacobão A | 26 m | same direction, 0° apart |
+| Benfeitas B (15313) | Benfeitas B | 25 m | same direction, 0° apart |
+| Av. de Santa Joana B (10262) | Av. Santa Joana B | 25 m | same direction, 0° apart |
+| Escola Jaime Maglhães Lima A (10255) | Escola Jaime Magalhães Lima A | 25 m | same direction, 5° apart |
+| Av. Dr. Lourenço Peixinho - Oita B (10259) | Av. Dr. Lourenço Peixinho - Oita B | 23 m | same direction, 1° apart |
+| Av. Dr. Lourenço Peixinho - Oita A (10211) | Av. Dr. Lourenço Peixinho - Oita A | 23 m | same direction, 1° apart |
+| Av. da Oita B (10424) | Av. da Oita B | 21 m | same direction, 2° apart |
+
+Shared stops that the two operators **name differently** (the site shows the Aveirobus name and, on the stop page, BusWay's):
+
+- BusWay "Av. de Artur Ravarra" (15025) is Aveirobus "Conservatório B": 2 m apart, same direction.
+- BusWay "Correguinha B" (10225) is Aveirobus "Correguinha": 14 m apart, same direction.
+- BusWay "Esgueira - Luciano de Castro B" (10217) is Aveirobus "Esgueira - Luciano de Castro A": 9 m apart, same direction.
+- BusWay "Esgueira - Luciano de Castro A" (10254) is Aveirobus "Esgueira - Luciano de Castro B": 8 m apart, same direction.
+- BusWay "João Padeiro B" (10226) is Aveirobus "João Padeiro A": 8 m apart, same direction.
+- BusWay "João Padeiro A" (10244) is Aveirobus "João Padeiro B": 4 m apart, same direction.
+- BusWay "Monte Cacia B" (10224) is Aveirobus "Monte Cacia": 11 m apart, same direction.
+- BusWay "Quinta do Picado A" (11087) is Aveirobus "Qtª do Picado": 10 m apart, same direction.
+- BusWay "Quinta Simão B" (10220) is Aveirobus "Qtª do Simão": 12 m apart, same direction.
+- BusWay "R. Nova de Santiago" (10204) is Aveirobus "R. Nova de Santiago B": 12 m apart, same direction.
+- BusWay "Tanques Aradas" (11094) is Aveirobus "Tanques de Aradas A": 5 m apart, same direction.
+
+In two places (João Padeiro, Esgueira - Luciano de Castro) the operators use the letters A and B the other way round: the BusWay stop on one side of the road is the Aveirobus stop on that same side, with the other letter.
+
+BusWay stops **left on their own** although an Aveirobus stop is within 60 m:
+
+| BusWay stop | Nearest Aveirobus stop | Apart | Why not the same |
+|---|---|---|---|
+| Antiga Casa do Povo B (11090) | Antiga Casa do Povo | 13 m | other direction of travel |
+| Cais de S. Jacinto (ferry) (10134) | S. Jacinto | 58 m | other direction of travel |
+| Correguinha A (10245) | Correguinha | 9 m | other direction of travel |
+| Correio de Aradas B (11015) | Correio de Aradas | 12 m | other direction of travel |
+| Escola das Leirinhas B (11017) | Escola das Leirinhas | 11 m | other direction of travel |
+| Estação da Luz B (17426) | Estação da Luz | 50 m | other direction of travel |
+| Forte da Barra - Ferry (10311) | Forte da Barra | 43 m | other direction of travel |
+| Monte Cacia A (10246) | Monte Cacia | 30 m | other direction of travel |
+| R. Direita 1 B (17428) | R. Direita 1 | 28 m | other direction of travel |
+| R. Direita 2 B (17427) | R. Direita 2 | 20 m | other direction of travel |
+| R.Direita /R. do Abreu B (11016) | R. Direita / R. do Abreu | 28 m | other direction of travel |
+| Terminal Rodoviário Aveiro (10285) | Terminal Rodoviário de Aveiro (Cais 2) | 13 m | set apart by hand |
+
+Most of these are the other side of the road at a place where Aveirobus stops on one side only; they are filed under the same stop pair, so the stop page shows both.
+
+By hand: Terminal Rodoviário Aveiro (10285) stays a stop of its own. BusWay's data has one stop for the whole bus terminal. Aveirobus has one stop for each quay it uses (Cais 1, Cais 2). Which quay a BusWay bus leaves from is not in BusWay's data, so its terminal stop is not merged into either quay: it stays a stop of its own, 13 m and 19 m from them.
+
+Other names, added by hand so that people find the stop by the name of the place. They are shown under the stop's name and searched; BusWay's stop list itself has no town or place for a stop, only a street.
+
+- **Largo Arrais Ançã** (10317): also "Costa Nova". BusWay's timetable booklet for Aveiro (in force 29 January 2026) prints this stop as "Largo Arrais Ançã - Costa Nova" on lines 35 and 36, and calls line 36 "Aveiro - Costa Nova". Words that find it without being shown: beach, praia, playa, plage, spiaggia, Strand.
+- **Farol** (10299): also "Praia da Barra". BusWay's timetable booklet for Aveiro (in force 29 January 2026) prints this stop as "Farol - Praia da Barra" on line 35, and calls line 35 "Aveiro - Praia da Barra". Farol is Portuguese for lighthouse. Words that find it without being shown: beach, playa, plage, spiaggia, Strand, lighthouse, faro, phare, Leuchtturm.
+
+### 7.3 Days
+
+BusWay's services become three day types, the columns of its timetable booklet: weekdays except public holidays, Saturdays, Sundays and public holidays. A service that runs on several of them is entered once under each. The season codes of the booklet's legend become footnotes: PE = Período escolar; FE = Período não escolar; C = De setembro a junho; D = Apenas em julho e agosto; E = Apenas de junho a setembro; EA = Exceto agosto. A = all year.
+
+| Service in the data | Days (Mon to Sun) | From | To | Dates removed | On the site |
+|---|---|---|---|---|---|
+| A_3 | 0100000 | 2026-09-01 | 2027-08-31 | 4 | BW.A_3.WD |
+| A_DF | 0000001 | 2026-09-01 | 2027-08-31 | 1 | BW.A_DF.SUN |
+| A_DU | 1111100 | 2026-09-01 | 2027-08-31 | 10 | BW.A_DU.WD |
+| A_DUS | 1111110 | 2026-09-01 | 2027-08-31 | 10 | BW.A_DUS.SAT, BW.A_DUS.WD |
+| A_DUSDF | 1111111 | 2026-09-01 | 2027-08-31 | 11 | BW.A_DUSDF.SAT, BW.A_DUSDF.SUN, BW.A_DUSDF.WD |
+| A_S | 0000010 | 2026-09-01 | 2027-08-31 | 0 | BW.A_S.SAT |
+| A_SDF | 0000011 | 2026-09-01 | 2027-08-31 | 1 | BW.A_SDF.SAT, BW.A_SDF.SUN |
+| C_DU | 1111100 | 2026-09-01 | 2027-06-30 | 10 | BW.C_DU.WD |
+| D_DUSDF | 1111111 | 2026-07-01 | 2026-08-31 | 7 | BW.D_DUSDF.SAT, BW.D_DUSDF.SUN, BW.D_DUSDF.WD |
+| EA_DU | 1111100 | 2026-09-01 | 2027-07-31 | 10 | BW.EA_DU.WD |
+| F20261101 | 0000001 | 2026-11-01 | 2026-11-01 | 0 | not used: a one-day timetable before the site's data starts |
+| F20261111 | 0010000 | 2026-11-11 | 2026-11-11 | 0 | not used: a one-day timetable before the site's data starts |
+| F20261201 | 0100000 | 2026-12-01 | 2026-12-01 | 0 | BW.F20261201.WD |
+| F20261208 | 0100000 | 2026-12-08 | 2026-12-08 | 0 | BW.F20261208.WD |
+| F20261225 | 0000100 | 2026-12-25 | 2026-12-25 | 0 | BW.F20261225.WD |
+| FE_DU | 1111100 | 2026-12-19 | 2027-01-03 | 1 | BW.FE_DU.WD |
+| PE_3 | 0100000 | 2026-01-05 | 2026-12-18 | 18 | BW.PE_3.WD |
+| PE_DU | 1111100 | 2026-01-05 | 2026-12-18 | 81 | BW.PE_DU.WD |
+
+**Public holidays.** The booklet runs the column "Domingos e Feriados" on public holidays, and the data does the same: it has a one-day service for each holiday it covers (2026-11-01, 2026-12-01, 2026-12-08, 2026-12-25), and on each line that service is exactly the Sunday timetable (`scripts/validate.py`, check 15). For the national public holidays inside the site's dates that the data has no entry for, the site applies the same rule: the Sunday and public-holiday services run, weekday and Saturday services do not. Those days: 2027-01-01 (Ano Novo), 2027-03-26 (Sexta-feira Santa), 2027-05-01 (Dia do Trabalhador), 2027-05-27 (Corpo de Deus), 2027-06-10 (Dia de Portugal). Aveiro's municipal holiday (12 May) is not treated as a BusWay holiday: BusWay is a regional operator and its data says nothing about it.
+
+**School period.** The services of the school period (PE) and of the school holidays (FE) have dates in the data until 2027-01-03 only. After that day the site still shows the all-year trips and says, on trip plans and stop pages, that school-period buses may be missing. Download the current file and run `scripts/import_busway.py` before then.
+
+### 7.4 Things to know
+
+- **Times are indicative.** BusWay's booklet (Mod. BusWay_Horarios_Aveiro_IR_IM, in force 2026-01-29) says: "Tempos de passagem meramente indicativos e não vinculativos". The line pages say so.
+- **The data is newer than the booklet** (version 2026-10-20 against 2026-01-29). The site follows the data; the booklet was used to choose the lines and to read the legend.
+- **Line 35 has no trip inside the site's dates**: all its services ended before 2026-12-01 (a summer line). Its page shows the timetable the data has, with the season as a footnote; the planner does not use it.
+- **No live positions.** The live feed the site reads is Aveirobus's. BusWay buses are shown by timetable only, and the pages say so.
+- **Fares in the data.** The file also has fares (`fare_attributes.txt`: ten prices from 1,50 € to 5,00 €, by pairs of stops). They do not agree with BusWay's fare table of 1 July 2026, which prints one on-board fare of 2,00 €. The site uses the fare table only (section 8).
+- **Stops more than 25 m from the route line** of a BusWay line that calls there (the stop is drawn where the stop list puts it): Terminal Rodoviário Aveiro, 66 m (line 35, 36); Terminal Rodoviário Aveiro, 49 m (line 20); Terminal Rodoviário Aveiro, 48 m (line 18, 34); Terminal Rodoviário Aveiro, 44 m (line 17); Sever do Vouga - Central de Camionagem, 41 m (line 17); Escola Padre Donaciano, 41 m (line 33); 109 / Sacobão B, 39 m (line 18, 34); Terminal Rodoviário Aveiro, 39 m (line 19); Av. Dr. Lourenço Peixinho - CTT A, 37 m (line 16, 17, 18, 19, 20, 33, 34, 35, 36, 37); Viaduto de Esgueira B, 32 m (line 16, 17, 33, 37); Av. Dr. Mário Sacramento - Centro Saúde B, 28 m (line 19); S. Sebastião, 28 m (line 33); Escola Jaime Magalhães Lima A, 27 m (line 16, 17, 33, 37); 109 / Sacobão A, 27 m (line 18, 34); PRACETA QUINTA DA BOA HORA, 27 m (line 20); R. Nova de Santiago B, 27 m (line 33); Av. Santa Joana B, 26 m (line 16, 17, 18, 33, 34); Benfeitas B, 26 m (line 37).
+
+## 8. Fares
+
+Copied by hand into `data/source/fares.json` from the two operators' fare tables, and read against them twice:
+
+- **Aveirobus**: "Gama Tarifária", Em vigor a partir de 1 de novembro de 2026 (`Gama Tarifária - Aveirobus.pdf`, https://www.aveirobus.pt/gama-tarifaria). 17 products copied, checked on 2026-12-19.
+- **BusWay**: "Tarifas 2026", Entrada em vigor: 1 de julho de 2026 (`BusWay_Tarifas_2026_v9.pdf`, https://busway-cira.pt/tarifas/). 15 products copied, checked on 2026-12-19.
+
+What the site does with them: the Fares page shows the tables; under a planned trip, the fare box adds up the tickets bought from the driver, says which Aveirobus zone a pre-bought ticket or a pass needs (Zone 2 when the ride starts or ends at a Zone 2 stop, Zone 1 otherwise), and names the combined ticket for BusWay line 36 with the ferry. Nothing else is worked out.
+
+What the tables do not say, and the site therefore does not say either:
+
+- Whether one Aveirobus ticket covers a change of bus. The table says the driver's ticket is "válido para uma viagem em qualquer percurso da rede". The fare box counts one ticket for each bus and says why.
+- A fare for children under 4 on Aveirobus, or under 5 on BusWay.
+- That a Zone 2 return or 10-trip ticket is valid on the whole city network. The table says it of the monthly pass ("Se escolher a zona 2 pode viajar em toda a rede urbana") and prices those tickets by zone without saying more. The site reads the tickets the same way as the pass, and says so on the Fares page.
+- Whether the reduced return ticket for line 36 with the ferry is for residents only: BusWay's table says so, the Aveirobus table does not. The fare box quotes BusWay's wording.
+
+Left out on purpose:
+
+- Left out on purpose: the vehicle fares of the ferry (TRANSPORTE DE VEÍCULOS), linked instead; the conditions of the Passe Intermodal, Passe de Antigo Combatente and Passe Circula PT, named on the Fares page with a link to the table.
+- Left out on purpose (decision of the site's owner, 19 December 2026: the combined pass waits for a later version): Passe Intermodal 20,00 € (BusWay + AveiroBus) and Complemento Intermodal + 5,00 €. The Fares page says that they exist.
+
+The traveller's age, asked in the fare box for the reduced fares, is kept in the page's memory only. It is not stored on the device and is gone when the page is reloaded.
 

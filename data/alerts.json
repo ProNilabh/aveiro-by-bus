@@ -5,7 +5,7 @@
   "lines: line ids as they appear in the address bar, for example \"11\".",
   "stops: official stop names exactly as on the stop pages, including the A or B.",
   "stops_not_served: for each line, the stops it skips while the alert is in force. The trip planner and the stop pages then stop offering that line at those stops.",
-  "general: true marks an alert about the whole network. It shows on the list of lines and on every line page while it is active. With dates (a list of days) it also shows on trip plans and stop pages, but only for those days.",
+  "general: true marks an alert about the whole Aveirobus network. It shows on the list of lines and on every Aveirobus line page while it is active. With dates (a list of days) it also shows on trip plans and on the pages of Aveirobus stops, but only for those days. Alerts are Aveirobus notices: start the title of a general one with \"Aveirobus\", because BusWay lines are on the site too and are not covered by it.",
   "title and text need at least \"en\" and \"pt\"; \"es\", \"it\", \"fr\" and \"de\" are optional, and a language without a text shows the English one. To remove an alert, delete its whole { ... } block (and the comma before it)."
  ],
  "alerts": [
@@ -68,20 +68,20 @@
    "lines": [],
    "stops": [],
    "title": {
-    "en": "Christmas and New Year: changed service on 24, 25 and 31 December and 1 January",
-    "pt": "Natal e Ano Novo: serviço alterado a 24, 25 e 31 de dezembro e 1 de janeiro",
-    "es": "Navidad y Año Nuevo: servicio modificado el 24, 25 y 31 de diciembre y el 1 de enero",
-    "it": "Natale e Capodanno: servizio modificato il 24, 25 e 31 dicembre e il 1º gennaio",
-    "fr": "Noël et Nouvel An : service modifié les 24, 25 et 31 décembre et le 1er janvier",
-    "de": "Weihnachten und Neujahr: geänderter Betrieb am 24., 25. und 31. Dezember und am 1. Januar"
+    "en": "Aveirobus, Christmas and New Year: changed service on 24, 25 and 31 December and 1 January",
+    "pt": "Aveirobus, Natal e Ano Novo: serviço alterado a 24, 25 e 31 de dezembro e 1 de janeiro",
+    "es": "Aveirobus, Navidad y Año Nuevo: servicio modificado el 24, 25 y 31 de diciembre y el 1 de enero",
+    "it": "Aveirobus, Natale e Capodanno: servizio modificato il 24, 25 e 31 dicembre e il 1º gennaio",
+    "fr": "Aveirobus, Noël et Nouvel An : service modifié les 24, 25 et 31 décembre et le 1er janvier",
+    "de": "Aveirobus, Weihnachten und Neujahr: geänderter Betrieb am 24., 25. und 31. Dezember und am 1. Januar"
    },
    "text": {
-    "en": "On 24 and 31 December the buses and the ferry stop early: the last departure of each line is between 17:23 and 19:12. On 25 December and 1 January no buses run, and the ferry runs only between 09:30 and 16:50. The trip planner and the stop pages on this site already show these four days as announced. The line timetables still list every trip of a normal day.",
-    "pt": "A 24 e 31 de dezembro os autocarros e o ferry terminam mais cedo: a última partida de cada linha é entre as 17:23 e as 19:12. A 25 de dezembro e 1 de janeiro não há autocarros, e o ferry funciona apenas entre as 09:30 e as 16:50. O planeador de viagens e as páginas das paragens deste site já mostram estes quatro dias como anunciado. Os horários das linhas continuam a listar todas as viagens de um dia normal.",
-    "es": "El 24 y el 31 de diciembre los autobuses y el ferry terminan antes: la última salida de cada línea es entre las 17:23 y las 19:12. El 25 de diciembre y el 1 de enero no hay autobuses, y el ferry solo funciona entre las 09:30 y las 16:50. El planificador de viajes y las páginas de las paradas de este sitio ya muestran estos cuatro días tal como se ha anunciado. Los horarios de las líneas siguen mostrando todos los viajes de un día normal.",
-    "it": "Il 24 e il 31 dicembre gli autobus e il traghetto terminano prima: l’ultima partenza di ogni linea è tra le 17:23 e le 19:12. Il 25 dicembre e il 1º gennaio non circolano autobus, e il traghetto è in servizio solo tra le 09:30 e le 16:50. Il pianificatore di viaggio e le pagine delle fermate di questo sito mostrano già questi quattro giorni come annunciato. Gli orari delle linee continuano a elencare tutte le corse di un giorno normale.",
-    "fr": "Les 24 et 31 décembre, les bus et le ferry s’arrêtent plus tôt : le dernier départ de chaque ligne a lieu entre 17:23 et 19:12. Le 25 décembre et le 1er janvier, aucun bus ne circule et le ferry ne fonctionne qu’entre 09:30 et 16:50. La recherche de trajets et les pages des arrêts de ce site affichent déjà ces quatre jours comme annoncé. Les horaires des lignes indiquent toujours tous les trajets d’un jour normal.",
-    "de": "Am 24. und 31. Dezember enden Busse und Fähre früher: Die letzte Abfahrt jeder Linie liegt zwischen 17:23 und 19:12 Uhr. Am 25. Dezember und 1. Januar fahren keine Busse, und die Fähre verkehrt nur zwischen 09:30 und 16:50 Uhr. Die Fahrtplanung und die Haltestellenseiten dieser Seite zeigen diese vier Tage bereits wie angekündigt. Die Linienfahrpläne führen weiterhin alle Fahrten eines normalen Tages auf."
+    "en": "On 24 and 31 December Aveirobus buses and the ferry stop early: the last departure of each line is between 17:23 and 19:12. On 25 December and 1 January no Aveirobus buses run, and the ferry runs only between 09:30 and 16:50. The trip planner and the stop pages on this site already show these four days as announced. The line timetables still list every trip of a normal day. This notice is from Aveirobus: BusWay lines are not part of it.",
+    "pt": "A 24 e 31 de dezembro os autocarros da Aveirobus e o ferry terminam mais cedo: a última partida de cada linha é entre as 17:23 e as 19:12. A 25 de dezembro e 1 de janeiro não há autocarros da Aveirobus, e o ferry funciona apenas entre as 09:30 e as 16:50. O planeador de viagens e as páginas das paragens deste site já mostram estes quatro dias como anunciado. Os horários das linhas continuam a listar todas as viagens de um dia normal. Este aviso é da Aveirobus: as linhas da BusWay não estão incluídas.",
+    "es": "El 24 y el 31 de diciembre los autobuses de Aveirobus y el ferry terminan antes: la última salida de cada línea es entre las 17:23 y las 19:12. El 25 de diciembre y el 1 de enero no hay autobuses de Aveirobus, y el ferry solo funciona entre las 09:30 y las 16:50. El planificador de viajes y las páginas de las paradas de este sitio ya muestran estos cuatro días tal como se ha anunciado. Los horarios de las líneas siguen mostrando todos los viajes de un día normal. Este aviso es de Aveirobus: no incluye las líneas de BusWay.",
+    "it": "Il 24 e il 31 dicembre gli autobus Aveirobus e il traghetto terminano prima: l’ultima partenza di ogni linea è tra le 17:23 e le 19:12. Il 25 dicembre e il 1º gennaio non circolano autobus Aveirobus, e il traghetto è in servizio solo tra le 09:30 e le 16:50. Il pianificatore di viaggio e le pagine delle fermate di questo sito mostrano già questi quattro giorni come annunciato. Gli orari delle linee continuano a elencare tutte le corse di un giorno normale. Questo avviso è di Aveirobus: non comprende le linee BusWay.",
+    "fr": "Les 24 et 31 décembre, les bus Aveirobus et le ferry s’arrêtent plus tôt : le dernier départ de chaque ligne a lieu entre 17:23 et 19:12. Le 25 décembre et le 1er janvier, aucun bus Aveirobus ne circule et le ferry ne fonctionne qu’entre 09:30 et 16:50. La recherche de trajets et les pages des arrêts de ce site affichent déjà ces quatre jours comme annoncé. Les horaires des lignes indiquent toujours tous les trajets d’un jour normal. Cet avis vient d’Aveirobus : il ne porte pas sur les lignes BusWay.",
+    "de": "Am 24. und 31. Dezember enden die Aveirobus-Busse und die Fähre früher: Die letzte Abfahrt jeder Linie liegt zwischen 17:23 und 19:12 Uhr. Am 25. Dezember und 1. Januar fahren keine Aveirobus-Busse, und die Fähre verkehrt nur zwischen 09:30 und 16:50 Uhr. Die Fahrtplanung und die Haltestellenseiten dieser Seite zeigen diese vier Tage bereits wie angekündigt. Die Linienfahrpläne führen weiterhin alle Fahrten eines normalen Tages auf. Diese Mitteilung stammt von Aveirobus: Sie gilt nicht für die BusWay-Linien."
    },
    "source": {
     "label": {
