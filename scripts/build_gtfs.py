@@ -774,6 +774,12 @@ def main():
         for row in b['stop_rows']:
             row.extend(['', '', '', '', ''])
     ymd = lambda x: x.strftime('%Y%m%d')
+    # wheelchair access (data/source/accessibility.json): 1 = confirmed, 0 = no information, as in the GTFS reference
+    with open(os.path.join(SRC, 'accessibility.json'), encoding='utf-8') as f:
+        access = json.load(f)
+    agency_of = {r[0]: r[1] for r in b['routes']}
+    for row in b['trip_rows']:
+        row.append(1 if access.get(agency_of[row[0]], {}).get('wheelchair') == 'yes' else 0)
     n = {}
     n['agency'] = write_csv('agency.txt', ['agency_id', 'agency_name', 'agency_url', 'agency_timezone', 'agency_lang', 'agency_phone'],
                             [['AVEIROBUS', 'Aveirobus', 'https://www.aveirobus.pt/', 'Europe/Lisbon', 'pt', '+351 234 322 322']]
@@ -784,7 +790,7 @@ def main():
                                          'platform_code', 'position_source', 'position_note', 'zone_timetable',
                                          'stop_group', 'group_name', 'locality', 'alt_code', 'alt_name'], b['stop_rows'])
     n['trips'] = write_csv('trips.txt', ['route_id', 'service_id', 'trip_id', 'trip_headsign', 'direction_id', 'block_id', 'shape_id',
-                                         'timetable_column', 'connects_with', 'continues_as'], b['trip_rows'])
+                                         'timetable_column', 'connects_with', 'continues_as', 'wheelchair_accessible'], b['trip_rows'])
     n['stop_times'] = write_csv('stop_times.txt', ['trip_id', 'arrival_time', 'departure_time', 'stop_id', 'stop_sequence', 'timepoint',
                                                    'shape_dist_traveled', 'time_source', 'uncertain'], b['stop_time_rows'])
     n['calendar'] = write_csv('calendar.txt', ['service_id', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday',

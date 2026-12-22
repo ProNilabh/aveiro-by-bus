@@ -78,6 +78,8 @@ export const HOME = 'AVEIROBUS';
 export function agencyOf(lineId) { const m = S.lineMeta[lineId]; return (m && m.ag) || HOME; }
 export function agencies() { return Object.keys(S.net.agencies); }
 export function agencyName(id) { const a = S.net.agencies[id]; return a ? a.name : id; }
+// Is every vehicle of this operator confirmed as wheelchair accessible (data/source/accessibility.json)?
+export function wheelOk(ag) { const a = S.net.agencies[ag]; return !!(a && a.wheel); }
 // A stop's lines, grouped by operator in the site's order: [{ag, lines: [ids]}]. Takes one stop id or a list of them.
 export function linesByAgency(stopIds) {
   const ids = [].concat(stopIds);

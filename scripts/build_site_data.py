@@ -336,6 +336,10 @@ def main():
         agencies[a['agency_id']] = {'name': a['agency_name'], 'url': a['agency_url']}
     if 'AVEIROBUS' in agencies:
         agencies['AVEIROBUS']['live'] = 1                 # live buses (GTFS-Realtime) exist for Aveirobus only
+    access = json.load(open(os.path.join(SRC, 'accessibility.json'), encoding='utf-8'))
+    for aid in agencies:                                      # wheelchair access, only where an official source confirms it
+        if access.get(aid, {}).get('wheelchair') == 'yes':
+            agencies[aid]['wheel'] = access[aid]['date']
     log_path = os.path.join(SRC, 'busway_log.json')
     if lib_busway.AGENCY in agencies and os.path.exists(log_path):
         log = json.load(open(log_path, encoding='utf-8'))

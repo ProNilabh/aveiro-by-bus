@@ -159,7 +159,7 @@ async function render() {
     else if (top === 'place') placeView(box, path[1]);
     else if (top === 'near') nearView(box);
     else if (top === 'fares') faresView(box, q);
-    else if (top === 'about') aboutView(box);
+    else if (top === 'about') aboutView(box, q);
     else if (top === 'settings') settingsView(box);
     else if (top === 'ride') rideView(box);
     else await planView(box, q);

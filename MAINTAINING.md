@@ -140,6 +140,14 @@ Since version 0.8.0. `js/settings.js` holds the settings, `js/views/settings.js`
 - **Less walking** keeps the trips with at most 400 m on foot in total or, when that is more, up to 200 m more than the shortest walk found in the next three hours (`LESS_WALK_*` in `js/planner.js`).
 - **Get-off alert** (`js/views/ride.js`). It places the phone's position on the route of the planned bus and counts the stops ahead. It says "get ready" one or two stops before, and "get off here" within 250 m of the stop. Without a usable position it falls back on the planned time and says that it is only the timetable. A website cannot run with the screen off, so the page keeps the screen on where the browser allows it and says so where it does not. iPhones do not let websites vibrate.
 
+## Wheelchair access
+
+Since version 0.9.0. `data/source/accessibility.json` says, for each operator, whether wheelchair access is confirmed (`yes`) or not (`unknown`), who said so and when. The build puts it in the site data (`agencies[..].wheel`) and in GTFS (`wheelchair_accessible`: 1 confirmed, 0 no information); check 17 compares them.
+
+- **Only official answers count.** A wrong "accessible" can leave someone stranded. Aveirobus, the ferry and its piers were confirmed by the Câmara on 22 December 2026. BusWay was not: the question is still open.
+- **When BusWay answers**: if all its buses are accessible, set `wheelchair` to `yes` with the new source and date, and build. If only some are, the file and the planner need a value per line or per trip first. The texts `access.*`, `plan.wheel.note` and `plan.none.wheel` name the operators, so change them in all six languages as well.
+- **The switch "Wheelchair accessible"** in the trip search (stored key `wheel`) leaves out every operator that is not confirmed. It does not check walking routes or stops, and says so.
+
 ## Fix stop and building positions
 
 Of the 549 Aveirobus stops, 539 are on the official position from the export. One of those (Av. 5 de Outubro A) is in the export under an older name and is flagged "to confirm". Eight stops that only Line 12 uses come from OpenStreetMap by name, and two are placed by an approximation rule (Av. 5 de Outubro B and Escola EB23 de Aradas). On the campus, 10 places have an approximate position and 1 has none. The site draws the flagged ones with a dashed outline and says so on their pages.
@@ -317,7 +325,7 @@ The full terms are in `LICENSE`. In short:
 - Live delays in the trip planner, and live data for Line 12 and the ferry (not in the feed).
 - Line 12, the current Line 11 and school-day trips from official data. The export received so far does not have them.
 - The combined passes of Aveirobus and BusWay (Passe Intermodal) in the fare box and on the Fares page.
-- Wheelchair and stop accessibility. Neither operator's data says which buses have a ramp or which stops have a raised kerb. The Câmara was to be asked in December 2026. Show nothing about it until there is an official answer.
+- Accessibility of stops: no list of raised kerbs, benches or tactile paving exists. The Câmara knows which stops have a shelter; that list has been asked for.
 - A simple one-step-at-a-time view, and a card to show the driver.
 - Trips with two changes (for example a city bus, then BusWay line 36, then the ferry). The planner offers direct trips and trips with one change.
 - Live positions for BusWay buses: the live feed is Aveirobus's.

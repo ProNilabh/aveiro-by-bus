@@ -409,6 +409,7 @@ def main():
     check_busway(stops, trips, st_by_trip, calendar, cal_dates, cal)
 
     # ---- 16. fares
+    check_access()
     check_fares()
 
     # optional: re-read the text PDFs
@@ -782,6 +783,25 @@ def check_busway(stops, trips, st_by_trip, calendar, cal_dates, cal):
            '%d of its %d stops are Aveirobus stops (none more than %d m apart), %d are its own; its holiday timetables equal its Sunday ones on %d line-days out of %d'
            % (sum(1 for line in bw['lines'] for t in line['trips'] if t['s'] not in dropped), sum(got.values()), len(dropped), n_days,
               len(same), len(bw['stops']), max([int(r['m']) for r in log['same']] or [0]) + 1, len(bw['stops']) - len(same), proof, proof + differ))
+
+
+def check_access():
+    """17. Wheelchair access: the site and the GTFS files say "accessible" exactly for the operators that a named source confirmed."""
+    A = json.load(open(os.path.join(SRC, 'accessibility.json'), encoding='utf-8'))
+    net = json.load(open(os.path.join(ROOT, 'data', 'network.json'), encoding='utf-8'))
+    agency = {r['route_id']: r['agency_id'] for r in read('routes.txt')}
+    bad = 0
+    for aid, a in net['agencies'].items():
+        x = A.get(aid, {})
+        if x.get('wheelchair') not in ('yes', 'unknown') or not x.get('source') or not x.get('date'):
+            bad += 1; err('17. accessibility.json: %s needs wheelchair (yes or unknown), source and date' % aid)
+        if (x.get('wheelchair') == 'yes') != bool(a.get('wheel')):
+            bad += 1; err('17. %s: the site data and accessibility.json disagree on wheelchair access' % aid)
+    wrong = [r['trip_id'] for r in read('trips.txt') if (r['wheelchair_accessible'] == '1') != (A.get(agency[r['route_id']], {}).get('wheelchair') == 'yes')]
+    if wrong:
+        bad += 1; err('17. %d trips have the wrong wheelchair_accessible value, first %s' % (len(wrong), wrong[0]))
+    if not bad:
+        ok('17. wheelchair access: %s' % ', '.join('%s %s' % (k, 'confirmed ' + a['wheel'] if a.get('wheel') else 'not confirmed') for k, a in net['agencies'].items()))
 
 
 def check_fares():

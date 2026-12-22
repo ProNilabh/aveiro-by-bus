@@ -6,7 +6,7 @@ import { FEEDBACK_URL, REPO_URL } from '../config.js';
 import { liveOn } from '../realtime.js';
 import * as M from '../mapview.js';
 
-export function aboutView(root) {
+export function aboutView(root, q) {
   setTitle(t('about.title'));
   const f = feedDates();
   const app = S.net.app || {};
@@ -22,6 +22,9 @@ export function aboutView(root) {
     // the feedback form if there is one, otherwise GitHub issues if a repository is given, otherwise nothing
     FEEDBACK_URL ? h('div', { class: 'sec prose' }, h('h2', { class: 'h2' }, t('about.error.h')), h('p', null, t('about.error')), h('p', null, feedbackLink(t('about.error.link'), 'solo')))
       : REPO_URL ? h('div', { class: 'sec prose' }, h('h2', { class: 'h2' }, t('about.error.h')), h('p', null, t('about.error.gh')), h('p', null, ext(REPO_URL + '/issues', t('about.error.gh.link'), 'solo'))) : null,
+    h('div', { class: 'sec prose', id: 'access' }, h('h2', { class: 'h2', tabindex: '-1' }, t('access.h')),
+      h('ul', null, h('li', null, t('access.ab')), h('li', null, t('access.help')), bwId ? h('li', null, t('access.other', { op: agencyName(bwId) })) : null, h('li', null, t('access.stops'))),
+      h('p', { class: 'small muted' }, t('access.src', { date: fmtDateLong(S.net.agencies[HOME].wheel || S.net.generated) }))),
     h('div', { class: 'sec prose' }, h('h2', { class: 'h2' }, t('about.data.h')),
       h('ul', null, h('li', null, t('about.data.timetables')), h('li', null, t('about.data.names')),
         ex ? h('li', null, t('about.data.export', { a: fmtDateLong(ymd(ex.start)), b: fmtDateLong(ymd(ex.end)) })) : null,
@@ -36,6 +39,8 @@ export function aboutView(root) {
     h('div', { class: 'sec prose' }, h('h2', { class: 'h2' }, t('about.privacy.h')), h('p', null, t('about.privacy')), h('p', null, t(liveOn() ? 'about.privacy.net' : 'about.privacy.net.map'))),
     h('div', { class: 'sec prose' }, h('h2', { class: 'h2' }, t('about.license.h')), h('p', null, t('about.license') + (M.canTurnMap() ? ' ' + t('about.license.turn') : '')), REPO_URL ? h('p', null, ext(REPO_URL, t('about.source'), 'solo')) : null),
   );
+  // #/about?s=access opens the page at that section
+  if (q && q.s === 'access') setTimeout(() => { const el = document.getElementById('access'); if (el) { document.dispatchEvent(new CustomEvent('abb:expand')); el.scrollIntoView({ block: 'start' }); el.firstElementChild.focus({ preventScroll: true }); } }, 120);
   M.resetView();
   M.showNetwork(false);
 }

@@ -2,13 +2,12 @@
 
 A free, open-source website that helps students in Aveiro, Portugal, get around by bus: the Aveirobus city buses and ferry, and the BusWay regional buses.
 
-## Patch notes — v0.8.0 (22 December 2026)
+## Patch notes — v0.9.0 (22 December 2026)
 
-- New Settings page (the sliders button at the top): colour-blind friendly colours, high contrast, larger text and walking speed. Settings stay in the browser.
-- Colour-blind friendly: each fare zone has its own shape on the map (round, square, diamond) as well as a colour, blue and orange replace green and red, and the line number is written on the route of a planned trip.
-- The trip search has two new options: "No changes" and "Less walking".
-- Get-off alert: open a trip for today and press "Alert me before my stop". The site counts the stops on the way and alerts you on screen, with vibration and sound where the phone allows it, before your stop and at it. It works while the page is open, and the position stays on the device.
-- A slower walking speed changes every walking time and leaves more time to change buses.
+- Wheelchair access, as confirmed by the Câmara Municipal de Aveiro: all Aveirobus buses, the São Jacinto ferry and its piers are accessible, and the driver helps with the ramp. Line pages, planned trips and the About page say so.
+- BusWay: access is not confirmed and many of its buses are coaches, so its lines carry a warning to ask before travelling.
+- New trip search option "Wheelchair accessible": only confirmed buses and boats are used.
+- The Fares page says that there are no reduced fares for people with disabilities or their companions.
 
 ## About
 
@@ -34,6 +33,14 @@ A free, open-source website that helps students in Aveiro, Portugal, get around 
 - GitHub Pages for hosting
 
 ## Previous patch notes
+
+### v0.8.0 (22 December 2026)
+
+- New Settings page (the sliders button at the top): colour-blind friendly colours, high contrast, larger text and walking speed. Settings stay in the browser.
+- Colour-blind friendly: each fare zone has its own shape on the map (round, square, diamond) as well as a colour, blue and orange replace green and red, and the line number is written on the route of a planned trip.
+- The trip search has two new options: "No changes" and "Less walking".
+- Get-off alert: open a trip for today and press "Alert me before my stop". The site counts the stops on the way and alerts you on screen, with vibration and sound where the phone allows it, before your stop and at it. It works while the page is open, and the position stays on the device.
+- A slower walking speed changes every walking time and leaves more time to change buses.
 
 ### v0.7.0 (19 December 2026)
 

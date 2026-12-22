@@ -16,6 +16,7 @@ export const setting = {
   speed: () => pickInt('speed', 2),                 // index into SPEEDS
   direct: () => prefs.get('direct', false) === true,   // trips without a change only
   less: () => prefs.get('less', false) === true,       // trips with the least walking only
+  wheel: () => prefs.get('wheel', false) === true,     // only buses confirmed as wheelchair accessible
   signal: () => { const v = prefs.get('signal', 'both'); return ['both', 'vib', 'screen'].includes(v) ? v : 'both'; },
   ahead: () => (prefs.get('ahead', 1) === 2 ? 2 : 1),  // get-off alert: how many stops before
 };

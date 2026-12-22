@@ -629,3 +629,9 @@ table { border-collapse: collapse; }
   [data-fs="2"] .ft th:first-child { padding-left: 0; }
   [data-fs="2"] .ft__name, [data-fs="2"] .ft__pt { hyphens: auto; -webkit-hyphens: auto; max-width: 118px; overflow-wrap: break-word; }
 }
+
+/* ------------------------------------------------------------------ wheelchair access */
+.accessline { display: flex; align-items: flex-start; gap: 8px; margin: 4px 0 12px; }
+.accessline svg { width: 20px; height: 20px; flex: none; margin-top: 1px; }
+.accessline--sec { margin: 0; padding: 10px 16px; border-bottom: 1px solid var(--rule); }
+.accessline--no { font-weight: 600; }

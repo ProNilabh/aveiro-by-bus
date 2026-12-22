@@ -457,6 +457,7 @@ def main():
         export_section(w, overlay, sources, stops, trips, stop_times)
     busway_section(w, cal, all_stops, all_trips, all_stop_times)
     fares_section(w)
+    access_section(w)
 
     path = os.path.join(ROOT, 'data', 'REPORT.md')
     with open(path, 'w', encoding='utf-8') as f:
@@ -846,6 +847,19 @@ def busway_section(w, cal, stops, trips, stop_times):
     if seen:
         w('- **Stops more than 25 m from the route line** of a BusWay line that calls there (the stop is drawn where the stop list puts it): '
           + '; '.join('%s, %d m (line %s)' % (k[0], k[1], ', '.join(sorted(v, key=int))) for k, v in sorted(seen.items(), key=lambda kv: -kv[0][1])) + '.')
+    w('')
+
+
+def access_section(w):
+    """Section 9: wheelchair access, what is confirmed and what is not."""
+    A = json.load(open(os.path.join(SRC, 'accessibility.json'), encoding='utf-8'))
+    w('## 9. Wheelchair access')
+    w('')
+    w('From `data/source/accessibility.json`. Neither operator\'s GTFS file has any accessibility field.')
+    w('')
+    for k in ('AVEIROBUS', 'BUSWAY'):
+        w('- **%s: %s.** %s (%s, %s.)' % (k, 'confirmed' if A[k]['wheelchair'] == 'yes' else 'not confirmed', A[k]['says'], A[k]['source'], A[k]['date']))
+    w('- **Stops.** %s' % A['stops']['says'])
     w('')
 
 

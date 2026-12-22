@@ -67,7 +67,7 @@ export function faresView(root, q) {
       body.append(h('div', { class: 'sec prose' }, h('h2', { class: 'h2' }, t('fares.ab.h')),
         h('p', null, t('fares.ab.zones')),
         fareTable(t('fares.ab.h'), ab.tickets, ab.columns),
-        h('ul', null, h('li', null, t('fares.ab.n.driver')), h('li', null, t('fares.ab.n.card', { x: eur(ab.cards.ten) })), h('li', null, t('fares.ab.n.ferry')), h('li', null, t('fares.ab.n.vehicles'))),
+        h('ul', null, h('li', null, t('fares.ab.n.driver')), h('li', null, t('fares.ab.n.card', { x: eur(ab.cards.ten) })), h('li', null, t('fares.ab.n.ferry')), h('li', null, t('fares.ab.n.vehicles')), h('li', null, t('fares.ab.n.access'))),
         source(AB)));
       if (bw) {
         const day = byId(bw.tickets, 'bw.day');

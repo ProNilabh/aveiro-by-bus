@@ -1,5 +1,5 @@
 // Trip planner: direct trips and trips with one change, on the scheduled timetables.
-import { S, tripsOn, transferNeighbours, stopsNear, distM, walkMin, walkDist, serviceRuns, addDays, agencyOf, HOME } from './store.js';
+import { S, tripsOn, transferNeighbours, stopsNear, distM, walkMin, walkDist, serviceRuns, addDays, agencyOf, HOME, wheelOk } from './store.js';
 
 export const ACCESS_RADIUS_M = 800;        // straight line, around a place or your location
 export const ACCESS_RADIUS_STOP_M = 350;   // straight line, other stops around a chosen stop
@@ -62,7 +62,8 @@ export function plan(from, to, dateStr, startMin, opts) {
   }
   if (!acc.size || !egr.size) return res;
 
-  const inst = tripsOn(dateStr);
+  // opts.wheel: only the buses confirmed as wheelchair accessible
+  const inst = opts && opts.wheel ? tripsOn(dateStr).filter((x) => wheelOk(agencyOf(x.line))) : tripsOn(dateStr);
   // egress table per running trip: best place to get off after each index
   const eg = new Array(inst.length);
   const deps = new Map();

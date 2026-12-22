@@ -1,6 +1,6 @@
 // Line list and the line page (stop diagram + timetable in one table).
 import { t, tr } from '../i18n.js';
-import { S, loadLine, lisbonNow, hm, activeGroups, alertsOn, alertsForLine, generalAlerts, closedStops, serviceRuns, agencies, agencyName, agencyOf, HOME } from '../store.js';
+import { S, loadLine, lisbonNow, hm, activeGroups, alertsOn, alertsForLine, generalAlerts, closedStops, serviceRuns, agencies, agencyName, agencyOf, HOME, wheelOk } from '../store.js';
 import { h, icon, badge, fmtDate, fmtDateLong, alertBox, setTitle, groupText, noteText, zoneText, fmtMonth } from '../ui.js';
 import * as M from '../mapview.js';
 import { RT, setViewLive, liveOn, clock } from '../realtime.js';
@@ -54,6 +54,7 @@ export async function lineView(root, id, q) {
       own ? null : h('p', { class: 'sub' }, agencyName(ag)),
       meta.valid_from ? h('p', { class: 'sub' }, t('lines.valid', { date: fmtDateLong(meta.valid_from) })) : null)));
   root.append(head);
+  root.append(h('p', { class: 'accessline accessline--sec small' + (wheelOk(ag) ? '' : ' accessline--no') }, icon('wheel'), h('span', null, t(!wheelOk(ag) ? 'access.other' : meta.mode === 'ferry' ? 'access.ferry' : 'access.line', { op: agencyName(ag) }) + ' ', h('a', { href: '#/about?s=access' }, t('access.more')))));
   if (!op.live) root.append(h('p', { class: 'livecount' }, t('line.nolive', { op: agencyName(ag) })));
   if (liveOn() && op.live && meta.mode !== 'ferry') {
     const liveP = h('p', { class: 'livecount', hidden: true });

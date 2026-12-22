@@ -2,7 +2,7 @@
 
 Generated 2026-12-22 by `scripts/make_report.py`. It lists every correction made while reading the official timetables, every cell that could not be read with certainty, every stop placed by an approximation rule, and everything that did not match.
 
-Release 0.8.0 (2026-12-22).
+Release 0.9.0 (2026-12-22).
 
 Which source decides what: the Aveirobus timetable PDFs for lines, times, day types and validity dates, always; `official_stop_names.txt` for spellings; the operator's GTFS export shared by the Câmara Municipal de Aveiro (section 6) for which stop of a pair a line calls at, stop positions, route lines and times at stops with no printed time; OpenStreetMap for the map, the campus, and the few stops and routes the export does not have.
 
@@ -810,4 +810,12 @@ Left out on purpose:
 - Left out on purpose (decision of the site's owner, 19 December 2026: the combined pass waits for a later version): Passe Intermodal 20,00 € (BusWay + AveiroBus) and Complemento Intermodal + 5,00 €. The Fares page says that they exist.
 
 The traveller's age, asked in the fare box for the reduced fares, is kept in the page's memory only. It is not stored on the device and is gone when the page is reloaded.
+
+## 9. Wheelchair access
+
+From `data/source/accessibility.json`. Neither operator's GTFS file has any accessibility field.
+
+- **AVEIROBUS: confirmed.** All Aveirobus buses are wheelchair accessible. The São Jacinto ferry and its piers are accessible. Help with boarding is always given: some buses have an automatic ramp, used after telling the driver; on others the driver puts a manual ramp in place. There are no reduced fares for people with disabilities or their companions. (Câmara Municipal de Aveiro, mobility and transport division, by email, 2026-12-22.)
+- **BUSWAY: not confirmed.** No official answer yet. Many of the buses are coaches, which can be very hard to board, so the site warns people to ask first. (asked, answer pending, 2026-12-22.)
+- **Stops.** There is no list of stops with a raised kerb, bench or tactile paving. The Câmara only distinguishes stops with and without a shelter; that list has not been received.
 

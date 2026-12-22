@@ -1,0 +1,19 @@
+{
+ "about": "Wheelchair access, by operator. Only what an official source has confirmed. wheelchair: yes = every vehicle; unknown = nobody has confirmed it. The operators' own GTFS files say nothing about it.",
+ "AVEIROBUS": {
+  "wheelchair": "yes",
+  "source": "Câmara Municipal de Aveiro, mobility and transport division, by email",
+  "date": "2026-12-22",
+  "says": "All Aveirobus buses are wheelchair accessible. The São Jacinto ferry and its piers are accessible. Help with boarding is always given: some buses have an automatic ramp, used after telling the driver; on others the driver puts a manual ramp in place. There are no reduced fares for people with disabilities or their companions."
+ },
+ "BUSWAY": {
+  "wheelchair": "unknown",
+  "source": "asked, answer pending",
+  "date": "2026-12-22",
+  "says": "No official answer yet. Many of the buses are coaches, which can be very hard to board, so the site warns people to ask first."
+ },
+ "stops": {
+  "date": "2026-12-22",
+  "says": "There is no list of stops with a raised kerb, bench or tactile paving. The Câmara only distinguishes stops with and without a shelter; that list has not been received."
+ }
+}
