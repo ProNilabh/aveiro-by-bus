@@ -52,6 +52,8 @@ const ICONS = {
   north: '<path d="M12 3l4.2 9H7.8z" fill="currentColor"/><path d="M7.8 12L12 21l4.2-9"/>',
   ticket: '<path d="M3 8a2 2 0 012-2h14a2 2 0 012 2v2a2 2 0 000 4v2a2 2 0 01-2 2H5a2 2 0 01-2-2v-2a2 2 0 000-4z"/><path d="M14 6.5v2m0 2.5v2m0 2.5v2"/>',
   near: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M7.5 12h9"/>',
+  gear: '<path d="M4 7h9m5 0h2M4 17h3m5 0h8"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="9.5" cy="17" r="2.5"/>',
+  bell: '<path d="M6 17V11a6 6 0 0112 0v6l2 2H4z"/><path d="M10 21.5h4"/>',
   list: '<path d="M8 6h12M8 12h12M8 18h12"/><path d="M4 6h.5M4 12h.5M4 18h.5"/>',
 };
 export function icon(name, cls) {

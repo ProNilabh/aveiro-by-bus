@@ -161,6 +161,13 @@ export function dirParts(dir) {
 export const TRANSFER_MAX_WALK_M = 300;      // walking distance (straight line × 1.3)
 let neighbours = {};
 
+// The walking speed chosen in Settings (metres per minute). Every walking time and every change between two buses follows it.
+export function setWalkSpeed(speed) {
+  if (!S.net || S.net.walk.speed === speed) return;
+  S.net.walk.speed = speed;
+  buildNeighbours();
+}
+
 function buildNeighbours() {
   const ids = Object.keys(S.net.stops).filter((id) => S.net.stops[id].lat !== undefined);
   neighbours = {};

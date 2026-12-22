@@ -1,6 +1,6 @@
 // Campus buildings and key places: one row of the combined list (views/stops.js) and the place page with its nearest stops.
 import { t, getLang } from '../i18n.js';
-import { S, groupsNear, placeName } from '../store.js';
+import { S, groupsNear, placeName, walkMin } from '../store.js';
 import { h, icon, gmapsUrl, setTitle } from '../ui.js';
 import { planHash, placeLabel } from './plan.js';
 import * as M from '../mapview.js';
@@ -17,7 +17,7 @@ export function placeRow(p) {
     h('span', { class: 'item__main' },
       h('span', { class: 'item__title', lang: 'pt' }, p.name_pt),
       en ? h('span', { class: 'item__sub', style: { display: 'block' }, lang: p.names && p.names[lang] ? lang : 'en' }, other) : null,
-      near ? h('span', { class: 'item__sub num', style: { display: 'block' } }, S.net.groups[near.g].n + ', ' + t('plan.walk', { n: near.min }))
+      near ? h('span', { class: 'item__sub num', style: { display: 'block' } }, S.net.groups[near.g].n + ', ' + t('plan.walk', { n: walkMin(near.m) }))
         : h('span', { class: 'item__sub', style: { display: 'block' } }, t(p.ap === 'away' ? 'places.away' : 'places.nopos.short'))),
     h('span', { class: 'item__end' }, icon('chev'))));
 }
@@ -42,7 +42,7 @@ export function placeView(root, id) {
   root.append(h('h2', { class: 'listhead' }, t('places.near')));
   root.append(h('ul', { class: 'list' }, near.map((n) => h('li', null, h('a', { class: 'item', href: '#/stop/' + n.g },
     h('span', { class: 'item__main' }, h('span', { class: 'item__title' }, S.net.groups[n.g].n)),
-    h('span', { class: 'item__end num' }, t('plan.walk', { n: n.min }), icon('chev')))))));
+    h('span', { class: 'item__end num' }, t('plan.walk', { n: walkMin(n.m) }), icon('chev')))))));
   root.append(h('div', { class: 'sec stack' },
     h('div', { class: 'row', style: { flexWrap: 'wrap' } },
       h('a', { class: 'btn btn--line btn--small', href: planHash({ kind: 'place', id }, null) }, t('stop.planfrom')),

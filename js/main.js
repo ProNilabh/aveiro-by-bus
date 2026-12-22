@@ -1,6 +1,7 @@
 // Start-up, routing, language, theme and the phone bottom sheet.
 import { t, setLang, getLang, pickLang, LANGS } from './i18n.js';
 import { S, prefs, loadCore } from './store.js';
+import { setting, applySettings, applySpeed, onContrastChange } from './settings.js';
 import { h, icon, lineLabel } from './ui.js';
 import * as M from './mapview.js';
 import { RT, startLive, onLive, setViewLive, clock } from './realtime.js';
@@ -11,6 +12,8 @@ import { placeView } from './views/places.js';
 import { faresView } from './views/fares.js';
 import { nearView, locate } from './views/near.js';
 import { aboutView } from './views/about.js';
+import { settingsView } from './views/settings.js';
+import { rideView } from './views/ride.js';
 
 const $ = (id) => document.getElementById(id);
 const view = $('view'), panel = $('panel'), scroll = $('scroll');
@@ -34,6 +37,7 @@ function applyLang() {
   $('langSel').setAttribute('aria-label', t('app.lang'));
   $('langSel').value = getLang();
   $('langCode').textContent = getLang().toUpperCase();
+  $('setBtn').setAttribute('aria-label', t('set.title'));
   $('grip').setAttribute('aria-label', t('app.resize'));
   $('map').setAttribute('aria-label', t('app.map'));
   M.relabel();
@@ -47,11 +51,12 @@ function currentTheme() { const p = prefs.get('theme', null); return p === 'dark
 function applyTheme() {
   const th = currentTheme();
   document.documentElement.dataset.theme = th;
+  applySettings();
   const btn = $('themeBtn');
   btn.textContent = '';
   btn.append(icon(th === 'dark' ? 'sun' : 'moon'));
   btn.setAttribute('aria-label', t(th === 'dark' ? 'app.theme.light' : 'app.theme.dark'));
-  M.setTheme(th);
+  M.setTheme(th, setting.cb());
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', th === 'dark' ? '#0a2242' : '#0f2d52');
 }
@@ -139,8 +144,8 @@ async function render() {
   setViewLive(null, false);                                  // the page being opened asks again if it shows live data
   M.setVehicleFilter(path[0] === 'line' ? path[1] : null);
   const top = path[0] || 'plan';
-  const tab = { plan: 'plan', lines: 'lines', line: 'lines', stops: 'stops', stop: 'stops', places: 'stops', place: 'stops', near: 'stops', fares: 'fares', about: 'about' }[top] || 'plan';
-  if (tab !== currentTab) { currentTab = tab; drawTabs(); }
+  const tab = { plan: 'plan', lines: 'lines', line: 'lines', stops: 'stops', stop: 'stops', places: 'stops', place: 'stops', near: 'stops', fares: 'fares', about: 'about', settings: '', ride: 'plan' }[top];
+  if ((tab === undefined ? 'plan' : tab) !== currentTab) { currentTab = tab === undefined ? 'plan' : tab; drawTabs(); }
   const pathKey = path.join('/');
   const moved = lastPath !== null && lastPath !== pathKey;
   lastPath = pathKey;
@@ -155,6 +160,8 @@ async function render() {
     else if (top === 'near') nearView(box);
     else if (top === 'fares') faresView(box, q);
     else if (top === 'about') aboutView(box);
+    else if (top === 'settings') settingsView(box);
+    else if (top === 'ride') rideView(box);
     else await planView(box, q);
   } catch (e) {
     console.error(e);
@@ -190,6 +197,9 @@ async function start() {
     applyTheme();
   });
   if (darkQuery.addEventListener) darkQuery.addEventListener('change', applyTheme);
+  onContrastChange(applyTheme);
+  document.addEventListener('abb:look', applyTheme);          // a display setting was changed
+  $('setBtn').append(icon('gear'));
   try {
     await loadCore();
   } catch (e) {
@@ -198,6 +208,7 @@ async function start() {
     view.append(h('p', { class: 'empty' }, t('app.loadfail')));
     return;
   }
+  applySpeed();
   M.showNetwork(false);
   M.showHome();          // open on the campus, the centre and the station; a line or a trip then frames itself
   window.addEventListener('hashchange', render);

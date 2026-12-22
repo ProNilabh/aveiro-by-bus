@@ -1,7 +1,7 @@
 // The Leaflet map behind the panel: all stops, one line, or one planned trip.
 import { S, shapeBetween, dirParts, otherOnly, agencyName, agencies, HOME } from './store.js';
 import { t } from './i18n.js';
-import { icon, zoneText } from './ui.js';
+import { icon, zoneText, badge } from './ui.js';
 
 const L = window.L;
 let map = null, stopsLayer = null, zoneLayer = null, overlay = null, meMarker = null, liveLayer = null;
@@ -19,9 +19,29 @@ const TURN_STEP = 45;     // degrees per press of the "Turn the map" button
 const phoneQuery = window.matchMedia('(max-width: 859px)');
 // Fare zones. Each stop is drawn in the colour of its zone; grey where the official sources disagree (data/source/zones.json).
 export const ZONE_FILL = { Z1: '#f5b301', Z2: '#3d7bf0', ZF: '#ffffff' };
+// Settings, "Colour-blind friendly": orange and dark blue differ in lightness as well as in hue, and each zone has a shape of its own
+// (Zone 1 round, Zone 2 square, ferry diamond), so nothing depends on seeing a colour.
+const CB_FILL = { Z1: '#f0a30a', Z2: '#00468b', ZF: '#ffffff' };
+const CB_SHAPE = { Z2: 'square', ZF: 'diamond' };
+let cb = false;
+const fillOf = (z) => (cb ? CB_FILL : ZONE_FILL)[z];
 export const ZONE_UNCLEAR = '#9aa7b5';
 export const OTHER_FILL = '#dfe4ea';    // a stop that only BusWay uses: it has no Aveirobus fare zone
 const GROUPS_BELOW = 16;  // below this zoom the two sides of a stop (A and B) are drawn as one dot
+
+// A dot that can also be a square or a diamond (options.shape). Taps are found by the radius, as for a round one.
+const ShapeDot = L && L.CircleMarker.extend({
+  _updatePath() {
+    const shape = this.options.shape, ren = this._renderer;
+    if (!shape || !ren._ctx) { L.CircleMarker.prototype._updatePath.call(this); return; }
+    if (!ren._drawing || this._empty()) return;
+    const c = ren._ctx, p = this._point, r = this._radius;
+    const d = shape === 'diamond' ? r * 1.35 : r * 0.95;
+    c.beginPath();
+    if (shape === 'diamond') { c.moveTo(p.x, p.y - d); c.lineTo(p.x + d, p.y); c.lineTo(p.x, p.y + d); c.lineTo(p.x - d, p.y); c.closePath(); } else c.rect(p.x - d, p.y - d, 2 * d, 2 * d);
+    ren._fillStroke(c, this);
+  },
+});
 
 export function initMap() {
   if (!L) return;
@@ -62,10 +82,12 @@ export function initMap() {
 }
 
 // Light or dark: the zone line and the dots are drawn on the map in colours that read on either.
-export function setTheme(th) {
+export function setTheme(th, colourBlind) {
+  cb = !!colourBlind;
   theme = th === 'dark' ? 'dark' : 'light';
   if (!map) return;
   drawZoneEdge();
+  fillLegend();
   if (netOn) drawNetwork();
 }
 
@@ -297,7 +319,7 @@ function stopDot(id, opts) {
   return m;
 }
 
-function zoneFill(s) { return s.zq ? ZONE_UNCLEAR : (s.z ? ZONE_FILL[s.z] || '#fff' : OTHER_FILL); }
+function zoneFill(s) { return s.zq ? ZONE_UNCLEAR : (s.z ? fillOf(s.z) || '#fff' : OTHER_FILL); }
 // What a stop's dot says after its name: its fare zone, or the operator when it is a stop without Aveirobus zones.
 function dotText(s) { return s.z ? zoneText(s) : agencyName(agencies().find((a) => a !== HOME) || HOME); }
 function dotRadius(z) { return z <= 12 ? 3 : z === 13 ? 3.5 : z <= 16 ? 4.5 : 5.5; }
@@ -309,14 +331,14 @@ function drawNetwork() {
   const z = map.getZoom(), r = dotRadius(z);
   netZoom = z;
   // net: one of the background dots. A stop without a zone (BusWay only) is drawn a little smaller, in a quiet grey.
-  const style = (s, ap) => ({ radius: s.z ? r : Math.max(2.5, r - 1), color: s.z ? INK : '#5b6876', weight: z <= 12 ? 1 : 1.5, fillColor: zoneFill(s), fillOpacity: 1, dashArray: ap ? '2 3' : null, net: true });
+  const style = (s, ap) => ({ radius: s.z ? r : Math.max(2.5, r - 1), color: s.z ? INK : '#5b6876', weight: z <= 12 ? 1 : 1.5, fillColor: zoneFill(s), fillOpacity: 1, dashArray: ap ? '2 3' : null, net: true, shape: cb && !s.zq ? CB_SHAPE[s.z] : null });
   if (z < GROUPS_BELOW) {
     for (const gid in S.net.groups) {
       const g = S.net.groups[gid];
       if (g.lat === undefined) continue;
       const first = g.stops.map((id) => S.net.stops[id]).find((x) => x.z) || S.net.stops[g.stops[0]];     // the pair's Aveirobus stop, when it has one
       const ap = g.stops.some((id) => S.net.stops[id].ap);
-      const m = L.circleMarker([g.lat, g.lon], style(first, ap));
+      const m = new ShapeDot([g.lat, g.lon], style(first, ap));
       m.bindTooltip(g.n + ' · ' + dotText(first), { direction: 'top', offset: [0, -4] });
       m.on('click', () => { location.hash = '#/stop/' + gid; });
       m.addTo(stopsLayer);
@@ -325,7 +347,7 @@ function drawNetwork() {
     for (const id in S.net.stops) {
       const s = S.net.stops[id];
       if (s.lat === undefined) continue;
-      const m = L.circleMarker([s.lat, s.lon], style(s, s.ap));
+      const m = new ShapeDot([s.lat, s.lon], style(s, s.ap));
       const pos = s.ap ? ' (' + t(s.ap === 'order' || s.ap === 'alias' ? 'line.unconfirmed' : 'line.approx') + ')' : '';
       m.bindTooltip(s.n + pos + ' · ' + dotText(s), { direction: 'top', offset: [0, -4] });
       m.on('click', () => { location.hash = '#/stop/' + s.g; });
@@ -373,14 +395,14 @@ function fillLegend() {
   if (!legendBox) return;
   const open = legendBox.open;
   const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text) x.textContent = text; return x; };
-  const swatch = (fill) => { const i = el('i', 'mz'); i.style.background = fill; i.setAttribute('aria-hidden', 'true'); return i; };
+  const swatch = (z) => { const fill = fillOf(z) || z; const i = el('i', 'mz' + (cb && CB_SHAPE[z] ? ' mz--' + CB_SHAPE[z] : '')); i.style.background = fill; i.setAttribute('aria-hidden', 'true'); return i; };
   const sum = el('summary', 'mapzones__sum');
-  sum.append(swatch(ZONE_FILL.Z1), swatch(ZONE_FILL.Z2), el('span', null, t('map.zones')));
+  sum.append(swatch('Z1'), swatch('Z2'), el('span', null, t('map.zones')));
   const ul = el('ul', 'mapzones__list');
   const item = (mark, text) => { const li = el('li'); li.append(mark, el('span', null, text)); ul.append(li); };
-  item(swatch(ZONE_FILL.Z1), zoneText({ z: 'Z1' }));
-  item(swatch(ZONE_FILL.Z2), zoneText({ z: 'Z2' }));
-  item(swatch(ZONE_FILL.ZF), t('map.zone.ferry'));
+  item(swatch('Z1'), zoneText({ z: 'Z1' }));
+  item(swatch('Z2'), zoneText({ z: 'Z2' }));
+  item(swatch('ZF'), t('map.zone.ferry'));
   if (S.net && Object.values(S.net.stops).some((s) => s.zq)) item(swatch(ZONE_UNCLEAR), t('map.zone.unclear'));
   if (S.net && Object.values(S.net.stops).some(otherOnly)) { const sw = swatch(OTHER_FILL); sw.classList.add('mz--o'); item(sw, t('map.zone.other', { x: agencyName(agencies().find((a) => a !== HOME) || '') })); }
   if (S.net && S.net.zones && S.net.zones.edge && S.net.zones.edge.length) { const e = el('i', 'mz-edge'); e.setAttribute('aria-hidden', 'true'); item(e, t('map.zone.edge')); }
@@ -453,7 +475,7 @@ export function showTrip(it, fromLL, toLL, fromLabel, toLabel) {
   clear();
   dimNetwork(true);
   const pts = [];
-  let cursor = fromLL;
+  let cursor = fromLL, rideNo = 0;
   const walkLine = (a, b) => {
     if (!a || !b) return;
     L.polyline([a, b], { color: INK, weight: 4, dashArray: '1 9', lineCap: 'round', interactive: false }).addTo(overlay);
@@ -470,6 +492,12 @@ export function showTrip(it, fromLL, toLL, fromLabel, toLabel) {
       if (path.length > 1) {
         casing(path).addTo(overlay);
         L.polyline(path, { color: meta.color, weight: 6, lineCap: 'round', lineJoin: 'round', interactive: false }).addTo(overlay);
+        if (cb) {
+          // the second bus has a white stripe, and each bus its number on the route: the two can be told apart without colour
+          if (rideNo) L.polyline(path, { color: '#fff', weight: 2, lineCap: 'round', lineJoin: 'round', interactive: false }).addTo(overlay);
+          L.marker(path[Math.floor(path.length / 2)], { icon: L.divIcon({ className: 'mk-line', html: badge(leg.line), iconSize: null }), keyboard: false, interactive: false }).addTo(overlay);
+        }
+        rideNo++;
         pts.push(...path);
       }
       for (const c of leg.calls) {

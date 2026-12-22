@@ -5,6 +5,8 @@ import { S, loadAllLines, lisbonNow, hm, parseHM, addDays, inFeed, feedDates, ac
 import { plan, pointLatLon, FAR_LIMIT_M } from '../planner.js';
 import { h, icon, badge, dur, fmtDate, fmtDateLong, timeEl, stopName, groupName, gmapsUrl, alertBox, setTitle, lineLabel, groupText, noteText, noteShort, holidayText } from '../ui.js';
 import { fareBox, tripFare } from './fares.js';
+import { setting, setSetting } from '../settings.js';
+import { startRide } from './ride.js';
 import * as M from '../mapview.js';
 
 // What the user picked. {kind:'stop', gid} | {kind:'place', id} | {kind:'geo', lat, lon}
@@ -171,7 +173,16 @@ export async function planView(root, q) {
     h('div', { class: 'field' }, h('label', { class: 'field__label', for: 'pd' }, t('plan.date')), dateIn),
     h('div', { class: 'field' }, h('label', { class: 'field__label', for: 'pt' }, t('plan.time')), timeIn),
     nowBtn);
-  form.append(od, when, h('button', { type: 'submit', class: 'btn plan__go' }, t('plan.search')));
+  // two switches that narrow the search down; remembered in this browser
+  const option = (key, label) => {
+    const b = h('button', { type: 'button', class: 'opt', 'aria-pressed': String(setting[key]()), onclick: () => {
+      setSetting(key, !setting[key]()); b.setAttribute('aria-pressed', String(setting[key]()));
+      if (st.from && st.to) run();
+    } }, h('span', { class: 'opt__box', 'aria-hidden': 'true' }), label);
+    return b;
+  };
+  const opts = h('div', { class: 'plan__opts', role: 'group', 'aria-label': t('plan.opt') }, option('direct', t('plan.opt.direct')), option('less', t('plan.opt.less')));
+  form.append(od, when, opts, h('button', { type: 'submit', class: 'btn plan__go' }, t('plan.search')));
   const out = h('div', { id: 'results', 'aria-live': 'polite' });
   root.append(form, out);
 
@@ -219,7 +230,7 @@ export async function planView(root, q) {
     out.append(h('p', { class: 'empty' }, t('app.loading')));
     await loadAllLines();
     const start = fromMin !== undefined ? fromMin : st.time;
-    const res = plan(A, B, st.date, start);
+    const res = plan(A, B, st.date, start, { direct: setting.direct(), less: setting.less() });
     out.textContent = '';
 
     // which timetable applies
@@ -252,11 +263,13 @@ export async function planView(root, q) {
       for (const it of items) { const li = tripItem(it, aLL, bLL, it === firstIn); ul.append(li); if (!first) first = { it, li }; }
       out.append(ul);
     };
+    if (res.lessM && all.length) out.append(h('p', { class: 'sec small muted' }, t('plan.less.note', { m: res.lessM })));
     section(t('plan.bytime'), all);
     // Walking all the way: a small line under the buses, or the only answer when no bus fits.
-    if (res.walk) section(t(all.length ? 'plan.orwalk' : 'plan.onfoot'), [res.walk], all.length ? 'list--walk' : '');
+    if (res.walk && !(setting.less() && all.length)) section(t(all.length ? 'plan.orwalk' : 'plan.onfoot'), [res.walk], all.length ? 'list--walk' : '');
     if (!all.length) {
-      out.append(h('div', { class: 'empty' }, h('p', null, t('plan.none', { date: fmtDate(st.date), time: hm(start) })), h('p', { class: 'small', style: { marginTop: '6px' } }, t('plan.none.hint'))));
+      out.append(h('div', { class: 'empty' }, h('p', null, t('plan.none', { date: fmtDate(st.date), time: hm(start) })), h('p', { class: 'small', style: { marginTop: '6px' } }, t('plan.none.hint')),
+        setting.direct() ? h('p', { style: { marginTop: '6px' } }, t('plan.none.direct')) : null));
     }
     const foot = h('div', { class: 'res__foot stack' });
     const btns = h('div', { class: 'row', style: { flexWrap: 'wrap' } });
@@ -336,11 +349,22 @@ export async function planView(root, q) {
       li.dataset.open = String(open);
       sum.setAttribute('aria-expanded', String(open));
       body.hidden = !open;
-      if (open && !body.childElementCount) { body.append(steps(it)); const fb = fareBox(it); if (fb) body.append(fb); }
+      if (open && !body.childElementCount) { body.append(steps(it)); if (canAlert(it)) body.append(alertButton(it, aLL, bLL)); const fb = fareBox(it); if (fb) body.append(fb); }
       M.showTrip(it, aLL, bLL, pointLabel(st.from), pointLabel(st.to));
     });
     li.append(sum, body);
     return li;
+  }
+
+  // the get-off alert is offered for a bus of today that has not arrived yet (half an hour of grace for a late one)
+  function canAlert(it) {
+    const now = lisbonNow();
+    return it.kind !== 'walk' && st.date === now.date && it.arr > now.minutes - 30 && !!navigator.geolocation;
+  }
+  function alertButton(it, aLL, bLL) {
+    return h('div', { class: 'alertbtn' },
+      h('button', { type: 'button', class: 'btn btn--line', onclick: () => startRide(it, st.date, { from: aLL, to: bLL, fromLabel: pointLabel(st.from), toLabel: pointLabel(st.to) }) }, icon('bell'), t('ride.btn')),
+      h('p', { class: 'small muted' }, t('ride.btn.sub')));
   }
 
   function steps(it) {

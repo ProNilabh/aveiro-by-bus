@@ -129,6 +129,17 @@ Since version 0.7.0: a Fares tab (tickets and passes of both operators) and a fa
 - **Left out for now** (owner's decision): the combined passes of the two operators (Passe Intermodal, Complemento Intermodal) and the vehicle fares of the ferry. The Fares page says that they exist and links to the official tables.
 - BusWay's GTFS file also has fares; they contradict its fare table and are not used (section 7.4 of the report).
 
+## Settings and accessibility
+
+Since version 0.8.0. `js/settings.js` holds the settings, `js/views/settings.js` the page. They describe what the site does ("less walking"), never the person, and no text asks about a disability.
+
+- **Stored keys** (all `abb:`): `cb` colour-blind friendly, `hc` high contrast (follows the device's own "more contrast" setting until it is chosen), `fs` text size, `speed` walking speed, `direct` and `less` the two switches under the trip search, `signal` and `ahead` the get-off alert.
+- **Display settings** are attributes on `<html>` (`data-cb`, `data-hc`, `data-fs`); their styles are at the end of `css/app.css`. Text size uses CSS `zoom` on the panel, because the stylesheet is in pixels.
+- **Colour-blind friendly.** Zone 1 is round and orange, Zone 2 square and dark blue, the ferry a white diamond (`CB_FILL`, `CB_SHAPE` in `js/mapview.js`). On a planned trip each bus carries its number on the route, and the second bus has a white stripe. The line colours themselves stay: fourteen colours cannot all be told apart, so the number carries the meaning.
+- **Walking speed**: 80, 55 or 40 m per minute (`SPEEDS`). It replaces the speed in `data/network.json` when the page starts.
+- **Less walking** keeps the trips with at most 400 m on foot in total or, when that is more, up to 200 m more than the shortest walk found in the next three hours (`LESS_WALK_*` in `js/planner.js`).
+- **Get-off alert** (`js/views/ride.js`). It places the phone's position on the route of the planned bus and counts the stops ahead. It says "get ready" one or two stops before, and "get off here" within 250 m of the stop. Without a usable position it falls back on the planned time and says that it is only the timetable. A website cannot run with the screen off, so the page keeps the screen on where the browser allows it and says so where it does not. iPhones do not let websites vibrate.
+
 ## Fix stop and building positions
 
 Of the 549 Aveirobus stops, 539 are on the official position from the export. One of those (Av. 5 de Outubro A) is in the export under an older name and is flagged "to confirm". Eight stops that only Line 12 uses come from OpenStreetMap by name, and two are placed by an approximation rule (Av. 5 de Outubro B and Escola EB23 de Aradas). On the campus, 10 places have an approximate position and 1 has none. The site draws the flagged ones with a dashed outline and says so on their pages.
@@ -273,7 +284,7 @@ Website:
 - **Line colours** are this site's own and deliberately differ from the official map. All pass WCAG AA with white text.
 - **Font.** Barlow (SIL Open Font License), stored in `vendor/fonts/`, with tabular figures for times.
 - **Timetable rows** are 44 px tall on touch screens so every stop is a full-size tap target; on a mouse they are 30 px to keep the table dense. Long stop names wrap onto a second line.
-- **Privacy.** No cookies, no analytics. `localStorage` holds only language, theme and favourite stops, always inside `try/catch`. Location is read only when "My location" or the map's location button is tapped, stays in the page's memory and never leaves the device. The age asked for the fares is not stored either. Nothing else about the user is kept: reloading the page forgets it.
+- **Privacy.** No cookies, no analytics. `localStorage` holds only language, theme, favourite stops and the settings listed under "Settings and accessibility", always inside `try/catch`. Location is read only when "My location" or the map's location button is tapped, stays in the page's memory and never leaves the device. The age asked for the fares is not stored either. Nothing else about the user is kept: reloading the page forgets it.
 - **Two operators.** Since version 0.7.0. Aveirobus is always listed first and BusWay below. The planner mixes them freely, and a change from one to the other says that another ticket is needed. Notices (`data/alerts.json`) are Aveirobus's: a general one shows on Aveirobus lines and stops only, and its title should start with "Aveirobus".
 - **Stops and places** share one tab since version 0.7.0: one search box for both, and a switch between the two lists when nothing is typed. Old links to `#/places` open the places list.
 - **Stops near me.** The button under the zoom buttons on the map (a ring with a plus) asks the phone for its position, marks it with the same ring, and lists the five nearest stops with walking times; dotted lines lead to the two closest. Nothing happens until it is pressed.
@@ -306,7 +317,8 @@ The full terms are in `LICENSE`. In short:
 - Live delays in the trip planner, and live data for Line 12 and the ferry (not in the feed).
 - Line 12, the current Line 11 and school-day trips from official data. The export received so far does not have them.
 - The combined passes of Aveirobus and BusWay (Passe Intermodal) in the fare box and on the Fares page.
-- A colour-blind-friendly look for the map and the line badges (the two operators already differ by shape, not only by colour).
+- Wheelchair and stop accessibility. Neither operator's data says which buses have a ramp or which stops have a raised kerb. The Câmara was to be asked in December 2026. Show nothing about it until there is an official answer.
+- A simple one-step-at-a-time view, and a card to show the driver.
 - Trips with two changes (for example a city bus, then BusWay line 36, then the ferry). The planner offers direct trips and trips with one change.
 - Live positions for BusWay buses: the live feed is Aveirobus's.
 - Street names that stay upright while the map is turned. That needs vector map tiles instead of pictures.

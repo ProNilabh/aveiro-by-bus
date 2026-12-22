@@ -6,6 +6,8 @@ export const ACCESS_RADIUS_STOP_M = 350;   // straight line, other stops around 
 export const FAR_LIMIT_M = 3000;           // further than this from every stop: no plan
 export const WALK_ONLY_MAX_M = 2500;       // straight line; offer "walk all the way" below this
 export const TIGHT_MIN = 5;                // a change with less spare time than this is "tight"
+export const LESS_WALK_M = 400;             // "Less walking": a trip with up to this much walking always stays in the list ...
+const LESS_WALK_EXTRA_M = 200, LESS_WALK_WINDOW = 180;   // ... or up to this much more than the least walking found in the next three hours
 const LIST_MAX = 8, CONNECT_WINDOW = 120;   // trips listed at a time ("Later trips" shows the next ones)
 
 // Stops you can walk to from a chosen point. point = {kind:'stop', gid} or {kind:'place'|'geo', lat, lon}
@@ -43,7 +45,9 @@ function lowerBound(arr, t) {
   return lo;
 }
 
-export function plan(from, to, dateStr, startMin) {
+// opts.direct: no trips with a change. opts.less: only the trips with the least walking (res.lessM: the most any of them asks for).
+export function plan(from, to, dateStr, startMin, opts) {
+  const direct = !!(opts && opts.direct), less = !!(opts && opts.less);
   const acc = accessFor(from), egr = accessFor(to);
   const res = { list: [], direct: [], transfer: [], walk: null, noAccess: acc.size === 0, noEgress: egr.size === 0 };
 
@@ -70,7 +74,7 @@ export function plan(from, to, dateStr, startMin) {
       e[j] = cur;
       if (tm[j] === null) continue;
       const w = egr.get(st[j]);
-      if (w) { const arr = tm[j] + w.walk; if (!cur || arr <= cur.arr) cur = { arr, j, walk: w.walk, m: w.m }; }
+      if (w) { const arr = tm[j] + w.walk; if (!cur || (less && w.m !== cur.m ? w.m < cur.m : arr <= cur.arr)) cur = { arr, j, walk: w.walk, m: w.m }; }
     }
     eg[x] = e;
     for (let i = 0; i < st.length - 1; i++) {
@@ -87,6 +91,8 @@ export function plan(from, to, dateStr, startMin) {
   for (const list of deps.values()) list.sort((p, q) => p.t - q.t);
 
   const directs = [], transfers = [];
+  const onFoot = (c) => c.w1.m + c.w2.m + (c.nb ? c.nb.m : 0);          // metres walked, straight line
+  const better = less ? (c, b) => (!b || Math.abs(onFoot(c) - onFoot(b)) < 1 ? betterTransfer(c, b) : onFoot(c) < onFoot(b)) : betterTransfer;
   for (let x = 0; x < inst.length; x++) {
     const it = inst[x], st = it.dir.stops, tm = it.t;
     let bestD = null, bestT = null;
@@ -104,6 +110,7 @@ export function plan(from, to, dateStr, startMin) {
         if (!bestD || c.w1.walk < bestD.w1.walk || (c.w1.walk === bestD.w1.walk && (c.dep > bestD.dep || (c.dep === bestD.dep && c.arr < bestD.arr)))) bestD = c;
       }
       // one change
+      if (direct) continue;
       for (let j = i + 1; j < st.length; j++) {
         if (tm[j] === null) continue;
         for (const nb of transferNeighbours(st[j])) {
@@ -118,7 +125,7 @@ export function plan(from, to, dateStr, startMin) {
             const e2 = eg[d2.x][d2.i];
             if (!e2) continue;
             const c = { x, i, j, nb, y: d2.x, m: d2.i, n: e2.j, dep: leave, arr: e2.arr, w1: w, w2: e2, t2: d2.t, margin: d2.t - ready };
-            if (betterTransfer(c, bestT)) bestT = c;
+            if (better(c, bestT)) bestT = c;
           }
         }
       }
@@ -135,14 +142,21 @@ export function plan(from, to, dateStr, startMin) {
   const key2 = (c) => [inst[c.x].line, c.dep, c.arr, inst[c.x].dir.stops[c.i], c.y === undefined ? inst[c.x].dir.stops[c.j] : c.y + '/' + c.n].join('|');
   const once = (list) => { const seen = new Set(); return list.filter((c) => { const k = key2(c); if (seen.has(k)) return false; seen.add(k); return true; }); };
   const D = once(uniq(directs));
-  let T = once(uniq(transfers)).filter((c) => !D.some((o) => o.dep >= c.dep && o.arr <= c.arr));
+  let T = once(uniq(transfers)).filter((c) => !D.some((o) => o.dep >= c.dep && o.arr <= c.arr && (!less || onFoot(o) <= onFoot(c))));
   const byLast = new Map();
   for (const c of T) {
     const k = c.y + '|' + c.n, cur = byLast.get(k);
-    if (!cur || c.dep > cur.dep || (c.dep === cur.dep && betterTransfer(c, cur))) byLast.set(k, c);
+    if (!cur || (less && Math.abs(onFoot(c) - onFoot(cur)) >= 1 ? onFoot(c) < onFoot(cur) : c.dep > cur.dep || (c.dep === cur.dep && betterTransfer(c, cur)))) byLast.set(k, c);
   }
   T = [...byLast.values()];
-  const all = [...D, ...T].sort((p, q) => p.dep - q.dep || p.arr - q.arr || (p.y === undefined ? -1 : 1));
+  let all = [...D, ...T].sort((p, q) => p.dep - q.dep || p.arr - q.arr || (p.y === undefined ? -1 : 1));
+  if (less && all.length) {
+    const soon = all.filter((c) => c.dep <= startMin + LESS_WALK_WINDOW);
+    const least = Math.min(...(soon.length ? soon : all).map((c) => walkDist(onFoot(c))));
+    const most = Math.max(LESS_WALK_M, least + LESS_WALK_EXTRA_M);
+    all = all.filter((c) => walkDist(onFoot(c)) <= most);
+    res.lessM = Math.ceil(most / 50) * 50;
+  }
   let n = Math.min(LIST_MAX, all.length);
   while (n < all.length && all[n].dep === all[n - 1].dep) n++;          // never cut between trips that leave together
   res.more = all.length > n;
