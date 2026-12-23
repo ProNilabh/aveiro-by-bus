@@ -473,5 +473,5 @@ export default {
   'plan.opt.wheel': "Accessibile in sedia a rotelle",
   'plan.wheel.note': "Sono mostrati solo i mezzi confermati come accessibili in sedia a rotelle (Aveirobus e il traghetto). Percorsi a piedi e fermate non sono stati controllati per gradini o cordoli.",
   'plan.none.wheel': "«Accessibile in sedia a rotelle» è attivo, quindi gli autobus BusWay sono esclusi.",
-  'fares.ab.n.access': "Non ci sono tariffe ridotte per le persone con disabilità né per i loro accompagnatori.",
+  'fares.ab.n.access': "Le persone con una disabilità certificata del 60% o più (certificato portoghese «AMIM») possono avere il 50% di sconto sugli abbonamenti mensili con il Passe Circula PT, con entrambi gli operatori. I biglietti non hanno riduzioni per disabilità e non ce ne sono per gli accompagnatori.",
 };

@@ -825,6 +825,17 @@ def busway_section(w, cal, stops, trips, stop_times):
     w('')
     w('**School period.** The services of the school period (PE) and of the school holidays (FE) have dates in the data until %s only. After that day the site still shows the all-year trips '
       'and says, on trip plans and stop pages, that school-period buses may be missing. Download the current file and run `scripts/import_busway.py` before then.' % ymd(cinfo['school_to']))
+    if cinfo.get('special'):
+        w('')
+        w('**Days changed by a notice.** %s. Listed in `data/source/calendar.json` under `busway_special_days`. The line timetables still list every trip of a normal day; the trip planner and the stop pages show these days as announced:' % cinfo['special'][0]['source'])
+        w('')
+        for e in sorted(cinfo['special'], key=lambda e: e['date']):
+            w('- %s: %d trips (without the notice: %d). %s.' % (e['date'], e['run'], e['before'], ', '.join('Line %s: %d' % kv for kv in sorted(e['kept'].items()))))
+        w('')
+        w('Points to know:')
+        w('')
+        for x in cinfo['special'][0]['remarks']:
+            w('- ' + x)
     w('')
     w('### 7.4 Things to know')
     w('')

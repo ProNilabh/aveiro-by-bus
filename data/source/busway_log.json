@@ -1292,7 +1292,79 @@
    "F20261101",
    "F20261111"
   ],
-  "school_to": "20270103"
+  "school_to": "20270103",
+  "special": [
+   {
+    "notice": "busway-natal-ano-novo-2026",
+    "source": "BusWay notice 'Horários Natal/Ano Novo' (Natal_2026_A_A4_V4.pdf), page updated 16 December 2026, read 23 December 2026",
+    "date": "2026-12-24",
+    "before": 169,
+    "run": 43,
+    "kept": {
+     "16": 4,
+     "18": 10,
+     "19": 6,
+     "25": 1,
+     "36": 22
+    },
+    "remarks": [
+     "Line 25, Ovar to São Jacinto, 18:25: the notice says that the last departures are at about 18:00 and does not name this line, so the trip is not shown on 24 and 31 December. The 07:05 from São Jacinto is shown.",
+     "Line 18 on 25 December and 1 January: the notice prints some times that differ from BusWay's data. Ílhavo (Câmara Municipal): 09:50, 12:55, 14:55, 16:55 and 17:55 towards Vagos (data: 09:54, 12:50, 14:54, 16:54, 17:54) and 10:20, 14:10 and 15:20 towards Aveiro (data: 10:24, 14:18, 15:24); arrival in Aveiro 10:55, 14:45 and 15:55 (data: 10:45, 14:35, 15:45). The site shows the data's times and the alert says that they can differ by up to 10 minutes.",
+     "Line 36 on 25 December and 1 January: the 12:20 from Costa Nova does not call at the João Afonso school according to the notice (R. Clube dos Galitos 13:03, bus station 13:10), while in the data it does. The alert says so."
+    ]
+   },
+   {
+    "notice": "busway-natal-ano-novo-2026",
+    "source": "BusWay notice 'Horários Natal/Ano Novo' (Natal_2026_A_A4_V4.pdf), page updated 16 December 2026, read 23 December 2026",
+    "date": "2026-12-31",
+    "before": 169,
+    "run": 43,
+    "kept": {
+     "16": 4,
+     "18": 10,
+     "19": 6,
+     "25": 1,
+     "36": 22
+    },
+    "remarks": [
+     "Line 25, Ovar to São Jacinto, 18:25: the notice says that the last departures are at about 18:00 and does not name this line, so the trip is not shown on 24 and 31 December. The 07:05 from São Jacinto is shown.",
+     "Line 18 on 25 December and 1 January: the notice prints some times that differ from BusWay's data. Ílhavo (Câmara Municipal): 09:50, 12:55, 14:55, 16:55 and 17:55 towards Vagos (data: 09:54, 12:50, 14:54, 16:54, 17:54) and 10:20, 14:10 and 15:20 towards Aveiro (data: 10:24, 14:18, 15:24); arrival in Aveiro 10:55, 14:45 and 15:55 (data: 10:45, 14:35, 15:45). The site shows the data's times and the alert says that they can differ by up to 10 minutes.",
+     "Line 36 on 25 December and 1 January: the 12:20 from Costa Nova does not call at the João Afonso school according to the notice (R. Clube dos Galitos 13:03, bus station 13:10), while in the data it does. The alert says so."
+    ]
+   },
+   {
+    "notice": "busway-natal-ano-novo-2026",
+    "source": "BusWay notice 'Horários Natal/Ano Novo' (Natal_2026_A_A4_V4.pdf), page updated 16 December 2026, read 23 December 2026",
+    "date": "2026-12-25",
+    "before": 48,
+    "run": 23,
+    "kept": {
+     "18": 8,
+     "36": 15
+    },
+    "remarks": [
+     "Line 25, Ovar to São Jacinto, 18:25: the notice says that the last departures are at about 18:00 and does not name this line, so the trip is not shown on 24 and 31 December. The 07:05 from São Jacinto is shown.",
+     "Line 18 on 25 December and 1 January: the notice prints some times that differ from BusWay's data. Ílhavo (Câmara Municipal): 09:50, 12:55, 14:55, 16:55 and 17:55 towards Vagos (data: 09:54, 12:50, 14:54, 16:54, 17:54) and 10:20, 14:10 and 15:20 towards Aveiro (data: 10:24, 14:18, 15:24); arrival in Aveiro 10:55, 14:45 and 15:55 (data: 10:45, 14:35, 15:45). The site shows the data's times and the alert says that they can differ by up to 10 minutes.",
+     "Line 36 on 25 December and 1 January: the 12:20 from Costa Nova does not call at the João Afonso school according to the notice (R. Clube dos Galitos 13:03, bus station 13:10), while in the data it does. The alert says so."
+    ]
+   },
+   {
+    "notice": "busway-natal-ano-novo-2026",
+    "source": "BusWay notice 'Horários Natal/Ano Novo' (Natal_2026_A_A4_V4.pdf), page updated 16 December 2026, read 23 December 2026",
+    "date": "2027-01-01",
+    "before": 48,
+    "run": 23,
+    "kept": {
+     "18": 8,
+     "36": 15
+    },
+    "remarks": [
+     "Line 25, Ovar to São Jacinto, 18:25: the notice says that the last departures are at about 18:00 and does not name this line, so the trip is not shown on 24 and 31 December. The 07:05 from São Jacinto is shown.",
+     "Line 18 on 25 December and 1 January: the notice prints some times that differ from BusWay's data. Ílhavo (Câmara Municipal): 09:50, 12:55, 14:55, 16:55 and 17:55 towards Vagos (data: 09:54, 12:50, 14:54, 16:54, 17:54) and 10:20, 14:10 and 15:20 towards Aveiro (data: 10:24, 14:18, 15:24); arrival in Aveiro 10:55, 14:45 and 15:55 (data: 10:45, 14:35, 15:45). The site shows the data's times and the alert says that they can differ by up to 10 minutes.",
+     "Line 36 on 25 December and 1 January: the 12:20 from Costa Nova does not call at the João Afonso school according to the notice (R. Clube dos Galitos 13:03, bus station 13:10), while in the data it does. The alert says so."
+    ]
+   }
+  ]
  },
  "own_stops": 681,
  "shared_stops": 126

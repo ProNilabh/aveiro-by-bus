@@ -194,8 +194,10 @@ export function gmapsUrl(dest, origin) {
 }
 
 export function alertBox(a, compact) {
-  const box = h('div', { class: 'alert' + (compact ? ' alert--compact' : ''), role: 'note' });
-  box.append(h('p', { class: 'alert__title' }, icon('warn'), h('span', null, tr(a.title))));
+  const fold = compact === 'fold';           // title only, a tap opens the rest: for notices above a list of trips or departures
+  if (fold) compact = false;
+  const box = h(fold ? 'details' : 'div', fold ? { class: 'alert alert--fold' } : { class: 'alert' + (compact ? ' alert--compact' : ''), role: 'note' });
+  box.append(h(fold ? 'summary' : 'p', { class: 'alert__title' }, icon('warn'), h('span', null, tr(a.title)), fold ? icon('chev') : null));
   if (!compact) {
     box.append(h('p', { class: 'alert__text' }, tr(a.text)));
     const meta = h('p', { class: 'alert__meta' });

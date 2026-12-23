@@ -5,7 +5,7 @@
   "lines: line ids as they appear in the address bar, for example \"11\".",
   "stops: official stop names exactly as on the stop pages, including the A or B.",
   "stops_not_served: for each line, the stops it skips while the alert is in force. The trip planner and the stop pages then stop offering that line at those stops.",
-  "general: true marks an alert about the whole Aveirobus network. It shows on the list of lines and on every Aveirobus line page while it is active. With dates (a list of days) it also shows on trip plans and on the pages of Aveirobus stops, but only for those days. Alerts are Aveirobus notices: start the title of a general one with \"Aveirobus\", because BusWay lines are on the site too and are not covered by it.",
+  "general: true marks a notice about a whole network. It shows on the line pages of that operator while it is active. With dates (a list of days) it also shows on trip plans and on the pages of the stops that operator serves, but only for those days. \"operator\" says whose notice it is: \"BUSWAY\", or \"AVEIROBUS\" (also when it is left out). Start the title of a general notice with the name of the operator.",
   "title and text need at least \"en\" and \"pt\"; \"es\", \"it\", \"fr\" and \"de\" are optional, and a language without a text shows the English one. To remove an alert, delete its whole { ... } block (and the comma before it)."
  ],
  "alerts": [
@@ -93,6 +93,48 @@
      "de": "Mitteilung von Aveirobus vom 3. Dezember 2026"
     },
     "url": "https://www.aveirobus.pt/sites/default/files/2026-12/Aviso_natal_fim_de_ano_2026_A4.pdf"
+   }
+  },
+  {
+   "id": "busway-natal-ano-novo-2026",
+   "from": "2026-12-23",
+   "until": "2027-01-01",
+   "general": true,
+   "operator": "BUSWAY",
+   "dates": [
+    "2026-12-24",
+    "2026-12-25",
+    "2026-12-31",
+    "2027-01-01"
+   ],
+   "lines": [],
+   "stops": [],
+   "title": {
+    "en": "BusWay, Christmas and New Year: changed service on 24, 25 and 31 December and 1 January",
+    "pt": "BusWay, Natal e Ano Novo: serviço alterado a 24, 25 e 31 de dezembro e 1 de janeiro",
+    "es": "BusWay, Navidad y Año Nuevo: servicio modificado el 24, 25 y 31 de diciembre y el 1 de enero",
+    "it": "BusWay, Natale e Capodanno: servizio modificato il 24, 25 e 31 dicembre e il 1º gennaio",
+    "fr": "BusWay, Noël et Nouvel An : service modifié les 24, 25 et 31 décembre et le 1er janvier",
+    "de": "BusWay, Weihnachten und Neujahr: geänderter Betrieb am 24., 25. und 31. Dezember und am 1. Januar"
+   },
+   "text": {
+    "en": "On 24 and 31 December BusWay runs its Sunday timetable (line 19: Saturday timetable) and the last buses leave at about 18:00. On 25 December and 1 January only lines 18 and 36 run, with fewer buses. The trip planner and the stop pages on this site show these four days as announced; the line timetables still list every trip of a normal day. On 25 December and 1 January some times on line 18 can differ by up to 10 minutes, so be at the stop early, and the 12:20 from Costa Nova (line 36) does not call at the João Afonso school.",
+    "pt": "A 24 e 31 de dezembro a BusWay faz os horários de domingo (linha 19: horários de sábado) e as últimas partidas são por volta das 18:00. A 25 de dezembro e 1 de janeiro só circulam as linhas 18 e 36, com menos autocarros. O planeador de viagens e as páginas das paragens deste site mostram estes quatro dias como anunciado; os horários das linhas continuam a listar todas as viagens de um dia normal. A 25 de dezembro e 1 de janeiro algumas horas da linha 18 podem diferir até 10 minutos, por isso chegue cedo à paragem, e a viagem das 12:20 da Costa Nova (linha 36) não para na Escola João Afonso.",
+    "es": "El 24 y el 31 de diciembre BusWay aplica el horario de domingo (línea 19: horario de sábado) y las últimas salidas son hacia las 18:00. El 25 de diciembre y el 1 de enero solo circulan las líneas 18 y 36, con menos autobuses. El planificador de viajes y las páginas de las paradas de este sitio muestran estos cuatro días tal como se ha anunciado; los horarios de las líneas siguen mostrando todos los viajes de un día normal. El 25 de diciembre y el 1 de enero algunas horas de la línea 18 pueden variar hasta 10 minutos, así que llega pronto a la parada, y el autobús de las 12:20 desde Costa Nova (línea 36) no para en la escuela João Afonso.",
+    "it": "Il 24 e il 31 dicembre BusWay segue l’orario della domenica (linea 19: orario del sabato) e le ultime partenze sono verso le 18:00. Il 25 dicembre e il 1º gennaio circolano solo le linee 18 e 36, con meno autobus. Il pianificatore di viaggio e le pagine delle fermate di questo sito mostrano questi quattro giorni come annunciato; gli orari delle linee continuano a elencare tutte le corse di un giorno normale. Il 25 dicembre e il 1º gennaio alcuni orari della linea 18 possono variare fino a 10 minuti, quindi arriva presto alla fermata, e la corsa delle 12:20 da Costa Nova (linea 36) non ferma alla scuola João Afonso.",
+    "fr": "Les 24 et 31 décembre, BusWay applique ses horaires du dimanche (ligne 19 : horaires du samedi) et les derniers départs ont lieu vers 18:00. Le 25 décembre et le 1er janvier, seules les lignes 18 et 36 circulent, avec moins de bus. La recherche de trajets et les pages des arrêts de ce site affichent ces quatre jours comme annoncé ; les horaires des lignes indiquent toujours tous les trajets d’un jour normal. Le 25 décembre et le 1er janvier, certains horaires de la ligne 18 peuvent varier de 10 minutes au plus : arrivez tôt à l’arrêt. Le bus de 12:20 depuis Costa Nova (ligne 36) ne dessert pas l’école João Afonso.",
+    "de": "Am 24. und 31. Dezember fährt BusWay nach dem Sonntagsfahrplan (Linie 19: Samstagsfahrplan), und die letzten Busse fahren gegen 18:00 Uhr ab. Am 25. Dezember und 1. Januar fahren nur die Linien 18 und 36, mit weniger Bussen. Die Fahrtplanung und die Haltestellenseiten dieser Seite zeigen diese vier Tage wie angekündigt; die Linienfahrpläne führen weiterhin alle Fahrten eines normalen Tages auf. Am 25. Dezember und 1. Januar können einige Zeiten der Linie 18 um bis zu 10 Minuten abweichen, sei also früh an der Haltestelle. Der Bus um 12:20 Uhr ab Costa Nova (Linie 36) hält nicht an der Schule João Afonso."
+   },
+   "source": {
+    "label": {
+     "en": "BusWay notice, December 2026",
+     "pt": "Aviso da BusWay, dezembro de 2026",
+     "es": "Aviso de BusWay, diciembre de 2026",
+     "it": "Avviso di BusWay, dicembre 2026",
+     "fr": "Avis de BusWay, décembre 2026",
+     "de": "Mitteilung von BusWay, Dezember 2026"
+    },
+    "url": "https://busway-cira.pt/avisos/horarios/2026/horarios-natal-ano-novo-operacao-especial-2026/"
    }
   }
  ]

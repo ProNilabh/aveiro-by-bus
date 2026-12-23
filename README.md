@@ -2,12 +2,11 @@
 
 A free, open-source website that helps students in Aveiro, Portugal, get around by bus: the Aveirobus city buses and ferry, and the BusWay regional buses.
 
-## Patch notes — v0.9.0 (22 December 2026)
+## Patch notes — v0.9.1 (24 December 2026)
 
-- Wheelchair access, as confirmed by the Câmara Municipal de Aveiro: all Aveirobus buses, the São Jacinto ferry and its piers are accessible, and the driver helps with the ramp. Line pages, planned trips and the About page say so.
-- BusWay: access is not confirmed and many of its buses are coaches, so its lines carry a warning to ask before travelling.
-- New trip search option "Wheelchair accessible": only confirmed buses and boats are used.
-- The Fares page says that there are no reduced fares for people with disabilities or their companions.
+- Christmas and New Year: BusWay's reduced service on 24, 25 and 31 December and 1 January is now in the trip planner and on the stop pages. Until now the site showed normal BusWay timetables on those days.
+- A BusWay notice explains these days on trip plans, line pages and stop pages. On trip plans and stop pages, holiday notices now show only the title until tapped, so the buses stay in view.
+- Fares: corrected the note about disability. People with a certified disability of 60% or more can get 50% off monthly passes from both operators (Passe Circula PT).
 
 ## About
 
@@ -33,6 +32,13 @@ A free, open-source website that helps students in Aveiro, Portugal, get around 
 - GitHub Pages for hosting
 
 ## Previous patch notes
+
+### v0.9.0 (22 December 2026)
+
+- Wheelchair access, as confirmed by the Câmara Municipal de Aveiro: all Aveirobus buses, the São Jacinto ferry and its piers are accessible, and the driver helps with the ramp. Line pages, planned trips and the About page say so.
+- BusWay: access is not confirmed and many of its buses are coaches, so its lines carry a warning to ask before travelling.
+- New trip search option "Wheelchair accessible": only confirmed buses and boats are used.
+- The Fares page says that there are no reduced fares for people with disabilities or their companions.
 
 ### v0.8.0 (22 December 2026)
 

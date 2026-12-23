@@ -453,7 +453,7 @@ export const STR = {
     'plan.opt.wheel': 'Wheelchair accessible',
     'plan.wheel.note': 'Only buses and boats confirmed as wheelchair accessible are shown (Aveirobus and the ferry). Walking routes and stops are not checked for steps or kerbs.',
     'plan.none.wheel': '“Wheelchair accessible” is on, so BusWay buses are left out.',
-    'fares.ab.n.access': 'There are no reduced fares for people with disabilities or their companions.',
+    'fares.ab.n.access': 'People with a certified disability of 60% or more (Portuguese certificate “AMIM”) can get 50% off monthly passes with the Passe Circula PT, from either operator. Tickets have no reduction for disability, and there is none for companions.',
   },
   pt: {
     'app.unofficial': 'não oficial',
@@ -892,7 +892,7 @@ export const STR = {
     'plan.opt.wheel': 'Acessível em cadeira de rodas',
     'plan.wheel.note': 'Só aparecem os transportes confirmados como acessíveis em cadeira de rodas (Aveirobus e ferry). Os percursos a pé e as paragens não foram verificados quanto a degraus ou passeios.',
     'plan.none.wheel': '“Acessível em cadeira de rodas” está ativo, por isso os autocarros da BusWay não aparecem.',
-    'fares.ab.n.access': 'Não há tarifas reduzidas para pessoas com deficiência nem para os seus acompanhantes.',
+    'fares.ab.n.access': 'As pessoas com incapacidade igual ou superior a 60%, certificada por atestado médico (AMIM), podem ter 50% de desconto nos passes mensais com o Passe Circula PT, em ambos os operadores. Os bilhetes não têm redução por deficiência, nem há redução para acompanhantes.',
   },
   es, it, fr, de,
 };

@@ -68,7 +68,7 @@ export async function lineView(root, id, q) {
     setViewLive(showLive, false);
     root.append(liveP);
   }
-  for (const a of alertsForLine(id, now.date).concat(own ? generalAlerts(now.date) : [])) root.append(alertBox(a));      // the notices are Aveirobus's
+  for (const a of alertsForLine(id, now.date).concat(generalAlerts(now.date, [ag]))) root.append(alertBox(a));      // only its own operator's notices
 
   const controls = h('div', { class: 'sec stack' });
   const body = h('div');

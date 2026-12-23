@@ -473,5 +473,5 @@ export default {
   'plan.opt.wheel': "Accesible en silla de ruedas",
   'plan.wheel.note': "Solo aparecen los transportes confirmados como accesibles en silla de ruedas (Aveirobus y el ferry). No se han comprobado escalones ni bordillos en los recorridos a pie ni en las paradas.",
   'plan.none.wheel': "«Accesible en silla de ruedas» está activado, así que no aparecen los autobuses de BusWay.",
-  'fares.ab.n.access': "No hay tarifas reducidas para personas con discapacidad ni para sus acompañantes.",
+  'fares.ab.n.access': "Las personas con una discapacidad certificada del 60 % o más (certificado portugués «AMIM») pueden tener un 50 % de descuento en los abonos mensuales con el Passe Circula PT, en ambos operadores. Los billetes no tienen reducción por discapacidad y no hay ninguna para acompañantes.",
 };

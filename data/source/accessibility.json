@@ -4,7 +4,8 @@
   "wheelchair": "yes",
   "source": "Câmara Municipal de Aveiro, mobility and transport division, by email",
   "date": "2026-12-22",
-  "says": "All Aveirobus buses are wheelchair accessible. The São Jacinto ferry and its piers are accessible. Help with boarding is always given: some buses have an automatic ramp, used after telling the driver; on others the driver puts a manual ramp in place. There are no reduced fares for people with disabilities or their companions."
+  "says": "All Aveirobus buses are wheelchair accessible. The São Jacinto ferry and its piers are accessible. Help with boarding is always given: some buses have an automatic ramp, used after telling the driver; on others the driver puts a manual ramp in place. There are no reduced fares of the operator's own for people with disabilities or their companions.",
+  "fares_note": "Read in both operators' fare tables on 23 December 2026: the national Passe Circula PT gives 50% off monthly passes to people with a certified disability of 60% or more (AMIM). The Fares page says so."
  },
  "BUSWAY": {
   "wheelchair": "unknown",

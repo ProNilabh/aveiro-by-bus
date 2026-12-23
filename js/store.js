@@ -344,8 +344,9 @@ export function alertActive(a, dateStr) {
 export function alertsOn(dateStr) { return S.alerts.filter((a) => alertActive(a, dateStr)); }
 // Alerts about the whole network ("general": true). On a line page they show while they are active; on a trip plan
 // or a stop page only when the day looked at is one of the days they are about ("dates").
-export function generalAlerts(dateStr) { return alertsOn(dateStr).filter((a) => a.general); }
-export function dayAlerts(dateStr) { return generalAlerts(dateStr).filter((a) => !a.dates || a.dates.includes(dateStr)); }
+// One operator's notice is never shown as the other's: "operator" names it (Aveirobus when it is left out).
+export function generalAlerts(dateStr, ags) { return alertsOn(dateStr).filter((a) => a.general && (!ags || ags.includes(a.operator || HOME))); }
+export function dayAlerts(dateStr, ags) { return generalAlerts(dateStr, ags).filter((a) => !a.dates || a.dates.includes(dateStr)); }
 export function alertsForLine(lineId, dateStr) { return alertsOn(dateStr).filter((a) => (a.lines || []).includes(lineId)); }
 export function alertStopIds(a) {
   const out = new Set();

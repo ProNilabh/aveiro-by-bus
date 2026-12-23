@@ -473,5 +473,5 @@ export default {
   'plan.opt.wheel': "Rollstuhlgerecht",
   'plan.wheel.note': "Es werden nur Verkehrsmittel gezeigt, die bestätigt mit dem Rollstuhl nutzbar sind (Aveirobus und die Fähre). Fußwege und Haltestellen sind nicht auf Stufen oder Bordsteine geprüft.",
   'plan.none.wheel': "„Rollstuhlgerecht“ ist eingeschaltet, deshalb fehlen die Busse von BusWay.",
-  'fares.ab.n.access': "Es gibt keine ermäßigten Tarife für Menschen mit Behinderung oder ihre Begleitpersonen.",
+  'fares.ab.n.access': "Menschen mit einer bescheinigten Behinderung von mindestens 60 % (portugiesische Bescheinigung „AMIM“) können mit dem Passe Circula PT bei beiden Betreibern 50 % Rabatt auf Monatskarten bekommen. Für Einzelfahrscheine gibt es keine Ermäßigung wegen Behinderung und für Begleitpersonen keine.",
 };

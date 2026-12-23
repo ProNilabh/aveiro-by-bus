@@ -447,6 +447,93 @@ def site_services(bw, window, holidays):
     return services, by_source, info
 
 
+# ---------------------------------------------------------------- days changed by a notice
+def special_days():
+    """The notices from BusWay (calendar.json, "busway_special_days")."""
+    with open(os.path.join(SRC, 'calendar.json'), encoding='utf-8') as f:
+        return json.load(f).get('busway_special_days', [])
+
+
+def service_runs(s, d):
+    """Does a site service (site_services()) run on date d (YYYYMMDD)?"""
+    if d in s['added']:
+        return True
+    if d in s['removed']:
+        return False
+    return s['start'] <= d <= s['end'] and bool(s['flags'][dt.datetime.strptime(d, '%Y%m%d').weekday()])
+
+
+def apply_special_days(trip_rows, start_of, services):
+    """Make the services run exactly what BusWay's notices say. Trips of one service that then run on different days
+    are moved to a service of their own (BW.A_DF.SUN becomes BW.A_DF.SUN_S1, and so on). Trip ids do not change.
+    trip_rows: rows of trips.txt (changed in place); start_of: {trip id: minute of the first stop}. -> log for the report"""
+    clock = lambda x: int(x[:2]) * 60 + int(x[3:])
+    log, change = [], {}                                      # change: trip id -> {date: runs?}
+    for notice in special_days():
+        for rule in notice['rules']:
+            for ds in rule['dates']:
+                d = ds.replace('-', '')
+                pool, before = [], 0
+                for r in trip_rows:
+                    s = services[r[1]]
+                    line, cls = r[0][2:], r[1].split('.')[2]
+                    before += service_runs(s, d)
+                    if s['season'] != 'F' and s['start'] <= d <= s['end'] and cls == rule.get('except', {}).get(line, rule['timetable']):
+                        pool.append(r)
+                run = {r[2] for r in pool}
+                key = lambda r: (r[0][2:], int(r[4]))
+                if 'only' in rule:
+                    run = set()
+                    for o in rule['only']:
+                        for tm in o['times']:
+                            hit = [r[2] for r in pool if key(r) == (o['line'], o['direction']) and start_of[r[2]] == clock(tm)]
+                            if len(hit) != 1:
+                                raise SystemExit('%s, %s: line %s direction %s has %d trips starting at %s (the notice names one)' % (notice['id'], ds, o['line'], o['direction'], len(hit), tm))
+                            run |= set(hit)
+                else:
+                    limit = {}
+                    for o in rule['last_departures']:
+                        k = (o['line'], o['direction'])
+                        if not any(key(r) == k and start_of[r[2]] == clock(o['time']) for r in pool):
+                            raise SystemExit('%s, %s: line %s direction %s has no trip starting at %s' % (notice['id'], ds, o['line'], o['direction'], o['time']))
+                        limit[k] = clock(o['time'])
+                    run = {r[2] for r in pool if start_of[r[2]] <= limit.get(key(r), clock(rule['others_until']))}
+                for r in trip_rows:
+                    if service_runs(services[r[1]], d) != (r[2] in run):
+                        change.setdefault(r[2], {})[d] = r[2] in run
+                kept = {}
+                for r in trip_rows:
+                    if r[2] in run:
+                        kept[r[0][2:]] = kept.get(r[0][2:], 0) + 1
+                log.append({'notice': notice['id'], 'source': notice['source'], 'date': ds, 'before': before, 'run': len(run), 'kept': kept,
+                            'remarks': notice.get('remarks', [])})
+    by_service = {}
+    for r in trip_rows:
+        by_service.setdefault(r[1], {}).setdefault(tuple(sorted(change.get(r[2], {}).items())), []).append(r)
+    for sid, sets in by_service.items():
+        base = services[sid]
+        n = 0
+        for sig in sorted(sets):
+            if not sig:
+                continue
+            new = sid
+            if len(sets) > 1:
+                n += 1
+                new = '%s_S%d' % (sid, n)
+                for r in sets[sig]:
+                    r[1] = new
+            s = dict(base, added=list(base['added']), removed=list(base['removed']))
+            for d, runs in sig:
+                s['added'] = [x for x in s['added'] if x != d]
+                s['removed'] = [x for x in s['removed'] if x != d]
+                if service_runs(s, d) != runs:
+                    s['added' if runs else 'removed'].append(d)
+            s['added'].sort()
+            s['removed'].sort()
+            services[new] = s
+    return log
+
+
 # ---------------------------------------------------------------- everything together
 def build(av_stops, av_trips, av_group_of, av_groups, window, holidays):
     """-> the rows to add to each GTFS table, and what was decided (for the report and the validator).
@@ -525,6 +612,12 @@ def build(av_stops, av_trips, av_group_of, av_groups, window, holidays):
                 for i, (bid, tm) in enumerate(zip(p['stops'], t['t'])):
                     hhmm = '%02d:%02d:00' % (tm // 60, tm % 60)
                     st_rows.append([tid, hhmm, hhmm, site_id[bid], place[t['p']][i] + 1, 1, p['_dist'][i], 'busway', ''])
+
+    start_of = {}
+    for r in st_rows:
+        start_of.setdefault(r[0], int(r[1][:2]) * 60 + int(r[1][3:5]))
+    cal_info['special'] = apply_special_days(trip_rows, start_of, services)
+    used_services = {r[1] for r in trip_rows}
 
     cal_rows, cal_dates, cal_attr = [], [], []
     for new in sorted(used_services):

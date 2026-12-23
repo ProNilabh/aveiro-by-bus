@@ -719,7 +719,7 @@ def check_busway(stops, trips, st_by_trip, calendar, cal_dates, cal):
     got = Counter()
     for t in trips:
         if t['route_id'] in bw_routes:
-            got[(t['route_id'], t['service_id'], tuple((st['stop_id'], mins(st['departure_time'])) for st in st_by_trip[t['trip_id']]))] += 1
+            got[(t['route_id'], re.sub(r'_S\d+$', '', t['service_id']), tuple((st['stop_id'], mins(st['departure_time'])) for st in st_by_trip[t['trip_id']]))] += 1
     if want != got:
         bad += 1
         err('15. the BusWay trips in the GTFS files are not the trips of data/source/busway/ (%d missing, %d that should not be there): run scripts/build.py'
@@ -745,8 +745,36 @@ def check_busway(stops, trips, st_by_trip, calendar, cal_dates, cal):
     day = cal.start
     bw_trips = [(t, tuple((st['stop_id'], mins(st['departure_time'])) for st in st_by_trip[t['trip_id']])) for t in trips if t['route_id'] in bw_routes]
     src_trips = [('bw' + line['id'], t['s'], tuple((site_id(b), m) for b, m in zip(line['patterns'][t['p']]['stops'], t['t']))) for line in bw['lines'] for t in line['trips']]
+    notice_days = {ds.replace('-', ''): rule for n in cal.raw.get('busway_special_days', []) for rule in n['rules'] for ds in rule['dates']}
+    for ymd, rule in sorted(notice_days.items()):            # days changed by a notice from BusWay: exactly the departures it names
+        mine = {}
+        for t, key in bw_trips:
+            if site_runs(t['service_id'], ymd, dt.datetime.strptime(ymd, '%Y%m%d').weekday()):
+                mine.setdefault((t['route_id'][2:], int(t['direction_id'])), []).append((key[0][1], key))
+        if 'only' in rule:
+            want_day = {(o['line'], o['direction']): sorted(mins(x) for x in o['times']) for o in rule['only']}
+            if {k: sorted(x[0] for x in v) for k, v in mine.items()} != want_day:
+                bad += 1; err('15. on %s the BusWay departures are not the ones in its notice' % ymd)
+        else:
+            last = {(o['line'], o['direction']): mins(o['time']) for o in rule['last_departures']}
+            for k, v in mine.items():
+                top = max(x[0] for x in v)
+                if top != last[k] if k in last else top > mins(rule['others_until']):
+                    bad += 1; err('15. on %s the last BusWay trip of line %s direction %s starts at %02d:%02d, not as in the notice' % (ymd, k[0], k[1], top // 60, top % 60))
+            # and nothing before the last departure is missing: the source trips of the named day type, up to that time
+            for line in bw['lines']:
+                wd_ = 5 if rule.get('except', {}).get(line['id'], rule['timetable']) == 'SAT' else 6
+                for did in (0, 1):
+                    k = (line['id'], did)
+                    src = sum(1 for t in line['trips'] if line['patterns'][t['p']]['dir'] == did and not single(t['s']) and bw['calendar'][t['s']]['days'][wd_]
+                              and bw['calendar'][t['s']]['start'] <= ymd <= bw['calendar'][t['s']]['end'] and t['t'][0] <= last.get(k, mins(rule['others_until'])))
+                    if src != len(mine.get(k, [])):
+                        bad += 1; err('15. on %s line %s direction %s runs %d trips, its data and notice give %d' % (ymd, line['id'], did, len(mine.get(k, [])), src))
     while day <= cal.end:
         ymd, wd = day.strftime('%Y%m%d'), day.weekday()
+        if ymd in notice_days:
+            day += dt.timedelta(days=1)
+            continue
         a = Counter((rid, key) for rid, sid, key in src_trips if source_runs(sid, ymd, wd))
         b = Counter((t['route_id'], key) for t, key in bw_trips if site_runs(t['service_id'], ymd, wd))
         n_days += 1
@@ -779,9 +807,9 @@ def check_busway(stops, trips, st_by_trip, calendar, cal_dates, cal):
     if school and school < window[1]:
         warn('15. BusWay\'s data says which school-period trips run only until %s-%s-%s: download the current file and run scripts/import_busway.py before then' % (school[:4], school[4:6], school[6:]))
     if not bad:
-        ok('15. BusWay: %d trips of its data are in the GTFS files unchanged, as %d day-type trips (%d one-day services before the site\'s data starts are left out); on each of %d days the same trips run as in its own calendar; '
+        ok('15. BusWay: %d trips of its data are in the GTFS files unchanged, as %d day-type trips (%d one-day services before the site\'s data starts are left out); on each of %d days the same trips run as in its own calendar, and on %d days the ones in its holiday notice; '
            '%d of its %d stops are Aveirobus stops (none more than %d m apart), %d are its own; its holiday timetables equal its Sunday ones on %d line-days out of %d'
-           % (sum(1 for line in bw['lines'] for t in line['trips'] if t['s'] not in dropped), sum(got.values()), len(dropped), n_days,
+           % (sum(1 for line in bw['lines'] for t in line['trips'] if t['s'] not in dropped), sum(got.values()), len(dropped), n_days, len(notice_days),
               len(same), len(bw['stops']), max([int(r['m']) for r in log['same']] or [0]) + 1, len(bw['stops']) - len(same), proof, proof + differ))
 
 

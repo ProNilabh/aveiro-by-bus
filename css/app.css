@@ -221,6 +221,12 @@ table { border-collapse: collapse; }
 .alert__text { margin-top: 4px; font-size: 15px; }
 .alert__meta { margin-top: 6px; font-size: 13.5px; }
 .alert a { color: inherit; font-weight: 600; }
+summary.alert__title { cursor: pointer; list-style: none; min-height: 44px; align-items: center; }
+summary.alert__title::-webkit-details-marker { display: none; }
+summary.alert__title span { flex: 1; }
+summary.alert__title svg:last-child { transition: transform .15s; transform: rotate(90deg); }
+details[open] > summary.alert__title svg:last-child { transform: rotate(-90deg); }
+.alert--fold { padding: 6px 16px; }
 .alert--compact { padding: 8px 12px; font-size: 14px; border: 0; margin-top: 8px; }
 
 .note { font-size: 14px; color: var(--text-2); border-left: 3px solid var(--rule-2); padding: 2px 0 2px 10px; }

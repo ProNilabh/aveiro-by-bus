@@ -473,5 +473,5 @@ export default {
   'plan.opt.wheel': "Accessible en fauteuil",
   'plan.wheel.note': "Seuls les transports confirmés comme accessibles en fauteuil roulant sont affichés (Aveirobus et le ferry). Les marches et trottoirs des trajets à pied et des arrêts n’ont pas été vérifiés.",
   'plan.none.wheel': "« Accessible en fauteuil » est activé : les bus BusWay ne sont pas affichés.",
-  'fares.ab.n.access': "Il n’y a pas de tarif réduit pour les personnes handicapées ni pour leurs accompagnateurs.",
+  'fares.ab.n.access': "Les personnes ayant un handicap certifié d’au moins 60 % (certificat portugais « AMIM ») peuvent obtenir 50 % de réduction sur les abonnements mensuels avec le Passe Circula PT, chez les deux opérateurs. Les billets n’ont pas de réduction liée au handicap et il n’y en a pas pour les accompagnateurs.",
 };

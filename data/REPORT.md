@@ -1,8 +1,8 @@
 # Data report
 
-Generated 2026-12-22 by `scripts/make_report.py`. It lists every correction made while reading the official timetables, every cell that could not be read with certainty, every stop placed by an approximation rule, and everything that did not match.
+Generated 2026-12-23 by `scripts/make_report.py`. It lists every correction made while reading the official timetables, every cell that could not be read with certainty, every stop placed by an approximation rule, and everything that did not match.
 
-Release 0.9.0 (2026-12-22).
+Release 0.9.1 (2026-12-24).
 
 Which source decides what: the Aveirobus timetable PDFs for lines, times, day types and validity dates, always; `official_stop_names.txt` for spellings; the operator's GTFS export shared by the Câmara Municipal de Aveiro (section 6) for which stop of a pair a line calls at, stop positions, route lines and times at stops with no printed time; OpenStreetMap for the map, the campus, and the few stops and routes the export does not have.
 
@@ -757,12 +757,12 @@ BusWay's services become three day types, the columns of its timetable booklet: 
 | Service in the data | Days (Mon to Sun) | From | To | Dates removed | On the site |
 |---|---|---|---|---|---|
 | A_3 | 0100000 | 2026-09-01 | 2027-08-31 | 4 | BW.A_3.WD |
-| A_DF | 0000001 | 2026-09-01 | 2027-08-31 | 1 | BW.A_DF.SUN |
+| A_DF | 0000001 | 2026-09-01 | 2027-08-31 | 1 | BW.A_DF.SUN_S1, BW.A_DF.SUN_S2, BW.A_DF.SUN_S3 |
 | A_DU | 1111100 | 2026-09-01 | 2027-08-31 | 10 | BW.A_DU.WD |
-| A_DUS | 1111110 | 2026-09-01 | 2027-08-31 | 10 | BW.A_DUS.SAT, BW.A_DUS.WD |
-| A_DUSDF | 1111111 | 2026-09-01 | 2027-08-31 | 11 | BW.A_DUSDF.SAT, BW.A_DUSDF.SUN, BW.A_DUSDF.WD |
-| A_S | 0000010 | 2026-09-01 | 2027-08-31 | 0 | BW.A_S.SAT |
-| A_SDF | 0000011 | 2026-09-01 | 2027-08-31 | 1 | BW.A_SDF.SAT, BW.A_SDF.SUN |
+| A_DUS | 1111110 | 2026-09-01 | 2027-08-31 | 10 | BW.A_DUS.SAT, BW.A_DUS.SAT_S1, BW.A_DUS.WD |
+| A_DUSDF | 1111111 | 2026-09-01 | 2027-08-31 | 11 | BW.A_DUSDF.SAT, BW.A_DUSDF.SUN_S1, BW.A_DUSDF.SUN_S2, BW.A_DUSDF.SUN_S3, BW.A_DUSDF.WD |
+| A_S | 0000010 | 2026-09-01 | 2027-08-31 | 0 | BW.A_S.SAT, BW.A_S.SAT_S1 |
+| A_SDF | 0000011 | 2026-09-01 | 2027-08-31 | 1 | BW.A_SDF.SAT, BW.A_SDF.SUN_S1, BW.A_SDF.SUN_S2, BW.A_SDF.SUN_S3 |
 | C_DU | 1111100 | 2026-09-01 | 2027-06-30 | 10 | BW.C_DU.WD |
 | D_DUSDF | 1111111 | 2026-07-01 | 2026-08-31 | 7 | BW.D_DUSDF.SAT, BW.D_DUSDF.SUN, BW.D_DUSDF.WD |
 | EA_DU | 1111100 | 2026-09-01 | 2027-07-31 | 10 | BW.EA_DU.WD |
@@ -778,6 +778,19 @@ BusWay's services become three day types, the columns of its timetable booklet: 
 **Public holidays.** The booklet runs the column "Domingos e Feriados" on public holidays, and the data does the same: it has a one-day service for each holiday it covers (2026-11-01, 2026-12-01, 2026-12-08, 2026-12-25), and on each line that service is exactly the Sunday timetable (`scripts/validate.py`, check 15). For the national public holidays inside the site's dates that the data has no entry for, the site applies the same rule: the Sunday and public-holiday services run, weekday and Saturday services do not. Those days: 2027-01-01 (Ano Novo), 2027-03-26 (Sexta-feira Santa), 2027-05-01 (Dia do Trabalhador), 2027-05-27 (Corpo de Deus), 2027-06-10 (Dia de Portugal). Aveiro's municipal holiday (12 May) is not treated as a BusWay holiday: BusWay is a regional operator and its data says nothing about it.
 
 **School period.** The services of the school period (PE) and of the school holidays (FE) have dates in the data until 2027-01-03 only. After that day the site still shows the all-year trips and says, on trip plans and stop pages, that school-period buses may be missing. Download the current file and run `scripts/import_busway.py` before then.
+
+**Days changed by a notice.** BusWay notice 'Horários Natal/Ano Novo' (Natal_2026_A_A4_V4.pdf), page updated 16 December 2026, read 23 December 2026. Listed in `data/source/calendar.json` under `busway_special_days`. The line timetables still list every trip of a normal day; the trip planner and the stop pages show these days as announced:
+
+- 2026-12-24: 43 trips (without the notice: 169). Line 16: 4, Line 18: 10, Line 19: 6, Line 25: 1, Line 36: 22.
+- 2026-12-25: 23 trips (without the notice: 48). Line 18: 8, Line 36: 15.
+- 2026-12-31: 43 trips (without the notice: 169). Line 16: 4, Line 18: 10, Line 19: 6, Line 25: 1, Line 36: 22.
+- 2027-01-01: 23 trips (without the notice: 48). Line 18: 8, Line 36: 15.
+
+Points to know:
+
+- Line 25, Ovar to São Jacinto, 18:25: the notice says that the last departures are at about 18:00 and does not name this line, so the trip is not shown on 24 and 31 December. The 07:05 from São Jacinto is shown.
+- Line 18 on 25 December and 1 January: the notice prints some times that differ from BusWay's data. Ílhavo (Câmara Municipal): 09:50, 12:55, 14:55, 16:55 and 17:55 towards Vagos (data: 09:54, 12:50, 14:54, 16:54, 17:54) and 10:20, 14:10 and 15:20 towards Aveiro (data: 10:24, 14:18, 15:24); arrival in Aveiro 10:55, 14:45 and 15:55 (data: 10:45, 14:35, 15:45). The site shows the data's times and the alert says that they can differ by up to 10 minutes.
+- Line 36 on 25 December and 1 January: the 12:20 from Costa Nova does not call at the João Afonso school according to the notice (R. Clube dos Galitos 13:03, bus station 13:10), while in the data it does. The alert says so.
 
 ### 7.4 Things to know
 
@@ -815,7 +828,7 @@ The traveller's age, asked in the fare box for the reduced fares, is kept in the
 
 From `data/source/accessibility.json`. Neither operator's GTFS file has any accessibility field.
 
-- **AVEIROBUS: confirmed.** All Aveirobus buses are wheelchair accessible. The São Jacinto ferry and its piers are accessible. Help with boarding is always given: some buses have an automatic ramp, used after telling the driver; on others the driver puts a manual ramp in place. There are no reduced fares for people with disabilities or their companions. (Câmara Municipal de Aveiro, mobility and transport division, by email, 2026-12-22.)
+- **AVEIROBUS: confirmed.** All Aveirobus buses are wheelchair accessible. The São Jacinto ferry and its piers are accessible. Help with boarding is always given: some buses have an automatic ramp, used after telling the driver; on others the driver puts a manual ramp in place. There are no reduced fares of the operator's own for people with disabilities or their companions. (Câmara Municipal de Aveiro, mobility and transport division, by email, 2026-12-22.)
 - **BUSWAY: not confirmed.** No official answer yet. Many of the buses are coaches, which can be very hard to board, so the site warns people to ask first. (asked, answer pending, 2026-12-22.)
 - **Stops.** There is no list of stops with a raised kerb, bench or tactile paving. The Câmara only distinguishes stops with and without a shelter; that list has not been received.
 

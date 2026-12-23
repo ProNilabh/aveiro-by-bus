@@ -247,7 +247,7 @@ export async function planView(root, q) {
       if (dataCaveat(ag, st.date) === 'school') dayP.append(h('span', { style: { display: 'block', marginTop: '4px' } }, t('data.school', { op: agencyName(ag), date: fmtDateLong(S.net.agencies[ag].school_to.replace(/^(\d{4})(\d{2})(\d{2})$/, '$1-$2-$3')) })));
     }
     out.append(dayP);
-    for (const a of dayAlerts(st.date)) out.append(h('div', { class: 'sec' }, alertBox(a)));
+    for (const a of dayAlerts(st.date)) out.append(h('div', { class: 'sec' }, alertBox(a, 'fold')));
 
     if (st.from.kind === 'geo' && res.noAccess) { out.append(h('p', { class: 'empty' }, t('plan.loc.far', { km: FAR_LIMIT_M / 1000 }))); }
 

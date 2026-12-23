@@ -139,7 +139,8 @@ export async function stopView(root, gid) {
       t(g.stops.every((s) => S.net.stops[s].ap === 'missing') ? 'stop.nopos'
         : (g.stops.every((s) => !S.net.stops[s].ap || S.net.stops[s].ap === 'alias') ? 'stop.alias'
           : (g.stops.every((s) => !S.net.stops[s].ap || S.net.stops[s].ap === 'order') ? 'stop.unconfirmed' : 'stop.approx')))) : null));
-  for (const a of alertsForGroup(gid, when.date).concat(byOp.some((x) => x.ag === HOME) ? dayAlerts(when.date) : [])) root.append(alertBox(a));      // the notices are Aveirobus's
+  for (const a of alertsForGroup(gid, when.date)) root.append(alertBox(a));
+  for (const a of dayAlerts(when.date, byOp.map((x) => x.ag))) root.append(alertBox(a, 'fold'));      // only the notices of the operators that stop here
 
   // when
   const dateIn = h('input', { class: 'input', type: 'date', value: when.date, min: feedDates().start, max: feedDates().end, 'aria-label': t('plan.date') });

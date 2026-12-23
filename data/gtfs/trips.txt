@@ -527,7 +527,7 @@ bw16,BW.A_DU.WD,bw16-0-WD-007,Centro Coordenador de Transportes,0,,bw16-5,,,,0
 bw16,BW.A_DU.WD,bw16-0-WD-008,Oliveira de Azeméis (Centro),0,,bw16-0,,,,0
 bw16,BW.PE_DU.WD,bw16-0-WD-009,Oliveira de Azeméis (Centro),0,,bw16-3,,,,0
 bw16,BW.A_DU.WD,bw16-0-WD-010,Centro Coordenador de Transportes,0,,bw16-7,,,,0
-bw16,BW.A_DF.SUN,bw16-0-SUN-001,Oliveira de Azeméis (Centro),0,,bw16-0,,,,0
+bw16,BW.A_DF.SUN_S2,bw16-0-SUN-001,Oliveira de Azeméis (Centro),0,,bw16-0,,,,0
 bw16,BW.F20261201.WD,bw16-0-WD-011,Oliveira de Azeméis (Centro),0,,bw16-0,,,,0
 bw16,BW.F20261208.WD,bw16-0-WD-012,Oliveira de Azeméis (Centro),0,,bw16-0,,,,0
 bw16,BW.F20261225.WD,bw16-0-WD-013,Oliveira de Azeméis (Centro),0,,bw16-0,,,,0
@@ -537,7 +537,7 @@ bw16,BW.A_DU.WD,bw16-0-WD-015,Centro Coordenador de Transportes,0,,bw16-5,,,,0
 bw16,BW.A_S.SAT,bw16-0-SAT-003,Oliveira de Azeméis (Centro),0,,bw16-0,,,,0
 bw16,BW.A_DU.WD,bw16-0-WD-016,Oliveira de Azeméis (Centro),0,,bw16-0,,,,0
 bw16,BW.A_DU.WD,bw16-0-WD-017,Oliveira de Azeméis (Centro),0,,bw16-0,,,,0
-bw16,BW.A_DF.SUN,bw16-0-SUN-002,Oliveira de Azeméis (Centro),0,,bw16-0,,,,0
+bw16,BW.A_DF.SUN_S2,bw16-0-SUN-002,Oliveira de Azeméis (Centro),0,,bw16-0,,,,0
 bw16,BW.F20261201.WD,bw16-0-WD-018,Oliveira de Azeméis (Centro),0,,bw16-0,,,,0
 bw16,BW.F20261208.WD,bw16-0-WD-019,Oliveira de Azeméis (Centro),0,,bw16-0,,,,0
 bw16,BW.F20261225.WD,bw16-0-WD-020,Oliveira de Azeméis (Centro),0,,bw16-0,,,,0
@@ -549,7 +549,7 @@ bw16,BW.PE_DU.WD,bw16-1-WD-002,R. Nova de Santiago,1,,bw16-10,,,,0
 bw16,BW.A_S.SAT,bw16-1-SAT-001,R. Nova de Santiago,1,,bw16-1,,,,0
 bw16,BW.A_DU.WD,bw16-1-WD-003,R. Nova de Santiago,1,,bw16-2,,,,0
 bw16,BW.A_DU.WD,bw16-1-WD-004,R. Nova de Santiago,1,,bw16-2,,,,0
-bw16,BW.A_DF.SUN,bw16-1-SUN-001,R. Nova de Santiago,1,,bw16-1,,,,0
+bw16,BW.A_DF.SUN_S2,bw16-1-SUN-001,R. Nova de Santiago,1,,bw16-1,,,,0
 bw16,BW.F20261201.WD,bw16-1-WD-005,R. Nova de Santiago,1,,bw16-1,,,,0
 bw16,BW.F20261208.WD,bw16-1-WD-006,R. Nova de Santiago,1,,bw16-1,,,,0
 bw16,BW.F20261225.WD,bw16-1-WD-007,R. Nova de Santiago,1,,bw16-1,,,,0
@@ -557,7 +557,7 @@ bw16,BW.A_DU.WD,bw16-1-WD-008,R. Nova de Santiago,1,,bw16-1,,,,0
 bw16,BW.A_S.SAT,bw16-1-SAT-002,R. Nova de Santiago,1,,bw16-1,,,,0
 bw16,BW.A_DU.WD,bw16-1-WD-009,Centro Coordenador de Transportes,1,,bw16-4,,,,0
 bw16,BW.A_DU.WD,bw16-1-WD-010,R. Nova de Santiago,1,,bw16-6,,,,0
-bw16,BW.A_DF.SUN,bw16-1-SUN-002,R. Nova de Santiago,1,,bw16-1,,,,0
+bw16,BW.A_DF.SUN_S2,bw16-1-SUN-002,R. Nova de Santiago,1,,bw16-1,,,,0
 bw16,BW.F20261201.WD,bw16-1-WD-011,R. Nova de Santiago,1,,bw16-1,,,,0
 bw16,BW.F20261208.WD,bw16-1-WD-012,R. Nova de Santiago,1,,bw16-1,,,,0
 bw16,BW.F20261225.WD,bw16-1-WD-013,R. Nova de Santiago,1,,bw16-1,,,,0
@@ -594,7 +594,7 @@ bw18,BW.PE_DU.WD,bw18-0-WD-004,Figueira da Foz (Estação CP),0,,bw18-10,,,,0
 bw18,BW.A_DU.WD,bw18-0-WD-005,BOMBEIROS,0,,bw18-5,,,,0
 bw18,BW.A_DU.WD,bw18-0-WD-006,BOMBEIROS,0,,bw18-5,,,,0
 bw18,BW.A_SDF.SAT,bw18-0-SAT-002,BOMBEIROS,0,,bw18-5,,,,0
-bw18,BW.A_SDF.SUN,bw18-0-SUN-001,BOMBEIROS,0,,bw18-5,,,,0
+bw18,BW.A_SDF.SUN_S1,bw18-0-SUN-001,BOMBEIROS,0,,bw18-5,,,,0
 bw18,BW.F20261201.WD,bw18-0-WD-007,BOMBEIROS,0,,bw18-5,,,,0
 bw18,BW.F20261208.WD,bw18-0-WD-008,BOMBEIROS,0,,bw18-5,,,,0
 bw18,BW.F20261225.WD,bw18-0-WD-009,BOMBEIROS,0,,bw18-5,,,,0
@@ -604,7 +604,7 @@ bw18,BW.A_S.SAT,bw18-0-SAT-003,BOMBEIROS,0,,bw18-5,,,,0
 bw18,BW.A_DU.WD,bw18-0-WD-012,BOMBEIROS,0,,bw18-5,,,,0
 bw18,BW.A_DU.WD,bw18-0-WD-013,Figueira da Foz (Estação CP),0,,bw18-1,,,,0
 bw18,BW.A_SDF.SAT,bw18-0-SAT-004,Mira,0,,bw18-3,,,,0
-bw18,BW.A_SDF.SUN,bw18-0-SUN-002,Mira,0,,bw18-3,,,,0
+bw18,BW.A_SDF.SUN_S1,bw18-0-SUN-002,Mira,0,,bw18-3,,,,0
 bw18,BW.F20261201.WD,bw18-0-WD-014,Mira,0,,bw18-3,,,,0
 bw18,BW.F20261208.WD,bw18-0-WD-015,Mira,0,,bw18-3,,,,0
 bw18,BW.F20261225.WD,bw18-0-WD-016,Mira,0,,bw18-3,,,,0
@@ -612,12 +612,12 @@ bw18,BW.C_DU.WD,bw18-0-WD-017,BOMBEIROS,0,,bw18-5,,,,0
 bw18,BW.A_DU.WD,bw18-0-WD-018,Mira,0,,bw18-3,,,,0
 bw18,BW.A_DU.WD,bw18-0-WD-019,BOMBEIROS,0,,bw18-5,,,,0
 bw18,BW.A_SDF.SAT,bw18-0-SAT-005,BOMBEIROS,0,,bw18-5,,,,0
-bw18,BW.A_SDF.SUN,bw18-0-SUN-003,BOMBEIROS,0,,bw18-5,,,,0
+bw18,BW.A_SDF.SUN_S1,bw18-0-SUN-003,BOMBEIROS,0,,bw18-5,,,,0
 bw18,BW.F20261201.WD,bw18-0-WD-020,BOMBEIROS,0,,bw18-5,,,,0
 bw18,BW.F20261208.WD,bw18-0-WD-021,BOMBEIROS,0,,bw18-5,,,,0
 bw18,BW.F20261225.WD,bw18-0-WD-022,BOMBEIROS,0,,bw18-5,,,,0
 bw18,BW.A_DU.WD,bw18-0-WD-023,BOMBEIROS,0,,bw18-5,,,,0
-bw18,BW.A_DF.SUN,bw18-0-SUN-004,BOMBEIROS,0,,bw18-5,,,,0
+bw18,BW.A_DF.SUN_S1,bw18-0-SUN-004,BOMBEIROS,0,,bw18-5,,,,0
 bw18,BW.A_DU.WD,bw18-0-WD-024,BOMBEIROS,0,,bw18-5,,,,0
 bw18,BW.F20261201.WD,bw18-0-WD-025,BOMBEIROS,0,,bw18-5,,,,0
 bw18,BW.F20261208.WD,bw18-0-WD-026,BOMBEIROS,0,,bw18-5,,,,0
@@ -625,7 +625,7 @@ bw18,BW.F20261225.WD,bw18-0-WD-027,BOMBEIROS,0,,bw18-5,,,,0
 bw18,BW.A_DU.WD,bw18-0-WD-028,CALVÃO CENTRO 2,0,,bw18-6,,,,0
 bw18,BW.A_DU.WD,bw18-0-WD-029,Mira,0,,bw18-3,,,,0
 bw18,BW.A_SDF.SAT,bw18-0-SAT-006,BOMBEIROS,0,,bw18-5,,,,0
-bw18,BW.A_SDF.SUN,bw18-0-SUN-005,BOMBEIROS,0,,bw18-5,,,,0
+bw18,BW.A_SDF.SUN_S1,bw18-0-SUN-005,BOMBEIROS,0,,bw18-5,,,,0
 bw18,BW.F20261201.WD,bw18-0-WD-030,BOMBEIROS,0,,bw18-5,,,,0
 bw18,BW.F20261208.WD,bw18-0-WD-031,BOMBEIROS,0,,bw18-5,,,,0
 bw18,BW.F20261225.WD,bw18-0-WD-032,BOMBEIROS,0,,bw18-5,,,,0
@@ -633,14 +633,14 @@ bw18,BW.A_DU.WD,bw18-0-WD-033,BOMBEIROS,0,,bw18-5,,,,0
 bw18,BW.A_DU.WD,bw18-0-WD-034,SANTO ANDRÉ,0,,bw18-7,,,,0
 bw18,BW.A_DU.WD,bw18-0-WD-035,Figueira da Foz (Estação CP),0,,bw18-9,,,,0
 bw18,BW.A_SDF.SAT,bw18-0-SAT-007,Mira,0,,bw18-3,,,,0
-bw18,BW.A_SDF.SUN,bw18-0-SUN-006,Mira,0,,bw18-3,,,,0
+bw18,BW.A_SDF.SUN_S3,bw18-0-SUN-006,Mira,0,,bw18-3,,,,0
 bw18,BW.F20261201.WD,bw18-0-WD-036,Mira,0,,bw18-3,,,,0
 bw18,BW.F20261208.WD,bw18-0-WD-037,Mira,0,,bw18-3,,,,0
 bw18,BW.F20261225.WD,bw18-0-WD-038,Mira,0,,bw18-3,,,,0
 bw18,BW.A_DU.WD,bw18-0-WD-039,Mira,0,,bw18-3,,,,0
 bw18,BW.A_DU.WD,bw18-0-WD-040,BOMBEIROS,0,,bw18-5,,,,0
 bw18,BW.A_SDF.SAT,bw18-0-SAT-008,SANTO ANDRÉ,0,,bw18-7,,,,0
-bw18,BW.A_SDF.SUN,bw18-0-SUN-007,SANTO ANDRÉ,0,,bw18-7,,,,0
+bw18,BW.A_SDF.SUN_S3,bw18-0-SUN-007,SANTO ANDRÉ,0,,bw18-7,,,,0
 bw18,BW.F20261201.WD,bw18-0-WD-041,SANTO ANDRÉ,0,,bw18-7,,,,0
 bw18,BW.F20261208.WD,bw18-0-WD-042,SANTO ANDRÉ,0,,bw18-7,,,,0
 bw18,BW.F20261225.WD,bw18-0-WD-043,SANTO ANDRÉ,0,,bw18-7,,,,0
@@ -650,7 +650,7 @@ bw18,BW.A_DU.WD,bw18-1-WD-002,Terminal Rodoviário Aveiro,1,,bw18-2,,,,0
 bw18,BW.A_S.SAT,bw18-1-SAT-001,Terminal Rodoviário Aveiro,1,,bw18-2,,,,0
 bw18,BW.A_DU.WD,bw18-1-WD-003,Terminal Rodoviário Aveiro,1,,bw18-4,,,,0
 bw18,BW.A_DU.WD,bw18-1-WD-004,Terminal Rodoviário Aveiro,1,,bw18-4,,,,0
-bw18,BW.A_DF.SUN,bw18-1-SUN-001,Terminal Rodoviário Aveiro,1,,bw18-2,,,,0
+bw18,BW.A_DF.SUN_S2,bw18-1-SUN-001,Terminal Rodoviário Aveiro,1,,bw18-2,,,,0
 bw18,BW.F20261201.WD,bw18-1-WD-005,Terminal Rodoviário Aveiro,1,,bw18-2,,,,0
 bw18,BW.F20261208.WD,bw18-1-WD-006,Terminal Rodoviário Aveiro,1,,bw18-2,,,,0
 bw18,BW.F20261225.WD,bw18-1-WD-007,Terminal Rodoviário Aveiro,1,,bw18-2,,,,0
@@ -660,7 +660,7 @@ bw18,BW.A_DU.WD,bw18-1-WD-009,Terminal Rodoviário Aveiro,1,,bw18-4,,,,0
 bw18,BW.A_DU.WD,bw18-1-WD-010,Terminal Rodoviário Aveiro,1,,bw18-2,,,,0
 bw18,BW.A_DU.WD,bw18-1-WD-011,Terminal Rodoviário Aveiro,1,,bw18-4,,,,0
 bw18,BW.A_SDF.SAT,bw18-1-SAT-003,Terminal Rodoviário Aveiro,1,,bw18-4,,,,0
-bw18,BW.A_SDF.SUN,bw18-1-SUN-002,Terminal Rodoviário Aveiro,1,,bw18-4,,,,0
+bw18,BW.A_SDF.SUN_S1,bw18-1-SUN-002,Terminal Rodoviário Aveiro,1,,bw18-4,,,,0
 bw18,BW.F20261201.WD,bw18-1-WD-012,Terminal Rodoviário Aveiro,1,,bw18-4,,,,0
 bw18,BW.F20261208.WD,bw18-1-WD-013,Terminal Rodoviário Aveiro,1,,bw18-4,,,,0
 bw18,BW.F20261225.WD,bw18-1-WD-014,Terminal Rodoviário Aveiro,1,,bw18-4,,,,0
@@ -670,13 +670,13 @@ bw18,BW.A_DU.WD,bw18-1-WD-016,Terminal Rodoviário Aveiro,1,,bw18-0,,,,0
 bw18,BW.A_DU.WD,bw18-1-WD-017,Terminal Rodoviário Aveiro,1,,bw18-4,,,,0
 bw18,BW.A_DU.WD,bw18-1-WD-018,Terminal Rodoviário Aveiro,1,,bw18-4,,,,0
 bw18,BW.A_SDF.SAT,bw18-1-SAT-005,Terminal Rodoviário Aveiro,1,,bw18-2,,,,0
-bw18,BW.A_SDF.SUN,bw18-1-SUN-003,Terminal Rodoviário Aveiro,1,,bw18-2,,,,0
+bw18,BW.A_SDF.SUN_S1,bw18-1-SUN-003,Terminal Rodoviário Aveiro,1,,bw18-2,,,,0
 bw18,BW.F20261201.WD,bw18-1-WD-019,Terminal Rodoviário Aveiro,1,,bw18-2,,,,0
 bw18,BW.F20261208.WD,bw18-1-WD-020,Terminal Rodoviário Aveiro,1,,bw18-2,,,,0
 bw18,BW.F20261225.WD,bw18-1-WD-021,Terminal Rodoviário Aveiro,1,,bw18-2,,,,0
 bw18,BW.A_DU.WD,bw18-1-WD-022,Terminal Rodoviário Aveiro,1,,bw18-4,,,,0
 bw18,BW.A_SDF.SAT,bw18-1-SAT-006,Terminal Rodoviário Aveiro,1,,bw18-4,,,,0
-bw18,BW.A_SDF.SUN,bw18-1-SUN-004,Terminal Rodoviário Aveiro,1,,bw18-4,,,,0
+bw18,BW.A_SDF.SUN_S1,bw18-1-SUN-004,Terminal Rodoviário Aveiro,1,,bw18-4,,,,0
 bw18,BW.F20261201.WD,bw18-1-WD-023,Terminal Rodoviário Aveiro,1,,bw18-4,,,,0
 bw18,BW.F20261208.WD,bw18-1-WD-024,Terminal Rodoviário Aveiro,1,,bw18-4,,,,0
 bw18,BW.F20261225.WD,bw18-1-WD-025,Terminal Rodoviário Aveiro,1,,bw18-4,,,,0
@@ -686,12 +686,12 @@ bw18,BW.A_DU.WD,bw18-1-WD-027,Terminal Rodoviário Aveiro,1,,bw18-4,,,,0
 bw18,BW.A_DU.WD,bw18-1-WD-028,Mira,1,,bw18-8,,,,0
 bw18,BW.A_DU.WD,bw18-1-WD-029,Terminal Rodoviário Aveiro,1,,bw18-4,,,,0
 bw18,BW.A_SDF.SAT,bw18-1-SAT-008,Terminal Rodoviário Aveiro,1,,bw18-4,,,,0
-bw18,BW.A_SDF.SUN,bw18-1-SUN-005,Terminal Rodoviário Aveiro,1,,bw18-4,,,,0
+bw18,BW.A_SDF.SUN_S2,bw18-1-SUN-005,Terminal Rodoviário Aveiro,1,,bw18-4,,,,0
 bw18,BW.F20261201.WD,bw18-1-WD-030,Terminal Rodoviário Aveiro,1,,bw18-4,,,,0
 bw18,BW.F20261208.WD,bw18-1-WD-031,Terminal Rodoviário Aveiro,1,,bw18-4,,,,0
 bw18,BW.F20261225.WD,bw18-1-WD-032,Terminal Rodoviário Aveiro,1,,bw18-4,,,,0
 bw18,BW.A_DU.WD,bw18-1-WD-033,Terminal Rodoviário Aveiro,1,,bw18-2,,,,0
-bw18,BW.A_DF.SUN,bw18-1-SUN-006,Terminal Rodoviário Aveiro,1,,bw18-4,,,,0
+bw18,BW.A_DF.SUN_S3,bw18-1-SUN-006,Terminal Rodoviário Aveiro,1,,bw18-4,,,,0
 bw18,BW.F20261201.WD,bw18-1-WD-034,Terminal Rodoviário Aveiro,1,,bw18-4,,,,0
 bw18,BW.F20261208.WD,bw18-1-WD-035,Terminal Rodoviário Aveiro,1,,bw18-4,,,,0
 bw18,BW.F20261225.WD,bw18-1-WD-036,Terminal Rodoviário Aveiro,1,,bw18-4,,,,0
@@ -700,14 +700,14 @@ bw18,BW.A_DU.WD,bw18-1-WD-038,Terminal Rodoviário Aveiro,1,,bw18-4,,,,0
 bw19,BW.A_DU.WD,bw19-0-WD-001,Cantanhede - Estação CP,0,,bw19-1,,,,0
 bw19,BW.A_DU.WD,bw19-0-WD-002,BUSTOS SOBREIRO 2,0,,bw19-3,,,,0
 bw19,BW.A_DU.WD,bw19-0-WD-003,Cantanhede - Estação CP,0,,bw19-1,,,,0
-bw19,BW.A_S.SAT,bw19-0-SAT-001,BUSTOS SOBREIRO 2,0,,bw19-3,,,,0
+bw19,BW.A_S.SAT_S1,bw19-0-SAT-001,BUSTOS SOBREIRO 2,0,,bw19-3,,,,0
 bw19,BW.A_DU.WD,bw19-0-WD-004,BUSTOS SOBREIRO 2,0,,bw19-3,,,,0
 bw19,BW.A_DU.WD,bw19-0-WD-005,Cantanhede - Estação CP,0,,bw19-1,,,,0
 bw19,BW.A_DUS.WD,bw19-0-WD-006,Cantanhede - Estação CP,0,,bw19-1,,,,0
-bw19,BW.A_DUS.SAT,bw19-0-SAT-002,Cantanhede - Estação CP,0,,bw19-1,,,,0
+bw19,BW.A_DUS.SAT_S1,bw19-0-SAT-002,Cantanhede - Estação CP,0,,bw19-1,,,,0
 bw19,BW.A_DU.WD,bw19-0-WD-007,Cantanhede - Estação CP,0,,bw19-1,,,,0
 bw19,BW.A_DU.WD,bw19-0-WD-008,Cantanhede - Estação CP,0,,bw19-1,,,,0
-bw19,BW.A_S.SAT,bw19-0-SAT-003,Cantanhede - Estação CP,0,,bw19-1,,,,0
+bw19,BW.A_S.SAT_S1,bw19-0-SAT-003,Cantanhede - Estação CP,0,,bw19-1,,,,0
 bw19,BW.A_DU.WD,bw19-0-WD-009,BUSTOS SOBREIRO 2,0,,bw19-3,,,,0
 bw19,BW.A_DU.WD,bw19-0-WD-010,BUSTOS SOBREIRO 2,0,,bw19-3,,,,0
 bw19,BW.A_DU.WD,bw19-0-WD-011,Cantanhede - Estação CP,0,,bw19-1,,,,0
@@ -717,15 +717,15 @@ bw19,BW.A_DU.WD,bw19-0-WD-013,BUSTOS SOBREIRO 2,0,,bw19-3,,,,0
 bw19,BW.A_DU.WD,bw19-1-WD-001,Terminal Rodoviário Aveiro,1,,bw19-0,,,,0
 bw19,BW.A_DU.WD,bw19-1-WD-002,Terminal Rodoviário Aveiro,1,,bw19-0,,,,0
 bw19,BW.A_DU.WD,bw19-1-WD-003,Terminal Rodoviário Aveiro,1,,bw19-2,,,,0
-bw19,BW.A_S.SAT,bw19-1-SAT-001,Terminal Rodoviário Aveiro,1,,bw19-0,,,,0
+bw19,BW.A_S.SAT_S1,bw19-1-SAT-001,Terminal Rodoviário Aveiro,1,,bw19-0,,,,0
 bw19,BW.A_DU.WD,bw19-1-WD-004,Terminal Rodoviário Aveiro,1,,bw19-2,,,,0
 bw19,BW.A_DU.WD,bw19-1-WD-005,Terminal Rodoviário Aveiro,1,,bw19-0,,,,0
-bw19,BW.A_S.SAT,bw19-1-SAT-002,Terminal Rodoviário Aveiro,1,,bw19-2,,,,0
+bw19,BW.A_S.SAT_S1,bw19-1-SAT-002,Terminal Rodoviário Aveiro,1,,bw19-2,,,,0
 bw19,BW.A_DU.WD,bw19-1-WD-006,Terminal Rodoviário Aveiro,1,,bw19-2,,,,0
 bw19,BW.A_DU.WD,bw19-1-WD-007,Terminal Rodoviário Aveiro,1,,bw19-2,,,,0
 bw19,BW.A_DU.WD,bw19-1-WD-008,Terminal Rodoviário Aveiro,1,,bw19-2,,,,0
 bw19,BW.A_DUS.WD,bw19-1-WD-009,Terminal Rodoviário Aveiro,1,,bw19-0,,,,0
-bw19,BW.A_DUS.SAT,bw19-1-SAT-003,Terminal Rodoviário Aveiro,1,,bw19-0,,,,0
+bw19,BW.A_DUS.SAT_S1,bw19-1-SAT-003,Terminal Rodoviário Aveiro,1,,bw19-0,,,,0
 bw19,BW.A_DU.WD,bw19-1-WD-010,Terminal Rodoviário Aveiro,1,,bw19-2,,,,0
 bw19,BW.A_DU.WD,bw19-1-WD-011,Terminal Rodoviário Aveiro,1,,bw19-0,,,,0
 bw19,BW.A_DU.WD,bw19-1-WD-012,Terminal Rodoviário Aveiro,1,,bw19-0,,,,0
@@ -746,13 +746,13 @@ bw25,BW.PE_DU.WD,bw25-0-WD-002,Cais de S. Jacinto (ferry),0,,bw25-1,,,,0
 bw25,BW.PE_DU.WD,bw25-0-WD-003,Quintas do Norte,0,,bw25-2,,,,0
 bw25,BW.A_DUSDF.WD,bw25-0-WD-004,Cais de S. Jacinto (ferry),0,,bw25-1,,,,0
 bw25,BW.A_DUSDF.SAT,bw25-0-SAT-001,Cais de S. Jacinto (ferry),0,,bw25-1,,,,0
-bw25,BW.A_DUSDF.SUN,bw25-0-SUN-001,Cais de S. Jacinto (ferry),0,,bw25-1,,,,0
+bw25,BW.A_DUSDF.SUN_S3,bw25-0-SUN-001,Cais de S. Jacinto (ferry),0,,bw25-1,,,,0
 bw25,BW.F20261201.WD,bw25-0-WD-005,Cais de S. Jacinto (ferry),0,,bw25-1,,,,0
 bw25,BW.F20261208.WD,bw25-0-WD-006,Cais de S. Jacinto (ferry),0,,bw25-1,,,,0
 bw25,BW.F20261225.WD,bw25-0-WD-007,Cais de S. Jacinto (ferry),0,,bw25-1,,,,0
 bw25,BW.A_DUSDF.WD,bw25-1-WD-001,Ovar (Esc. Secundária Macedo Fragateiro),1,,bw25-0,,,,0
 bw25,BW.A_DUSDF.SAT,bw25-1-SAT-001,Ovar (Esc. Secundária Macedo Fragateiro),1,,bw25-0,,,,0
-bw25,BW.A_DUSDF.SUN,bw25-1-SUN-001,Ovar (Esc. Secundária Macedo Fragateiro),1,,bw25-0,,,,0
+bw25,BW.A_DUSDF.SUN_S2,bw25-1-SUN-001,Ovar (Esc. Secundária Macedo Fragateiro),1,,bw25-0,,,,0
 bw25,BW.F20261201.WD,bw25-1-WD-002,Ovar (Esc. Secundária Macedo Fragateiro),1,,bw25-0,,,,0
 bw25,BW.F20261208.WD,bw25-1-WD-003,Ovar (Esc. Secundária Macedo Fragateiro),1,,bw25-0,,,,0
 bw25,BW.F20261225.WD,bw25-1-WD-004,Ovar (Esc. Secundária Macedo Fragateiro),1,,bw25-0,,,,0
@@ -895,13 +895,13 @@ bw35,BW.D_DUSDF.SUN,bw35-1-SUN-018,Terminal Rodoviário Aveiro,1,,bw35-1,,,,0
 bw36,BW.A_DU.WD,bw36-0-WD-001,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.A_DUSDF.WD,bw36-0-WD-002,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.A_DUSDF.SAT,bw36-0-SAT-001,Largo Arrais Ançã,0,,bw36-0,,,,0
-bw36,BW.A_DUSDF.SUN,bw36-0-SUN-001,Largo Arrais Ançã,0,,bw36-0,,,,0
+bw36,BW.A_DUSDF.SUN_S2,bw36-0-SUN-001,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.F20261201.WD,bw36-0-WD-003,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.F20261208.WD,bw36-0-WD-004,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.F20261225.WD,bw36-0-WD-005,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.A_DUSDF.WD,bw36-0-WD-006,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.A_DUSDF.SAT,bw36-0-SAT-002,Largo Arrais Ançã,0,,bw36-0,,,,0
-bw36,BW.A_DUSDF.SUN,bw36-0-SUN-002,Largo Arrais Ançã,0,,bw36-0,,,,0
+bw36,BW.A_DUSDF.SUN_S2,bw36-0-SUN-002,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.F20261201.WD,bw36-0-WD-007,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.F20261208.WD,bw36-0-WD-008,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.F20261225.WD,bw36-0-WD-009,Largo Arrais Ançã,0,,bw36-0,,,,0
@@ -909,7 +909,7 @@ bw36,BW.A_DUS.WD,bw36-0-WD-010,Largo Arrais Ançã,0,,bw36-3,,,,0
 bw36,BW.A_DUS.SAT,bw36-0-SAT-003,Largo Arrais Ançã,0,,bw36-3,,,,0
 bw36,BW.A_DUSDF.WD,bw36-0-WD-011,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.A_DUSDF.SAT,bw36-0-SAT-004,Largo Arrais Ançã,0,,bw36-0,,,,0
-bw36,BW.A_DUSDF.SUN,bw36-0-SUN-003,Largo Arrais Ançã,0,,bw36-0,,,,0
+bw36,BW.A_DUSDF.SUN_S1,bw36-0-SUN-003,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.F20261201.WD,bw36-0-WD-012,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.F20261208.WD,bw36-0-WD-013,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.F20261225.WD,bw36-0-WD-014,Largo Arrais Ançã,0,,bw36-0,,,,0
@@ -917,89 +917,89 @@ bw36,BW.A_DUS.WD,bw36-0-WD-015,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.A_DUS.SAT,bw36-0-SAT-005,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.A_DUSDF.WD,bw36-0-WD-016,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.A_DUSDF.SAT,bw36-0-SAT-006,Largo Arrais Ançã,0,,bw36-0,,,,0
-bw36,BW.A_DUSDF.SUN,bw36-0-SUN-004,Largo Arrais Ançã,0,,bw36-0,,,,0
+bw36,BW.A_DUSDF.SUN_S1,bw36-0-SUN-004,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.F20261201.WD,bw36-0-WD-017,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.F20261208.WD,bw36-0-WD-018,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.F20261225.WD,bw36-0-WD-019,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.A_DUSDF.WD,bw36-0-WD-020,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.A_DUSDF.SAT,bw36-0-SAT-007,Largo Arrais Ançã,0,,bw36-0,,,,0
-bw36,BW.A_DUSDF.SUN,bw36-0-SUN-005,Largo Arrais Ançã,0,,bw36-0,,,,0
+bw36,BW.A_DUSDF.SUN_S1,bw36-0-SUN-005,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.F20261201.WD,bw36-0-WD-021,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.F20261208.WD,bw36-0-WD-022,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.F20261225.WD,bw36-0-WD-023,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.A_DUSDF.WD,bw36-0-WD-024,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.A_DUSDF.SAT,bw36-0-SAT-008,Largo Arrais Ançã,0,,bw36-0,,,,0
-bw36,BW.A_DUSDF.SUN,bw36-0-SUN-006,Largo Arrais Ançã,0,,bw36-0,,,,0
+bw36,BW.A_DUSDF.SUN_S1,bw36-0-SUN-006,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.F20261201.WD,bw36-0-WD-025,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.F20261208.WD,bw36-0-WD-026,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.F20261225.WD,bw36-0-WD-027,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.A_DU.WD,bw36-0-WD-028,Largo Arrais Ançã,0,,bw36-9,,,,0
 bw36,BW.A_SDF.SAT,bw36-0-SAT-009,Largo Arrais Ançã,0,,bw36-0,,,,0
-bw36,BW.A_SDF.SUN,bw36-0-SUN-007,Largo Arrais Ançã,0,,bw36-0,,,,0
+bw36,BW.A_SDF.SUN_S1,bw36-0-SUN-007,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.F20261201.WD,bw36-0-WD-029,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.F20261208.WD,bw36-0-WD-030,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.F20261225.WD,bw36-0-WD-031,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.A_DUSDF.WD,bw36-0-WD-032,Largo Arrais Ançã,0,,bw36-3,,,,0
 bw36,BW.A_DUSDF.SAT,bw36-0-SAT-010,Largo Arrais Ançã,0,,bw36-3,,,,0
-bw36,BW.A_DUSDF.SUN,bw36-0-SUN-008,Largo Arrais Ançã,0,,bw36-3,,,,0
+bw36,BW.A_DUSDF.SUN_S1,bw36-0-SUN-008,Largo Arrais Ançã,0,,bw36-3,,,,0
 bw36,BW.F20261201.WD,bw36-0-WD-033,Largo Arrais Ançã,0,,bw36-3,,,,0
 bw36,BW.F20261208.WD,bw36-0-WD-034,Largo Arrais Ançã,0,,bw36-3,,,,0
 bw36,BW.F20261225.WD,bw36-0-WD-035,Largo Arrais Ançã,0,,bw36-3,,,,0
 bw36,BW.A_DU.WD,bw36-0-WD-036,Largo Arrais Ançã,0,,bw36-3,,,,0
 bw36,BW.A_DUSDF.WD,bw36-0-WD-037,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.A_DUSDF.SAT,bw36-0-SAT-011,Largo Arrais Ançã,0,,bw36-0,,,,0
-bw36,BW.A_DUSDF.SUN,bw36-0-SUN-009,Largo Arrais Ançã,0,,bw36-0,,,,0
+bw36,BW.A_DUSDF.SUN_S1,bw36-0-SUN-009,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.F20261201.WD,bw36-0-WD-038,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.F20261208.WD,bw36-0-WD-039,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.F20261225.WD,bw36-0-WD-040,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.A_DUSDF.WD,bw36-0-WD-041,Forte da Barra - Ferry,0,,bw36-5,,,,0
 bw36,BW.A_DUSDF.SAT,bw36-0-SAT-012,Forte da Barra - Ferry,0,,bw36-5,,,,0
-bw36,BW.A_DUSDF.SUN,bw36-0-SUN-010,Forte da Barra - Ferry,0,,bw36-5,,,,0
+bw36,BW.A_DUSDF.SUN_S1,bw36-0-SUN-010,Forte da Barra - Ferry,0,,bw36-5,,,,0
 bw36,BW.F20261201.WD,bw36-0-WD-042,Forte da Barra - Ferry,0,,bw36-5,,,,0
 bw36,BW.F20261208.WD,bw36-0-WD-043,Forte da Barra - Ferry,0,,bw36-5,,,,0
 bw36,BW.F20261225.WD,bw36-0-WD-044,Forte da Barra - Ferry,0,,bw36-5,,,,0
 bw36,BW.PE_DU.WD,bw36-0-WD-045,Largo Arrais Ançã,0,,bw36-7,,,,0
 bw36,BW.A_SDF.SAT,bw36-0-SAT-013,Largo Arrais Ançã,0,,bw36-0,,,,0
-bw36,BW.A_SDF.SUN,bw36-0-SUN-011,Largo Arrais Ançã,0,,bw36-0,,,,0
+bw36,BW.A_SDF.SUN_S2,bw36-0-SUN-011,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.F20261201.WD,bw36-0-WD-046,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.F20261208.WD,bw36-0-WD-047,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.F20261225.WD,bw36-0-WD-048,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.A_DU.WD,bw36-0-WD-049,Largo Arrais Ançã,0,,bw36-9,,,,0
 bw36,BW.A_DUSDF.WD,bw36-0-WD-050,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.A_DUSDF.SAT,bw36-0-SAT-014,Largo Arrais Ançã,0,,bw36-0,,,,0
-bw36,BW.A_DUSDF.SUN,bw36-0-SUN-012,Largo Arrais Ançã,0,,bw36-0,,,,0
+bw36,BW.A_DUSDF.SUN_S3,bw36-0-SUN-012,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.F20261201.WD,bw36-0-WD-051,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.F20261208.WD,bw36-0-WD-052,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.F20261225.WD,bw36-0-WD-053,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.A_DUSDF.WD,bw36-0-WD-054,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.A_DUSDF.SAT,bw36-0-SAT-015,Largo Arrais Ançã,0,,bw36-0,,,,0
-bw36,BW.A_DUSDF.SUN,bw36-0-SUN-013,Largo Arrais Ançã,0,,bw36-0,,,,0
+bw36,BW.A_DUSDF.SUN_S3,bw36-0-SUN-013,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.F20261201.WD,bw36-0-WD-055,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.F20261208.WD,bw36-0-WD-056,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.F20261225.WD,bw36-0-WD-057,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.A_DUSDF.WD,bw36-0-WD-058,Largo Arrais Ançã,0,,bw36-3,,,,0
 bw36,BW.A_DUSDF.SAT,bw36-0-SAT-016,Largo Arrais Ançã,0,,bw36-3,,,,0
-bw36,BW.A_DUSDF.SUN,bw36-0-SUN-014,Largo Arrais Ançã,0,,bw36-3,,,,0
+bw36,BW.A_DUSDF.SUN_S3,bw36-0-SUN-014,Largo Arrais Ançã,0,,bw36-3,,,,0
 bw36,BW.F20261201.WD,bw36-0-WD-059,Largo Arrais Ançã,0,,bw36-3,,,,0
 bw36,BW.F20261208.WD,bw36-0-WD-060,Largo Arrais Ançã,0,,bw36-3,,,,0
 bw36,BW.F20261225.WD,bw36-0-WD-061,Largo Arrais Ançã,0,,bw36-3,,,,0
 bw36,BW.A_DUSDF.WD,bw36-0-WD-062,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.A_DUSDF.SAT,bw36-0-SAT-017,Largo Arrais Ançã,0,,bw36-0,,,,0
-bw36,BW.A_DUSDF.SUN,bw36-0-SUN-015,Largo Arrais Ançã,0,,bw36-0,,,,0
+bw36,BW.A_DUSDF.SUN_S3,bw36-0-SUN-015,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.F20261201.WD,bw36-0-WD-063,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.F20261208.WD,bw36-0-WD-064,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.F20261225.WD,bw36-0-WD-065,Largo Arrais Ançã,0,,bw36-0,,,,0
 bw36,BW.A_DU.WD,bw36-1-WD-001,Terminal Rodoviário Aveiro,1,,bw36-2,,,,0
 bw36,BW.A_DUSDF.WD,bw36-1-WD-002,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
 bw36,BW.A_DUSDF.SAT,bw36-1-SAT-001,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
-bw36,BW.A_DUSDF.SUN,bw36-1-SUN-001,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
+bw36,BW.A_DUSDF.SUN_S2,bw36-1-SUN-001,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
 bw36,BW.F20261201.WD,bw36-1-WD-003,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
 bw36,BW.F20261208.WD,bw36-1-WD-004,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
 bw36,BW.F20261225.WD,bw36-1-WD-005,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
 bw36,BW.PE_DU.WD,bw36-1-WD-006,Rua Camilo Castelo Branco,1,,bw36-6,,,,0
 bw36,BW.A_DU.WD,bw36-1-WD-007,Terminal Rodoviário Aveiro,1,,bw36-2,,,,0
 bw36,BW.A_SDF.SAT,bw36-1-SAT-002,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
-bw36,BW.A_SDF.SUN,bw36-1-SUN-002,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
+bw36,BW.A_SDF.SUN_S2,bw36-1-SUN-002,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
 bw36,BW.F20261201.WD,bw36-1-WD-008,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
 bw36,BW.F20261208.WD,bw36-1-WD-009,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
 bw36,BW.F20261225.WD,bw36-1-WD-010,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
@@ -1007,7 +1007,7 @@ bw36,BW.A_DU.WD,bw36-1-WD-011,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
 bw36,BW.PE_DU.WD,bw36-1-WD-012,Terminal Rodoviário Aveiro,1,,bw36-10,,,,0
 bw36,BW.A_DU.WD,bw36-1-WD-013,Terminal Rodoviário Aveiro,1,,bw36-8,,,,0
 bw36,BW.A_SDF.SAT,bw36-1-SAT-003,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
-bw36,BW.A_SDF.SUN,bw36-1-SUN-003,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
+bw36,BW.A_SDF.SUN_S2,bw36-1-SUN-003,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
 bw36,BW.F20261201.WD,bw36-1-WD-014,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
 bw36,BW.F20261208.WD,bw36-1-WD-015,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
 bw36,BW.F20261225.WD,bw36-1-WD-016,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
@@ -1016,7 +1016,7 @@ bw36,BW.A_DUS.WD,bw36-1-WD-018,Terminal Rodoviário Aveiro,1,,bw36-2,,,,0
 bw36,BW.A_DUS.SAT,bw36-1-SAT-004,Terminal Rodoviário Aveiro,1,,bw36-2,,,,0
 bw36,BW.A_DUSDF.WD,bw36-1-WD-019,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
 bw36,BW.A_DUSDF.SAT,bw36-1-SAT-005,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
-bw36,BW.A_DUSDF.SUN,bw36-1-SUN-004,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
+bw36,BW.A_DUSDF.SUN_S1,bw36-1-SUN-004,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
 bw36,BW.F20261201.WD,bw36-1-WD-020,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
 bw36,BW.F20261208.WD,bw36-1-WD-021,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
 bw36,BW.F20261225.WD,bw36-1-WD-022,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
@@ -1024,63 +1024,63 @@ bw36,BW.A_DUS.WD,bw36-1-WD-023,Terminal Rodoviário Aveiro,1,,bw36-2,,,,0
 bw36,BW.A_DUS.SAT,bw36-1-SAT-006,Terminal Rodoviário Aveiro,1,,bw36-2,,,,0
 bw36,BW.A_DUSDF.WD,bw36-1-WD-024,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
 bw36,BW.A_DUSDF.SAT,bw36-1-SAT-007,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
-bw36,BW.A_DUSDF.SUN,bw36-1-SUN-005,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
+bw36,BW.A_DUSDF.SUN_S1,bw36-1-SUN-005,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
 bw36,BW.F20261201.WD,bw36-1-WD-025,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
 bw36,BW.F20261208.WD,bw36-1-WD-026,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
 bw36,BW.F20261225.WD,bw36-1-WD-027,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
 bw36,BW.A_DUSDF.WD,bw36-1-WD-028,Terminal Rodoviário Aveiro,1,,bw36-8,,,,0
 bw36,BW.A_DUSDF.SAT,bw36-1-SAT-008,Terminal Rodoviário Aveiro,1,,bw36-8,,,,0
-bw36,BW.A_DUSDF.SUN,bw36-1-SUN-006,Terminal Rodoviário Aveiro,1,,bw36-8,,,,0
+bw36,BW.A_DUSDF.SUN_S1,bw36-1-SUN-006,Terminal Rodoviário Aveiro,1,,bw36-8,,,,0
 bw36,BW.F20261201.WD,bw36-1-WD-029,Terminal Rodoviário Aveiro,1,,bw36-8,,,,0
 bw36,BW.F20261208.WD,bw36-1-WD-030,Terminal Rodoviário Aveiro,1,,bw36-8,,,,0
 bw36,BW.F20261225.WD,bw36-1-WD-031,Terminal Rodoviário Aveiro,1,,bw36-8,,,,0
 bw36,BW.A_DU.WD,bw36-1-WD-032,Terminal Rodoviário Aveiro,1,,bw36-2,,,,0
 bw36,BW.A_DUSDF.WD,bw36-1-WD-033,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
 bw36,BW.A_DUSDF.SAT,bw36-1-SAT-009,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
-bw36,BW.A_DUSDF.SUN,bw36-1-SUN-007,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
+bw36,BW.A_DUSDF.SUN_S1,bw36-1-SUN-007,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
 bw36,BW.F20261201.WD,bw36-1-WD-034,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
 bw36,BW.F20261208.WD,bw36-1-WD-035,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
 bw36,BW.F20261225.WD,bw36-1-WD-036,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
 bw36,BW.A_DU.WD,bw36-1-WD-037,Terminal Rodoviário Aveiro,1,,bw36-2,,,,0
 bw36,BW.A_SDF.SAT,bw36-1-SAT-010,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
-bw36,BW.A_SDF.SUN,bw36-1-SUN-008,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
+bw36,BW.A_SDF.SUN_S1,bw36-1-SUN-008,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
 bw36,BW.F20261201.WD,bw36-1-WD-038,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
 bw36,BW.F20261208.WD,bw36-1-WD-039,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
 bw36,BW.F20261225.WD,bw36-1-WD-040,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
 bw36,BW.A_DU.WD,bw36-1-WD-041,Terminal Rodoviário Aveiro,1,,bw36-2,,,,0
 bw36,BW.A_DUSDF.WD,bw36-1-WD-042,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
 bw36,BW.A_DUSDF.SAT,bw36-1-SAT-011,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
-bw36,BW.A_DUSDF.SUN,bw36-1-SUN-009,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
+bw36,BW.A_DUSDF.SUN_S1,bw36-1-SUN-009,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
 bw36,BW.F20261201.WD,bw36-1-WD-043,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
 bw36,BW.F20261208.WD,bw36-1-WD-044,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
 bw36,BW.F20261225.WD,bw36-1-WD-045,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
 bw36,BW.A_DUSDF.WD,bw36-1-WD-046,Terminal Rodoviário Aveiro,1,,bw36-4,,,,0
 bw36,BW.A_DUSDF.SAT,bw36-1-SAT-012,Terminal Rodoviário Aveiro,1,,bw36-4,,,,0
-bw36,BW.A_DUSDF.SUN,bw36-1-SUN-010,Terminal Rodoviário Aveiro,1,,bw36-4,,,,0
+bw36,BW.A_DUSDF.SUN_S1,bw36-1-SUN-010,Terminal Rodoviário Aveiro,1,,bw36-4,,,,0
 bw36,BW.F20261201.WD,bw36-1-WD-047,Terminal Rodoviário Aveiro,1,,bw36-4,,,,0
 bw36,BW.F20261208.WD,bw36-1-WD-048,Terminal Rodoviário Aveiro,1,,bw36-4,,,,0
 bw36,BW.F20261225.WD,bw36-1-WD-049,Terminal Rodoviário Aveiro,1,,bw36-4,,,,0
 bw36,BW.A_DUSDF.WD,bw36-1-WD-050,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
 bw36,BW.A_DUSDF.SAT,bw36-1-SAT-013,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
-bw36,BW.A_DUSDF.SUN,bw36-1-SUN-011,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
+bw36,BW.A_DUSDF.SUN_S2,bw36-1-SUN-011,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
 bw36,BW.F20261201.WD,bw36-1-WD-051,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
 bw36,BW.F20261208.WD,bw36-1-WD-052,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
 bw36,BW.F20261225.WD,bw36-1-WD-053,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
 bw36,BW.A_DUSDF.WD,bw36-1-WD-054,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
 bw36,BW.A_DUSDF.SAT,bw36-1-SAT-014,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
-bw36,BW.A_DUSDF.SUN,bw36-1-SUN-012,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
+bw36,BW.A_DUSDF.SUN_S3,bw36-1-SUN-012,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
 bw36,BW.F20261201.WD,bw36-1-WD-055,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
 bw36,BW.F20261208.WD,bw36-1-WD-056,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
 bw36,BW.F20261225.WD,bw36-1-WD-057,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
 bw36,BW.A_DUSDF.WD,bw36-1-WD-058,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
 bw36,BW.A_DUSDF.SAT,bw36-1-SAT-015,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
-bw36,BW.A_DUSDF.SUN,bw36-1-SUN-013,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
+bw36,BW.A_DUSDF.SUN_S3,bw36-1-SUN-013,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
 bw36,BW.F20261201.WD,bw36-1-WD-059,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
 bw36,BW.F20261208.WD,bw36-1-WD-060,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
 bw36,BW.F20261225.WD,bw36-1-WD-061,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
 bw36,BW.A_DUSDF.WD,bw36-1-WD-062,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
 bw36,BW.A_DUSDF.SAT,bw36-1-SAT-016,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
-bw36,BW.A_DUSDF.SUN,bw36-1-SUN-014,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
+bw36,BW.A_DUSDF.SUN_S3,bw36-1-SUN-014,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
 bw36,BW.F20261201.WD,bw36-1-WD-063,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
 bw36,BW.F20261208.WD,bw36-1-WD-064,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0
 bw36,BW.F20261225.WD,bw36-1-WD-065,Terminal Rodoviário Aveiro,1,,bw36-1,,,,0

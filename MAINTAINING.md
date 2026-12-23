@@ -331,3 +331,12 @@ The full terms are in `LICENSE`. In short:
 - Live positions for BusWay buses: the live feed is Aveirobus's.
 - Street names that stay upright while the map is turned. That needs vector map tiles instead of pictures.
 - Moving the site to `nilabhpandey.com/aveiro-by-bus` (it already works from any folder).
+
+## Holiday notices
+
+Both operators publish a notice before Christmas and New Year, and sometimes for other days. Two places need it:
+
+- `data/source/calendar.json`: `special_days` for Aveirobus, `busway_special_days` for BusWay. The notes in the file explain the fields. The build stops, or check 12 or 15 fails, when a time in the notice matches no trip.
+- `data/alerts.json`: a general notice with `dates`, and `"operator": "BUSWAY"` when it is BusWay's.
+
+Look at <https://www.aveirobus.pt/> and <https://busway-cira.pt/avisos/> for both operators every time.
