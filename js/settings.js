@@ -9,6 +9,10 @@ const pickInt = (key, max) => { const v = prefs.get(key, 0); return Number.isInt
 
 export const setting = {
   ui: () => (prefs.get('ui', 'classic') === 'new' ? 'new' : 'classic'),   // the interface: Classic, or New (css/new.css)
+  map: () => { const v = prefs.get('map', 'street'); return ['street', 'sat', 'bike'].includes(v) ? v : 'street'; },      // the map behind everything (js/mapview.js, MAPS)
+  // how a stop lists its departures and how a line shows its timetable: chosen on those pages; each interface starts with its own
+  stopview: () => { const v = prefs.get('stopview', null); return v === 'time' || v === 'line' ? v : (setting.ui() === 'new' ? 'time' : 'line'); },
+  lineview: () => { const v = prefs.get('lineview', null); return v === 'route' || v === 'table' ? v : (setting.ui() === 'new' ? 'route' : 'table'); },
   // colours a colour-blind person can tell apart, and a shape for each fare zone
   cb: () => prefs.get('cb', false) === true,
   // high contrast: follows the device until it is chosen here

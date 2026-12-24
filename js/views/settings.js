@@ -35,6 +35,8 @@ export function settingsView(root) {
       toggle('cb', t('set.cb'), t('set.cb.sub')),
       toggle('hc', t('set.hc'), t('set.hc.sub')),
       choice('fs', t('set.fs'), [0, 1, 2].map((n) => [n, t('set.fs.' + n)]), null, changed)),
+    h('div', { class: 'sec' }, h('h2', { class: 'h2' }, t('map.type')),
+      choice('map', t('map.type'), M.MAPS.map((k) => [k, t('map.' + k)]), t('map.type.sub'), () => M.setBase(setting.map()))),
     h('div', { class: 'sec' }, h('h2', { class: 'h2' }, t('set.trip.h')),
       choice('speed', t('set.speed'), [0, 1, 2].map((n) => [n, t('set.speed.' + n)]), t('set.speed.sub'), applySpeed),
       h('p', { class: 'small muted set__row' }, t('set.trip.sub'))),

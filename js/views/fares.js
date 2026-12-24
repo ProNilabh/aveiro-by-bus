@@ -5,6 +5,7 @@
 import { t } from '../i18n.js';
 import { S, HOME, agencyName } from '../store.js';
 import { h, badge, eur, fmtDateLong, setTitle } from '../ui.js';
+import { buyBody } from './buy.js';
 import * as M from '../mapview.js';
 
 const AB = 'AVEIROBUS', BW = 'BUSWAY';
@@ -42,6 +43,7 @@ function fareTable(caption, rows, cols, extra) {
 function source(ag) {
   const doc = S.fares[ag].doc;
   return h('p', { class: 'small muted' }, t('fares.src', { op: agencyName(ag), date: fmtDateLong(doc.in_force) }) + ' ',
+    doc.next ? t('fares.next', { op: agencyName(ag), date: fmtDateLong(doc.next) }) + ' ' : null,
     ext(doc.url, t('fares.official', { site: doc.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, '') })));
 }
 
@@ -50,7 +52,7 @@ export function faresView(root, q) {
   const F = S.fares;
   root.append(h('div', { class: 'sec stack' }, h('h1', { class: 'h1' }, t('fares.title')), h('p', { class: 'sub' }, t('fares.sub'))));
   if (!F || !F[AB]) { root.append(h('p', { class: 'empty' }, t('fares.none'))); M.resetView(); M.showNetwork(false); return; }
-  let show = q && q.v === 'passes' ? 'passes' : 'tickets';
+  let show = q && (q.v === 'passes' || q.v === 'buy') ? q.v : 'tickets';
   const pick = h('div', { class: 'pick', role: 'group', 'aria-label': t('fares.view') });
   const body = h('div');
   root.append(h('div', { class: 'sec' }, pick), body);
@@ -59,10 +61,11 @@ export function faresView(root, q) {
 
   function draw() {
     pick.textContent = '';
-    for (const v of ['tickets', 'passes']) {
-      pick.append(h('button', { type: 'button', 'aria-pressed': String(v === show), onclick: () => { show = v; history.replaceState(null, '', '#/fares' + (v === 'passes' ? '?v=passes' : '')); draw(); } }, t('fares.' + v)));
+    for (const v of ['tickets', 'passes', 'buy']) {
+      pick.append(h('button', { type: 'button', 'aria-pressed': String(v === show), onclick: () => { show = v; history.replaceState(null, '', '#/fares' + (v === 'tickets' ? '' : '?v=' + v)); draw(); } }, t('fares.' + v)));
     }
     body.textContent = '';
+    if (show === 'buy') { buyBody(body); return; }
     if (show === 'tickets') {
       body.append(h('div', { class: 'sec prose' }, h('h2', { class: 'h2' }, t('fares.ab.h')),
         h('p', null, t('fares.ab.zones')),
@@ -90,8 +93,15 @@ export function faresView(root, q) {
         body.append(h('div', { class: 'sec prose' }, h('h2', { class: 'h2' }, t('fares.bw.h')),
           fareTable(t('fares.bw.h'), bw.passes, null),
           h('ul', null, h('li', null, t('fares.bw.p.month', { x: eur((byId(bw.passes, 'bw.pass.net') || {}).card || 0) })),
-            h('li', null, t('fares.bw.p.young', { x: eur((byId(bw.passes, 'bw.pass.sub23') || {}).card || 0) })), h('li', null, t('fares.bw.p.combined'))),
+            h('li', null, t('fares.bw.p.young', { x: eur((byId(bw.passes, 'bw.pass.sub23') || {}).card || 0) }))),
           source(BW)));
+        // one pass for both operators
+        if (bw.both) {
+          body.append(h('div', { class: 'sec prose' }, h('h2', { class: 'h2' }, t('fares.both.h')), h('p', null, t('fares.both')),
+            fareTable(t('fares.both.h'), bw.both, null),
+            h('ul', null, h('li', null, t('fares.both.add')), h('li', null, t('fares.both.where') + ' ', h('a', { href: '#/fares?v=buy' }, t('fares.buy'))), h('li', null, t('fares.both.unclear'))),
+            source(BW)));
+        }
       }
     }
     body.append(h('div', { class: 'sec' }, h('p', { class: 'note' }, t('fares.note'))));
@@ -175,6 +185,7 @@ export function fareBox(it) {
   const notes = h('ul', { class: 'fare__notes' });
   if (f.sep) notes.append(h('li', null, t('fare.sep')));
   if (f.manyAb) notes.append(h('li', null, t('fare.change.ab')));
+  if (f.sep && bw && bw.both) notes.append(h('li', null, t('fare.both', { x: eur(bw.both[0].p) }) + ' ', h('a', { href: '#/fares?v=passes' }, t('fares.passes'))));
   if (f.manyBw) notes.append(h('li', null, t('fare.change.bw')));
   if (notes.childElementCount) box.append(notes);
 

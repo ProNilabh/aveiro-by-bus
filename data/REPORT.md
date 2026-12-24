@@ -1,8 +1,8 @@
 # Data report
 
-Generated 2026-12-23 by `scripts/make_report.py`. It lists every correction made while reading the official timetables, every cell that could not be read with certainty, every stop placed by an approximation rule, and everything that did not match.
+Generated 2026-12-24 by `scripts/make_report.py`. It lists every correction made while reading the official timetables, every cell that could not be read with certainty, every stop placed by an approximation rule, and everything that did not match.
 
-Release 0.10.0 (2026-12-24).
+Release 0.11.0 (2026-12-24).
 
 Which source decides what: the Aveirobus timetable PDFs for lines, times, day types and validity dates, always; `official_stop_names.txt` for spellings; the operator's GTFS export shared by the Câmara Municipal de Aveiro (section 6) for which stop of a pair a line calls at, stop positions, route lines and times at stops with no printed time; OpenStreetMap for the map, the campus, and the few stops and routes the export does not have.
 
@@ -806,7 +806,7 @@ Points to know:
 Copied by hand into `data/source/fares.json` from the two operators' fare tables, and read against them twice:
 
 - **Aveirobus**: "Gama Tarifária", Em vigor a partir de 1 de novembro de 2026 (`Gama Tarifária - Aveirobus.pdf`, https://www.aveirobus.pt/gama-tarifaria). 17 products copied, checked on 2026-12-19.
-- **BusWay**: "Tarifas 2026", Entrada em vigor: 1 de julho de 2026 (`BusWay_Tarifas_2026_v9.pdf`, https://busway-cira.pt/tarifas/). 15 products copied, checked on 2026-12-19.
+- **BusWay**: "Tarifas 2026", Entrada em vigor: 1 de julho de 2026 (`BusWay_Tarifas_2026_v9.pdf`, https://busway-cira.pt/tarifas/). 17 products copied, checked on 2026-12-24.
 
 What the site does with them: the Fares page shows the tables; under a planned trip, the fare box adds up the tickets bought from the driver, says which Aveirobus zone a pre-bought ticket or a pass needs (Zone 2 when the ride starts or ends at a Zone 2 stop, Zone 1 otherwise), and names the combined ticket for BusWay line 36 with the ferry. Nothing else is worked out.
 
@@ -820,7 +820,12 @@ What the tables do not say, and the site therefore does not say either:
 Left out on purpose:
 
 - Left out on purpose: the vehicle fares of the ferry (TRANSPORTE DE VEÍCULOS), linked instead; the conditions of the Passe Intermodal, Passe de Antigo Combatente and Passe Circula PT, named on the Fares page with a link to the table.
-- Left out on purpose (decision of the site's owner, 19 December 2026: the combined pass waits for a later version): Passe Intermodal 20,00 € (BusWay + AveiroBus) and Complemento Intermodal + 5,00 €. The Fares page says that they exist.
+
+The combined pass (since version 0.11.0): Printed in BusWay's tables of 2026 and 2027: Intermodal, 'permite viajar em toda a Rede BusWay Região de Aveiro e Aveirobus', and 5,00 € to add it to the passes Geral, Social, Sub 18+TP and Sub 23+TP. Neither table says whether the ferry is included. Aveirobus's own table describes only the add-on for Transdev passes, without a price.
+
+BusWay 2027: BusWay_Tarifas_2027_short_v4.pdf, in force from 1 January 2027: read on 24 December 2026, every price is the same. On that date make it the main document and remove 'next'.
+
+Where to buy (`data/sales.json`, copied from the operators' pages on 24 December 2026): the opening hours of the bus station and its ticket offices, BusWay's agents in Aveiro and Ílhavo, and the 67 shops that load Aveirobus passes. Two entries look odd on the operator's own page and are shown as printed: "Carlos Reis" has a postcode of Oliveira do Bairro, and "iMake" and "LUCKY FINE" share one address.
 
 The traveller's age, asked in the fare box for the reduced fares, is kept in the page's memory only. It is not stored on the device and is gone when the page is reloaded.
 

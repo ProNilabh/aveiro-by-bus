@@ -7,6 +7,7 @@ import { h, icon, badge, fmtDate, fmtDateLong, gmapsUrl, alertBox, setTitle, not
 import { planHash, placeLabel } from './plan.js';
 import { placeRow } from './places.js';
 import { locate } from './near.js';
+import { setting, setSetting } from '../settings.js';
 import * as M from '../mapview.js';
 import { RT, delayFor, setViewLive, liveOn, clock } from '../realtime.js';
 
@@ -145,12 +146,18 @@ export async function stopView(root, gid) {
   // when
   const dateIn = h('input', { class: 'input', type: 'date', value: when.date, min: feedDates().start, max: feedDates().end, 'aria-label': t('plan.date') });
   const timeIn = h('input', { class: 'input', type: 'time', value: hm(when.time), 'aria-label': t('plan.time') });
+  // the same departures in two orders: as they leave, or line by line
+  const viewPick = h('div', { class: 'pick stop__view', role: 'group', 'aria-label': t('stop.view') });
+  const drawPick = () => { viewPick.textContent = ''; for (const v of ['time', 'line']) viewPick.append(h('button', { type: 'button', 'aria-pressed': String(setting.stopview() === v), onclick: () => { setSetting('stopview', v); drawPick(); if (redraw) redraw(); } }, t('stop.v.' + v))); };
+  let redraw = null;
+  drawPick();
   const redo = () => { root.textContent = ''; stopView(root, gid); };
   dateIn.addEventListener('change', () => { if (dateIn.value) { when.date = dateIn.value; when.custom = true; redo(); } });
   timeIn.addEventListener('change', () => { const m = parseHM(timeIn.value); if (m !== null) { when.time = m; when.custom = true; redo(); } });
   root.append(h('div', { class: 'sec' }, h('h2', { class: 'h2' }, t('stop.next')),
     h('div', { class: 'plan__when', style: { marginTop: '8px' } }, dateIn, timeIn,
-      h('button', { type: 'button', class: 'btn btn--line btn--small', onclick: () => { when.custom = false; redo(); } }, t('plan.now')))));
+      h('button', { type: 'button', class: 'btn btn--line btn--small', onclick: () => { when.custom = false; redo(); } }, t('plan.now'))),
+    viewPick));
 
   const depBox = h('div', { 'aria-live': 'polite' }, h('p', { class: 'empty' }, t('app.loading')));
   root.append(depBox);
@@ -189,12 +196,15 @@ export async function stopView(root, gid) {
   const live = liveOn() && !when.custom;
   const LOOK_BACK = 30;            // minutes: a bus that should have left already but is running late is still listed
   const delayMin = (d) => { const s = live ? delayFor(d, when.date) : null; return s === null ? null : Math.round(s / 60); };
+  let many = 12;                   // rows shown in time order before "Show more"
   const drawDeps = () => {
   depBox.textContent = '';
   let anyLive = false;
+  const byTime = setting.stopview() === 'time';
+  const rows = [], rest = [];      // time order: the departures, and what there is to say about the other directions
   for (const sid of g.stops) {
     const s = S.net.stops[sid];
-    if (g.stops.length > 1 || s.s) depBox.append(h('h3', { class: 'sidehead' }, s.s ? h('span', { class: 'chip chip--side' }, s.s) : null, s.s ? t('stop.side', { s: s.s }) : s.n));
+    if (!byTime && (g.stops.length > 1 || s.s)) depBox.append(h('h3', { class: 'sidehead' }, s.s ? h('span', { class: 'chip chip--side' }, s.s) : null, s.s ? t('stop.side', { s: s.s }) : s.n));
     // every line direction that departs from this stop
     const pairs = [];
     for (const l of S.net.lines) {
@@ -235,12 +245,23 @@ export async function stopView(root, gid) {
       box.append(h('div', { class: 'dep__head' }, h('a', { class: 'hit', href: '#/line/' + pr.line + '?dir=' + pr.dir.id, style: { textDecoration: 'none' } }, badge(pr.line)), h('span', { class: 'dep__dir' }, t('stop.towards', { x: dmeta.headsign || '' }))));
       if (closedAll[pr.line] && closedAll[pr.line].has(sid)) {
         box.append(h('p', { class: 'small tight', style: { marginTop: '4px' } }, t('stop.closed')));
+        any = true;
+        if (byTime) { rest.push({ box, side: s.s }); continue; }
         if (opHead) depBox.append(opHead); lastOp = op;
-        depBox.append(box); any = true; continue;
+        depBox.append(box); continue;
       }
-      if (!pr.departs) { box.append(h('p', { class: 'small muted', style: { marginTop: '4px' } }, t(pr.last ? 'stop.lastStop' : 'stop.endsHere'))); if (opHead) depBox.append(opHead); lastOp = op; depBox.append(box); any = true; continue; }
+      if (!pr.departs) { box.append(h('p', { class: 'small muted', style: { marginTop: '4px' } }, t(pr.last ? 'stop.lastStop' : 'stop.endsHere'))); if (byTime) { rest.push({ box, side: s.s }); any = true; continue; } if (opHead) depBox.append(opHead); lastOp = op; depBox.append(box); any = true; continue; }
       const all = today.filter((d) => d.line === pr.line && d.dirId === pr.dir.id);
       const list = all.filter((d) => !d.dup);          // a bus that carries on is listed once, under the direction it goes on in
+      if (list.length && byTime) {
+        for (const d of list) {
+          const end = S.net.stops[d.endStop];
+          const short = end && end.n !== dmeta.headsign && groupName(end.g) !== dmeta.headsign;
+          rows.push({ d, op, side: s.s, late: delayMin(d), to: short ? (op === HOME ? end.n : groupName(end.g)) : dmeta.headsign || '' });
+        }
+        any = true;
+        continue;
+      }
       if (list.length) {
         const times = h('div', { class: 'dep__times' });
         const shown = list.slice(0, 6);
@@ -277,18 +298,39 @@ export async function stopView(root, gid) {
         if (!found && loopOnly) continue;
         box.append(h('p', { class: 'small muted', style: { marginTop: '4px' } }, t('stop.none') + ' ' + (found ? t('stop.first', { date: fmtDate(found.day), t: (found.est ? '≈' : '') + hm(found.t) }) : t('stop.noservice'))));
       }
+      any = true;
+      if (byTime) { rest.push({ box, side: s.s }); continue; }
       if (opHead) depBox.append(opHead);
       lastOp = op;
       depBox.append(box);
-      any = true;
     }
-    if (!any) depBox.append(h('p', { class: 'empty' }, t('stop.noservice')));
+    if (!any && !byTime) depBox.append(h('p', { class: 'empty' }, t('stop.noservice')));
+  }
+  if (byTime) {
+    rows.sort((a, b) => a.d.t + (a.late || 0) - b.d.t - (b.late || 0) || a.d.t - b.d.t);
+    const list = h('ul', { class: 'board' });
+    for (const r of rows.slice(0, many)) {
+      const d = r.d, real = d.t + (r.late || 0), wait = real - when.time;
+      if (r.late !== null) anyLive = true;
+      const sub = [r.side ? t('stop.side', { s: r.side }) : null, d.note && S.net.notes[d.note] ? noteText(d.note) : null].filter(Boolean).join(' · ');
+      list.append(h('li', null, h('a', { class: 'board__row', href: '#/line/' + d.line + '?dir=' + d.dirId + '&t=' + d.start },
+        h('span', { class: 'board__t num' }, (d.est ? '≈' : '') + hm(d.t) + (d.unc ? '?' : ''),
+          r.late !== null ? h('small', { class: 'live' + (r.late > 0 ? ' live--late' : '') }, r.late > 0 ? t('rt.late', { n: r.late }) : r.late < 0 ? t('rt.early', { n: -r.late }) : t('rt.ontime')) : null),
+        badge(d.line), h('span', { class: 'board__to' }, h('span', { lang: 'pt' }, r.to), sub ? h('small', null, sub) : null),
+        !when.custom && wait >= 0 && wait < 60 ? h('span', { class: 'board__in num' }, t('stop.in', { n: wait })) : null)));
+    }
+    if (rows.length) depBox.append(list); else depBox.append(h('p', { class: 'empty' }, t('stop.none')));
+    if (rows.length > many) depBox.append(h('p', { class: 'board__more' }, h('button', { type: 'button', class: 'btn btn--line btn--small', onclick: () => { const at = many; many += 12; drawDeps(); const next = depBox.querySelectorAll('.board__row')[at]; if (next) next.focus({ preventScroll: true }); } }, t('stop.more', { n: rows.length - many }))));
+    if (rows.some((r) => r.d.est)) depBox.append(h('p', { class: 'dep__note board__note' }, '≈ ' + t('plan.est')));
+    for (const op of others.map((x) => x.ag)) if (rows.some((r) => r.op === op) && !(S.net.agencies[op] || {}).live) depBox.append(h('p', { class: 'dep__note board__note' }, agencyName(op) + ': ' + t('stop.nolive')));
+    if (rest.length) depBox.append(h('h3', { class: 'listhead' }, t('stop.rest')), ...rest.map((x) => { if (x.side) x.box.querySelector('.dep__head').append(h('span', { class: 'chip' }, x.side)); return x.box; }));
   }
   if (anyLive) depBox.append(h('p', { class: 'dep__note dep__note--live' }, t('rt.stop.note', { t: clock(RT.tripsAt) })));
   for (const part of others) {
     if (dataCaveat(part.ag, when.date) === 'school') depBox.append(h('p', { class: 'dep__note dep__note--live' }, t('data.school', { op: agencyName(part.ag), date: fmtDateLong(ymd(S.net.agencies[part.ag].school_to)) })));
   }
   };
+  redraw = drawDeps;
   drawDeps();
   if (live) {
     // redraw only when a delay shown on this page changes by a minute, not at every reading of the feed

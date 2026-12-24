@@ -30,7 +30,8 @@
  },
  "busway": {
   "doc": {"title": "Tarifas 2026", "model": "Mod. BusWay_Tarifas_2026_v9", "in_force": "2026-07-01", "in_force_text": "Entrada em vigor: 1 de julho de 2026",
-          "url": "https://busway-cira.pt/tarifas/", "file": "BusWay_Tarifas_2026_v9.pdf", "checked": "2026-12-19"},
+          "url": "https://busway-cira.pt/tarifas/", "file": "BusWay_Tarifas_2026_v9.pdf", "checked": "2026-12-24",
+          "next": "2027-01-01", "_next": "BusWay_Tarifas_2027_short_v4.pdf, in force from 1 January 2027: read on 24 December 2026, every price is the same. On that date make it the main document and remove 'next'."},
   "tickets": [
    {"id": "bw.driver", "pt": "Tarifa de bordo: Bilhete inteiro", "p": 200},
    {"id": "bw.half", "pt": "Tarifa de bordo: Meio-Bilhete (5 aos 10 anos)", "p": 100},
@@ -56,7 +57,11 @@
    {"id": "bw.pass.sub18", "pt": "Passe Sub18+TP", "p": 0, "card": 250},
    {"id": "bw.pass.sub23", "pt": "Passe Sub23+TP", "p": 0, "card": 250}
   ],
-  "_not_copied": "Left out on purpose (decision of the site's owner, 19 December 2026: the combined pass waits for a later version): Passe Intermodal 20,00 € (BusWay + AveiroBus) and Complemento Intermodal + 5,00 €. The Fares page says that they exist.",
+  "both": [
+   {"id": "bw.both.pass", "pt": "Passe Intermodal", "p": 2000, "card": 500},
+   {"id": "bw.both.add", "pt": "Complemento Intermodal", "p": 500}
+  ],
+  "_both": "Printed in BusWay's tables of 2026 and 2027: Intermodal, 'permite viajar em toda a Rede BusWay Região de Aveiro e Aveirobus', and 5,00 € to add it to the passes Geral, Social, Sub 18+TP and Sub 23+TP. Neither table says whether the ferry is included. Aveirobus's own table describes only the add-on for Transdev passes, without a price.",
   "_gtfs_fares": "BusWay's GTFS file also carries fares (fare_attributes.txt: ten prices from 1,50 € to 5,00 €, by pairs of stops). They do not agree with this table, which is the newer document and prints one on-board fare of 2,00 €. The site uses this table only; data/REPORT.md records the difference."
  }
 }

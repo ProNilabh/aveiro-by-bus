@@ -2,6 +2,7 @@
 import { t, tr } from '../i18n.js';
 import { S, loadLine, lisbonNow, hm, activeGroups, alertsOn, alertsForLine, generalAlerts, closedStops, serviceRuns, agencies, agencyName, agencyOf, HOME, wheelOk } from '../store.js';
 import { h, icon, badge, fmtDate, fmtDateLong, alertBox, setTitle, groupText, noteText, zoneText, fmtMonth } from '../ui.js';
+import { setting, setSetting } from '../settings.js';
 import * as M from '../mapview.js';
 import { RT, setViewLive, liveOn, clock } from '../realtime.js';
 
@@ -9,6 +10,8 @@ export function linesView(root) {
   setTitle(t('lines.title'));
   const today = lisbonNow().date;
   root.append(h('div', { class: 'sec' }, h('h1', { class: 'h1' }, t('lines.title')), h('p', { class: 'sub' }, t('lines.sub'))));
+  // New interface: every line number at the top, one tap away; the full list follows as in the Classic one
+  if (setting.ui() === 'new') root.append(h('nav', { class: 'numgrid', 'aria-label': t('lines.quick') }, S.net.lines.map((l) => h('a', { href: '#/line/' + l.id, title: l.name }, badge(l.id)))));
   const alerts = alertsOn(today);
   // on the list the alert is one line that leads to the affected line's page, where the full text is
   for (const a of alerts) {
@@ -68,11 +71,14 @@ export async function lineView(root, id, q) {
     setViewLive(showLive, false);
     root.append(liveP);
   }
-  for (const a of alertsForLine(id, now.date).concat(generalAlerts(now.date, [ag]))) root.append(alertBox(a));      // only its own operator's notices
+  for (const a of alertsForLine(id, now.date).concat(generalAlerts(now.date, [ag]))) root.append(alertBox(a, setting.ui() === 'new' ? 'fold' : undefined));      // only its own operator's notices
 
   const controls = h('div', { class: 'sec stack' });
   const body = h('div');
   root.append(controls, body);
+
+  let bus = null;                 // route view: which bus of the day (index), null = the next one
+  let wanted = q.t !== undefined ? parseInt(q.t, 10) : null;      // or the one that starts at this minute (a link from a stop's departures)
 
   function setHash() { history.replaceState(null, '', '#/line/' + id + '?dir=' + dirId + '&g=' + group); }
 
@@ -82,17 +88,22 @@ export async function lineView(root, id, q) {
     // direction
     const dirPick = h('div', { class: 'pick pick--stack', role: 'group', 'aria-label': t('line.direction') });
     for (const d of meta.dirs) {
-      dirPick.append(h('button', { type: 'button', 'aria-pressed': String(d.id === dirId), onclick: () => { dirId = d.id; setHash(); draw(); } }, t('line.to', { x: d.headsign })));
+      dirPick.append(h('button', { type: 'button', 'aria-pressed': String(d.id === dirId), onclick: () => { dirId = d.id; bus = null; setHash(); draw(); } }, t('line.to', { x: d.headsign })));
     }
     if (meta.dirs.length > 1) controls.append(h('div', null, h('p', { class: 'field__label' }, t('line.direction')), dirPick));
     // day type
     const dayPick = h('div', { class: 'pick', role: 'group', 'aria-label': t('line.daytype') });
     for (const g of meta.groups) {
       const isToday = todays.includes(g);
-      dayPick.append(h('button', { type: 'button', 'aria-pressed': String(g === group), onclick: () => { group = g; setHash(); draw(); } },
+      dayPick.append(h('button', { type: 'button', 'aria-pressed': String(g === group), onclick: () => { group = g; bus = null; setHash(); draw(); } },
         groupText(g), isToday ? h('span', { class: 'small', style: { fontWeight: '500' } }, ' (' + t('line.today') + ')') : null));
     }
     controls.append(h('div', null, h('p', { class: 'field__label' }, t('line.daytype')), dayPick));
+
+    // one bus from stop to stop, or the whole timetable
+    const viewPick = h('div', { class: 'pick', role: 'group', 'aria-label': t('line.view') });
+    for (const v of ['route', 'table']) viewPick.append(h('button', { type: 'button', 'aria-pressed': String(setting.lineview() === v), onclick: () => { setSetting('lineview', v); draw(); } }, t('line.v.' + v)));
+    controls.append(viewPick);
 
     const dir = data.dirs.find((d) => d.id === dirId);
     body.append(timetable(dir, group));
@@ -142,17 +153,19 @@ export async function lineView(root, id, q) {
         if (col.first >= now.minutes && col.first < best) { best = col.first; nextCol = k; }
       });
     }
+    const anyUnc = cols.some((c) => c.u.length);
     const closed = (closedStops(now.date)[id]) || new Set();
     const noteMark = {};
     [...used].forEach((n, k) => { noteMark[n] = 'abcdefgh'[k]; });
 
+    if (setting.lineview() === 'route') frag.append(routeView(dir, cols, { nextCol, closed, noteMark, tableNote, today: todays.includes(grp) }));
+    else {
     const table = h('table', { class: 'tt', style: { '--c': meta.color } });
     const thead = h('thead', null, h('tr', null, h('th', { class: 'tt__stop', scope: 'col' }, t('line.stop')),
       cols.map((col, k) => h('th', { scope: 'col', class: k === nextCol ? 'is-next' : null }, k === nextCol ? t('line.next') : '', col.note ? h('sup', null, noteMark[col.note]) : null,
         col.k ? h('span', { class: 'tt__dot', title: t('line.connects', { line: col.k }) }, '●') : null))));
     const tbody = h('tbody');
     let zone = null;
-    const anyUnc = cols.some((c) => c.u.length);
     dir.stops.forEach((sid, i) => {
       const s = S.net.stops[sid];
       if (!cols.some((c) => c.t[i] !== null)) return;         // never served on this day type
@@ -180,6 +193,7 @@ export async function lineView(root, id, q) {
     const wrap = h('div', { class: 'tt-wrap', tabindex: '0', role: 'region', 'aria-label': meta.name + ', ' + groupText(grp) }, table);
     frag.append(wrap);
     if (nextCol > 2) requestAnimationFrame(() => { const th = thead.querySelectorAll('th')[nextCol]; if (th) wrap.scrollLeft = Math.max(0, th.offsetLeft - 200); });
+    }
 
     const legend = h('ul', { class: 'legend' });
     if (tableNote && S.net.notes[tableNote]) legend.append(h('li', null, noteText(tableNote)));
@@ -233,6 +247,41 @@ export async function lineView(root, id, q) {
     else links.append(h('p', null, h('a', { class: 'solo', href: op.url || 'https://busway-cira.pt/', target: '_blank', rel: 'noopener' }, t('line.official.other', { site: (op.url || '').replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, '') }))));
     frag.append(links);
     return frag;
+  }
+
+  // One bus from its first stop to its last, with buttons to the one before and the one after.
+  function routeView(dir, cols, o) {
+    if (wanted !== null) { const k = cols.findIndex((c) => c.first === wanted); if (k >= 0) bus = k; wanted = null; }
+    if (bus === null || bus >= cols.length) bus = o.nextCol >= 0 ? o.nextCol : 0;
+    const box = h('div', { class: 'route', style: { '--c': own ? meta.color : 'var(--text)' } });
+    const paint = (focus) => {
+      box.textContent = '';
+      const col = cols[bus];
+      const at = dir.stops.map((_, i) => i).filter((i) => col.t[i] !== null);
+      const time = (i) => (dir.timed[i] ? '' : '≈') + hm(col.t[i]) + (col.u.includes(i) ? '?' : '');
+      const step = (n, label, ic) => h('button', { type: 'button', class: 'fav route__step', disabled: !cols[bus + n], 'aria-label': t(label), title: t(label), onclick: () => { bus += n; paint(n); } }, icon(ic));
+      box.append(h('div', { class: 'route__head' }, step(-1, 'line.earlier', 'back'),
+        h('p', { class: 'route__bus', 'aria-live': 'polite' }, h('b', { class: 'num' }, time(at[0]) + ' – ' + time(at[at.length - 1])),
+          h('span', null, bus === o.nextCol ? h('span', { class: 'tag tag--next' }, t('line.next')) : null, t('line.bus', { k: bus + 1, n: cols.length }))),
+        step(1, 'line.later', 'chev')));
+      const note = o.tableNote || col.note;
+      if (note && S.net.notes[note]) box.append(h('p', { class: 'route__note small' }, noteText(note)));
+      const list = h('ol', { class: 'route__stops' });
+      let zone = null;
+      for (const i of at) {
+        const s = S.net.stops[dir.stops[i]];
+        const fresh = own && s.z && s.z !== zone;
+        if (fresh) zone = s.z;
+        const past = o.today && col.trips.some((x) => serviceRuns(x.s, now.date)) && col.t[i] < now.minutes;
+        list.append(h('li', { class: (past ? 'is-past' : '') + (o.closed.has(dir.stops[i]) ? ' is-closed' : '') },
+          h('span', { class: 'route__t num' }, time(i), col.cellNote[i] ? h('sup', null, o.noteMark[col.cellNote[i]]) : null), h('span', { class: 'route__dot', 'aria-hidden': 'true' }),
+          h('a', { class: 'route__n', href: '#/stop/' + s.g, lang: 'pt' }, s.n), fresh ? h('span', { class: 'chip' }, zoneLabel(s.z)) : null));
+      }
+      box.append(list);
+      if (focus) { const b = box.querySelectorAll('.route__step')[focus < 0 ? 0 : 1]; (b.disabled ? box.querySelectorAll('.route__step')[focus < 0 ? 1 : 0] : b).focus({ preventScroll: true }); }
+    };
+    paint(0);
+    return box;
   }
 
   draw();

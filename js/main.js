@@ -1,7 +1,7 @@
 // Start-up, routing, language, theme and the phone bottom sheet.
 import { t, setLang, getLang, pickLang, LANGS } from './i18n.js';
 import { S, prefs, loadCore } from './store.js';
-import { setting, applySettings, applySpeed, onContrastChange } from './settings.js';
+import { setting, setSetting, applySettings, applySpeed, onContrastChange } from './settings.js';
 import { h, icon, lineLabel } from './ui.js';
 import * as M from './mapview.js';
 import { RT, startLive, onLive, setViewLive, clock } from './realtime.js';
@@ -202,6 +202,8 @@ async function start() {
   onContrastChange(applyTheme);
   document.addEventListener('abb:look', applyTheme);          // a display setting was changed
   $('setBtn').append(icon('gear'));
+  M.setBase(setting.map());
+  M.onBase((id) => setSetting('map', id));
   try {
     await loadCore();
   } catch (e) {

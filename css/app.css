@@ -371,6 +371,7 @@ details[open] > summary.alert__title svg:last-child { transform: rotate(-90deg);
 /* ------------------------------------------------------------------ map */
 .leaflet-container { font: inherit; background: var(--bg-2); }
 .leaflet-tile-pane { filter: var(--map-filter); }
+:root[data-map="sat"] .leaflet-tile-pane { filter: none; }      /* photographs keep their own colours */
 .leaflet-control-attribution { font-size: 11px; background: rgba(255,255,255,.85) !important; color: #222 !important; }
 .leaflet-control-attribution a { color: #0d4f9e !important; }
 .leaflet-bar a { width: 44px !important; height: 44px !important; line-height: 44px !important; border-radius: 0 !important; color: #14202e; }
@@ -551,6 +552,77 @@ details[open] > summary.alert__title svg:last-child { transform: rotate(-90deg);
 .maplocate__btn.is-busy svg { opacity: .45; }
 .mz--o { width: 10px; height: 10px; border-color: #5b6876; margin: 0 1px; }
 
+/* choosing the map: always light, like the other buttons on the map */
+.maplayers { position: relative; }
+.maplayers__menu { position: absolute; right: 0; top: calc(100% + 6px); width: 218px; max-width: 70vw; background: #fff; color: #14202e; border-radius: 3px; box-shadow: 0 2px 6px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .2); overflow: hidden; }
+.maplayers__menu button { display: block; width: 100%; min-height: 52px; padding: 8px 14px 8px 40px; position: relative; background: #fff; color: inherit; border: 0; border-bottom: 1px solid #dde2e7; text-align: left; font: 500 14px/1.25 var(--font); cursor: pointer; }
+.maplayers__menu button:last-child { border-bottom: 0; }
+.maplayers__menu button:hover { background: #f1f4f7; }
+.maplayers__menu button b { display: block; font-size: 16px; }
+.maplayers__menu button span { color: #4a5563; }
+.maplayers__menu button::before { content: ""; position: absolute; left: 13px; top: 50%; width: 16px; height: 16px; margin-top: -8px; box-sizing: border-box; border: 2px solid #4a5563; border-radius: 50%; }
+.maplayers__menu button[aria-pressed="true"]::before { border: 5px solid #14202e; }
+.maplayers__menu button:focus-visible { outline: 3px solid #b8520a; outline-offset: -3px; }
+.maplayers__msg { padding: 10px 14px; font: 500 14px/1.35 var(--font); background: #fdf3d7; }
+
+/* on phones the panel covers the lower half: the list opens beside the button */
+@media (max-width: 859px) { .maplayers__menu { right: calc(100% + 8px); top: -100px; max-height: 270px; overflow-y: auto; } }
+
+/* departures in time order, all lines together */
+.stop__view { margin-top: 10px; }
+.board > li { border-bottom: 1px solid var(--rule); }
+.board__row { display: flex; align-items: center; gap: 12px; padding: 9px 16px; min-height: 56px; color: inherit; text-decoration: none; }
+.board__row:hover { background: var(--bg-2); }
+.board__t { flex: none; min-width: 58px; font-size: 18px; font-weight: 600; line-height: 1.15; }
+.board__t small { display: block; font-size: 13px; font-weight: 700; color: var(--text-2); }
+.board__t small.live--late { color: var(--bad); }
+.board__to { flex: 1; min-width: 0; font-weight: 600; overflow-wrap: anywhere; line-height: 1.25; }
+.board__to small { display: block; font-size: 13.5px; font-weight: 500; color: var(--text-2); }
+.board__in { flex: none; font-size: 14px; font-weight: 600; color: var(--text-2); }
+.board__more { padding: 12px 16px; }
+.board__note { padding: 3px 16px; }
+
+/* one bus of a line, from stop to stop */
+.route { padding: 12px 16px 16px; }
+.route__head { display: flex; align-items: center; gap: 10px; }
+.route__bus { flex: 1; min-width: 0; text-align: center; }
+.route__bus b { display: block; font-size: 20px; line-height: 1.2; }
+.route__bus > span { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px 8px; font-size: 14px; color: var(--text-2); }
+.route__step:disabled { opacity: .35; cursor: default; }
+.tag--next { background: var(--text); color: var(--bg); }
+.route__note { margin-top: 10px; }
+.route__stops { list-style: none; margin: 12px 0 0; padding: 0; }
+.route__stops li { display: flex; align-items: center; gap: 10px; min-height: 44px; position: relative; }
+.route__t { flex: none; width: 58px; font-weight: 600; font-size: 16px; }
+.route__dot { flex: none; align-self: stretch; width: 14px; position: relative; }
+.route__dot::before { content: ""; position: absolute; left: 5px; top: 0; bottom: 0; width: 4px; background: var(--c); }
+.route__dot::after { content: ""; position: absolute; left: 0; top: 50%; width: 14px; height: 14px; margin-top: -7px; box-sizing: border-box; border-radius: 50%; background: var(--bg); border: 3px solid var(--c); }
+.route__stops li:first-child .route__dot::before { top: 50%; }
+.route__stops li:last-child .route__dot::before { bottom: 50%; }
+.route__n { flex: 1; min-width: 0; display: flex; align-items: center; min-height: 44px; color: inherit; font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+.route__n:hover { text-decoration: underline; }
+.route__stops li.is-past .route__t, .route__stops li.is-past .route__n { color: var(--text-2); font-weight: 500; }
+.route__stops li.is-closed .route__n { text-decoration: line-through; }
+
+/* where to buy, opening hours */
+.hours { margin-top: 12px; }
+.hours .h3 { margin: 0; }
+.hours__l > div { display: flex; justify-content: space-between; gap: 14px; padding: 5px 0; border-bottom: 1px solid var(--rule); font-size: 15px; }
+.hours__l > div:last-child { border-bottom: 0; }
+.hours__l dt { color: var(--text-2); }
+.hours__l dd { margin: 0; text-align: right; font-weight: 600; }
+.prose .hours__sp { list-style: none; padding: 0; margin: 8px 0 0; }
+.prose .hours__sp li { display: flex; align-items: center; gap: 8px; padding: 4px 0; margin: 0; }
+.hours__sp svg { width: 18px; height: 18px; flex: none; }
+.prose .shops { list-style: none; padding: 0; margin: 6px 0; }
+.prose .shop { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 6px 0; margin: 0; border-bottom: 1px solid var(--rule); }
+.shop .item__title { display: block; }
+.shop__a { display: block; font-size: 14px; color: var(--text-2); overflow-wrap: anywhere; }
+.shop__go { flex: none; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; }
+.shop__go svg { width: 20px; height: 20px; }
+.acc > .fold__sum::after { width: 7px; height: 7px; }
+.acc[open] > .fold__sum::after { transform: rotate(-135deg); margin-top: 4px; }
+
 /* ------------------------------------------------------------------ settings, trip options */
 .plan__opts { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 4px; }
 .opt { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0; background: none; border: 0; font-size: 15px; font-weight: 600; text-align: left; }
@@ -641,3 +713,4 @@ details[open] > summary.alert__title svg:last-child { transform: rotate(-90deg);
 .accessline svg { width: 20px; height: 20px; flex: none; margin-top: 1px; }
 .accessline--sec { margin: 0; padding: 10px 16px; border-bottom: 1px solid var(--rule); }
 .accessline--no { font-weight: 600; }
+@media (max-width: 340px) { .ft--3 td, .ft--3 thead th:not(:first-child) { width: 60px; } .ft th, .ft td { padding-left: 6px; } }

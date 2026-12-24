@@ -2,12 +2,14 @@
 
 A free, open-source website that helps students in Aveiro, Portugal, get around by bus: the Aveirobus city buses and ferry, and the BusWay regional buses.
 
-## Patch notes — v0.10.0 (24 December 2026)
+## Patch notes — v0.11.0 (24 December 2026)
 
-- Two interfaces to choose from: Classic, the site as it was, and New, a trial. The site asks once, on the first visit, and the choice can be changed in Settings at any time.
-- New is red and black: a larger map, a search panel that floats on it, and each trip drawn as a line from door to door, with the walking and the buses in proportion to their minutes.
-- New also has quick destinations on the first screen, with your favourite stops first, and folds the date, the time and the trip options away until they are needed.
-- Both show the same buses, times and fares, in six languages, in light and dark, and with every display setting.
+- Every page now has a New version, not only the planner: lines, stops, fares, places, settings and About. Classic stays, and both have the same information and the same new features.
+- Choose the map: streets, satellite (aerial photos of 2025) or a cycling map, from a button on the map or in Settings.
+- Stop pages can list the next buses in the order they leave, all lines together, or line by line as before.
+- Line pages can follow one bus from stop to stop, with buttons for the earlier and later ones, or show the full timetable as before.
+- Fares has the monthly pass for both operators (€20) and a new part, Where to buy: ticket offices, BusWay agents and 67 top-up shops.
+- The bus station's opening hours are on its place page, with the Christmas and New Year hours.
 
 ## About
 
@@ -25,7 +27,7 @@ A free, open-source website that helps students in Aveiro, Portugal, get around 
 ## Tech stack
 
 - HTML, CSS and JavaScript (ES modules): no framework, no build step
-- Leaflet 1.9.4 with OpenStreetMap tiles, and leaflet-rotate 0.6.2 for turning the map
+- Leaflet 1.9.4 with OpenStreetMap tiles, aerial photographs by Direção-Geral do Território (CC BY 4.0) and the CyclOSM cycling map, and leaflet-rotate 0.6.2 for turning the map
 - GTFS-Realtime (protocol buffers), decoded in the browser by a small reader written for the site
 - Python 3, standard library only, for the data: timetable PDFs and BusWay GTFS → GTFS → JSON
 - Service worker and web app manifest: works offline and can be installed on a phone
@@ -33,6 +35,13 @@ A free, open-source website that helps students in Aveiro, Portugal, get around 
 - GitHub Pages for hosting
 
 ## Previous patch notes
+
+### v0.10.0 (24 December 2026)
+
+- Two interfaces to choose from: Classic, the site as it was, and New, a trial. The site asks once, on the first visit, and the choice can be changed in Settings at any time.
+- New is red and black: a larger map, a search panel that floats on it, and each trip drawn as a line from door to door, with the walking and the buses in proportion to their minutes.
+- New also has quick destinations on the first screen, with your favourite stops first, and folds the date, the time and the trip options away until they are needed.
+- Both show the same buses, times and fares, in six languages, in light and dark, and with every display setting.
 
 ### v0.9.1 (24 December 2026)
 

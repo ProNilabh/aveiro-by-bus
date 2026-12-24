@@ -886,7 +886,7 @@ def fares_section(w):
     w('')
     for op, name in (('aveirobus', 'Aveirobus'), ('busway', 'BusWay')):
         d = F[op]['doc']
-        n = len(F[op].get('tickets', [])) + len(F[op].get('passes', [])) + len((F[op].get('combined') or {}).get('tickets', []))
+        n = len(F[op].get('tickets', [])) + len(F[op].get('passes', [])) + len((F[op].get('combined') or {}).get('tickets', [])) + len(F[op].get('both', []))
         w('- **%s**: "%s", %s (`%s`, %s). %d products copied, checked on %s.' % (name, d['title'], d['in_force_text'], d['file'], d['url'], n, d['checked']))
     w('')
     w('What the site does with them: the Fares page shows the tables; under a planned trip, the fare box adds up the tickets bought from the driver, says which Aveirobus zone a pre-bought ticket or a pass '
@@ -902,7 +902,13 @@ def fares_section(w):
     w('Left out on purpose:')
     w('')
     w('- %s' % F['aveirobus'].get('_not_copied', ''))
-    w('- %s' % F['busway'].get('_not_copied', ''))
+    w('')
+    w('The combined pass (since version 0.11.0): %s' % F['busway'].get('_both', ''))
+    if F['busway']['doc'].get('_next'):
+        w('')
+        w('BusWay 2027: %s' % F['busway']['doc']['_next'])
+    w('')
+    w('Where to buy (`data/sales.json`, copied from the operators\' pages on 24 December 2026): the opening hours of the bus station and its ticket offices, BusWay\'s agents in Aveiro and Ílhavo, and the 67 shops that load Aveirobus passes. Two entries look odd on the operator\'s own page and are shown as printed: "Carlos Reis" has a postcode of Oliveira do Bairro, and "iMake" and "LUCKY FINE" share one address.')
     w('')
     w('The traveller\'s age, asked in the fare box for the reduced fares, is kept in the page\'s memory only. It is not stored on the device and is gone when the page is reloaded.')
     w('')

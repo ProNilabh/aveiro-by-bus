@@ -1,0 +1,134 @@
+{
+ "_note": "Where tickets and passes are sold. Copied from the operators' pages by hand or word for word; edit here. Shops: name, street, postcode and place, exactly as Aveirobus prints them (a few look inconsistent there: Carlos Reis has a postcode of Oliveira do Bairro, and iMake and LUCKY FINE share one address). 'days' are keys of the texts buy.d.*.",
+ "checked": "2026-12-24",
+ "sources": {
+  "aveirobus": "https://www.aveirobus.pt/pontos-de-venda",
+  "terminal": "https://www.aveirobus.pt/terminal-rodoviario-de-aveiro",
+  "busway": "https://busway-cira.pt/pontos-de-venda/agentes-busway/",
+  "busway_shops": "https://busway-cira.pt/pontos-de-venda/agentes-pagaqui-busway/",
+  "closing": "https://www.aveirobus.pt/sites/default/files/2026-12/Aviso_natal_fim_de_ano_horario_TERMINAL_2026_A4.pdf"
+ },
+ "terminal": {
+  "place": "terminal-rodoviario",
+  "address": "Rua Artur de Almeida Eça, Aveiro",
+  "hours": [
+   {
+    "id": "building",
+    "rows": [
+     ["all", "24 h"]
+    ]
+   },
+   {
+    "id": "services",
+    "rows": [
+     ["mt", "07:00–19:00"],
+     ["fr", "07:00–20:00"],
+     ["sa", "08:00–18:30"],
+     ["su", "08:00–20:00"],
+     ["ho", "08:00–18:30"]
+    ]
+   },
+   {
+    "id": "ab",
+    "rows": [
+     ["mt", "07:00–19:00"],
+     ["fr", "07:00–20:00"],
+     ["sa", "08:00–11:00, 13:00–18:30"],
+     ["su", "08:00–11:00, 13:00–17:15, 17:45–20:00"],
+     ["ho", "08:00–11:00, 13:00–18:30"]
+    ]
+   },
+   {
+    "id": "bw",
+    "rows": [
+     ["wk", "08:00–19:00"],
+     ["sa", "09:00–13:00, 14:00–18:00"],
+     ["sh", null]
+    ]
+   }
+  ],
+  "special": [
+   {
+    "dates": ["2026-12-24", "2026-12-31"],
+    "hours": "07:00–18:00"
+   },
+   {
+    "dates": ["2026-12-25", "2027-01-01"],
+    "hours": null
+   }
+  ]
+ },
+ "agents": [
+  ["Loja das Revistas", "Rua Batalhão Caçadores 10", "3810-064 Aveiro"],
+  ["Papelaria Gonçalves", "Avenida 25 de Abril", "Ílhavo"]
+ ],
+ "shops": [
+  ["Adega Café", "Av. José Estevão, 706", "3830-554 Gafanha da Nazaré"],
+  ["ADN Digital", "R. de António Carlos Vidal 15", "3840-410 Vagos"],
+  ["AVEICOND - Gestão de Condomínios", "RUA VITORINO NEMÉSIO, LOTE 12", "3800-739 Eixo"],
+  ["Baixo Preço", "Rua Senhora das Necessidades, Loja 1 A-B", "3800-317 Aveiro"],
+  ["Bar das Pombas", "Rua das Pombas", "3810-150 Aveiro"],
+  ["Café 86", "Avenida Hintze Ribeiro, 86", "3870-323 Torreira"],
+  ["Café Avenida", "Rua Ferreira de Castro, 101, r/c", "3880-218 Ovar"],
+  ["Café Castiço", "Rua do Lagoeiro, 64 (junto N109)", "3865-117 Fermelã"],
+  ["Café CLUB", "Rua Principal, 75", "3840-555 Santo André de Vagos"],
+  ["Café Nova Imagem", "R. de Espinho 75", "3810-114 Aveiro"],
+  ["Café Raquel", "R. Norton de Matos, Nº23/25", "3810-141 Aveiro"],
+  ["Carlos Reis – Seguros", "Rua Dr. Miguel França Martins, 9", "3770-909 Aveiro"],
+  ["Cinconozes", "Largo António Breda 33", "3750-106 Águeda"],
+  ["COPIPAPEL", "Avenida Jose Estevão, 61 A", "3830-556 Gafanha da Nazaré"],
+  ["Ecran Azul", "Estrada de S. Bernardo, 407", "3810-178 S. Bernardo"],
+  ["Esgueira 2004", "Rua do Repouso 27-A", "3800-245 Esgueira"],
+  ["Euroamenos Águeda", "Zona Industrial Norte, Lote A, Rua do Raso", "3750-753 Travassô"],
+  ["Faros Loja das Revistas", "Praça Humberto Delgado nº 10 e 12 - SL 6", "3810-177 Glória e Vera Cruz"],
+  ["Flor D'Ouca", "Rua Professor Ernesto Almeida Neves, 35", "3840-302 Ouca"],
+  ["Gerações Tabacaria", "Rua Sociedade Musical Santa Cecilia Extração B", "3810-000 S. Bernardo"],
+  ["Ihmais Angeja", "R. do Comércio, 7", "3850-443 Angeja"],
+  ["iMake Reparações", "Largo de Branco de Melo, 33", "3840-453 Vagos"],
+  ["Isabel Florista", "Rua da República, 22", "3810-157 Santa Joana"],
+  ["Junta de Freguesia de Nariz", "Largo São Pedro", "3810-589 Requeixo, Nossa Senhora de Fátima e Nariz"],
+  ["Junta De Freguesia de Nossa Sra. de Fátima", "Rua da Igreja, 40", "3810-744 Requeixo, Nossa Senhora de Fátima e Nariz"],
+  ["Junta de Freguesia de Oliveirinha", "Rotunda 2 de Maio, 1", "3810-923 Oliveirinha"],
+  ["Junta de Freguesia de Requeixo", "Rua Rodas, 3", "3800-878 Requeixo, Nossa Senhora de Fátima e Nariz"],
+  ["Livraria e Papelaria Jenny", "Alameda Prior Sardo, 47", "3830-551 Ílhavo"],
+  ["LUCKY FINE, UNIPESSOAL, LDA.", "Largo de Branco de Melo, 33", "3810-333 Aveiro"],
+  ["Luís Arnaldo Fotografia", "Largo 5 de Outubro Nº1", "3800-537 Vera Cacia"],
+  ["Mercadão das Flores", "Rua do Buragal, 218", "3810-382 Aradas"],
+  ["Mercadinho do Bairro de Aveiro", "Rua do Engenheiro Oudinot, 31", "3800-174 Aveiro"],
+  ["Mini Bom Gosto", "R. da Esperança Lote 13 R/C Esq", "3800-901 São Jacinto"],
+  ["Móveis Alfredo", "Rua Dr. Alberto Souto, 151", "3810-417 Aradas"],
+  ["Narrativa Concreta", "Rua Carvalho e Maia, 114", "3840-413 Vagos"],
+  ["Novo Quiosque", "Lugar da Arrotinha - Beduído", "3860-207 Estarreja"],
+  ["Pannuzzo Papelaria", "R. Dr. Ernesto Paiva, 3A", "3810-703 Aveiro"],
+  ["Papelaria Capitão Livro", "R. do Cap. Lebre, 53", "3810-384 Aveiro"],
+  ["Papelaria do Carmo", "Rua do Carmo, 24", "3800-127 Vera Cruz"],
+  ["Papelaria Forca", "Rua Dr. Orlando Oliveira, 29", "3800-004 Glória e Vera Cruz"],
+  ["Papelaria Gonçalves", "Avenida 25 de Abril, 10 R/C", "3830-044 Ílhavo"],
+  ["Papelaria Mimosland", "Rua Professor Francisco Coruja, 213 A", "3830-524 Gafanha da Encarnação"],
+  ["Papelaria Oliveirinha", "Rua Coronel Leite, 49 - Loja C", "3880-159 Ovar"],
+  ["Papelaria Pamplina", "Rua Américo Martins Pereira, 7 R/C 3850-837", "3850-837 Albergaria-a-Velha e Valmaior"],
+  ["Papelaria Quiosque 22", "Rua do Recreio Artístico 17", "3810-164 Aveiro"],
+  ["Papelaria Sarabando", "Rua Afonso de Albuquerque, 318", "3830-584 Gafanha da Nazaré"],
+  ["Papelaria Topázio", "Largo 5 Outubro S/N", "3880-062 Ovar"],
+  ["Pastelaria Delicreme", "Avenida Fernando Augusto Oliveira, 25", "3800-540 Cacia"],
+  ["Phone Comunicações", "Q. da Vista Alegre - Intermarche Ílhavo - LJ 2", "3830-309 Ílhavo"],
+  ["Press to Print Murtosa", "Rua dr. Carlos barbosa, 17 loja A", "3870-213 Murtosa"],
+  ["Quiosque Cidade", "Avenida José Estêvão, 139", "3830-555 Gafanha da Nazaré"],
+  ["Quiosque Entrelinhas", "Largo Serpa Pinto, 2", "3880-038 Ovar"],
+  ["RIALINK - INFORMÁTICA, LDA", "R. Manuel Lopes Rodrigues 16", "3860-372 Estarreja"],
+  ["Salão Marisa Gomes", "R MIGUEL TORGA, 15 LOJA B", "3800-741 Eixo"],
+  ["Santos e Ferreira Saúde", "N109, N88", "3840-560 Santo André de Vagos"],
+  ["SSKonta - Contabilidade", "Rua 1º de Maio 105", "3810-032 Aveiro"],
+  ["Supermercado A Varina", "R. Guerra Junqueiro, 65", "3870-130 Murtosa"],
+  ["Supermercado Cabaz da Cris", "Rodrigo santas 9", "3870-135 Murtosa"],
+  ["Supermercado Girassol", "R. Direita 59-B", "3810-794 Oliveirinha"],
+  ["Tabacaria 3E", "Rua Dr. Mario Sacramento, Loja 3, R/C", "3810-105 Glória e Vera Cruz"],
+  ["Tabacaria Joker", "Rua de João Mendonça - Galerias Rossio, 23 R/C LJ H", "3800-200 Glória e Vera Cruz"],
+  ["Telecom4Business", "Praceta Dr. Alberto Tavares de Castro, 17", "3770-205 Oliveira do Bairro"],
+  ["TEQIH", "Rua Vicente Almeida Eça, 11ª", "3800-276 Esgueira"],
+  ["TGV Tabacaria", "Estação da CP Aveiro - Galeria comercial, loja 5", "3800-179 Vera Cruz"],
+  ["União das Freguesias de Travassô e Óis da Ribeira", "Rua João Batista, 95", "3750-755 Travassô"],
+  ["X-Ware", "Rua do Rebolo, 3", "3770-355 Palhaça"],
+  ["Zona Escolar Papelaria", "Rua Calouste Gulbenkian 53 - R/C", "3810-074 Glória e Vera Cruz"]
+ ]
+}

@@ -185,8 +185,28 @@
 [data-ui="new"] .step__time { font-size: 16px; font-weight: 700; }
 [data-ui="new"] .step__main { padding-bottom: 16px; }
 
+/* ------------------------------------------------------------------ lines, stops, fares, about */
+[data-ui="new"] .numgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 8px; padding: 0 20px 14px; }
+[data-ui="new"] .numgrid a { display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 10px; background: var(--bg-2); text-decoration: none; }
+[data-ui="new"] .numgrid a:hover { box-shadow: inset 0 0 0 2px var(--text); }
+[data-ui="new"] .board__row { padding: 12px 20px; min-height: 64px; }
+[data-ui="new"] .board__t { font-size: 21px; font-weight: 700; }
+[data-ui="new"] .board__note { padding-left: 20px; padding-right: 20px; }
+[data-ui="new"] .route { padding: 16px 20px 18px; }
+[data-ui="new"] .route__bus b { font-size: 24px; }
+[data-ui="new"] .sec:has(> .h1) { border-bottom: 0; }
+[data-ui="new"] .acc { padding-top: 6px; padding-bottom: 6px; }
+[data-ui="new"] .acc[open] { padding-bottom: 18px; }
+[data-ui="new"] .ft th, [data-ui="new"] .ft td { padding-top: 10px; padding-bottom: 10px; }
+[data-ui="new"] .ft tbody td { font-weight: 700; }
+[data-ui="new"] .hours { background: var(--bg-2); border-radius: 12px; padding: 12px 14px; }
+[data-ui="new"] .maplayers__menu { border-radius: 12px; }
+[data-ui="new"] .ctls .pick { margin-top: 0; }
+
 /* ------------------------------------------------------------------ map controls */
-[data-ui="new"] .leaflet-bar, [data-ui="new"] .mapzones { border: 0 !important; border-radius: 12px !important; overflow: hidden; box-shadow: 0 1px 3px rgba(0, 0, 0, .3), 0 4px 14px rgba(0, 0, 0, .18) !important; }
+[data-ui="new"] .leaflet-bar:not(.maplayers), [data-ui="new"] .mapzones { overflow: hidden; }
+[data-ui="new"] .maplayers__btn { border-radius: 12px; }
+[data-ui="new"] .leaflet-bar, [data-ui="new"] .mapzones { border: 0 !important; border-radius: 12px !important; box-shadow: 0 1px 3px rgba(0, 0, 0, .3), 0 4px 14px rgba(0, 0, 0, .18) !important; }
 [data-ui="new"] .leaflet-bar a, [data-ui="new"] .mapturn__btn { color: #17181a; }
 [data-ui="new"] .maplocate__btn { color: #cc0f1b; }
 [data-ui="new"] .leaflet-bar :focus-visible, [data-ui="new"] .mapzones__sum:focus-visible { outline-offset: -4px; }

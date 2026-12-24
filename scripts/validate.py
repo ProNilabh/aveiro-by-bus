@@ -27,6 +27,7 @@ Checks:
      the data does not cover follow the booklet's rule); shared stops are close to the Aveirobus stop they became
  16. fares: data/source/fares.json has the expected shape, every product has a label in every language, and
      data/fares.json is what the build made from it
+ 17. data/sales.json (where to buy) has the expected shape and its day names have a text
 
 Checks 2, 3, 6, 9, 12 and 14 are about Aveirobus (the timetable transcriptions and its notices); BusWay has check 15.
 
@@ -342,6 +343,7 @@ def main():
 
     own_ids = {t['trip_id'] for t in own_trips}
     check_export(overlay, own_stops, own_trips, {tid: rows for tid, rows in st_by_trip.items() if tid in own_ids})
+    check_sales()
     check_version()
 
     # ---- 11. drawn routes and stop positions agree
@@ -858,7 +860,7 @@ def check_fares():
             dt.date.fromisoformat(o['doc']['checked'])
         except (KeyError, ValueError):
             bad += 1; err('16. %s: doc.in_force and doc.checked must be dates (YYYY-MM-DD)' % op)
-        for item in o.get('tickets', []) + o.get('passes', []) + (o.get('combined') or {}).get('tickets', []):
+        for item in o.get('tickets', []) + o.get('passes', []) + (o.get('combined') or {}).get('tickets', []) + o.get('both', []):
             n += 1
             ids.append(item.get('id'))
             if not item.get('pt'):
@@ -891,6 +893,36 @@ def check_fares():
     if not bad:
         ok('16. fares: %d products copied from the Aveirobus table (in force from %s) and the BusWay table (in force from %s); the site carries them unchanged'
            % (n, F['aveirobus']['doc']['in_force'], F['busway']['doc']['in_force']))
+
+
+def check_sales():
+    """18. Where to buy: the hand-copied hours and shops have the expected shape."""
+    path = os.path.join(ROOT, 'data', 'sales.json')
+    if not os.path.exists(path):
+        err('18. data/sales.json is missing: the page Where to buy stays empty')
+        return
+    D = json.load(open(path, encoding='utf-8'))
+    texts = open(os.path.join(ROOT, 'js', 'i18n.js'), encoding='utf-8').read()
+    bad = 0
+    span = re.compile(r'^([01]\d|2[0-3]):[0-5]\d–([01]\d|2[0-3]):[0-5]\d$')
+    for b in D['terminal']['hours']:
+        for day, hours in b['rows']:
+            if "'buy.d.%s'" % day not in texts:
+                bad += 1; err('18. data/sales.json: %r has no text buy.d.%s' % (day, day))
+            if hours is not None and hours != '24 h' and not all(span.match(x) and x[:5] < x[6:] for x in hours.split(', ')):
+                bad += 1; err('18. data/sales.json: %r is not a list of opening hours' % hours)
+    for s in D['terminal']['special']:
+        for d in s['dates']:
+            dt.date.fromisoformat(d)
+        if s['hours'] is not None and not span.match(s['hours']):
+            bad += 1; err('18. data/sales.json: %r is not a list of opening hours' % s['hours'])
+    for s in D['agents'] + D['shops']:
+        if len(s) != 3 or not all(isinstance(x, str) and x.strip() for x in s):
+            bad += 1; err('18. data/sales.json: a shop needs a name, a street and a place: %r' % (s,))
+    if len({tuple(s) for s in D['shops']}) != len(D['shops']):
+        bad += 1; err('18. data/sales.json: a shop is listed twice')
+    if not bad:
+        ok('18. where to buy: opening hours of %d desks, %d agents and %d shops, read on %s' % (len(D['terminal']['hours']), len(D['agents']), len(D['shops']), D['checked']))
 
 
 def check_version():

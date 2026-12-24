@@ -55,6 +55,7 @@ const ICONS = {
   gear: '<path d="M4 7h9m5 0h2M4 17h3m5 0h8"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="9.5" cy="17" r="2.5"/>',
   wheel: '<circle cx="10" cy="4" r="1.8"/><path d="M10 7.5v6.5h5.5l3 5.5"/><path d="M10 10h5"/><path d="M7 11.8a5 5 0 107.6 6"/>',
   bell: '<path d="M6 17V11a6 6 0 0112 0v6l2 2H4z"/><path d="M10 21.5h4"/>',
+  layers: '<path d="M12 3.500l9 5-9 5-9-5z"/><path d="M4.500 12.700L12 17l7.500-4.300M4.500 16.700L12 21l7.500-4.300"/>',
   list: '<path d="M8 6h12M8 12h12M8 18h12"/><path d="M4 6h.5M4 12h.5M4 18h.5"/>',
 };
 export function icon(name, cls) {

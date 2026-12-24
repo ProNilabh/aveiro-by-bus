@@ -22,7 +22,7 @@ export function lookCards(done) {
     } },
     h('span', { html: PIC[id] }),
     h('span', { class: 'lookcard__t' },
-      h('span', { class: 'lookcard__n' }, t('look.' + id), id === 'new' ? h('span', { class: 'tag' }, t('look.trial')) : null),
+      h('span', { class: 'lookcard__n' }, t('look.' + id)),
       h('span', { class: 'lookcard__s' }, t('look.' + id + '.sub')))));
   }
   return box;

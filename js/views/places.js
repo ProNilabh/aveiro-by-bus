@@ -3,6 +3,7 @@ import { t, getLang } from '../i18n.js';
 import { S, groupsNear, placeName, walkMin } from '../store.js';
 import { h, icon, gmapsUrl, setTitle } from '../ui.js';
 import { planHash, placeLabel } from './plan.js';
+import { loadSales, stationHours } from './buy.js';
 import * as M from '../mapview.js';
 
 function nearOf(p) { return p.near && p.near.length ? p.near : (p.lat !== undefined ? groupsNear(p.lat, p.lon, 2) : []); }
@@ -48,5 +49,10 @@ export function placeView(root, id) {
       h('a', { class: 'btn btn--line btn--small', href: planHash({ kind: 'place', id }, null) }, t('stop.planfrom')),
       h('a', { class: 'btn btn--line btn--small', href: planHash(null, { kind: 'place', id }) }, t('stop.planto'))),
     h('div', null, h('a', { class: 'btn btn--line', href: gmapsUrl([p.lat, p.lon]), target: '_blank', rel: 'noopener' }, icon('ext'), t('plan.gmaps')))));
+  if (id === 'terminal-rodoviario') {
+    const box = h('div', { class: 'sec prose' }, h('h2', { class: 'h2' }, t('buy.hours')));
+    loadSales().then((D) => { box.append(...stationHours(D).flat().filter(Boolean), h('p', null, h('a', { class: 'solo', href: '#/fares?v=buy' }, t('fares.buy')))); }).catch(() => box.remove());
+    root.append(box);
+  }
   M.showPlace(p, near);
 }

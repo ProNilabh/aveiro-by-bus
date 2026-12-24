@@ -11,6 +11,12 @@ let netOn = false, netDim = false, netZoom = null, theme = 'light';
 // Turning the map needs the leaflet-rotate plugin (vendor/leaflet-rotate, loaded in index.html).
 // Without it everything here still works and the map simply stays north-up.
 let canTurn = false;
+// The maps to choose from. Each is loaded by the visitor's browser from its own service, only when it is chosen.
+//   street: OpenStreetMap. sat: the 25 cm aerial photographs of 2025 by Direção-Geral do Território, Portugal's mapping agency (open data, CC BY 4.0).
+//   bike: CyclOSM, drawn from OpenStreetMap and hosted by OpenStreetMap France (fair use: small sites, credit shown, no bulk downloads).
+export const MAPS = ['street', 'sat', 'bike'];
+const OSM = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>';
+let base = null, baseId = 'street', layersBtn = null, layersBox = null, layersMenu = null, baseFn = null, walkLines = [];
 const AVEIRO = [40.6405, -8.6500];
 const INK = '#14202e';
 const TURN_AFTER = 12;    // degrees two fingers must twist before the map starts to turn, so that pinching to zoom does not tilt it
@@ -52,12 +58,10 @@ export function initMap() {
   map = L.map('map', opts);
   map.attributionControl.setPrefix(false);
   // OpenStreetMap standard tiles: attribution shown, tiles fetched only as the user pans (no prefetching).
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 19,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',
-  }).addTo(map);
+  setBase('street');
   zoomCtl = L.control.zoom({ position: 'topright' }).addTo(map);
   addLocateControl();
+  addLayersControl();
   zoneLayer = L.featureGroup().addTo(map);
   stopsLayer = L.featureGroup().addTo(map);
   overlay = L.layerGroup().addTo(map);
@@ -86,6 +90,7 @@ export function setTheme(th, colourBlind) {
   cb = !!colourBlind;
   theme = th === 'dark' ? 'dark' : 'light';
   if (!map) return;
+  walkLines.forEach((l) => l.setStyle({ color: walkColor() }));
   drawZoneEdge();
   fillLegend();
   if (netOn) drawNetwork();
@@ -102,6 +107,8 @@ export function relabel() {
   name(turnBtn, t('map.turn'));
   name(northBtn, t('map.north'));
   name(locateBtn, t('map.locate'));
+  name(layersBtn, t('map.type'));
+  fillLayers();
   fillLegend();
   if (netOn) drawNetwork();          // the stop names on the dots say which zone, in the page's language
 }
@@ -270,10 +277,89 @@ function addLocateControl() {
   });
   new Locate().addTo(map);
 }
+// Which map lies underneath: a button that opens a short list.
+function baseLayer(id) {
+  if (id === 'sat') {
+    return L.tileLayer.wms('https://geo.dgterritorio.gov.pt/wms/ortos2025/service', { layers: 'Ortos2025-RGB', format: 'image/jpeg', version: '1.1.1', maxZoom: 19,
+      attribution: '&copy; <a href="https://www.dgterritorio.gov.pt/dados-abertos" target="_blank" rel="noopener">Direção-Geral do Território</a>, 2025, CC BY 4.0' });
+  }
+  if (id === 'bike') return L.tileLayer('https://{s}.tile-cyclosm.openstreetmap.fr/cyclosm/{z}/{x}/{y}.png', { maxZoom: 19, attribution: OSM + ', <a href="https://www.cyclosm.org/" target="_blank" rel="noopener">CyclOSM</a>, OSM France' });
+  return L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: OSM + ' contributors' });
+}
+export function setBase(id) {
+  if (!map) return;
+  id = MAPS.includes(id) ? id : 'street';
+  if (base && id === baseId) return;
+  if (base) {
+    map.removeLayer(base);
+    // Leaflet counts a credit again each time the credit line changes corner, so take the old one off completely
+    const ac = map.attributionControl, old = base.options.attribution;
+    for (let k = 0; k < 20 && ac._attributions && ac._attributions[old]; k++) ac.removeAttribution(old);
+  }
+  baseId = id;
+  base = baseLayer(id).addTo(map);
+  document.documentElement.dataset.map = id;               // the dark theme turns the street map dark, never a photograph
+  // a map service that does not answer: go back to the streets instead of leaving the map empty
+  let good = 0, bad = 0;
+  const mine = base;
+  base.on('tileload', () => { good++; });
+  base.on('tileerror', () => { bad++; if (id !== 'street' && !good && bad >= 6 && base === mine) { setBase('street'); if (layersBox) layersBox.classList.add('is-failed'); fillLayers(t('map.fail', { x: t('map.' + id) })); openLayers(true); } });
+  walkLines.forEach((l) => l.setStyle({ color: walkColor() }));
+  drawZoneEdge();
+  fillLayers();
+}
+export function onBase(fn) { baseFn = fn; }
+const onDark = () => theme === 'dark' || baseId === 'sat';
+const walkColor = () => (onDark() ? '#ffffff' : INK);
+function walkLine(latlngs, opts) { const l = L.polyline(latlngs, { color: walkColor(), lineCap: 'round', interactive: false, ...opts }); walkLines.push(l); return l; }
+
+function openLayers(on) {
+  if (!layersMenu) return;
+  layersMenu.hidden = !on;
+  layersBtn.setAttribute('aria-expanded', String(!!on));
+}
+function fillLayers(message) {
+  if (!layersMenu) return;
+  layersMenu.textContent = '';
+  layersMenu.setAttribute('aria-label', t('map.type'));
+  if (message) { const p = document.createElement('p'); p.className = 'maplayers__msg'; p.setAttribute('role', 'status'); p.textContent = message; layersMenu.append(p); }
+  for (const id of MAPS) {
+    const b = document.createElement('button'), name = document.createElement('b'), sub = document.createElement('span');
+    b.type = 'button';
+    b.setAttribute('aria-pressed', String(id === baseId));
+    name.textContent = t('map.' + id);
+    sub.textContent = t('map.' + id + '.sub');
+    b.append(name, sub);
+    b.addEventListener('click', () => { setBase(id); if (baseFn) baseFn(id); openLayers(false); layersBtn.focus(); });
+    layersMenu.append(b);
+  }
+}
+function addLayersControl() {
+  const Layers = L.Control.extend({
+    options: { position: 'topright' },
+    onAdd() {
+      layersBox = L.DomUtil.create('div', 'leaflet-bar maplocate maplayers');
+      layersBtn = L.DomUtil.create('button', 'maplocate__btn maplayers__btn', layersBox);
+      layersBtn.type = 'button';
+      layersBtn.setAttribute('aria-expanded', 'false');
+      layersBtn.append(icon('layers'));
+      layersMenu = L.DomUtil.create('div', 'maplayers__menu', layersBox);
+      layersMenu.setAttribute('role', 'group');
+      layersMenu.hidden = true;
+      layersBtn.addEventListener('click', () => { const on = layersMenu.hidden; if (on) fillLayers(); openLayers(on); });
+      layersBox.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !layersMenu.hidden) { openLayers(false); layersBtn.focus(); } });
+      document.addEventListener('pointerdown', (e) => { if (!layersBox.contains(e.target)) openLayers(false); });
+      L.DomEvent.disableClickPropagation(layersBox);
+      L.DomEvent.disableScrollPropagation(layersBox);
+      return layersBox;
+    },
+  });
+  new Layers().addTo(map);
+}
 export function onLocate(fn) { locateFn = fn; }
 export function setLocating(on) { if (locateBtn) locateBtn.classList.toggle('is-busy', !!on); }
 
-export function clear() { if (overlay) overlay.clearLayers(); }
+export function clear() { walkLines = []; if (overlay) overlay.clearLayers(); }
 
 // ---------------------------------------------------------------- live buses
 // list: [{line, lat, lon, bearing, label, ts}] from realtime.js. label(v) gives the tooltip text.
@@ -369,7 +455,7 @@ function drawZoneEdge() {
   zoneLayer.clearLayers();
   const edge = S.net && S.net.zones ? S.net.zones.edge : null;
   if (!edge) return;
-  const dark = theme === 'dark';
+  const dark = onDark();
   for (const line of edge) {
     L.polyline(line, { color: dark ? '#0b1118' : '#ffffff', weight: 8, opacity: 0.7, lineCap: 'round', lineJoin: 'round', interactive: false }).addTo(zoneLayer);
     L.polyline(line, { color: dark ? '#e9eef3' : INK, weight: 4, opacity: 0.9, dashArray: '0.1 8', lineCap: 'round', interactive: false }).addTo(zoneLayer);
@@ -479,7 +565,7 @@ export function showTrip(it, fromLL, toLL, fromLabel, toLabel) {
   let cursor = fromLL, rideNo = 0;
   const walkLine = (a, b) => {
     if (!a || !b) return;
-    L.polyline([a, b], { color: INK, weight: 4, dashArray: '1 9', lineCap: 'round', interactive: false }).addTo(overlay);
+    walkLine([a, b], { weight: 4, dashArray: '1 9' }).addTo(overlay);
     L.polyline([a, b], { color: '#fff', weight: 7, opacity: 0.55, interactive: false }).addTo(overlay).bringToBack();
   };
   const ll = (id) => { const s = S.net.stops[id]; return s && s.lat !== undefined ? [s.lat, s.lon] : null; };
@@ -562,7 +648,7 @@ export function showPlace(p, nearGroups) {
   for (const n of nearGroups || []) {
     const g = S.net.groups[n.g];
     if (!g || g.lat === undefined) continue;
-    L.polyline([[p.lat, p.lon], [g.lat, g.lon]], { color: INK, weight: 3, dashArray: '1 8', lineCap: 'round', interactive: false }).addTo(overlay);
+    walkLine([[p.lat, p.lon], [g.lat, g.lon]], { weight: 3, dashArray: '1 8' }).addTo(overlay);
     for (const id of g.stops) { const m = stopDot(id, { radius: 7, weight: 3 }); if (m) { m.addTo(overlay); pts.push(m.getLatLng()); } }
   }
   fit(pts, 17);
@@ -586,7 +672,7 @@ export function showNear(lat, lon, near) {
   (near || []).forEach((n, k) => {
     const g = S.net.groups[n.g];
     if (!g || g.lat === undefined) return;
-    if (k < 2) L.polyline([[lat, lon], [g.lat, g.lon]], { color: INK, weight: 3, dashArray: '1 8', lineCap: 'round', interactive: false }).addTo(overlay);
+    if (k < 2) walkLine([[lat, lon], [g.lat, g.lon]], { weight: 3, dashArray: '1 8' }).addTo(overlay);
     for (const id of g.stops) { const m = stopDot(id, { radius: 7, weight: 3 }); if (m) { m.addTo(overlay); pts.push(m.getLatLng()); } }
   });
   fit(pts, 17);

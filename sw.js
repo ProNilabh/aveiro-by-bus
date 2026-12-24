@@ -1,17 +1,17 @@
 // Optional offline support. Same-origin files only: map tiles are never stored here
 // (OpenStreetMap's tile policy forbids bulk downloading; the browser's own cache handles tiles).
 // The name carries the release number (version.json): a new release replaces everything stored by the old one.
-const CACHE = 'aveiro-by-bus-0.10.0';
+const CACHE = 'aveiro-by-bus-0.11.0';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/new.css', 'css/app.css',
   'js/main.js', 'js/config.js', 'js/i18n.js', 'js/lang/es.js', 'js/lang/it.js', 'js/lang/fr.js', 'js/lang/de.js', 'js/store.js', 'js/settings.js', 'js/planner.js', 'js/ui.js', 'js/mapview.js', 'js/realtime.js',
-  'js/views/plan.js', 'js/views/lines.js', 'js/views/stops.js', 'js/views/places.js', 'js/views/fares.js', 'js/views/near.js', 'js/views/about.js', 'js/views/settings.js', 'js/views/ride.js', 'js/views/look.js',
+  'js/views/plan.js', 'js/views/lines.js', 'js/views/stops.js', 'js/views/places.js', 'js/views/fares.js', 'js/views/near.js', 'js/views/about.js', 'js/views/settings.js', 'js/views/ride.js', 'js/views/look.js', 'js/views/buy.js',
   'vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.css',
   'vendor/fonts/barlow-latin-400-normal.woff2', 'vendor/fonts/barlow-latin-500-normal.woff2',
   'vendor/fonts/barlow-latin-600-normal.woff2', 'vendor/fonts/barlow-latin-700-normal.woff2',
   'vendor/fonts/barlow-semi-condensed-latin-500-normal.woff2', 'vendor/fonts/barlow-semi-condensed-latin-600-normal.woff2',
   'icons/icon.svg', 'icons/icon-192.png',
-  'data/network.json', 'data/places.json', 'data/alerts.json', 'data/fares.json',
+  'data/network.json', 'data/places.json', 'data/alerts.json', 'data/fares.json', 'data/sales.json',
 ];
 // Files the site can run without (the map-turning plugin): stored when present, never a reason for the install to fail.
 const OPTIONAL = ['vendor/leaflet-rotate/leaflet-rotate-src.js'];
