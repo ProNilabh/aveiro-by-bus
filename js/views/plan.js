@@ -322,8 +322,11 @@ export async function planView(root, q) {
         h('p', { class: 'gmaps-cap' }, t(st.to.kind === 'stop' ? 'plan.gmaps.cap' : 'plan.gmaps.cap.place'))));
     }
     out.append(foot);
-    if (first) { M.showTrip(first.it, aLL, bLL, pointLabel(st.from), pointLabel(st.to)); }
-    else M.showEnds(aLL, bLL, pointLabel(st.from), pointLabel(st.to));
+    // the list of trips stays even if the map cannot draw one of them
+    try {
+      if (first) M.showTrip(first.it, aLL, bLL, pointLabel(st.from), pointLabel(st.to));
+      else M.showEnds(aLL, bLL, pointLabel(st.from), pointLabel(st.to));
+    } catch (e) { console.error(e); }
     // on a phone the form fills the sheet: bring the results into view
     if (window.matchMedia('(max-width: 859px)').matches) {
       document.dispatchEvent(new CustomEvent('abb:results'));

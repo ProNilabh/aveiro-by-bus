@@ -2,11 +2,10 @@
 
 A free, open-source website that helps students in Aveiro, Portugal, get around by bus: the Aveirobus city buses and ferry, and the BusWay regional buses.
 
-## Patch notes — v0.11.1 (24 December 2026)
+## Patch notes — v0.11.2 (24 December 2026)
 
-- BusWay's school buses no longer disappear from the trip planner and the stop pages on 4 January 2027. BusWay has announced that its school timetable returns that day, but its data file has no dates for it yet.
-- They are shown until 5 February 2027, the last school day before Carnival. After that, the site warns that some BusWay buses may be missing, as it did before.
-- BusWay's data file was downloaded again: it has not changed since the last import.
+- Trip search works again. Since 0.11.0 most searches ended with "The timetable data could not be loaded", in both Classic and New. The timetable was fine: drawing the walking part of a trip on the map failed.
+- If the map ever fails to draw a trip, the list of trips now stays on the page.
 
 ## About
 
@@ -32,6 +31,12 @@ A free, open-source website that helps students in Aveiro, Portugal, get around 
 - GitHub Pages for hosting
 
 ## Previous patch notes
+
+### v0.11.1 (24 December 2026)
+
+- BusWay's school buses no longer disappear from the trip planner and the stop pages on 4 January 2027. BusWay has announced that its school timetable returns that day, but its data file has no dates for it yet.
+- They are shown until 5 February 2027, the last school day before Carnival. After that, the site warns that some BusWay buses may be missing, as it did before.
+- BusWay's data file was downloaded again: it has not changed since the last import.
 
 ### v0.11.0 (24 December 2026)
 

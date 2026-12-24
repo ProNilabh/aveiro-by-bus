@@ -311,7 +311,7 @@ export function setBase(id) {
 export function onBase(fn) { baseFn = fn; }
 const onDark = () => theme === 'dark' || baseId === 'sat';
 const walkColor = () => (onDark() ? '#ffffff' : INK);
-function walkLine(latlngs, opts) { const l = L.polyline(latlngs, { color: walkColor(), lineCap: 'round', interactive: false, ...opts }); walkLines.push(l); return l; }
+function dashedLine(latlngs, opts) { const l = L.polyline(latlngs, { color: walkColor(), lineCap: 'round', interactive: false, ...opts }); walkLines.push(l); return l; }
 
 function openLayers(on) {
   if (!layersMenu) return;
@@ -565,7 +565,7 @@ export function showTrip(it, fromLL, toLL, fromLabel, toLabel) {
   let cursor = fromLL, rideNo = 0;
   const walkLine = (a, b) => {
     if (!a || !b) return;
-    walkLine([a, b], { weight: 4, dashArray: '1 9' }).addTo(overlay);
+    dashedLine([a, b], { weight: 4, dashArray: '1 9' }).addTo(overlay);
     L.polyline([a, b], { color: '#fff', weight: 7, opacity: 0.55, interactive: false }).addTo(overlay).bringToBack();
   };
   const ll = (id) => { const s = S.net.stops[id]; return s && s.lat !== undefined ? [s.lat, s.lon] : null; };
@@ -648,7 +648,7 @@ export function showPlace(p, nearGroups) {
   for (const n of nearGroups || []) {
     const g = S.net.groups[n.g];
     if (!g || g.lat === undefined) continue;
-    walkLine([[p.lat, p.lon], [g.lat, g.lon]], { weight: 3, dashArray: '1 8' }).addTo(overlay);
+    dashedLine([[p.lat, p.lon], [g.lat, g.lon]], { weight: 3, dashArray: '1 8' }).addTo(overlay);
     for (const id of g.stops) { const m = stopDot(id, { radius: 7, weight: 3 }); if (m) { m.addTo(overlay); pts.push(m.getLatLng()); } }
   }
   fit(pts, 17);
@@ -672,7 +672,7 @@ export function showNear(lat, lon, near) {
   (near || []).forEach((n, k) => {
     const g = S.net.groups[n.g];
     if (!g || g.lat === undefined) return;
-    if (k < 2) walkLine([[lat, lon], [g.lat, g.lon]], { weight: 3, dashArray: '1 8' }).addTo(overlay);
+    if (k < 2) dashedLine([[lat, lon], [g.lat, g.lon]], { weight: 3, dashArray: '1 8' }).addTo(overlay);
     for (const id of g.stops) { const m = stopDot(id, { radius: 7, weight: 3 }); if (m) { m.addTo(overlay); pts.push(m.getLatLng()); } }
   });
   fit(pts, 17);
