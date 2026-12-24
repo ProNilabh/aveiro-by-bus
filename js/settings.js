@@ -8,6 +8,7 @@ const moreContrast = window.matchMedia('(prefers-contrast: more)');
 const pickInt = (key, max) => { const v = prefs.get(key, 0); return Number.isInteger(v) && v >= 0 && v <= max ? v : 0; };
 
 export const setting = {
+  ui: () => (prefs.get('ui', 'classic') === 'new' ? 'new' : 'classic'),   // the interface: Classic, or New (css/new.css)
   // colours a colour-blind person can tell apart, and a shape for each fare zone
   cb: () => prefs.get('cb', false) === true,
   // high contrast: follows the device until it is chosen here
@@ -26,6 +27,7 @@ export function setSetting(key, val) { prefs.set(key, val); }
 export function applySettings() {
   const d = document.documentElement.dataset;
   const put = (k, v) => { if (v) d[k] = v; else delete d[k]; };
+  put('ui', setting.ui() === 'new' ? 'new' : '');
   put('cb', setting.cb() ? '1' : '');
   put('hc', setting.hc() ? '1' : '');
   put('fs', setting.fs() ? String(setting.fs()) : '');

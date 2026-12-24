@@ -107,13 +107,14 @@ export function relabel() {
 }
 
 function pad() {
-  if (!phoneQuery.matches) return { paddingTopLeft: [30, 30], paddingBottomRight: [30, 30] };
   const panel = document.getElementById('panel');
+  // New interface on a computer: the panel floats on the map, so the free part starts to its right
+  if (!phoneQuery.matches) return { paddingTopLeft: [document.documentElement.dataset.ui === 'new' ? panel.getBoundingClientRect().right + 80 : 30, 30], paddingBottomRight: [document.documentElement.dataset.ui === 'new' ? 80 : 30, 30] };
   const sheet = panel ? panel.getBoundingClientRect().height : 0;
   const mapH = document.getElementById('map').getBoundingClientRect().height;
   // keep at least a third of the map free above the sheet
   const bottom = Math.min(sheet, Math.max(0, mapH - 140));
-  return { paddingTopLeft: [24, 24], paddingBottomRight: [24, bottom + 16] };
+  return { paddingTopLeft: [24, 24], paddingBottomRight: [document.documentElement.dataset.ui === 'new' ? 72 : 24, bottom + 16] };
 }
 
 export function fit(latlngs, maxZoom) {

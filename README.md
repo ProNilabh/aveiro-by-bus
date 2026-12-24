@@ -2,11 +2,12 @@
 
 A free, open-source website that helps students in Aveiro, Portugal, get around by bus: the Aveirobus city buses and ferry, and the BusWay regional buses.
 
-## Patch notes — v0.9.1 (24 December 2026)
+## Patch notes — v0.10.0 (24 December 2026)
 
-- Christmas and New Year: BusWay's reduced service on 24, 25 and 31 December and 1 January is now in the trip planner and on the stop pages. Until now the site showed normal BusWay timetables on those days.
-- A BusWay notice explains these days on trip plans, line pages and stop pages. On trip plans and stop pages, holiday notices now show only the title until tapped, so the buses stay in view.
-- Fares: corrected the note about disability. People with a certified disability of 60% or more can get 50% off monthly passes from both operators (Passe Circula PT).
+- Two interfaces to choose from: Classic, the site as it was, and New, a trial. The site asks once, on the first visit, and the choice can be changed in Settings at any time.
+- New is red and black: a larger map, a search panel that floats on it, and each trip drawn as a line from door to door, with the walking and the buses in proportion to their minutes.
+- New also has quick destinations on the first screen, with your favourite stops first, and folds the date, the time and the trip options away until they are needed.
+- Both show the same buses, times and fares, in six languages, in light and dark, and with every display setting.
 
 ## About
 
@@ -32,6 +33,12 @@ A free, open-source website that helps students in Aveiro, Portugal, get around 
 - GitHub Pages for hosting
 
 ## Previous patch notes
+
+### v0.9.1 (24 December 2026)
+
+- Christmas and New Year: BusWay's reduced service on 24, 25 and 31 December and 1 January is now in the trip planner and on the stop pages. Until now the site showed normal BusWay timetables on those days.
+- A BusWay notice explains these days on trip plans, line pages and stop pages. On trip plans and stop pages, holiday notices now show only the title until tapped, so the buses stay in view.
+- Fares: corrected the note about disability. People with a certified disability of 60% or more can get 50% off monthly passes from both operators (Passe Circula PT).
 
 ### v0.9.0 (22 December 2026)
 

@@ -340,3 +340,11 @@ Both operators publish a notice before Christmas and New Year, and sometimes for
 - `data/alerts.json`: a general notice with `dates`, and `"operator": "BUSWAY"` when it is BusWay's.
 
 Look at <https://www.aveirobus.pt/> and <https://busway-cira.pt/avisos/> for both operators every time.
+
+## The two interfaces
+
+Since version 0.10.0. `setting.ui()` (`js/settings.js`, stored as `abb:ui`) is `classic` or `new`, and puts `data-ui="new"` on the page. `css/new.css` holds everything for New, scoped to that attribute; it is loaded before `app.css` so that the high-contrast and colour-blind settings win. `js/views/look.js` has the question of the first visit and the cards in Settings. The New search form and trip rows are the parts of `js/views/plan.js` that test `setting.ui()`.
+
+- To make New the default: change the fallback `'classic'` in `setting.ui()`, in `askLook()` and in the small script at the top of `index.html`.
+- To end the trial and keep Classic: remove `css/new.css`, `js/views/look.js` and the places that mention them.
+- New is this site's own design, in the spirit of railway apps. It must not use another operator's logo, typeface or drawings.

@@ -1,8 +1,9 @@
 // Settings: how the site looks, how fast you walk, and how the get-off alert works.
 import { t } from '../i18n.js';
-import { h, setTitle } from '../ui.js';
+import { h, setTitle, feedbackLink } from '../ui.js';
 import { setting, setSetting, applySpeed } from '../settings.js';
 import { signal, stopSignal, canVibrate } from './ride.js';
+import { lookCards } from './look.js';
 import * as M from '../mapview.js';
 
 let seq = 0;
@@ -29,6 +30,7 @@ export function settingsView(root) {
   const test = h('button', { type: 'button', class: 'btn btn--line btn--small', onclick: () => { signal(); setTimeout(stopSignal, 2500); } }, t('set.alert.test'));
   root.append(
     h('div', { class: 'sec stack' }, h('h1', { class: 'h1' }, t('set.title')), h('p', { class: 'sub' }, t('set.saved'))),
+    h('div', { class: 'sec' }, h('h2', { class: 'h2' }, t('look.h')), lookCards(changed), h('p', { class: 'small muted set__row' }, t('look.same'), ' ', feedbackLink(t('look.tell')))),
     h('div', { class: 'sec' }, h('h2', { class: 'h2' }, t('set.look.h')),
       toggle('cb', t('set.cb'), t('set.cb.sub')),
       toggle('hc', t('set.hc'), t('set.hc.sub')),

@@ -14,6 +14,7 @@ import { nearView, locate } from './views/near.js';
 import { aboutView } from './views/about.js';
 import { settingsView } from './views/settings.js';
 import { rideView } from './views/ride.js';
+import { askLook } from './views/look.js';
 
 const $ = (id) => document.getElementById(id);
 const view = $('view'), panel = $('panel'), scroll = $('scroll');
@@ -58,7 +59,8 @@ function applyTheme() {
   btn.setAttribute('aria-label', t(th === 'dark' ? 'app.theme.light' : 'app.theme.dark'));
   M.setTheme(th, setting.cb());
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', th === 'dark' ? '#0a2242' : '#0f2d52');
+  if (meta) meta.setAttribute('content', setting.ui() === 'new' ? (th === 'dark' ? '#000000' : '#17181a') : th === 'dark' ? '#0a2242' : '#0f2d52');
+  M.refit();                  // the two interfaces give the map a different size
 }
 
 // ---------------------------------------------------------------- tabs
@@ -219,6 +221,7 @@ async function start() {
   onLive(() => M.setVehicles(RT.vehicles, busLabel));
   await render();
   startLive();
+  askLook(() => { applyTheme(); render(); });          // first visit: Classic or New?
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
     navigator.serviceWorker.register('sw.js').catch(() => { /* offline support is optional */ });
   }

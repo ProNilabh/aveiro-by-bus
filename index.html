@@ -11,6 +11,8 @@
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<script>/* the chosen interface, before anything is drawn */ try { if (localStorage.getItem('abb:ui') === '"new"') document.documentElement.dataset.ui = 'new'; } catch (e) { /* no storage: Classic */ }</script>
+<link rel="stylesheet" href="css/new.css">
 <link rel="stylesheet" href="css/app.css">
 <link rel="modulepreload" href="js/main.js">
 <link rel="modulepreload" href="js/config.js">
@@ -34,6 +36,7 @@
 <link rel="modulepreload" href="js/views/about.js">
 <link rel="modulepreload" href="js/views/settings.js">
 <link rel="modulepreload" href="js/views/ride.js">
+<link rel="modulepreload" href="js/views/look.js">
 </head>
 <body>
 <a class="skip" href="#panel" id="skip">Skip to content</a>
