@@ -2,7 +2,7 @@
 
 Generated 2026-12-24 by `scripts/make_report.py`. It lists every correction made while reading the official timetables, every cell that could not be read with certainty, every stop placed by an approximation rule, and everything that did not match.
 
-Release 0.11.0 (2026-12-24).
+Release 0.11.1 (2026-12-24).
 
 Which source decides what: the Aveirobus timetable PDFs for lines, times, day types and validity dates, always; `official_stop_names.txt` for spellings; the operator's GTFS export shared by the Câmara Municipal de Aveiro (section 6) for which stop of a pair a line calls at, stop positions, route lines and times at stops with no printed time; OpenStreetMap for the map, the campus, and the few stops and routes the export does not have.
 
@@ -663,7 +663,7 @@ OpenStreetMap stop points more than 50 m from the official position of the stop 
 
 BusWay (Busway-CirAveiro, S.A.) runs the regional buses of the Região de Aveiro. On 19 December 2026 the Câmara Municipal de Aveiro asked for every BusWay line with origin or destination in Aveiro to be on the site, and gave the address of BusWay's public timetable data: `https://gtfs.itbusway.eu/GTFS_CIRA.zip`.
 
-- The data: GTFS, version 2026-10-20 (its own `feed_version`), valid 2023-08-15 to 2027-09-30 as a whole. Read on 2026-12-19 by `scripts/import_busway.py`.
+- The data: GTFS, version 2026-10-20 (its own `feed_version`), valid 2023-08-15 to 2027-09-30 as a whole. Read on 2026-12-24 by `scripts/import_busway.py`.
 - What is kept: the 12 lines of BusWay's own "Aveiro" timetable booklet. The twelve lines of BusWay's own 'Aveiro' timetable booklet (Linhas Intermunicipais e Inter-regionais). Checked against the data on 19 December 2026: they are exactly the BusWay lines with a stop in Aveiro; no other line in the file comes within 200 m of an Aveirobus stop.
 - 689 trips, 23286 calls at 807 stops, 18 services, 90 route lines. Nothing is filled in or worked out: where a trip has a time in the data, the site has that time.
 - Route lines are thinned from 272369 points to 25556 (a point within 2.5 m of the line between its neighbours is dropped). No stop and no time depends on them.
@@ -777,7 +777,10 @@ BusWay's services become three day types, the columns of its timetable booklet: 
 
 **Public holidays.** The booklet runs the column "Domingos e Feriados" on public holidays, and the data does the same: it has a one-day service for each holiday it covers (2026-11-01, 2026-12-01, 2026-12-08, 2026-12-25), and on each line that service is exactly the Sunday timetable (`scripts/validate.py`, check 15). For the national public holidays inside the site's dates that the data has no entry for, the site applies the same rule: the Sunday and public-holiday services run, weekday and Saturday services do not. Those days: 2027-01-01 (Ano Novo), 2027-03-26 (Sexta-feira Santa), 2027-05-01 (Dia do Trabalhador), 2027-05-27 (Corpo de Deus), 2027-06-10 (Dia de Portugal). Aveiro's municipal holiday (12 May) is not treated as a BusWay holiday: BusWay is a regional operator and its data says nothing about it.
 
-**School period.** The services of the school period (PE) and of the school holidays (FE) have dates in the data until 2027-01-03 only. After that day the site still shows the all-year trips and says, on trip plans and stop pages, that school-period buses may be missing. Download the current file and run `scripts/import_busway.py` before then.
+**School period.** The services of the school period (PE) and of the school holidays (FE) have dates in the data until 2027-01-03 only.
+School-period trips also run from 2027-01-04 to 2027-02-05, in `data/source/calendar.json` under `busway_school_periods`. Source: BusWay notice 'Férias escolares: 16 dez a 3/jan' (published 11 December 2026, read 24 December 2026): on Monday 4 January the 'Período Escolar' timetables return on the whole network. End: the official school calendar 2026/2027 has the Carnival break on 8, 9 and 10 February 2027 (https://busway-cira.pt/avisos/2026/ferias-escolares-16-dez-a-3-jan/).
+BusWay's file was downloaded again on 24 December 2026: it is still version 20 October 2026, identical to the one imported on 19 December. In it, the school-period trips did not run on 16 to 18 February 2026 (Carnival) and from 30 March to 10 April 2026 (Easter).
+After 2027-02-05 the site still shows the all-year trips and says, on trip plans and stop pages, that school-period buses may be missing. Download the current file and run `scripts/import_busway.py` before then.
 
 **Days changed by a notice.** BusWay notice 'Horários Natal/Ano Novo' (Natal_2026_A_A4_V4.pdf), page updated 16 December 2026, read 23 December 2026. Listed in `data/source/calendar.json` under `busway_special_days`. The line timetables still list every trip of a normal day; the trip planner and the stop pages show these days as announced:
 

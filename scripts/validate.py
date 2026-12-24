@@ -740,6 +740,8 @@ def check_busway(stops, trips, st_by_trip, calendar, cal_dates, cal):
         return c['start_date'] <= ymd <= c['end_date'] and c[wk[wd]] == '1'
     def source_runs(sid, ymd, wd):
         c = bw['calendar'][sid]
+        if sid.startswith('PE') and any(p['start'].replace('-', '') <= ymd <= p['end'].replace('-', '') for p in cal.raw.get('busway_school_periods', [])):
+            return bool(c['days'][6 if ymd in rule_days else wd])      # a school term from BusWay's notice, after the data's last date
         if ymd in rule_days:                                  # a public holiday the data has no entry for: Sundays and public holidays
             return bool(c['days'][6]) and c['start'] <= ymd <= c['end'] and not single(sid)
         return c['start'] <= ymd <= c['end'] and bool(c['days'][wd]) and ymd not in c['removed']
@@ -807,7 +809,7 @@ def check_busway(stops, trips, st_by_trip, calendar, cal_dates, cal):
         warn('15. BusWay\'s data has no entry for the public holiday %s-%s-%s: the site runs its Sunday and public-holiday timetable that day (the rule of its booklet)' % (d[:4], d[4:6], d[6:]))
     school = log['calendar'].get('school_to', '')
     if school and school < window[1]:
-        warn('15. BusWay\'s data says which school-period trips run only until %s-%s-%s: download the current file and run scripts/import_busway.py before then' % (school[:4], school[4:6], school[6:]))
+        warn('15. BusWay: it is known which school-period trips run only until %s-%s-%s: download the current file and run scripts/import_busway.py before then' % (school[:4], school[4:6], school[6:]))
     if not bad:
         ok('15. BusWay: %d trips of its data are in the GTFS files unchanged, as %d day-type trips (%d one-day services before the site\'s data starts are left out); on each of %d days the same trips run as in its own calendar, and on %d days the ones in its holiday notice; '
            '%d of its %d stops are Aveirobus stops (none more than %d m apart), %d are its own; its holiday timetables equal its Sunday ones on %d line-days out of %d'

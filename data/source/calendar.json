@@ -101,6 +101,16 @@
   }
  ],
 
+ "busway_school_periods_note": "School terms that BusWay has announced but that its data does not have dates for yet (read by scripts/lib_busway.py). The school-period services (PE) then also run from 'start' to 'end', and not in the days between the data's last date and 'start'. 'end' is the last day that can be supported by a source: here the last school day before the Carnival break of the official school calendar. Delete an entry once BusWay's data covers its dates.",
+ "busway_school_periods": [
+  {
+   "start": "2027-01-04",
+   "end": "2027-02-05",
+   "source": "BusWay notice 'Férias escolares: 16 dez a 3/jan' (published 11 December 2026, read 24 December 2026): on Monday 4 January the 'Período Escolar' timetables return on the whole network. End: the official school calendar 2026/2027 has the Carnival break on 8, 9 and 10 February 2027",
+   "source_url": "https://busway-cira.pt/avisos/2026/ferias-escolares-16-dez-a-3-jan/"
+  }
+ ],
+
  "busway_special_days_note": "The same for BusWay (read by scripts/lib_busway.py). 'timetable' says which day type runs instead of the usual one (SUN = Sundays and public holidays, SAT = Saturdays), 'except' names lines with another one. 'last_departures' gives, for line and direction, the start time of the last trip. Trips of a line and direction the notice does not name do not run after 'others_until'. 'only' lists the only departures of the day (start times at the first stop): no other line runs. The build stops with an error when a time matches no trip.",
  "busway_special_days": [
   {

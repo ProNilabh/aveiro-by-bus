@@ -393,6 +393,33 @@ def note_entry(nid):
     return out
 
 
+def school_periods():
+    """School terms BusWay announced that its data has no dates for yet (calendar.json, "busway_school_periods")."""
+    with open(os.path.join(SRC, 'calendar.json'), encoding='utf-8') as f:
+        return json.load(f).get('busway_school_periods', [])
+
+
+def with_school_periods(calendar):
+    """The calendar with the school-period services (PE) carried on into the announced terms.
+    'gap': the days between the data's last date and the first day of the term, on which these services do not run."""
+    out = {}
+    for sid, svc in calendar.items():
+        svc = dict(svc, gap=[])
+        if season_of(sid, svc) == 'PE':
+            for p in sorted(school_periods(), key=lambda p: p['start']):
+                start, end = p['start'].replace('-', ''), p['end'].replace('-', '')
+                if start <= svc['end']:
+                    raise SystemExit('BusWay\'s data now has dates for the school term from %s (%s): delete that entry of busway_school_periods in data/source/calendar.json' % (p['start'], sid))
+                d = dt.datetime.strptime(svc['end'], '%Y%m%d') + dt.timedelta(days=1)
+                while d.strftime('%Y%m%d') < start:
+                    svc['gap'].append(d.strftime('%Y%m%d'))
+                    d += dt.timedelta(days=1)
+                svc['end'] = end
+            svc['removed'] = sorted(set(svc['removed']) | set(svc['gap']))
+        out[sid] = svc
+    return out
+
+
 def site_services(bw, window, holidays):
     """BusWay's services as day-type services of the site.
 
@@ -400,6 +427,7 @@ def site_services(bw, window, holidays):
     -> (services {id: {...}}, by_source {source id: [(class, site id)]}, info)
     """
     services, by_source = {}, {}
+    calendar = with_school_periods(bw['calendar'])
     ymd = lambda d: d.strftime('%Y%m%d')
     covered = set()                 # dates for which the data has a one-day timetable of its own
     for sid, svc in bw['calendar'].items():
@@ -409,8 +437,8 @@ def site_services(bw, window, holidays):
     rule_days = sorted(d for d in (ymd(x) for x in holidays) if w0 <= d <= w1 and d not in covered
                        and dt.datetime.strptime(d, '%Y%m%d').weekday() != 6)
     dropped = []
-    for sid in sorted(bw['calendar']):
-        svc = bw['calendar'][sid]
+    for sid in sorted(calendar):
+        svc = calendar[sid]
         season = season_of(sid, svc)
         if season == 'F' and svc['end'] < w0:
             dropped.append(sid)               # a one-day timetable for a day before the site's data starts
@@ -431,7 +459,7 @@ def site_services(bw, window, holidays):
             added = []
             if season != 'F':
                 for d in rule_days:
-                    if not (svc['start'] <= d <= svc['end']):
+                    if not (svc['start'] <= d <= svc['end']) or d in svc['gap']:
                         continue
                     wd = dt.datetime.strptime(d, '%Y%m%d').weekday()
                     if cls == 'SUN':
@@ -440,10 +468,12 @@ def site_services(bw, window, holidays):
                         removed.append(d)                     # weekday and Saturday services do not
                 removed.sort()
             services[new] = {'flags': flags, 'start': svc['start'], 'end': svc['end'], 'removed': removed, 'added': added,
-                             'group': gid, 'note': note_id(season, days), 'season': season, 'source': sid}
+                             'group': gid, 'note': note_id(season, days), 'season': season, 'source': sid, 'gap': svc['gap']}
             by_source.setdefault(sid, []).append((cls, new))
-    school = [bw['calendar'][s]['end'] for s in bw['calendar'] if season_of(s, bw['calendar'][s]) in ('PE', 'FE')]
-    info = {'holiday_rule_days': rule_days, 'covered_days': sorted(covered), 'dropped_services': dropped, 'school_to': max(school) if school else ''}
+    school = [v['end'] for s, v in calendar.items() if season_of(s, v) in ('PE', 'FE')]
+    data_school = [v['end'] for s, v in bw['calendar'].items() if season_of(s, v) in ('PE', 'FE')]
+    info = {'holiday_rule_days': rule_days, 'covered_days': sorted(covered), 'dropped_services': dropped, 'school_to': max(school) if school else '',
+            'school_in_data': max(data_school) if data_school else '', 'school_periods': school_periods()}
     return services, by_source, info
 
 
@@ -478,7 +508,7 @@ def apply_special_days(trip_rows, start_of, services):
                     s = services[r[1]]
                     line, cls = r[0][2:], r[1].split('.')[2]
                     before += service_runs(s, d)
-                    if s['season'] != 'F' and s['start'] <= d <= s['end'] and cls == rule.get('except', {}).get(line, rule['timetable']):
+                    if s['season'] != 'F' and s['start'] <= d <= s['end'] and d not in s['gap'] and cls == rule.get('except', {}).get(line, rule['timetable']):
                         pool.append(r)
                 run = {r[2] for r in pool}
                 key = lambda r: (r[0][2:], int(r[4]))

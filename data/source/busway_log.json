@@ -13,7 +13,7 @@
    "version": "20261020",
    "publisher": "Busway-CirAveiro S.A"
   },
-  "imported": "2026-12-19",
+  "imported": "2026-12-24",
   "lines": [
    "16",
    "17",
@@ -1292,7 +1292,16 @@
    "F20261101",
    "F20261111"
   ],
-  "school_to": "20270103",
+  "school_to": "20270205",
+  "school_in_data": "20270103",
+  "school_periods": [
+   {
+    "start": "2027-01-04",
+    "end": "2027-02-05",
+    "source": "BusWay notice 'Férias escolares: 16 dez a 3/jan' (published 11 December 2026, read 24 December 2026): on Monday 4 January the 'Período Escolar' timetables return on the whole network. End: the official school calendar 2026/2027 has the Carnival break on 8, 9 and 10 February 2027",
+    "source_url": "https://busway-cira.pt/avisos/2026/ferias-escolares-16-dez-a-3-jan/"
+   }
+  ],
   "special": [
    {
     "notice": "busway-natal-ano-novo-2026",

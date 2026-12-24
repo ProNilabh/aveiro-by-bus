@@ -2,14 +2,11 @@
 
 A free, open-source website that helps students in Aveiro, Portugal, get around by bus: the Aveirobus city buses and ferry, and the BusWay regional buses.
 
-## Patch notes — v0.11.0 (24 December 2026)
+## Patch notes — v0.11.1 (24 December 2026)
 
-- Every page now has a New version, not only the planner: lines, stops, fares, places, settings and About. Classic stays, and both have the same information and the same new features.
-- Choose the map: streets, satellite (aerial photos of 2025) or a cycling map, from a button on the map or in Settings.
-- Stop pages can list the next buses in the order they leave, all lines together, or line by line as before.
-- Line pages can follow one bus from stop to stop, with buttons for the earlier and later ones, or show the full timetable as before.
-- Fares has the monthly pass for both operators (€20) and a new part, Where to buy: ticket offices, BusWay agents and 67 top-up shops.
-- The bus station's opening hours are on its place page, with the Christmas and New Year hours.
+- BusWay's school buses no longer disappear from the trip planner and the stop pages on 4 January 2027. BusWay has announced that its school timetable returns that day, but its data file has no dates for it yet.
+- They are shown until 5 February 2027, the last school day before Carnival. After that, the site warns that some BusWay buses may be missing, as it did before.
+- BusWay's data file was downloaded again: it has not changed since the last import.
 
 ## About
 
@@ -35,6 +32,15 @@ A free, open-source website that helps students in Aveiro, Portugal, get around 
 - GitHub Pages for hosting
 
 ## Previous patch notes
+
+### v0.11.0 (24 December 2026)
+
+- Every page now has a New version, not only the planner: lines, stops, fares, places, settings and About. Classic stays, and both have the same information and the same new features.
+- Choose the map: streets, satellite (aerial photos of 2025) or a cycling map, from a button on the map or in Settings.
+- Stop pages can list the next buses in the order they leave, all lines together, or line by line as before.
+- Line pages can follow one bus from stop to stop, with buttons for the earlier and later ones, or show the full timetable as before.
+- Fares has the monthly pass for both operators (€20) and a new part, Where to buy: ticket offices, BusWay agents and 67 top-up shops.
+- The bus station's opening hours are on its place page, with the Christmas and New Year hours.
 
 ### v0.10.0 (24 December 2026)
 

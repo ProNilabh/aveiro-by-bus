@@ -823,8 +823,11 @@ def busway_section(w, cal, stops, trips, stop_times):
           ', '.join(ymd(d) for d in cinfo['covered_days'] if d in hol) or 'none',
           ', '.join('%s (%s)' % (ymd(d), hol.get(d, '')) for d in cinfo['holiday_rule_days']) or 'none'))
     w('')
-    w('**School period.** The services of the school period (PE) and of the school holidays (FE) have dates in the data until %s only. After that day the site still shows the all-year trips '
-      'and says, on trip plans and stop pages, that school-period buses may be missing. Download the current file and run `scripts/import_busway.py` before then.' % ymd(cinfo['school_to']))
+    w('**School period.** The services of the school period (PE) and of the school holidays (FE) have dates in the data until %s only.' % ymd(cinfo['school_in_data']))
+    for p in cinfo.get('school_periods', []):
+        w('School-period trips also run from %s to %s, in `data/source/calendar.json` under `busway_school_periods`. Source: %s (%s).' % (p['start'], p['end'], p['source'], p['source_url']))
+    w('BusWay\'s file was downloaded again on 24 December 2026: it is still version 20 October 2026, identical to the one imported on 19 December. In it, the school-period trips did not run on 16 to 18 February 2026 (Carnival) and from 30 March to 10 April 2026 (Easter).')
+    w('After %s the site still shows the all-year trips and says, on trip plans and stop pages, that school-period buses may be missing. Download the current file and run `scripts/import_busway.py` before then.' % ymd(cinfo['school_to']))
     if cinfo.get('special'):
         w('')
         w('**Days changed by a notice.** %s. Listed in `data/source/calendar.json` under `busway_special_days`. The line timetables still list every trip of a normal day; the trip planner and the stop pages show these days as announced:' % cinfo['special'][0]['source'])
