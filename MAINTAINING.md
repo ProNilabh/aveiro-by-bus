@@ -177,14 +177,19 @@ Line 12, the city-centre part of Line 11 and the detour of Line 10 to Escola EB2
 
 Since version 0.3.0 the site shows where the buses are and how late they are running. All of it is in `js/realtime.js`; the addresses are in `js/config.js` (`REALTIME`).
 
-- Each visitor's browser reads the feed straight from the operator's data service (Optibus). There is no server of ours in between, and nothing is stored. The requests are made only while the page is open and visible: the positions about every 20 seconds, the delays only while a stop page is open.
+- Each visitor's browser reads the feed straight from the operator's data service (Optibus). There is no server of ours in between, and nothing is stored. The requests are made only while the page is open and visible: positions and delays about every 20 seconds, on every page since version 0.12.0.
 - The feed is in the protocol-buffer format. `js/realtime.js` has a small reader for the few fields the site uses, so no library is loaded.
 - Lines are matched by the operator's route names: `L01` to `L11` are lines 1 to 11, `L15 A` is Azul and `L15 B` is Verde. Line 12 and the ferry were not in the feed on 16 December 2026.
 - Stops are matched by the operator's stop code, which every stop taken from the operator's export carries in `data/network.json` (field `c`).
-- A delay is shown beside a departure only when exactly one trip in the feed has the same line, the same date and the same first departure time, calls at that stop, and (when the feed says where it starts) starts at the same stop. Otherwise nothing is shown, and the timetable time stands as before. The planner does not use delays.
+- A delay is shown beside a departure only when exactly one trip in the feed has the same line, the same date and the same first departure time, calls at that stop, and (when the feed says where it starts) starts at the same stop. Otherwise nothing is shown, and the timetable time stands as before. The planner plans by the timetable and shows the delays beside it; it also lists late buses that can still be caught (up to 30 minutes back) and warns when a change no longer works out.
+- Pages show delays through `liveSlots()` in `js/ui.js`: small places that are filled in at every reading of the feed without drawing the page again.
 - A bus position older than 3 minutes is not drawn. A feed older than 15 minutes, or one that cannot be read, is treated as not available.
 - The trip planner, the line timetables and everything offline work without the feed.
 - Terms: the addresses were given to this project for the site. Whether there is a limit on how often they may be read, and whether the `uid` in them is meant to be public, has not been confirmed in writing; ask the Câmara. To stop using the feed, set `REALTIME` to `null`.
+
+## The visitor's position
+
+`js/position.js` follows the phone with the browser's `watchPosition`, from the moment the visitor asks for a position until "Stop following me", a reload or the page is closed. It pauses in the background. The get-off alert has its own watch in `js/views/ride.js`. Nothing is stored or sent.
 
 ## Other names for places (search)
 
@@ -327,7 +332,7 @@ The full terms are in `LICENSE`. In short:
 
 ## Not built yet
 
-- Live delays in the trip planner, and live data for Line 12 and the ferry (not in the feed).
+- Live data for Line 12 and the ferry (not in the feed).
 - Line 12, the current Line 11 and school-day trips from official data. The export received so far does not have them.
 - Accessibility of stops: no list of raised kerbs, benches or tactile paving exists. The Câmara knows which stops have a shelter; that list has been asked for.
 - A simple one-step-at-a-time view, and a card to show the driver.

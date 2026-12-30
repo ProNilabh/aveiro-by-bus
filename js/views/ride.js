@@ -3,7 +3,8 @@
 // It works only while the page is open. The position stays in this page's memory: it is never stored and never sent anywhere.
 import { t } from '../i18n.js';
 import { S, shapeBetween, distM, lisbonNow, hm } from '../store.js';
-import { h, icon, badge, setTitle, stopName, lineLabel } from '../ui.js';
+import { h, icon, badge, setTitle, stopName, lineLabel, liveTag } from '../ui.js';
+import { legLate, setViewLive } from '../realtime.js';
 import { setting } from '../settings.js';
 import * as M from '../mapview.js';
 
@@ -188,7 +189,8 @@ function draw() {
   const nextCall = r && ride.at !== null ? r.calls.find((c) => c.at > ride.at + PASSED_M) || r.calls[r.calls.length - 1] : null;
   const status = !ride ? '' : lost() ? t('ride.lost', { t: hm(r.leg.arr) }) : !ride.last ? t('plan.locating') : !ride.started ? t('ride.wait', { x: lineLabel(r.leg.line) }) : ride.off ? t('ride.off')
     : ride.left <= 1 ? t('ride.left1') : t('ride.leftn', { n: ride.left });
-  const key = [state, !!ride, ride && ride.n, status, nextCall && nextCall.id, ride && !!(lock && !lock.released)].join('|');
+  const late = r ? legLate(r.leg, r.leg.j, ride.date) : null;            // how late the bus is running at the stop where you get off
+  const key = [state, !!ride, ride && ride.n, late, status, nextCall && nextCall.id, ride && !!(lock && !lock.released)].join('|');
   if (key === shown && panel.childElementCount) return;
   const fresh = !panel.childElementCount || panel.dataset.k !== [state, !!ride, ride && ride.n].join('|');
   shown = key;
@@ -201,7 +203,7 @@ function draw() {
     }
     panel.append(...[
       h('div', { class: 'ride__to' }, h('p', { class: 'ride__k' }, t('ride.getoff')), h('p', { class: 'ride__stop', lang: 'pt' }, stopName(r.leg.to)),
-        h('p', { class: 'row' }, badge(r.leg.line), h('span', { class: 'num' }, t('ride.planned', { t: hm(r.leg.arr) })))),
+        h('p', { class: 'row' }, badge(r.leg.line), h('span', { class: 'num' }, t('ride.planned', { t: hm(r.leg.arr) })), h('span', { id: 'rideLate' }))),
       h('p', { class: 'ride__left', role: 'status', id: 'rideLeft' }), h('p', { class: 'muted', id: 'rideNext' }),
       next ? h('p', { class: 'row' }, h('span', null, t('ride.change', { x: lineLabel(next.leg.line) })), badge(next.leg.line)) : null,
       h('p', { class: 'note', id: 'rideKeep' }),
@@ -212,6 +214,8 @@ function draw() {
     ].filter(Boolean));
   }
   const put = (id, text) => { const el = panel.querySelector('#' + id); if (el && el.textContent !== text) el.textContent = text; };
+  const lateEl = panel.querySelector('#rideLate');
+  if (lateEl) { lateEl.textContent = ''; if (late !== null) lateEl.append(liveTag(late)); }
   put('rideLeft', status);
   put('rideNext', ride.started && !ride.off && !lost() && nextCall && ride.left > 1 ? t('ride.next', { x: stopName(nextCall.id) }) : '');
   put('rideKeep', t('ride.keep') + (lock && !lock.released ? '' : ' ' + t('ride.keep.lock')));
@@ -223,5 +227,6 @@ export function rideView(root) {
   shown = '';
   root.append(h('div', { class: 'sec' }, h('h1', { class: 'h1' }, t('ride.title'))), panel);
   if (ride) M.showTrip(ride.it, ride.ends.from, ride.ends.to, ride.ends.fromLabel, ride.ends.toLabel); else M.resetView();
+  setViewLive(draw);
   setTimeout(draw, 0);          // the page is put in place right after this function
 }

@@ -2,7 +2,7 @@
 import { t, setLang, getLang, pickLang, LANGS } from './i18n.js';
 import { S, prefs, loadCore } from './store.js';
 import { setting, setSetting, applySettings, applySpeed, onContrastChange } from './settings.js';
-import { h, icon, lineLabel } from './ui.js';
+import { h, icon, lineLabel, lateText } from './ui.js';
 import * as M from './mapview.js';
 import { RT, startLive, onLive, setViewLive, clock } from './realtime.js';
 import { planView } from './views/plan.js';
@@ -143,7 +143,7 @@ let token = 0, lastPath = null;
 async function render() {
   const mine = ++token;
   const { path, q } = parse();
-  setViewLive(null, false);                                  // the page being opened asks again if it shows live data
+  setViewLive(null);                                  // the page being opened asks again if it shows live data
   M.setVehicleFilter(path[0] === 'line' ? path[1] : null);
   const top = path[0] || 'plan';
   const tab = { plan: 'plan', lines: 'lines', line: 'lines', stops: 'stops', stop: 'stops', places: 'stops', place: 'stops', near: 'stops', fares: 'fares', about: 'about', settings: '', ride: 'plan' }[top];
@@ -219,7 +219,7 @@ async function start() {
   document.addEventListener('abb:render', render);      // a page asks to be drawn again (a position has arrived)
   M.onLocate(locate);                                   // the map's "where am I" button
   // live buses on the map, on every page
-  const busLabel = (v) => lineLabel(v.line) + (v.label ? ' · ' + t('rt.bus', { n: v.label }) : '') + ' · ' + clock(v.ts);
+  const busLabel = (v) => lineLabel(v.line) + (v.label ? ' · ' + t('rt.bus', { n: v.label }) : '') + (v.late === null ? '' : ' · ' + lateText(v.late)) + ' · ' + clock(v.ts);
   onLive(() => M.setVehicles(RT.vehicles, busLabel));
   await render();
   startLive();

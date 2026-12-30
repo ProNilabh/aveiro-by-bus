@@ -67,6 +67,7 @@ export function initMap() {
   overlay = L.layerGroup().addTo(map);
   liveLayer = L.layerGroup().addTo(map);
   map.on('rotate', drawLive);
+  map.on('dragstart', () => { byHand = true; });
   map.setView(AVEIRO, 14);
   window.addEventListener('resize', () => map.invalidateSize());
   // On phones the panel is a sheet over the lower part of the map, so the credit goes to the top-left corner where it stays visible.
@@ -126,6 +127,7 @@ function pad() {
 
 export function fit(latlngs, maxZoom) {
   if (!map || !latlngs || !latlngs.length) return;
+  byHand = false;
   map.invalidateSize();
   if (canTurn && Math.abs(map.getBearing()) > 0.05) { fitTurned(latlngs, maxZoom || 17); return; }
   const b = L.latLngBounds(latlngs);
@@ -385,6 +387,12 @@ function drawLive() {
       arrow.style.transform = 'rotate(' + (v.bearing + turned).toFixed(0) + 'deg)';
       arrow.style.setProperty('--c', meta.color);
       box.append(arrow);
+    }
+    if (v.late > 0) {                                   // running late: by how many minutes
+      const tag = document.createElement('b');
+      tag.className = 'mk-bus__late';
+      tag.textContent = '+' + v.late;
+      box.append(tag);
     }
     const hit = document.createElement('div');          // a 44 px area to tap, around the 30 px marker
     hit.className = 'mk-bushit';
@@ -655,16 +663,49 @@ export function showPlace(p, nearGroups) {
 }
 
 // Where the phone is: a ring with a plus, and a faint circle as wide as the position is uncertain. Kept until the page is reloaded.
+// The visitor's own position. A new position glides there from the last one; nothing is redrawn.
+let glide = 0;
 export function showMe(lat, lon, accuracy) {
   if (!map) return;
+  cancelAnimationFrame(glide);
+  const ring = accuracy && accuracy > 15 && accuracy < 2000;
+  if (!ring && meRing) { map.removeLayer(meRing); meRing = null; }
+  if (ring && !meRing) meRing = L.circle([lat, lon], { radius: accuracy, color: '#0d4f9e', weight: 1, fillColor: '#0d4f9e', fillOpacity: 0.08, interactive: false }).addTo(map);
+  if (!meMarker) {
+    meMarker = L.marker([lat, lon], { icon: L.divIcon({ className: '', html: '<div class="mk-me"></div>', iconSize: [26, 26], iconAnchor: [13, 13] }), keyboard: false, interactive: false, zIndexOffset: 800 }).addTo(map);
+    return;
+  }
+  const put = (a, b) => { meMarker.setLatLng([a, b]); if (meRing) meRing.setLatLng([a, b]); };
+  if (meRing) meRing.setRadius(accuracy);
+  const from = meMarker.getLatLng(), far = map.distance(from, [lat, lon]);
+  if (far < 1 || far > 300 || document.hidden || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { put(lat, lon); return; }
+  const t0 = performance.now();
+  const step = (now) => {
+    const u = Math.max(0, Math.min(1, (now - t0) / 700));
+    put(from.lat + (lat - from.lat) * u, from.lng + (lon - from.lng) * u);
+    if (u < 1) glide = requestAnimationFrame(step);
+  };
+  glide = requestAnimationFrame(step);
+}
+export function hideMe() {
+  cancelAnimationFrame(glide);
   if (meMarker) map.removeLayer(meMarker);
-  if (meRing) { map.removeLayer(meRing); meRing = null; }
-  if (accuracy && accuracy > 15 && accuracy < 2000) meRing = L.circle([lat, lon], { radius: accuracy, color: '#0d4f9e', weight: 1, fillColor: '#0d4f9e', fillOpacity: 0.08, interactive: false }).addTo(map);
-  meMarker = L.marker([lat, lon], { icon: L.divIcon({ className: '', html: '<div class="mk-me"></div>', iconSize: [26, 26], iconAnchor: [13, 13] }), keyboard: false, interactive: false, zIndexOffset: 800 }).addTo(map);
+  if (meRing) map.removeLayer(meRing);
+  meMarker = meRing = null;
+}
+// Keep a walking visitor in the free part of the map, unless the map has been moved by hand since it was last framed.
+let byHand = false;
+export function keepInView(lat, lon) {
+  if (!map || byHand) return;
+  const p = map.latLngToContainerPoint([lat, lon]), size = map.getSize(), q = pad();
+  const x0 = q.paddingTopLeft[0], y0 = q.paddingTopLeft[1], x1 = size.x - q.paddingBottomRight[0], y1 = size.y - q.paddingBottomRight[1];
+  if (p.x >= x0 && p.x <= x1 && p.y >= y0 && p.y <= y1) return;
+  map.panBy([p.x - (x0 + x1) / 2, p.y - (y0 + y1) / 2]);
 }
 
 // The stops nearest to the phone: each one marked, a dotted line to the two closest.
-export function showNear(lat, lon, near) {
+// quiet: only draw again, without moving the map (the visitor is walking)
+export function showNear(lat, lon, near, quiet) {
   if (!map) return;
   clear();
   dimNetwork(false);
@@ -675,7 +716,7 @@ export function showNear(lat, lon, near) {
     if (k < 2) dashedLine([[lat, lon], [g.lat, g.lon]], { weight: 3, dashArray: '1 8' }).addTo(overlay);
     for (const id of g.stops) { const m = stopDot(id, { radius: 7, weight: 3 }); if (m) { m.addTo(overlay); pts.push(m.getLatLng()); } }
   });
-  fit(pts, 17);
+  if (!quiet) fit(pts, 17);
 }
 
 export function resetView() {

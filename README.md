@@ -2,10 +2,13 @@
 
 A free, open-source website that helps students in Aveiro, Portugal, get around by bus: the Aveirobus city buses and ferry, and the BusWay regional buses.
 
-## Patch notes — v0.11.2 (24 December 2026)
+## Patch notes — v0.12.0 (30 December 2026)
 
-- Trip search works again. Since 0.11.0 most searches ended with "The timetable data could not be loaded", in both Classic and New. The timetable was fine: drawing the walking part of a trip on the map failed.
-- If the map ever fails to draw a trip, the list of trips now stays on the page.
+- Live delays are now shown everywhere, not only on stop pages: in the trip list and its steps, on line pages (stop by stop and in the full timetable), in the list of lines, on the buses on the map and in the get-off alert.
+- Trip search also lists buses that should have left already but are late enough to catch, and warns when the delays of the moment break a change.
+- Line pages list the buses on the road now, with their next stop and delay. Press one to follow it stop by stop.
+- Your position on the map now moves with you, and so does the list of stops near you. "Stop following me" ends it. It still never leaves your device.
+- As before, delays are Aveirobus only and appear only when the live data names the bus with certainty. BusWay, Line 12 and the ferry have no live data.
 
 ## About
 
@@ -31,6 +34,11 @@ A free, open-source website that helps students in Aveiro, Portugal, get around 
 - GitHub Pages for hosting
 
 ## Previous patch notes
+
+### v0.11.2 (24 December 2026)
+
+- Trip search works again. Since 0.11.0 most searches ended with "The timetable data could not be loaded", in both Classic and New. The timetable was fine: drawing the walking part of a trip on the map failed.
+- If the map ever fails to draw a trip, the list of trips now stays on the page.
 
 ### v0.11.1 (24 December 2026)
 

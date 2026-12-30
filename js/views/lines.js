@@ -1,10 +1,10 @@
 // Line list and the line page (stop diagram + timetable in one table).
 import { t, tr } from '../i18n.js';
 import { S, loadLine, lisbonNow, hm, activeGroups, alertsOn, alertsForLine, generalAlerts, closedStops, serviceRuns, agencies, agencyName, agencyOf, HOME, wheelOk } from '../store.js';
-import { h, icon, badge, fmtDate, fmtDateLong, alertBox, setTitle, groupText, noteText, zoneText, fmtMonth } from '../ui.js';
+import { h, icon, badge, fmtDate, fmtDateLong, alertBox, setTitle, groupText, noteText, zoneText, fmtMonth, liveTag, liveSlots, lateText } from '../ui.js';
 import { setting, setSetting } from '../settings.js';
 import * as M from '../mapview.js';
-import { RT, setViewLive, liveOn, clock } from '../realtime.js';
+import { RT, setViewLive, liveOn, clock, lateMin, running } from '../realtime.js';
 
 export function linesView(root) {
   setTitle(t('lines.title'));
@@ -20,6 +20,7 @@ export function linesView(root) {
     if (first) box.append(h('p', { class: 'alert__meta' }, h('a', { class: 'solo', href: '#/line/' + encodeURIComponent(first) }, t('alert.details'))));
     root.append(box);
   }
+  const slots = liveSlots();
   // one list for each operator: Aveirobus first, BusWay below
   for (const ag of agencies()) {
     const lines = S.net.lines.filter((l) => (l.ag || HOME) === ag);
@@ -30,14 +31,29 @@ export function linesView(root) {
       const has = alerts.some((a) => (a.lines || []).includes(l.id));
       ul.append(h('li', null, h('a', { class: 'item', href: '#/line/' + l.id },
         badge(l.id),
-        h('span', { class: 'item__main' }, h('span', { class: 'item__title', lang: 'pt' }, l.name), l.valid_from ? h('span', { class: 'item__sub', style: { display: 'block' } }, t('lines.valid', { date: fmtDateLong(l.valid_from) })) : null),
+        h('span', { class: 'item__main' }, h('span', { class: 'item__title', lang: 'pt' }, l.name), l.valid_from ? h('span', { class: 'item__sub', style: { display: 'block' } }, t('lines.valid', { date: fmtDateLong(l.valid_from) })) : null, ag === HOME && liveOn() ? lineLive(slots, l.id) : null),
         h('span', { class: 'item__end' }, has ? h('span', { class: 'chip chip--warn' }, t('alert.label')) : null, icon('chev')))));
     }
     root.append(ul);
     if (ag !== HOME) root.append(h('p', { class: 'sec small muted' }, t('lines.other.note', { op: agencyName(ag) })));
   }
+  if (liveOn()) setViewLive(() => slots.update());
   M.resetView();
   M.showNetwork(true);
+}
+// in the list of lines: how late each bus on the road is, for example "On the road now: +3 min, on time"
+function lineLive(slots, id) {
+  const el = h('span', { class: 'item__sub item__live', hidden: true });
+  let was = '';
+  slots.on(() => {
+    const now = lisbonNow(), list = running(id, now.date, now.minutes), key = list.map((u) => u.late).join(',');
+    if (key === was && !el.hidden === !!list.length) return;
+    was = key;
+    el.textContent = '';
+    el.hidden = !list.length;
+    if (list.length) { el.append(t('rt.running') + ': '); list.forEach((u, k) => el.append(k ? ', ' : '', liveTag(u.late))); }
+  });
+  return el;
 }
 
 export async function lineView(root, id, q) {
@@ -59,8 +75,11 @@ export async function lineView(root, id, q) {
   root.append(head);
   root.append(h('p', { class: 'accessline accessline--sec small' + (wheelOk(ag) ? '' : ' accessline--no') }, icon('wheel'), h('span', null, t(!wheelOk(ag) ? 'access.other' : meta.mode === 'ferry' ? 'access.ferry' : 'access.line', { op: agencyName(ag) }) + ' ', h('a', { href: '#/about?s=access' }, t('access.more')))));
   if (!op.live) root.append(h('p', { class: 'livecount' }, t('line.nolive', { op: agencyName(ag) })));
+  const slots = liveSlots(), tt = liveSlots();      // the top of the page; the timetable, which is drawn again on every choice
+  let roadBox = null, roadKey = '';
   if (liveOn() && op.live && meta.mode !== 'ferry') {
     const liveP = h('p', { class: 'livecount', hidden: true });
+    roadBox = h('div', { class: 'road', hidden: true });
     const showLive = () => {
       const n = RT.vehicles.filter((v) => v.line === id).length;
       liveP.hidden = !RT.vehiclesAt;
@@ -68,8 +87,10 @@ export async function lineView(root, id, q) {
       if (liveP.textContent !== text) liveP.textContent = text;
     };
     showLive();
-    setViewLive(showLive, false);
-    root.append(liveP);
+    slots.on(showLive);
+    root.append(liveP, roadBox);
+    slots.on(drawRoad);
+    setViewLive(() => { slots.update(); tt.update(); });
   }
   for (const a of alertsForLine(id, now.date).concat(generalAlerts(now.date, [ag]))) root.append(alertBox(a, setting.ui() === 'new' ? 'fold' : undefined));      // only its own operator's notices
 
@@ -80,11 +101,53 @@ export async function lineView(root, id, q) {
   let bus = null;                 // route view: which bus of the day (index), null = the next one
   let wanted = q.t !== undefined ? parseInt(q.t, 10) : null;      // or the one that starts at this minute (a link from a stop's departures)
 
+  // The buses of this line that are on the road: when they left, where to, the next stop and how late they are.
+  // Only the ones that match one trip of today's timetable. Pressing one shows it stop by stop.
+  function drawRoad() {
+    const n = lisbonNow(), out = [];
+    for (const u of running(id, n.date, n.minutes)) {
+      const hits = [];
+      for (const d of data.dirs) {
+        for (const x of d.trips) {
+          const f = x.t.findIndex((v) => v !== null);
+          if (x.t[f] !== u.start || !serviceRuns(x.s, n.date)) continue;
+          const at = d.stops.findIndex((sid, k) => x.t[k] !== null && S.net.stops[sid].c === u.next);
+          if (at >= 0 && lateMin({ line: id, stop: d.stops[at], start: u.start, first: d.stops[f] }, n.date) !== null) hits.push({ u, d, x, at });
+        }
+      }
+      if (hits.length && hits.every((q) => q.d === hits[0].d)) out.push(hits[0]);
+    }
+    const key = out.map((q) => q.d.id + '/' + q.u.start + '/' + q.at + '/' + q.u.late).join('|');
+    if (key === roadKey) return;
+    roadKey = key;
+    const had = [...roadBox.querySelectorAll('button')].indexOf(document.activeElement);
+    roadBox.textContent = '';
+    roadBox.hidden = !out.length;
+    if (!out.length) return;
+    roadBox.append(h('h2', { class: 'road__h' }, t('rt.running')), h('ul', null, out.map((q) => h('li', null, h('button', { type: 'button', class: 'road__row', onclick: () => {
+      dirId = q.d.id; group = S.net.services[q.x.s].group; bus = null; wanted = q.u.start;
+      if (setting.lineview() !== 'route') setSetting('lineview', 'route');
+      setHash(); draw();
+      const box = body.querySelector('.route');
+      if (box) box.scrollIntoView({ block: 'start' });
+    } }, h('b', { class: 'num' }, hm(q.u.start)), h('span', { class: 'road__to' }, h('span', { lang: 'pt' }, t('line.to', { x: (meta.dirs.find((d) => d.id === q.d.id) || {}).headsign || '' })), h('small', null, t('ride.next', { x: S.net.stops[q.d.stops[q.at]].n }))), liveTag(q.u.late))))));
+    const again = roadBox.querySelectorAll('button')[had];
+    if (had >= 0 && again) again.focus({ preventScroll: true });
+  }
+  // how late the bus of one timetable column is at stop i; only for buses of today
+  function lateIn(dir, col, i) {
+    const day = lisbonNow().date, x = col.trips.find((y) => serviceRuns(y.s, day));
+    if (!x || x.t[i] === null) return null;
+    const f = x.t.findIndex((v) => v !== null);
+    return lateMin({ line: id, stop: dir.stops[i], start: x.t[f], first: dir.stops[f] }, day);
+  }
+
   function setHash() { history.replaceState(null, '', '#/line/' + id + '?dir=' + dirId + '&g=' + group); }
 
   function draw() {
     controls.textContent = '';
     body.textContent = '';
+    tt.clear();
     // direction
     const dirPick = h('div', { class: 'pick pick--stack', role: 'group', 'aria-label': t('line.direction') });
     for (const d of meta.dirs) {
@@ -156,9 +219,10 @@ export async function lineView(root, id, q) {
     const anyUnc = cols.some((c) => c.u.length);
     const closed = (closedStops(now.date)[id]) || new Set();
     const noteMark = {};
+    const liveToday = todays.includes(grp) && !!roadBox;
     [...used].forEach((n, k) => { noteMark[n] = 'abcdefgh'[k]; });
 
-    if (setting.lineview() === 'route') frag.append(routeView(dir, cols, { nextCol, closed, noteMark, tableNote, today: todays.includes(grp) }));
+    if (setting.lineview() === 'route') frag.append(routeView(dir, cols, { nextCol, closed, noteMark, tableNote, today: todays.includes(grp), live: liveToday }));
     else {
     const table = h('table', { class: 'tt', style: { '--c': meta.color } });
     const thead = h('thead', null, h('tr', null, h('th', { class: 'tt__stop', scope: 'col' }, t('line.stop')),
@@ -184,6 +248,7 @@ export async function lineView(root, id, q) {
         else {
           td.append((est ? '≈' : '') + hm(v) + (col.u.includes(i) ? '?' : ''));
           if (col.cellNote[i]) td.append(h('sup', null, noteMark[col.cellNote[i]]));
+          if (liveToday) td.append(tt.add(() => lateIn(dir, col, i), (n) => h('small', { class: 'live' + (n > 0 ? ' live--late' : '') }, h('span', { 'aria-hidden': 'true' }, n > 0 ? '+' + n : n < 0 ? '−' + -n : '±0'), h('span', { class: 'vh' }, ' ' + lateText(n)))));
         }
         tr1.append(td);
       });
@@ -196,6 +261,11 @@ export async function lineView(root, id, q) {
     }
 
     const legend = h('ul', { class: 'legend' });
+    if (liveToday) {
+      const li = h('li', { hidden: true });
+      legend.append(li);
+      tt.on(() => { li.hidden = !body.querySelector('.live') && !frag.querySelector('.live'); if (!li.hidden) { const text = t('rt.stop.note', { t: clock(RT.tripsAt) }); if (li.textContent !== text) li.textContent = text; } });
+    }
     if (tableNote && S.net.notes[tableNote]) legend.append(h('li', null, noteText(tableNote)));
     for (const n of used) {
       const note = S.net.notes[n];
@@ -254,7 +324,10 @@ export async function lineView(root, id, q) {
     if (wanted !== null) { const k = cols.findIndex((c) => c.first === wanted); if (k >= 0) bus = k; wanted = null; }
     if (bus === null || bus >= cols.length) bus = o.nextCol >= 0 ? o.nextCol : 0;
     const box = h('div', { class: 'route', style: { '--c': own ? meta.color : 'var(--text)' } });
+    const rs = liveSlots();
+    tt.on(() => rs.update());
     const paint = (focus) => {
+      rs.clear();
       box.textContent = '';
       const col = cols[bus];
       const at = dir.stops.map((_, i) => i).filter((i) => col.t[i] !== null);
@@ -272,10 +345,14 @@ export async function lineView(root, id, q) {
         const s = S.net.stops[dir.stops[i]];
         const fresh = own && s.z && s.z !== zone;
         if (fresh) zone = s.z;
-        const past = o.today && col.trips.some((x) => serviceRuns(x.s, now.date)) && col.t[i] < now.minutes;
-        list.append(h('li', { class: (past ? 'is-past' : '') + (o.closed.has(dir.stops[i]) ? ' is-closed' : '') },
+        const li = h('li', { class: o.closed.has(dir.stops[i]) ? 'is-closed' : null },
           h('span', { class: 'route__t num' }, time(i), col.cellNote[i] ? h('sup', null, o.noteMark[col.cellNote[i]]) : null), h('span', { class: 'route__dot', 'aria-hidden': 'true' }),
-          h('a', { class: 'route__n', href: '#/stop/' + s.g, lang: 'pt' }, s.n), fresh ? h('span', { class: 'chip' }, zoneLabel(s.z)) : null));
+          h('a', { class: 'route__n', href: '#/stop/' + s.g, lang: 'pt' }, s.n), o.live ? rs.add(() => lateIn(dir, col, i)) : null, fresh ? h('span', { class: 'chip' }, zoneLabel(s.z)) : null);
+        // passed: by the timetable, or later when the bus is known to be late
+        const today = o.today && col.trips.some((x) => serviceRuns(x.s, now.date));
+        const pass = () => li.classList.toggle('is-past', today && col.t[i] + ((o.live && lateIn(dir, col, i)) || 0) < lisbonNow().minutes);
+        if (o.live) rs.on(pass); else pass();
+        list.append(li);
       }
       box.append(list);
       if (focus) { const b = box.querySelectorAll('.route__step')[focus < 0 ? 0 : 1]; (b.disabled ? box.querySelectorAll('.route__step')[focus < 0 ? 1 : 0] : b).focus({ preventScroll: true }); }

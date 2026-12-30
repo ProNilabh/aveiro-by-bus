@@ -3,7 +3,9 @@ import { t, tr, getLang } from '../i18n.js';
 import { S, loadAllLines, lisbonNow, hm, parseHM, addDays, inFeed, feedDates, activeGroups, holidayOn, alertsForLine, dayAlerts, favs, fold, matchScore, placeScore, placeName,
   agencies, agencyName, agencyOf, HOME, dataCaveat, groupNames, groupWhere, wheelOk } from '../store.js';
 import { plan, pointLatLon, FAR_LIMIT_M } from '../planner.js';
-import { h, icon, badge, dur, fmtDate, fmtDateLong, timeEl, stopName, groupName, gmapsUrl, alertBox, setTitle, lineLabel, groupText, noteText, noteShort, holidayText } from '../ui.js';
+import { h, icon, badge, dur, fmtDate, fmtDateLong, timeEl, stopName, groupName, gmapsUrl, alertBox, setTitle, lineLabel, groupText, noteText, noteShort, holidayText, liveSlots, liveTag } from '../ui.js';
+import { RT, legLate, setViewLive, liveOn, clock } from '../realtime.js';
+import { follow } from '../position.js';
 import { fareBox, tripFare } from './fares.js';
 import { setting, setSetting } from '../settings.js';
 import { startRide } from './ride.js';
@@ -224,15 +226,13 @@ export async function planView(root, q) {
     if (p && p.kind === 'me') {
       out.textContent = '';
       out.append(h('p', { class: 'empty' }, t('plan.locating')));
-      if (!navigator.geolocation) { out.textContent = ''; out.append(h('p', { class: 'empty' }, t('plan.loc.denied'))); return; }
-      navigator.geolocation.getCurrentPosition((pos) => {
-        st.geo = { lat: pos.coords.latitude, lon: pos.coords.longitude };
-        st[which] = { kind: 'geo', lat: st.geo.lat, lon: st.geo.lon };
-        M.showMe(st.geo.lat, st.geo.lon);
+      follow((pos) => {
+        st.geo = { lat: pos.lat, lon: pos.lon };
+        st[which] = { kind: 'geo', lat: pos.lat, lon: pos.lon };
         const before = location.hash;
         update();
         if (location.hash === before) rerender();
-      }, () => { out.textContent = ''; out.append(h('p', { class: 'empty' }, t('plan.loc.denied'))); rerender(); }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
+      }, () => { out.textContent = ''; out.append(h('p', { class: 'empty' }, t('plan.loc.denied'))); });
       return;
     }
     st[which] = p;
@@ -241,7 +241,23 @@ export async function planView(root, q) {
     update();
   }
 
+  // Live delays: beside the timetable times of today's buses, in the list and in the steps. The times themselves never change.
+  const slots = liveSlots();
+  const late = (leg, k) => (st.date === lisbonNow().date && liveOn() ? legLate(leg, k, st.date) : null);
+  const lateAt = (leg, k) => slots.add(() => late(leg, k));
+  // a change that is no longer possible with the delays of this moment: how many minutes are missing (null: it works, or is not known)
+  function missing(it) {
+    const k = (it.legs || []).findIndex((l) => l.type === 'change');
+    if (k < 0) return null;
+    const a = it.legs[k - 1], b = it.legs[k + 1], da = late(a, a.j), db = late(b, b.i);
+    if (da === null && db === null) return null;
+    const spare = it.legs[k].margin - (da || 0) + (db || 0);
+    return spare < 0 ? -spare : null;
+  }
+  const LOOK_BACK = 30;           // minutes: a bus that should have left already but is running late can still be caught
+
   async function run(fromMin) {
+    slots.clear();
     out.textContent = '';
     const asked = st.asked;
     st.asked = false;
@@ -295,6 +311,29 @@ export async function planView(root, q) {
       for (const it of items) { const li = tripItem(it, aLL, bLL, it === firstIn); ul.append(li); if (!first) first = { it, li }; }
       out.append(ul);
     };
+    // Buses that should have left by now but are late enough to be caught: a list of their own, above the others.
+    if (liveOn() && !st.custom && fromMin === undefined && st.date === now.date) {
+      const lateBox = h('div');
+      out.append(lateBox);
+      let was = '';
+      slots.on(() => {
+        const m = lisbonNow().minutes;
+        const from = st.time - LOOK_BACK;
+        const list = !RT.trips.length || from < 0 ? [] : plan(A, B, st.date, from, { direct: setting.direct(), less: setting.less(), wheel: setting.wheel() }).list.filter((it) => {
+          if (it.dep >= st.time) return false;
+          const r = it.legs.find((l) => l.type === 'ride'), d = late(r, r.i);
+          return d !== null && d > 0 && it.dep + d >= m && missing(it) === null;
+        });
+        const key = list.map((it) => it.dep + '/' + it.arr + '/' + it.legs.filter((l) => l.type === 'ride').map((l) => l.line).join('+')).join('|');
+        if (key === was) return;
+        was = key;
+        lateBox.textContent = '';
+        if (!list.length) return;
+        const ul = h('ul', { class: 'list' });
+        for (const it of list) { const li = tripItem(it, aLL, bLL, false); ul.append(li); if (!first) first = { it, li }; }
+        lateBox.append(h('h2', { class: 'res__head' }, h('span', null, t('plan.late'))), ul);
+      });
+    }
     if (setting.wheel()) out.append(h('p', { class: 'sec small' }, t('plan.wheel.note') + ' ', h('a', { href: '#/about?s=access' }, t('access.more'))));
     if (res.lessM && all.length) out.append(h('p', { class: 'sec small muted' }, t('plan.less.note', { m: res.lessM })));
     section(t('plan.bytime'), all);
@@ -313,7 +352,8 @@ export async function planView(root, q) {
       btns.append(h('button', { type: 'button', class: 'btn btn--line btn--small', onclick: () => run(last + 1) }, t('plan.later')));
     }
     btns.append(h('button', { type: 'button', class: 'btn btn--line btn--small', onclick: () => { st.date = addDays(st.date, 1); st.time = 300; st.custom = true; update(); } }, t('plan.nextday')));
-    foot.append(btns, noteBlock());
+    foot.append(btns, liveNote(), noteBlock());
+    setViewLive(() => slots.update());
     // Google Maps (live times). Origin is left out for "My location": Google then starts from the phone's own position.
     if (bLL) {
       const origin = st.from.kind === 'geo' ? null : aLL;
@@ -337,6 +377,12 @@ export async function planView(root, q) {
     }
   }
 
+  // what "+3 min" means, shown as soon as one delay is on the page
+  function liveNote() {
+    const p = h('p', { class: 'note', hidden: true });
+    slots.on(() => { p.hidden = !out.querySelector('.live'); if (!p.hidden) { const text = t('rt.stop.note', { t: clock(RT.tripsAt) }); if (p.textContent !== text) p.textContent = text; } });
+    return p;
+  }
   function noteBlock() { return h('p', { class: 'note' }, t('plan.note')); }
 
   function tripItem(it, aLL, bLL, firstIn) {
@@ -376,6 +422,11 @@ export async function planView(root, q) {
     const fare = tripFare(it);
     if (fare && fare.sep) legs.append(h('span', { class: 'chip' }, t('plan.tickets', { n: fare.units.length })));
     if (rides.some((r) => r.note && S.net.notes[r.note] && r.note !== 'a')) legs.append(h('span', { class: 'chip chip--warn' }, rides.map((r) => r.note && S.net.notes[r.note] ? noteShort(r.note) : '').filter(Boolean).join(', ')));
+    // how late each bus of this trip is running where you get on, and a warning when the change no longer works out
+    const liveBits = h('span', { class: 'trip__live' });
+    for (const r of rides) liveBits.append(slots.add(() => late(r, r.i), (n) => h('span', { class: 'livebus' }, rides.length > 1 ? badge(r.line) : null, liveTag(n))));
+    if (rides.length > 1) liveBits.append(slots.add(() => missing(it), () => h('span', { class: 'tight' }, t('rt.risk'))));
+    if (setting.ui() === 'new') sum.querySelector('.nt__chips').before(liveBits); else sum.append(liveBits);
     if (setting.ui() === 'new') {
       // the same notes as in the Classic interface: tight change, notices, tickets, school days, and when to leave
       sum.querySelector('.nt__chips').append(...[flags.querySelector('.num'), ...legs.querySelectorAll('.tight, .chip')].filter(Boolean));
@@ -468,7 +519,7 @@ export async function planView(root, q) {
         const mid = leg.calls.slice(1, -1);
         if (mid.length) {
           const ul = h('ul', { class: 'step__stops' });
-          for (const c of mid) ul.append(h('li', null, timeEl(c.t, c.est, c.unc), h('span', null, S.net.stops[c.id].n)));
+          for (const c of mid) ul.append(h('li', null, timeEl(c.t, c.est, c.unc), h('span', null, S.net.stops[c.id].n, ' ', lateAt(leg, c.k))));
           extra.append(ul);
         }
         const note = leg.note && S.net.notes[leg.note];
@@ -478,16 +529,16 @@ export async function planView(root, q) {
           ab.append(h('a', { class: 'solo', href: '#/line/' + leg.line, style: { display: 'inline-block', marginTop: '4px' } }, t('plan.alert', { x: meta.short })));
           extra.append(ab);
         }
-        row('step--ride', meta.color, timeEl(leg.dep, leg.estDep), t('plan.board', { x: stopName(leg.from) }), sub, extra);
+        row('step--ride', meta.color, timeEl(leg.dep, leg.estDep), h('span', null, t('plan.board', { x: stopName(leg.from) }), ' ', lateAt(leg, leg.i)), sub, extra);
         const next = legs[k + 1];
         // getting off: the end of the trip, the start of the last walk, or the start of a change
         const cls = !next ? 'step--end' : next.type === 'walk' ? 'step--walk' : 'step--off' + (next.at === next.to ? ' is-stay' : '');
-        row(cls, meta.color, timeEl(leg.arr, leg.estArr), t('plan.alight', { x: stopName(leg.to) }),
+        row(cls, meta.color, timeEl(leg.arr, leg.estArr), h('span', null, t('plan.alight', { x: stopName(leg.to) }), ' ', lateAt(leg, leg.j)),
           next && next.type === 'walk' ? t('plan.walkm', { n: next.min, m: next.m }) : null);
       } else if (leg.type === 'change') {
         const before = legs[k - 1], after = legs[k + 1];
         const combo = !!(fare && before && after && fare.units.some((u) => u.kind === 'combo' && u.lines.includes(before.line) && u.lines.includes(after.line)));
-        row('step--chg' + (leg.at === leg.to ? ' is-stay' : ''), null, null, null, null, changeBox(leg, before, after, combo));
+        row('step--chg' + (leg.at === leg.to ? ' is-stay' : ''), null, null, null, null, h('div', null, changeBox(leg, before, after, combo), slots.add(() => missing(it), (n) => h('p', { class: 'chg__line is-tight chg__risk' }, icon('warn'), h('span', null, t('rt.risk.long', { n }))), 'div')));
       } else if (leg.type === 'walk' && leg.end === 'finish') {
         row('step--end', null, timeEl(it.arr), t('plan.arrive', { x: pointPhrase(st.to) }));
       }

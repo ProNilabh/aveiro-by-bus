@@ -37,7 +37,7 @@ export function aboutView(root, q) {
       app.version ? h('p', { class: 'small muted' }, t('about.version', { v: app.version, date: fmtDateLong(app.date) })) : null),
     // what the colours of the stops and the dotted line on the map mean
     S.net.zones ? h('div', { class: 'sec prose', id: 'zones' }, h('h2', { class: 'h2' }, t('about.zones.h')), h('p', null, t('about.zones'))) : null,
-    h('div', { class: 'sec prose' }, h('h2', { class: 'h2' }, t('about.privacy.h')), h('p', null, t('about.privacy')), h('p', null, t(liveOn() ? 'about.privacy.net' : 'about.privacy.net.map') + ' ' + t('about.privacy.maps'))),
+    h('div', { class: 'sec prose' }, h('h2', { class: 'h2' }, t('about.privacy.h')), h('p', null, t('about.privacy') + ' ' + t('about.privacy.follow')), h('p', null, t(liveOn() ? 'about.privacy.net' : 'about.privacy.net.map') + ' ' + t('about.privacy.maps'))),
     h('div', { class: 'sec prose' }, h('h2', { class: 'h2' }, t('about.license.h')), h('p', null, t('about.license') + (M.canTurnMap() ? ' ' + t('about.license.turn') : '')), REPO_URL ? h('p', null, ext(REPO_URL, t('about.source'), 'solo')) : null),
   );
   // New interface: every section after the first is folded under its heading; the content is the same

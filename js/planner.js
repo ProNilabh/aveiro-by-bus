@@ -187,7 +187,7 @@ function ride(it, i, j) {
   const st = it.dir.stops, meta = S.lineMeta[it.line];
   const dmeta = meta.dirs.find((d) => d.id === it.dir.id) || {};
   const calls = [];
-  for (let k = i; k <= j; k++) if (it.t[k] !== null) calls.push({ id: st[k], t: it.t[k], est: !it.dir.timed[k], unc: !!(it.trip.u && it.trip.u.includes(k)) });
+  for (let k = i; k <= j; k++) if (it.t[k] !== null) calls.push({ k, id: st[k], t: it.t[k], est: !it.dir.timed[k], unc: !!(it.trip.u && it.trip.u.includes(k)) });
   const ag = agencyOf(it.line);
   let headsign = dmeta.headsign || '';
   if (ag !== HOME) {
@@ -197,7 +197,10 @@ function ride(it, i, j) {
     const end = S.net.stops[st[last]];
     if (end) headsign = (S.net.groups[end.g] || {}).n || end.n;
   }
+  // what the live feed needs to recognise this bus: the first stop of its trip and when it leaves there
+  const f0 = it.t.findIndex((x) => x !== null);
   return {
+    start: it.prevDay ? undefined : it.t[f0], first: st[f0],
     type: 'ride', line: it.line, ag, dir: it.dir, headsign, from: st[i], to: st[j], i, j, t: it.t,
     dep: it.t[i], arr: it.t[j], calls, service: it.trip.s, note: S.net.services[it.trip.s] ? S.net.services[it.trip.s].note : '',
     estDep: !it.dir.timed[i], estArr: !it.dir.timed[j],

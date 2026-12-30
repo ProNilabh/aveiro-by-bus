@@ -126,7 +126,7 @@ function takeVehicles(feed) {
     if (v.ts && feed.at && feed.at - v.ts > STALE_BUS_S) continue;
     const line = v.trip ? lineOf(v.trip.route) : null;
     if (!line) continue;
-    list.push({ line, lat: v.lat, lon: v.lon, bearing: v.bearing, label: v.veh ? v.veh.label : '', ts: v.ts || feed.at });
+    list.push({ line, trip: v.trip.tripId, late: null, lat: v.lat, lon: v.lon, bearing: v.bearing, label: v.veh ? v.veh.label : '', ts: v.ts || feed.at });
   }
   RT.vehicles = fresh(feed.at) ? list : [];
   RT.vehiclesAt = fresh(feed.at) ? feed.at : 0;
@@ -138,13 +138,14 @@ function takeTrips(feed) {
     const line = lineOf(u.trip.route), start = minutesOf(u.trip.start);
     if (!line || start === null || !u.stops.length) continue;
     const delays = {};
+    let next = '';                                                                   // the first stop still to come
     for (const s of u.stops) {
       if (s.rel !== 0 || !s.code) continue;                                          // skipped stop, or no data
       const d = s.dep !== null ? s.dep : s.arr;
-      if (d !== null && !(s.code in delays)) delays[s.code] = d;
+      if (d !== null && !(s.code in delays)) { delays[s.code] = d; if (!next) next = s.code; }
     }
     const firstSeq = u.stops[0].seq;
-    list.push({ line, start, date: u.trip.date, first: firstSeq === 1 || firstSeq === 0 ? u.stops[0].code : null, delays });
+    list.push({ line, start, id: u.trip.tripId, next, date: u.trip.date, first: firstSeq === 1 || firstSeq === 0 ? u.stops[0].code : null, delays });
   }
   RT.trips = fresh(feed.at) ? list : [];
   RT.tripsAt = fresh(feed.at) ? feed.at : 0;
@@ -163,12 +164,25 @@ export function delayFor(dep, dateStr) {
   return hits.length === 1 ? hits[0].delays[code] : null;
 }
 
+// The same in whole minutes.
+export function lateMin(dep, dateStr) { const s = delayFor(dep, dateStr); return s === null ? null : Math.round(s / 60); }
+// One stop (index k) of a planned bus ride.
+export function legLate(leg, k, dateStr) {
+  return leg.start === undefined || leg.t[k] === null ? null : lateMin({ line: leg.line, stop: leg.dir.stops[k], start: leg.start, first: leg.first }, dateStr);
+}
+// The feed's trips of one line that are on the road: they have left their first stop. late: at the next stop.
+export function running(line, dateStr, minutes) {
+  const ymd = dateStr.replace(/-/g, '');
+  return RT.trips.filter((u) => u.line === line && u.date === ymd && u.next && u.start + Math.round(u.delays[u.next] / 60) <= minutes)
+    .map((u) => ({ ...u, late: Math.round(u.delays[u.next] / 60) })).sort((a, b) => a.start - b.start);
+}
+
 // ---------------------------------------------------------------- polling
 const listeners = new Set();
-let viewListener = null, wantTrips = false, timer = 0, busy = false, started = false;
+let viewListener = null, timer = 0, busy = false, started = false;
 export function onLive(fn) { listeners.add(fn); }
-// One listener for the page that is open (replaced on every navigation). needTrips: this page shows delays.
-export function setViewLive(fn, needTrips) { viewListener = fn || null; wantTrips = !!needTrips; if (started && needTrips) poll(); }
+// One listener for the page that is open (replaced on every navigation).
+export function setViewLive(fn) { viewListener = fn || null; }
 export const liveOn = () => !!(REALTIME && REALTIME.vehicles);
 
 function tell() {
@@ -188,10 +202,12 @@ async function poll() {
   if (busy || document.hidden || navigator.onLine === false) return;
   busy = true;
   try {
-    try { takeVehicles(decodeVehicles(await get(REALTIME.vehicles))); } catch (e) { RT.vehicles = []; RT.vehiclesAt = 0; }
-    if (wantTrips && REALTIME.trips) {
-      try { takeTrips(decodeTrips(await get(REALTIME.trips))); } catch (e) { RT.trips = []; RT.tripsAt = 0; }
-    }
+    await Promise.all([
+      (async () => { try { takeVehicles(decodeVehicles(await get(REALTIME.vehicles))); } catch (e) { RT.vehicles = []; RT.vehiclesAt = 0; } })(),
+      (async () => { if (!REALTIME.trips) return; try { takeTrips(decodeTrips(await get(REALTIME.trips))); } catch (e) { RT.trips = []; RT.tripsAt = 0; } })(),
+    ]);
+    // how late the buses on the map are: the two feeds name the trip in the same way
+    for (const v of RT.vehicles) { const u = v.trip && RT.trips.find((x) => x.id === v.trip && x.next); v.late = u ? Math.round(u.delays[u.next] / 60) : null; }
   } finally { busy = false; }
   tell();
 }

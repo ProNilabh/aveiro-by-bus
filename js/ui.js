@@ -215,3 +215,32 @@ export function alertBox(a, compact) {
 }
 
 export function setTitle(text) { document.title = (text ? text + ' – ' : '') + 'Aveiro by Bus (' + t('app.unofficial') + ')'; }
+
+// How late (or early) a bus is running, in minutes, as the live feed says.
+export const lateText = (n) => (n > 0 ? t('rt.late', { n }) : n < 0 ? t('rt.early', { n: -n }) : t('rt.ontime'));
+export function liveTag(n) { return h('small', { class: 'live' + (n > 0 ? ' live--late' : '') }, lateText(n)); }
+// Places on a page that show a live delay. They are filled in, and changed later, without drawing the page again.
+export function liveSlots() {
+  const list = [];
+  return {
+    // get: the minutes, or null for "not known"; make: what to show for a number
+    add(get, make, tag) {
+      const el = h(tag || 'span', { class: 'liveslot', hidden: true });
+      let was;
+      const up = () => {
+        const n = get();
+        if (n === was) return;
+        was = n;
+        el.textContent = '';
+        el.hidden = n === null;
+        if (n !== null) el.append(make ? make(n) : liveTag(n));
+      };
+      up();
+      list.push(up);
+      return el;
+    },
+    on(fn) { list.push(fn); fn(); },
+    update() { for (const fn of list) fn(); },
+    clear() { list.length = 0; },
+  };
+}

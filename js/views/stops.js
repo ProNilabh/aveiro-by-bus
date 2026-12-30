@@ -3,7 +3,7 @@ import { t, tr, getLang } from '../i18n.js';
 import { S, loadAllLines, lisbonNow, hm, parseHM, addDays, inFeed, feedDates, alertsForGroup, dayAlerts, closedStops, favs, isFav, toggleFav, fold, distM, walkMin, matchScore, placeScore,
   linesByAgency, agencies, agencyName, agencyOf, HOME, dataCaveat, groupNames, groupWhere } from '../store.js';
 import { departures } from '../planner.js';
-import { h, icon, badge, fmtDate, fmtDateLong, gmapsUrl, alertBox, setTitle, noteText, noteShort, zoneText, fmtMonth, groupName } from '../ui.js';
+import { h, icon, badge, fmtDate, fmtDateLong, gmapsUrl, alertBox, setTitle, noteText, noteShort, zoneText, fmtMonth, groupName, liveTag } from '../ui.js';
 import { planHash, placeLabel } from './plan.js';
 import { placeRow } from './places.js';
 import { locate } from './near.js';
@@ -192,8 +192,8 @@ export async function stopView(root, gid) {
   }
   await loadAllLines();
   const closedAll = closedStops(when.date);
-  // Live delays are shown only for "now": the printed time stays, with how late or early the bus is running beside it.
-  const live = liveOn() && !when.custom;
+  // Live delays, today only: the printed time stays, with how late or early the bus is running beside it.
+  const live = liveOn() && when.date === lisbonNow().date;
   const LOOK_BACK = 30;            // minutes: a bus that should have left already but is running late is still listed
   const delayMin = (d) => { const s = live ? delayFor(d, when.date) : null; return s === null ? null : Math.round(s / 60); };
   let many = 12;                   // rows shown in time order before "Show more"
@@ -229,7 +229,7 @@ export async function stopView(root, gid) {
       }
     }
     if (!pairs.length) continue;
-    const today = departures(sid, when.date, live ? when.time - LOOK_BACK : when.time).filter((d) => {
+    const today = departures(sid, when.date, live && !when.custom ? when.time - LOOK_BACK : when.time).filter((d) => {
       if (d.t >= when.time) return true;
       const late = delayMin(d);
       return late !== null && d.t + late >= when.time;
@@ -271,7 +271,7 @@ export async function stopView(root, gid) {
           const late = delayMin(d);
           if (late !== null) {
             anyLive = true;
-            el.append(h('small', { class: 'live' + (late > 0 ? ' live--late' : '') }, late > 0 ? t('rt.late', { n: late }) : late < 0 ? t('rt.early', { n: -late }) : t('rt.ontime')));
+            el.append(liveTag(late));
           }
           const note = d.note && S.net.notes[d.note];
           if (note && shared === null) el.append(h('small', { title: noteText(d.note) }, noteShort(d.note)));
@@ -315,7 +315,7 @@ export async function stopView(root, gid) {
       const sub = [r.side ? t('stop.side', { s: r.side }) : null, d.note && S.net.notes[d.note] ? noteText(d.note) : null].filter(Boolean).join(' · ');
       list.append(h('li', null, h('a', { class: 'board__row', href: '#/line/' + d.line + '?dir=' + d.dirId + '&t=' + d.start },
         h('span', { class: 'board__t num' }, (d.est ? '≈' : '') + hm(d.t) + (d.unc ? '?' : ''),
-          r.late !== null ? h('small', { class: 'live' + (r.late > 0 ? ' live--late' : '') }, r.late > 0 ? t('rt.late', { n: r.late }) : r.late < 0 ? t('rt.early', { n: -r.late }) : t('rt.ontime')) : null),
+          r.late !== null ? liveTag(r.late) : null),
         badge(d.line), h('span', { class: 'board__to' }, h('span', { lang: 'pt' }, r.to), sub ? h('small', null, sub) : null),
         !when.custom && wait >= 0 && wait < 60 ? h('span', { class: 'board__in num' }, t('stop.in', { n: wait })) : null)));
     }
@@ -337,6 +337,6 @@ export async function stopView(root, gid) {
     const codes = g.stops.map((sid) => S.net.stops[sid].c).filter(Boolean);
     const sig = () => codes.map((c) => RT.trips.filter((u) => c in u.delays).map((u) => u.line + '/' + u.start + '/' + Math.round(u.delays[c] / 60)).join(',')).join('|');
     let last = sig();
-    setViewLive(() => { const now2 = sig(); if (now2 !== last) { last = now2; drawDeps(); } }, true);
+    setViewLive(() => { const now2 = sig(); if (now2 !== last) { last = now2; drawDeps(); } });
   }
 }
